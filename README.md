@@ -42,7 +42,8 @@ npm run dev        # in another terminal
 
 Configuration:
 
-- `backend/.env` (from `.env.example`): database, Braintree, mail. The checkout page needs
+- `backend/.env` (from `.env.example`): database, Braintree, mail, `FRONTEND_URL` (where the
+  backend home page redirects). The checkout page needs
   Braintree sandbox keys, otherwise it fails with a configuration error.
 
 Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` database,
@@ -70,8 +71,10 @@ views keep working until their Vue counterpart is ready.
      no PHP object unserialization from cache, JSON session serialization, PHPUnit 12.
    - ✅ Braintree PHP SDK 6.40 (gateway bound in the container, keys read from
      `config/services.php`), Drop-in UI 1.48.
-   - Next: adapt the Breeze default tests (8 fail because the app customized
-     registration, redirects and profile).
+   - ✅ Test suite green (28 tests): Breeze tests adapted to the custom registration,
+     redirects and soft-deleted users; fixed the bugs they exposed (profile email could
+     not be updated, verify-email page crashed, top bar crashed for users without a
+     villain, debug `var_dump` in villain creation); checkout covered with a fake gateway.
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
