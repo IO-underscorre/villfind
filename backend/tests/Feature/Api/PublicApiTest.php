@@ -26,13 +26,17 @@ class PublicApiTest extends TestCase
         Mail::assertNotSent(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($otherUser->email));
     }
 
-    public function test_a_villain_profile_exposes_only_the_owners_contact_email(): void
+    public function test_a_villain_profile_shows_the_public_email_and_never_the_login_email(): void
     {
         [$user, $villain] = $this->createMismatchedVillains();
+        $villain->update(['contact_email' => 'lair@example.com']);
 
         $this->getJson('/api/villain/' . $villain->slug)
             ->assertOk()
-            ->assertJsonPath('villain.user', ['id' => $user->id, 'email' => $user->email]);
+            ->assertJsonPath('villain.contact_email', 'lair@example.com')
+            ->assertJsonMissingPath('villain.user')
+            ->assertJsonMissingPath('villain.user_id')
+            ->assertDontSee($user->email);
     }
 
     public function test_villain_lists_do_not_expose_purchase_prices(): void

@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PageController extends Controller
 {
@@ -87,6 +88,8 @@ class PageController extends Controller
     public function maxPossibleReviews()
     {
         $max_possible_reviews = DB::table('rating_villain')
+            ->join('villains', 'villains.id', '=', 'rating_villain.villain_id')
+            ->whereNull('villains.deleted_at')
             ->select(DB::raw('COUNT(*) as rating_count'))
             ->groupBy('villain_id')
             ->orderByDesc('rating_count')
@@ -193,8 +196,6 @@ class PageController extends Controller
         $villain = Villain::where('slug', $slug)->with([
             'skills',
             'universe',
-            // Only the contact email: the showcase shows it on the profile
-            'user:id,email',
             'services',
             'ratings' => function ($query) {
                 $query->orderBy('rating_villain.created_at', 'desc');
@@ -244,7 +245,7 @@ class PageController extends Controller
     public function storeRating(Request $request)
     {
         $validated = $request->validate([
-            'villain_id' => 'required|exists:villains,id',
+            'villain_id' => ['required', Rule::exists('villains', 'id')->whereNull('deleted_at')],
             'rating_id' => 'required|exists:ratings,id',
             'full_name' => 'required|string|min:1|max:255',
             'content' => 'nullable|string|max:1000'

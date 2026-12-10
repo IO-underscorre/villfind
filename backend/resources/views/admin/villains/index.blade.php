@@ -23,13 +23,13 @@
                                         <i class="fas fa-envelope"></i>&ensp;Contact Email:
                                     </strong>
 
-                                    @if ($userEmail)
+                                    @if ($villain->contact_email)
                                         <span class="ps-3 d-block">
-                                            {{ $userEmail }}
+                                            {{ $villain->contact_email }}
                                         </span>
                                     @else
                                         <span class="fst-italic ps-3 d-block">
-                                            No address added yet
+                                            Not shown on the showcase: add one by editing the profile
                                         </span>
                                     @endif
                                 </div>

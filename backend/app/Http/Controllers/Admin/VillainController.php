@@ -29,9 +29,7 @@ class VillainController extends Controller
                 ->select(DB::raw('AVG(ratings.value) as average_rating'))
                 ->value('average_rating');
             $average_rating_icons = Helper::iconifyRating($average_rating);
-            $userEmail = Auth::user()->email;
-
-            return view('admin.villains.index', compact('villain', 'average_rating', 'average_rating_icons', 'userEmail'));
+            return view('admin.villains.index', compact('villain', 'average_rating', 'average_rating_icons'));
         }
 
         return redirect()->route('admin.villains.create')->with('error', 'You need to become a Villain first');
@@ -63,6 +61,7 @@ class VillainController extends Controller
             'slug' => Helper::generateSlug($request->validated('name'), Villain::class),
             'universe_id' => $request->validated('universe_id'),
             'phone' => $this->phone($request),
+            'contact_email' => $request->validated('contact_email'),
         ]);
         $villain->user_id = Auth::id();
         $this->storeUploads($request, $villain);
@@ -105,6 +104,7 @@ class VillainController extends Controller
         $villain->name = $name;
         $villain->universe_id = $request->validated('universe_id');
         $villain->phone = $this->phone($request);
+        $villain->contact_email = $request->validated('contact_email');
         $this->storeUploads($request, $villain);
         $villain->save();
 

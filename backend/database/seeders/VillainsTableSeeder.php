@@ -23,6 +23,8 @@ class VillainsTableSeeder extends Seeder
                 $new_villain = new Villain();
                 $new_villain->name = $row_data[0];
                 $new_villain->slug = Helper::generateSlug($row_data[0], Villain::class);
+                // Demo public address, different from the private login email
+                $new_villain->contact_email = $new_villain->slug . "@villfind.test";
                 if ($row_data[1]) {
                     // Copy the seed image (database/data/images) to the public disk
                     $source = __DIR__ . '/../data/images/' . $row_data[1];

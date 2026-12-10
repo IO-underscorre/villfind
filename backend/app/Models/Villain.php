@@ -5,20 +5,28 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class Villain extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
+    // user_id is set explicitly, never from request data
     protected $fillable = [
         'name',
         'slug',
         'image',
         'phone',
+        'contact_email',
         'cv',
         'universe_id',
+    ];
+
+    // The public API shows contact_email, never the owner's account
+    protected $hidden = [
         'user_id',
+        'deleted_at',
     ];
 
     public function user()

@@ -60,6 +60,21 @@ class OwnershipTest extends TestCase
         $this->assertSame($villain->slug, $villain->fresh()->slug);
     }
 
+    public function test_users_can_set_and_clear_their_public_email(): void
+    {
+        [$user, $villain] = $this->createMismatchedVillains();
+        $this->actingAs($user);
+
+        $this->put(route('admin.villains.update', $villain), [...$this->villainForm('First Villain'), 'contact_email' => 'lair@example.com']);
+        $this->assertSame('lair@example.com', $villain->fresh()->contact_email);
+
+        $this->put(route('admin.villains.update', $villain), [...$this->villainForm('First Villain'), 'contact_email' => 'not-an-email'])
+            ->assertSessionHasErrors('contact_email');
+
+        $this->put(route('admin.villains.update', $villain), $this->villainForm('First Villain'));
+        $this->assertNull($villain->fresh()->contact_email);
+    }
+
     public function test_a_user_has_only_one_villain(): void
     {
         [$user] = $this->createMismatchedVillains();

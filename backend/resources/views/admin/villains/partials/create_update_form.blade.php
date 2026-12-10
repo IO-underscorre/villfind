@@ -100,6 +100,32 @@
     </div>
 
     <div class="row mb-4">
+        <label for="contact_email" class="col-lg-3 col-form-label">
+            Public email
+        </label>
+
+        <div class="col-12  col-lg-9 position-relative">
+            <div class="input-group">
+                <input type="email" name="contact_email" id="contact_email" aria-errormessage="contact_email-error"
+                       aria-describedby="contact_email-help"
+                       class="form-control @error('contact_email') is-invalid @enderror"
+                       value="{{ old('contact_email', $is_update_form ? $villain->contact_email : '') }}"
+                       maxlength="255" placeholder="Shown on your public profile">
+            </div>
+            <small id="contact_email-help" class="form-text">
+                Optional. Your login email always stays private.
+            </small>
+
+            @error('contact_email')
+                <small id="contact_email-error" class="invalid-feedback d-block px-3"
+                       style="font-size: .75em;" role="alert">
+                    {{ $message }}
+                </small>
+            @enderror
+        </div>
+    </div>
+
+    <div class="row mb-4">
         <label for="universe_id" class="col-lg-3 col-form-label">
             Universe *
         </label>

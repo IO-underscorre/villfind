@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class MessageRequest extends FormRequest
 {
@@ -22,7 +23,7 @@ class MessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'villain_id' => 'required|exists:villains,id',
+            'villain_id' => ['required', Rule::exists('villains', 'id')->whereNull('deleted_at')],
             'full_name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:15',

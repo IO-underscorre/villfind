@@ -46,4 +46,24 @@ class User extends Authenticatable
     {
         return $this->hasOne(Villain::class);
     }
+
+    /**
+     * A deleted account hides its villain; restoring the account brings back
+     * the villain hidden with it. A force delete removes both (foreign key).
+     */
+    protected static function booted(): void
+    {
+        static::deleted(function (User $user) {
+            if (! $user->isForceDeleting()) {
+                $user->villain?->delete();
+            }
+        });
+
+        static::restoring(function (User $user) {
+            Villain::onlyTrashed()
+                ->where('user_id', $user->id)
+                ->where('deleted_at', '>=', $user->deleted_at)
+                ->restore();
+        });
+    }
 }

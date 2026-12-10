@@ -2,18 +2,24 @@
 
 namespace App\Functions;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Helper
 {
-    // Generate a unique slug from a given string
+    // Generate a unique slug from a given string: "name", then "name-1", "name-2"...
+    // Soft-deleted rows count too, because they still hold their slug.
     public static function generateSlug($string, $model)
     {
-        $original_slug = Str::slug($string, '-');
+        $original_slug = Str::slug($string, '-') ?: 'item';
+        $has_trashed = in_array(SoftDeletes::class, class_uses_recursive($model));
 
-        $same_original_slug_count = $model::where('slug', 'LIKE', $original_slug . '%')->count();
+        $slug = $original_slug;
+        for ($suffix = 1; ($has_trashed ? $model::withTrashed() : $model::query())->where('slug', $slug)->exists(); $suffix++) {
+            $slug = "{$original_slug}-{$suffix}";
+        }
 
-        return $same_original_slug_count ? "{$original_slug}-{$same_original_slug_count}" : $original_slug;
+        return $slug;
     }
 
     // Generate a string of text containing five empty, half or full star icons (font awesome tags) to display the given the rating and the max rating

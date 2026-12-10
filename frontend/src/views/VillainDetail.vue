@@ -100,8 +100,11 @@ export default {
 
                 <div class="cont-reviews">
                     <h4 class="mb-20"><strong>Contact:</strong></h4>
-                    <h4 class="mb-10"><i class="fa-solid fa-envelope"></i>{{ villain.user.email }}</h4>
-                    <h4 class="mb-10"><i class="fa-solid fa-phone"></i> {{ villain.phone }}</h4>
+                    <h4 class="mb-10" v-if="villain.contact_email">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a :href="`mailto:${villain.contact_email}`">{{ villain.contact_email }}</a>
+                    </h4>
+                    <h4 class="mb-10" v-if="villain.phone"><i class="fa-solid fa-phone"></i> {{ villain.phone }}</h4>
                     <h4 class="mb-10">
                         <i class="fa-solid fa-earth-americas"></i> {{ villain.universe ?
                             villain.universe.name : 'Loading universe...' }}
@@ -285,6 +288,10 @@ export default {
 
     h4 {
         font-size: 20px;
+
+        a {
+            color: inherit;
+        }
     }
 
     h5 {
