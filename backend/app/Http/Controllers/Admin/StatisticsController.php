@@ -24,7 +24,7 @@ class StatisticsController extends Controller
         }
         $months = array_reverse($months, true);
 
-        // Statistiche visualizzazioni
+        // View statistics
         $monthlyViews = View::where('villain_id', $villainId)
             ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as total")
             ->where('created_at', '>=', Carbon::now()->subYear())
@@ -34,7 +34,7 @@ class StatisticsController extends Controller
 
         $viewsMonthly = array_merge($months, $monthlyViews);
 
-        // Statistiche valutazioni
+        // Rating statistics
         $monthlyReviews = DB::table('rating_villain')
             ->where('villain_id', $villainId)
             ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as total")

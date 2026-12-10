@@ -58,7 +58,7 @@ class RegisteredUserController extends Controller
         $villController = new VillainController();
         $villController->store($request);
 
-        // Gestisci i risultati delle funzioni o reindirizza
+        // Back to the registration page
         return redirect()->back();
     }
 }

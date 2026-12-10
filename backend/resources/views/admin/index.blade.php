@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- controllo erroi --}}
+    {{-- Error check --}}
     @if ($errors->any())
         <div class="alert alert-danger">
             <ul>
