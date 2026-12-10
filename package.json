@@ -15,6 +15,7 @@
     "dev:admin": "npm run dev -w backend",
     "dev:web": "npm run dev -w frontend",
     "build": "npm run build --workspaces",
+    "db:start": "mysqld --console",
     "db:fresh": "php backend/artisan migrate:fresh --seed"
   },
   "devDependencies": {
