@@ -88,6 +88,13 @@ views keep working until their Vue counterpart is ready.
      - Registration creates the user and the villain in one transaction from validated
        fields only. Admin routes are limited to the actions that exist, and the dead API
        routes are removed.
+   - ✅ Privacy (57 tests):
+     - Villains use soft deletes, so deleting one keeps its orders, messages and reviews.
+       Deleting an account hides its villain, and restoring the account brings it back.
+       Hidden villains disappear from the showcase and cannot receive messages or reviews.
+     - The showcase shows an optional public `contact_email` set in the profile. The login
+       email is never published: contact messages are still delivered to it.
+     - Slugs are unique across hidden villains too.
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
@@ -95,13 +102,8 @@ views keep working until their Vue counterpart is ready.
 
 Known issues (inherited from the original projects):
 
-- Deleting an account soft-deletes the user but leaves the villain public, with phone,
-  CV and email. Decide whether the villain is hidden, deleted or kept with the user.
-- A villain with sponsorship orders cannot be deleted: `sponsorship_villain` has no
-  `ON DELETE` rule (`onCascade()` is not a real modifier), so the foreign key blocks it.
-  Orders are payment records and should be kept, so the villain needs soft deletes.
-- The showcase shows the owner's login email as the contact email. A separate public
-  contact address would keep login emails private.
+- Hidden villains and deleted accounts are kept indefinitely. A retention rule (for
+  example, purge personal data after N months while keeping orders) is still to define.
 - Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
   fake reviews.
 - Villain images are stored inconsistently (absolute URL from the admin upload, relative
