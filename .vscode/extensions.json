@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "Vue.volar",
+    "laravel.vscode-laravel",
+    "bmewburn.vscode-intelephense-client",
+    "EditorConfig.EditorConfig"
+  ]
+}

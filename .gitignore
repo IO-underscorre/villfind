@@ -1,0 +1,14 @@
+# Dependencies (npm workspaces install everything in the root node_modules)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.fleet/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs
+*.log

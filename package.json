@@ -1,0 +1,27 @@
+{
+  "name": "villfind",
+  "private": true,
+  "description": "Villfind monorepo: Laravel backend + Vue frontend",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,admin,web -c magenta,blue,green \"npm:dev:api\" \"npm:dev:admin\" \"npm:dev:web\"",
+    "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000",
+    "dev:admin": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "build": "npm run build --workspaces",
+    "db:fresh": "php backend/artisan migrate:fresh --seed"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "@parcel/watcher": false
+  }
+}

@@ -1,33 +1,30 @@
-import {
-    defineConfig
-} from 'vite';
+import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import path from 'path'; // <-- require path from node
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+// With npm workspaces dependencies may be hoisted to the monorepo root
+// node_modules, so resolve package folders through Node instead of
+// hardcoding backend/node_modules.
+const require = createRequire(import.meta.url);
+const packageDir = (name) => path.dirname(require.resolve(`${name}/package.json`));
 
 export default defineConfig({
     plugins: [
         laravel({
-            // edit the first value of the array input to point to our new sass files and folder.
             input: ['resources/scss/app.scss', 'resources/js/app.js'],
             refresh: true,
         }),
     ],
     server: {
-        proxy: {
-          '/api': {
-            target: 'http://127.0.0.1:8000', // URL del tuo backend Laravel
-            changeOrigin: true,
-            secure: false, // imposta false se usi HTTP e non HTTPS
-          },
-        },
-      },
-    // Add resolve object and aliases
+        port: 5173,
+        strictPort: true,
+    },
     resolve: {
         alias: {
-            '~icons': path.resolve(__dirname, 'node_modules/bootstrap-icons/font'),
-            '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
-            '~resources': '/resources/'
-        }
+            '~icons': path.join(packageDir('bootstrap-icons'), 'font'),
+            '~bootstrap': packageDir('bootstrap'),
+            '~resources': '/resources/',
+        },
     },
-
 });

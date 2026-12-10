@@ -20,12 +20,8 @@ export default defineConfig({
     }
   },
   server: {
-    proxy: {
-      '/api': {
-        target: 'http://127.0.0.1:8000',  // Il server backend
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
-      }
-    }
-  }
+    // 5173 is taken by the backend's Vite (laravel-vite-plugin)
+    port: 5174,
+    strictPort: true,
+  },
 });

@@ -16,3 +16,6 @@ indent_size = 2
 
 [docker-compose.yml]
 indent_size = 4
+
+[frontend/**.{js,vue,json,scss,css,html}]
+indent_size = 2

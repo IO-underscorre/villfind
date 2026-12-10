@@ -1,4 +1,5 @@
 {
+    "name": "@villfind/backend",
     "private": true,
     "scripts": {
         "dev": "vite",

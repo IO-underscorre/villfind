@@ -1,6 +1,5 @@
 {
-  "name": "villain-front-end",
-  "version": "0.0.0",
+  "name": "@villfind/frontend",
   "private": true,
   "type": "module",
   "scripts": {
