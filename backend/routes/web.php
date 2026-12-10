@@ -25,14 +25,14 @@ use App\Models\Sponsorship;
 
 Route::get('/', [PageController::class, 'index'])->name('home');
 
-// Rotte payment
+// Payment routes
 Route::get('/checkout/{sponsorship}', [PaymentController::class, 'showCheckout'])->name('checkout.show');
 Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout.process');
 Route::get('/checkout/success', function () {
-    return 'Transazione completata con successo!';
+    return 'Transaction completed successfully!';
 })->name('checkout.success');
 Route::get('/checkout/error', function () {
-    return 'C\'è stato un errore durante la transazione.';
+    return 'An error occurred during the transaction.';
 })->name('checkout.error');
 
 

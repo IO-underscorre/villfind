@@ -1,53 +1,53 @@
-# Setup dell'ambiente di sviluppo (Windows)
+# Development environment setup (Windows)
 
-Guida per installare tutto il necessario per far girare Villfind su Windows 11.
-Tutto si installa **senza privilegi di amministratore**, nella cartella utente.
+How to install everything Villfind needs on Windows 11. Everything installs
+**without administrator rights**, inside the user folder.
 
-| Strumento | Versione | Come | Note |
+| Tool | Version | How | Notes |
 | --- | --- | --- | --- |
-| Git | 2.5x | già installato | |
-| Node.js | 26 LTS | **nvm** (già installato) | vedi `.nvmrc` |
-| Scoop | ultima | script ufficiale | package manager da riga di comando, simile a Homebrew |
-| PHP | **8.3** (ora) + **8.5** (dopo l'upgrade a Laravel 13) | Scoop, bucket `versions` | si cambia versione con `scoop reset` |
+| Git | 2.5x | already installed | |
+| Node.js | 26 LTS | **nvm** | see `.nvmrc` |
+| Scoop | latest | official script | command-line package manager, similar to Homebrew |
+| PHP | **8.3** (now) + **8.5** (after the Laravel 13 upgrade) | Scoop, `versions` bucket | switch versions with `scoop reset` |
 | Composer | 2.x | Scoop | |
-| MySQL | 9.7 LTS | Scoop (`mysql-lts`) | MySQL 8.4 non è disponibile su Scoop; 9.7 è l'LTS corrente |
-| HeidiSQL | opzionale | Scoop (`extras/heidisql`) | interfaccia grafica per il DB |
+| MySQL | 9.7 LTS | Scoop (`mysql-lts`) | MySQL 8.4 is not available on Scoop; 9.7 is the current LTS |
+| HeidiSQL | optional | Scoop (`extras/heidisql`) | database GUI |
 
-> **Perché due versioni di PHP?** Il backend oggi è su Laravel 10, che supporta
-> PHP 8.1–8.3. Laravel 13 (l'ultima major) richiede PHP 8.3–8.5. Quindi si parte
-> con la 8.3 e si passa alla 8.5 durante l'aggiornamento di Laravel.
+> **Why two PHP versions?** Laravel 13 (the latest major) requires PHP 8.3–8.5, while
+> the older majors the backend goes through during the upgrade stop earlier. Start with
+> 8.3, which every step supports, and switch to 8.5 once the backend is on Laravel 13.
 
 ---
 
 ## 1. Scoop
 
-In un terminale **PowerShell normale** (non amministratore):
+In a **regular PowerShell terminal** (not as administrator):
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
-# bucket aggiuntivi: versioni specifiche (php83, php85...) e app extra
+# extra buckets: specific versions (php83, php85...) and extra apps
 scoop bucket add versions
 scoop bucket add extras
 
-# runtime Visual C++, richiesto dalle build Windows di PHP e MySQL
+# Visual C++ runtime, required by the Windows builds of PHP and MySQL
 scoop install extras/vcredist2022
 ```
 
-## 2. PHP (con cambio di versione, come nvm)
+## 2. PHP (with version switching, like nvm)
 
 ```powershell
 scoop install versions/php83 versions/php85
-scoop reset php83     # attiva la 8.3 (l'ultima installata diventa quella attiva)
+scoop reset php83     # activate 8.3 (the last installed version becomes the active one)
 php -v
 ```
 
-### Attivare le estensioni che servono a Laravel
+### Enable the extensions Laravel needs
 
-Le build di PHP per Windows hanno quasi tutte le estensioni disattivate.
-Questo script crea un file `laravel.ini` nella cartella `conf.d` di **ogni**
-versione installata (Scoop la legge automaticamente):
+Windows PHP builds ship with almost every extension disabled. This script creates a
+`laravel.ini` file in the `conf.d` folder of **each** installed version (Scoop reads it
+automatically):
 
 ```powershell
 foreach ($v in 'php83', 'php85') {
@@ -68,31 +68,33 @@ post_max_size = 25M
 '@ | Set-Content -Encoding ascii (Join-Path $confd 'laravel.ini')
 }
 
-php -m   # deve elencare curl, fileinfo, intl, mbstring, openssl, pdo_mysql, sodium, zip
+php -m   # must list curl, fileinfo, intl, mbstring, openssl, pdo_mysql, sodium, zip
 ```
 
-Se installerai un'altra versione in futuro (es. `php86`), ripeti lo script per quella.
+If you install another version later (e.g. `php86`), run the script for it as well.
 
-### Cheat-sheet: nvm ⇄ Scoop
+### Cheat sheet: nvm ⇄ Scoop
 
-| Cosa vuoi fare | Node (nvm) | PHP (Scoop) |
+| Task | Node (nvm) | PHP (Scoop) |
 | --- | --- | --- |
-| Installare una versione | `nvm install 26` | `scoop install versions/php85` |
-| Usare una versione | `nvm use 26` | `scoop reset php85` |
-| Versioni installate | `nvm list` | `scoop list php` |
-| Versione attiva | `node -v` | `php -v` |
-| Aggiornare le patch | `nvm install 26` | `scoop update php83 php85` |
-| Disinstallare | `nvm uninstall 24` | `scoop uninstall php83` |
+| Install a version | `nvm install 26` | `scoop install versions/php85` |
+| Use a version | `nvm use 26` | `scoop reset php85` |
+| Installed versions | `nvm list` | `scoop list php` |
+| Active version | `node -v` | `php -v` |
+| Update patches | `nvm install 26` | `scoop update php83 php85` |
+| Uninstall | `nvm uninstall 24` | `scoop uninstall php83` |
 
-Differenze da tenere a mente:
+Keep in mind:
 
-- `scoop reset` cambia la versione **globalmente** (per tutti i terminali nuovi);
-  non c'è un equivalente di `.nvmrc` che cambia versione entrando nella cartella.
-- Composer usa sempre il PHP attivo: dopo un `scoop reset` rilancia
-  `composer install` se cambi major di PHP.
-- Alternativa: [pvm](https://github.com/hjbdev/pvm) è un clone diretto di nvm per PHP
-  (`pvm install 8.5`, `pvm use 8.5`), ma è più giovane e meno manutenuto; Scoop gestisce
-  anche Composer e MySQL con lo stesso comando.
+- `scoop reset` switches the version **globally**; there is no `.nvmrc` equivalent that
+  switches automatically when you enter a folder.
+- After a `scoop reset`, **open a new terminal**: terminals that were already open keep
+  pointing to the previous version's configuration folder.
+- Composer always uses the active PHP: run `composer install` again after switching
+  to another PHP major.
+- Alternative: [pvm](https://github.com/hjbdev/pvm) is a direct nvm clone for PHP
+  (`pvm install 8.5`, `pvm use 8.5`), but it is younger and less maintained; Scoop also
+  manages Composer and MySQL with the same command.
 
 ## 3. Composer
 
@@ -107,77 +109,95 @@ composer --version
 scoop install mysql-lts
 ```
 
-Scoop inizializza il database al primo install: utente `root`, **password vuota**
-(va bene solo in locale).
+Scoop initializes the database on first install: user `root`, **empty password**
+(fine for local development only).
 
-Avvio del server, in un terminale dedicato (Ctrl+C per fermarlo):
+### Listen on localhost only
+
+By default MySQL listens on every network interface, so anyone on the same network
+could log in as `root` without a password. Restrict it to `localhost`:
 
 ```powershell
-npm run db:start      # dalla root del progetto, equivale a: mysqld --console
+$ini = Join-Path (scoop prefix mysql-lts) 'my.ini'
+(Get-Content $ini) -replace '^\[mysqld\]$', "[mysqld]`nbind-address=127.0.0.1`nmysqlx-bind-address=127.0.0.1" | Set-Content -Encoding ascii $ini
+Get-Content $ini   # bind-address=127.0.0.1 must appear under [mysqld]
 ```
 
-Creazione del database del progetto (con il server avviato, da un altro terminale):
+Scoop keeps `my.ini` across updates, so this is a one-time step.
+
+### Start the server
+
+In a dedicated terminal (Ctrl+C to stop it):
+
+```powershell
+npm run db:start      # from the project root, same as: mysqld --console
+```
+
+The server is up when `ready for connections` appears.
+
+### Create the project database
+
+With the server running, from another terminal:
 
 ```powershell
 mysql -u root -e "CREATE DATABASE villfind CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
-Opzionale, un'interfaccia grafica: `scoop install extras/heidisql`
-(oppure DBeaver: `scoop install extras/dbeaver`).
+Optional GUI: `scoop install extras/heidisql` (MySQL, host `127.0.0.1`, user `root`,
+empty password), or DBeaver: `scoop install extras/dbeaver`.
 
-> Se preferisci MySQL sempre attivo come servizio di Windows, da un terminale
-> **amministratore**: `mysqld --install MySQL --defaults-file="$(scoop prefix mysql-lts)\my.ini"`
-> e poi `net start MySQL`. Per rimuoverlo: `sc stop MySQL` e `sc delete MySQL`.
+> To keep MySQL always running as a Windows service, from an **administrator** terminal:
+> `mysqld --install MySQL --defaults-file="$(scoop prefix mysql-lts)\my.ini"`
+> then `net start MySQL`. To remove it: `sc stop MySQL` and `sc delete MySQL`.
 
 ## 5. Node.js
 
-Già a posto con nvm. Il progetto richiede Node 26 (LTS):
+The project requires Node 26 (LTS):
 
 ```powershell
 nvm install 26
 nvm use 26
 ```
 
-## 6. Primo avvio del progetto
+## 6. First run
 
 ```powershell
 cd d:\Projects\villfind
-npm install                     # installa le dipendenze JS di backend e frontend
+npm install                     # installs the JS dependencies of backend and frontend
 
 cd backend
 composer install
 copy .env.example .env
 php artisan key:generate
-php artisan storage:link        # rende pubblici i file caricati (immagini, CV)
-php artisan migrate --seed      # crea le tabelle e i dati di esempio
+php artisan storage:link        # exposes uploaded files (images, CVs)
+php artisan migrate --seed      # creates the tables and the sample data
 cd ..
 
-copy frontend\.env.example frontend\.env.local   # opzionale, solo per cambiare l'URL del backend
+copy frontend\.env.example frontend\.env.local   # optional, only to change the backend URL
 
 npm run dev
 ```
 
-`npm run dev` avvia tre processi insieme:
+`npm run dev` starts three processes together:
 
-| Nome | Cosa | URL |
+| Name | What | URL |
 | --- | --- | --- |
-| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (back-office: `/admin`) |
-| `admin` | Vite del back-office (asset Blade) | porta 5173, usata da Laravel |
-| `web` | Vite del sito vetrina (Vue) | <http://localhost:5174> |
+| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (back office: `/login`, `/admin`) |
+| `admin` | back-office Vite (Blade assets) | port 5173, used by Laravel |
+| `web` | showcase Vite (Vue) | <http://localhost:5174> |
 
-Il server MySQL va avviato a parte (`npm run db:start`).
+The MySQL server is started separately (`npm run db:start`).
 
-## 7. Tenere tutto aggiornato
+## 7. Keeping everything up to date
 
 ```powershell
-scoop update               # aggiorna Scoop e l'elenco dei pacchetti
-scoop status               # cosa è aggiornabile
-scoop update *             # aggiorna tutto (patch di PHP, Composer, MySQL...)
-composer self-update       # se non lo aggiorna già Scoop
-nvm install 26             # ultima patch di Node 26
+scoop update               # updates Scoop and the package lists
+scoop status               # shows what can be updated
+scoop update *             # updates everything (PHP patches, Composer, MySQL...)
+nvm install 26             # latest Node 26 patch
 ```
 
-## Estensioni VS Code consigliate
+## Recommended VS Code extensions
 
-Sono elencate in `.vscode/extensions.json` e VS Code le propone all'apertura:
-Vue (Volar), Laravel (ufficiale), PHP Intelephense, EditorConfig.
+Listed in `.vscode/extensions.json`; VS Code suggests them when you open the folder:
+Vue (Volar), Laravel (official), PHP Intelephense, EditorConfig.

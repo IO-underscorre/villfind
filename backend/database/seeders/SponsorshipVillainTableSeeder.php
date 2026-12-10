@@ -26,20 +26,20 @@ class SponsorshipVillainTableSeeder extends Seeder
                 foreach ($associated_sponsorship as $sponsorship) {
                     switch ($sponsorship->id) {
                         case 1:
-                            // Scadenza massima a 24 ore
+                            // Expires within 24 hours
                             $expiration_date = Carbon::now()->addHours(rand(1, 24));
                             break;
                         case 2:
-                            // Scadenza massima a 72 ore
+                            // Expires within 72 hours
                             $expiration_date = Carbon::now()->addHours(rand(1, 72));
                             break;
                         case 3:
-                            // Scadenza massima a 144 ore
+                            // Expires within 144 hours
                             $expiration_date = Carbon::now()->addHours(rand(1, 144));
                             break;
                     }
 
-                    // scadenza nel passato
+                    // Already expired
                     if (rand(0, 100) <= 60) {
                         $expiration_date = Carbon::now()->subDays(rand(1, 1000));
                     }

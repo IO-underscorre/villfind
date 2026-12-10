@@ -45,7 +45,7 @@ class StatisticsController extends Controller
 
 
 
-        // Statistiche messaggi
+        // Message statistics
         $monthlyMessages = Message::where('villain_id', $villainId)
             ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as total")
             ->where('created_at', '>=', Carbon::now()->subYear())

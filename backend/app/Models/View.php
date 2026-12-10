@@ -11,7 +11,7 @@ class View extends Model
 
     protected $fillable = ['page_name', 'view_count', 'villain_id'];
 
-    // Definisce la relazione con il modello Villain
+    // Relationship with the Villain model
     public function villain()
     {
         return $this->belongsTo(Villain::class);

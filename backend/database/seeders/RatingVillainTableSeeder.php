@@ -31,7 +31,7 @@ class RatingVillainTableSeeder extends Seeder
         }
         fclose($csv_file);
 
-        //Dati generati per Frieza per prova statistiche
+        // Generated data for Frieza, used to test the statistics
         $villainFrieza = Villain::find(1);
         $names = [
             "Bob Johnson", "Daniel Wright", "Mary Johnson", "Sarah Thompson", "James White",

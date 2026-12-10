@@ -20,7 +20,7 @@ export default {
       isSent: false,
       errorSent: false,
       errorStars: false,
-      hoverStars: 0, // Per gestire l'hover delle stelle
+      hoverStars: 0, // Tracks the hovered star
       form: {
         full_name: '',
         rating_id: 0,
@@ -57,7 +57,7 @@ export default {
         .then(resp => {
           console.log(resp.data)
           this.isSent = true
-          // Invio tramite emit
+          // Notify the parent through emit
           this.$emit('review-sent', {
             full_name: this.form.full_name,
             rating_id: this.form.rating_id,
@@ -68,7 +68,7 @@ export default {
         })
         .catch(err => {
           // console.log(err)
-          console.log('Errore risposta:', err.response ? err.response.data : err);
+          console.log('Response error:', err.response ? err.response.data : err);
           this.isSent = true
           this.errorSent = true
         })
@@ -91,7 +91,7 @@ export default {
   <div v-else class="reviews-container">
     <h2>Make a review</h2>
 
-    <!-- Form per aggiungere una nuova recensione -->
+    <!-- Form to add a new review -->
     <form @submit.prevent="sentReview" method="POST" class="review-form">
       <div class="form-group">
         <label for="fullName">Full Name: *</label>

@@ -16,7 +16,7 @@ class DasboardController extends Controller
         if ($userVillain) {
             return redirect()->route('admin.villains.index');
         } else {
-            return redirect()->route('admin.villains.create')->with('success', 'Iscriviti qui per diventare un villain');
+            return redirect()->route('admin.villains.create')->with('success', 'Sign up here to become a villain');
         }
     }
 }

@@ -37,7 +37,7 @@ class VillainController extends Controller
 
             return view('admin.villains.index', compact('villain', 'average_rating', 'average_rating_icons', 'userEmail'));
         } else {
-            return redirect()->route('admin.villains.create')->with('error', 'Devi prima essere un Villain');
+            return redirect()->route('admin.villains.create')->with('error', 'You need to become a Villain first');
         }
     }
 
@@ -84,7 +84,7 @@ class VillainController extends Controller
 
                 return view('admin.villains.edit', compact('villain', 'universes', 'services', 'skills'));
             } else {
-                return redirect()->route('admin.villains.index')->with('error', 'Non puoi modificare questo Villain');
+                return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
             }
         }
 
@@ -159,9 +159,9 @@ class VillainController extends Controller
         if ($userVillain) {
             $villain->delete();
 
-            return redirect()->route('admin.villains.create')->with('success', 'Villan eliminato con successo!');
+            return redirect()->route('admin.villains.create')->with('success', 'Villain deleted successfully!');
         } else {
-            return redirect()->route('admin.villains.index')->with('error', 'Non puoi eliminare questo Villain.');
+            return redirect()->route('admin.villains.index')->with('error', 'You cannot delete this Villain.');
         }
     }
 }

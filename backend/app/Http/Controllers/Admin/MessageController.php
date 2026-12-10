@@ -57,7 +57,7 @@ class MessageController extends Controller
             return view('admin.messages.show', compact('message'));
         }
 
-        return redirect()->route('admin.messages.index')->with('error', 'messaggio non trovato!');
+        return redirect()->route('admin.messages.index')->with('error', 'Message not found!');
     }
 
     /**
@@ -83,6 +83,6 @@ class MessageController extends Controller
     {
         $message->delete();
 
-        return redirect()->route('admin.messages.index')->with('success', 'Messaggio eliminato con successo');
+        return redirect()->route('admin.messages.index')->with('success', 'Message deleted successfully');
     }
 }

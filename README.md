@@ -1,77 +1,78 @@
 # Villfind
 
-Piattaforma per trovare e "ingaggiare" villain: un back-office Laravel per i villain
-registrati e un sito vetrina in Vue per i clienti.
+A platform to find and "hire" villains: a Laravel back office for registered villains
+and a Vue showcase site for clients.
 
-Monorepo nato dall'unione di due repository, con la storia di entrambi conservata:
+This monorepo merges two repositories and keeps the full history of both:
 
 - `villfind-back-office` → [`backend/`](backend/)
 - `villfind-showcase` → [`frontend/`](frontend/)
 
-`git log -- backend` / `git log -- frontend` mostrano la storia di ciascun progetto.
+`git log -- backend` / `git log -- frontend` show the history of each project.
 
-## Struttura
+## Structure
 
 ```text
 villfind/
-├── backend/        Laravel 10 (PHP): API pubblica + back-office Blade (admin, auth, pagamenti)
-├── frontend/       Vue 3 + Vite: sito vetrina che consuma l'API
-├── docs/           documentazione (setup dell'ambiente, ...)
-└── package.json    npm workspaces + script per avviare tutto insieme
+├── backend/        Laravel 10 (PHP): public API + Blade back office (admin, auth, payments)
+├── frontend/       Vue 3 + Vite: showcase site that consumes the API
+├── docs/           documentation (environment setup, ...)
+└── package.json    npm workspaces + scripts to run everything together
 ```
 
-## Avvio rapido
+## Quick start
 
-Prerequisiti: Node 26, PHP 8.3, Composer, MySQL. Guida passo passo per Windows:
+Requirements: Node 26, PHP 8.3, Composer, MySQL. Step-by-step guide for Windows:
 **[docs/SETUP.md](docs/SETUP.md)**.
 
 ```powershell
 npm install
 cd backend; composer install; copy .env.example .env; php artisan key:generate; php artisan storage:link; php artisan migrate --seed; cd ..
-npm run db:start   # in un terminale dedicato
-npm run dev        # in un altro terminale
+npm run db:start   # in a dedicated terminal
+npm run dev        # in another terminal
 ```
 
-| Script | Cosa fa |
+| Script | What it does |
 | --- | --- |
-| `npm run dev` | Laravel (:8000) + Vite back-office (:5173) + Vite vetrina (:5174) |
-| `npm run dev:api` / `dev:admin` / `dev:web` | i tre processi singolarmente |
-| `npm run build` | build di produzione di backend e frontend |
-| `npm run db:start` | avvia MySQL in primo piano |
-| `npm run db:fresh` | ricrea il database e lo ripopola con i seeder |
+| `npm run dev` | Laravel (:8000) + back-office Vite (:5173) + showcase Vite (:5174) |
+| `npm run dev:api` / `dev:admin` / `dev:web` | each of the three processes on its own |
+| `npm run build` | production build of backend and frontend |
+| `npm run db:start` | runs MySQL in the foreground |
+| `npm run db:fresh` | recreates the database and seeds it again |
 
-Configurazione:
+Configuration:
 
-- `backend/.env` (da `.env.example`): database, Braintree, mail.
-- `frontend/.env.local` (da `.env.example`): `VITE_BACKEND_URL`, l'URL del backend.
+- `backend/.env` (from `.env.example`): database, Braintree, mail.
+- `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL.
 
-Dati di prova: i seeder creano un utente per ogni villain (`test1@test` / `test1`, …,
-`test49@test` / `test49`). Le immagini dei villain stanno in
-`backend/database/data/images/` e il seeder le copia nello storage pubblico.
+Test data: the seeders create one user per villain (`test1@test` / `test1`, …,
+`test49@test` / `test49`). Villain images live in `backend/database/data/images/` and
+the seeder copies them to the public storage.
 
-## Roadmap di ammodernamento
+## Modernization roadmap
 
-Architettura di arrivo: **`backend/` solo API** (Laravel + Sanctum) e **tutto il front-end
-in `frontend/`** (vetrina pubblica + area admin in Vue). Il passaggio è graduale: le viste
-Blade restano funzionanti finché la loro controparte in Vue non è pronta.
+Target architecture: **API-only `backend/`** (Laravel + Sanctum) and **the whole front end
+in `frontend/`** (public showcase + admin area in Vue). The migration is gradual: Blade
+views keep working until their Vue counterpart is ready.
 
-1. **Monorepo** ✅ storie unite, npm workspaces, Vite 8, URL del backend configurabile.
-2. **Ambiente locale** ✅ PHP 8.3, Composer, MySQL 9.7; migrazioni e seeder, vetrina e
-   admin verificati nel browser.
-3. **Backend aggiornato**: Laravel 10 → 11 → 12 → 13 (un passo per commit), PHP 8.5,
-   rimozione di `pacificdev/laravel_9_preset`, aggiornamento di Sanctum/Breeze/Braintree.
-4. **Front-end unico**: autenticazione SPA con Sanctum, area admin migrata da Blade a Vue
-   in `frontend/`, asset condivisi (loghi, SCSS) in un solo posto.
-5. **Qualità**: `<script setup>` / Composition API, Pinia, test (Pest, Vitest), lint
-   (Pint, ESLint, Prettier), CI con GitHub Actions.
+1. **Monorepo** ✅ merged histories, npm workspaces, Vite 8, configurable backend URL.
+2. **Local environment** ✅ PHP 8.3, Composer, MySQL 9.7; migrations and seeders, showcase
+   and admin checked in the browser.
+3. **Up-to-date backend**: Laravel 10 → 11 → 12 → 13 (one step per commit), PHP 8.5,
+   drop `pacificdev/laravel_9_preset`, upgrade Sanctum/Breeze/Braintree.
+4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
+   to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
+5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
+   (Pint, ESLint, Prettier), CI with GitHub Actions.
 
-Problemi noti (già presenti prima del monorepo):
+Known issues (inherited from the original projects):
 
-- Le immagini dei villain sono salvate in modi diversi (URL assoluto dall'upload in admin,
-  path relativo dal seeder) e alcuni endpoint ci riapplicano `asset()`. Il frontend ora
-  gestisce entrambi i casi (`$asset()`), ma va normalizzato: salvare solo il path sul
-  disco e generare l'URL con un accessor.
-- `GET /api/villains-rating` punta a un metodo inesistente (500); il frontend non la usa.
-- `GET /api/villain/{slug}` con uno slug inesistente risponde 200 con `success: false`
-  e la pagina di dettaglio resta sul loader: servono un 404 e una pagina "non trovato".
-- Avvisi di deprecazione Sass (`@import`, `darken()`/`lighten()`) in entrambi i progetti.
+- Villain images are stored inconsistently (absolute URL from the admin upload, relative
+  path from the seeder) and some endpoints apply `asset()` again. The frontend now handles
+  both (`$asset()`), but storage should be normalized: save only the disk path and build
+  the URL with an accessor.
+- `GET /api/villains-rating` points to a method that does not exist (500); the frontend
+  does not use it.
+- `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
+  detail page spins forever: it needs a 404 and a "not found" page.
+- Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.

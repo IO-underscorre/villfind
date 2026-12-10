@@ -44,7 +44,7 @@
                                     @endphp
 
                                     @if ($column['field'] === 'value' && isset($item->pivot->stars))
-                                        {!! $item->pivot->stars !!} {{-- Renderizza le stelle gialle --}}
+                                        {!! $item->pivot->stars !!} {{-- Renders the yellow stars --}}
                                     @elseif ($column['field'] === 'pivot->formatted_created_at')
                                         <span class="date">{{ $item->pivot->formatted_created_at }}</span>
                                         <span class="mobile-date">{{ $item->pivot->mobile_formatted_created_at }}</span>

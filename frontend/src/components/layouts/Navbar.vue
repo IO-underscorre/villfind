@@ -17,10 +17,10 @@ export default {
     <div class="navbar-left">
       <router-link :class="{ active: currentRoute === '/' }" to="/">
         <picture class="logo-container">
-          <!-- Logo piccolo per schermi piccoli -->
+          <!-- Small logo for small screens -->
           <source media="(max-width: 768px)"
                   srcset="../../assets/images/logo/logo-dk/logo-dk-mark.png">
-          <!-- Logo per schermi più grandi -->
+          <!-- Logo for larger screens -->
           <img src="../../assets/images/logo/logo-dk/logo-dk-horizontal.png" alt="Logo"
                class="logo">
         </picture>
@@ -46,12 +46,12 @@ export default {
 
     <!-- Right Section (Button) -->
     <div class="navbar-right">
-      <!-- Bottone per desktop -->
+      <!-- Desktop button -->
       <a :href="$backendUrl + '/register'" class="btn btn-secondary btn-desktop">
         Become a Villain
       </a>
 
-      <!-- Bottone per mobile con icona Font Awesome -->
+      <!-- Mobile button with a Font Awesome icon -->
       <button class="btn btn-secondary btn-mobile">
         <i class="fa-solid fa-arrow-right-to-bracket"></i>
       </button>
@@ -68,11 +68,11 @@ export default {
   background-color: $clr-neutral-ltst;
 }
 
-/* Logo con animazione più fluida */
+/* Logo with a smoother animation */
 .logo-container img {
   width: auto;
   height: 35px;
-  transition: height 0.4s ease-in-out; // Animazione più fluida
+  transition: height 0.4s ease-in-out; // Smoother animation
 
   @media (max-width: 768px) {
     height: 30px;

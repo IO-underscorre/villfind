@@ -39,7 +39,7 @@ class MessagesTableSeeder extends Seeder
             $new_message->phone = $faker->phoneNumber();
             $new_message->content = $faker->text();
 
-            // Imposta una data casuale per created_at
+            // Set a random created_at date
             $new_message->created_at = Carbon::now()->subDays(rand(0, 365));
             $new_message->updated_at = Carbon::now();
 

@@ -6,7 +6,7 @@
     const dataValues_{{ $chartId }} = @json($data);
     const labels_{{ $chartId }} = @json($labels);
 
-    // grafico in base all'ID della statistica
+    // Chart based on the statistic ID
     const ctx_{{ $chartId }} = document.getElementById('{{ $chartId }}').getContext('2d');
 
     if (dataValues_{{ $chartId }}.reduce((acc, val) => acc + val, 0) === 0) {
@@ -87,7 +87,7 @@
         });
     }
 
-    // dati mancanti
+    // Missing data
     function displayNoDataMessage(ctx) {
         ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
         ctx.font = "15px Arial";

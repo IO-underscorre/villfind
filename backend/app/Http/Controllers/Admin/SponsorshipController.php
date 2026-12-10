@@ -19,7 +19,7 @@ class SponsorshipController extends Controller
         $villain = Villain::where('user_id', Auth::id())->first();
         $is_sponsored = false;
         if (!$villain) {
-            return redirect()->back()->with('error', 'Nessun villain trovato per questo utente.');
+            return redirect()->back()->with('error', 'No villain found for this user.');
         }
 
         $sponsorships = Sponsorship::orderBy('id')->get();
