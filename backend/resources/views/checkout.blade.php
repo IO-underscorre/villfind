@@ -5,10 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout</title>
-    <script src="https://js.braintreegateway.com/web/3.99.0/js/client.min.js"></script>
-    <script src="https://js.braintreegateway.com/web/3.99.0/js/hosted-fields.min.js"></script>
-    <script src="https://js.braintreegateway.com/web/dropin/1.30.0/js/dropin.min.js"></script>
-    <script src="https://js.braintreegateway.com/web/3.99.0/js/dropin.min.js"></script>
+    {{-- The Drop-in UI bundles the Braintree client it needs --}}
+    <script src="https://js.braintreegateway.com/web/dropin/1.48.0/js/dropin.min.js"></script>
 
     @vite(['resources/js/app.js'])
     @vite(['resources/js/cv_modal.js'])
@@ -35,8 +33,7 @@
     </form>
 
     <script>
-        var clientToken = {!! json_encode($clientToken->getOriginalContent()['token']) !!};
-        console.log("Client Token:", clientToken);
+        var clientToken = @json($clientToken);
 
         let isProcessing = false;
         braintree.dropin.create({

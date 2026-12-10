@@ -8,22 +8,8 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-    private $gateway;
-
-    public function __construct()
+    public function __construct(private Gateway $gateway)
     {
-        $this->gateway = new Gateway([
-            'environment' => env('BRAINTREE_ENV'),
-            'merchantId' => env('BRAINTREE_MERCHANT_ID'),
-            'publicKey' => env('BRAINTREE_PUBLIC_KEY'),
-            'privateKey' => env('BRAINTREE_PRIVATE_KEY')
-        ]);
-    }
-
-    public function token()
-    {
-        $clientToken = $this->gateway->clientToken()->generate();
-        return response()->json(['token' => $clientToken]);
     }
 
     public function checkout(Request $request)
@@ -43,7 +29,7 @@ class PaymentController extends Controller
             session(['clicked' => $clicked]);
             return redirect()->route('admin.sponsorship.purchase', ['sponsorship' => $sponsorship]);
         } else {
-            return redirect()->route('checkout.error')->with('message', 'Transazione fallita: ' . $result->message);
+            return redirect()->route('checkout.error')->with('message', 'Transaction failed: ' . $result->message);
         }
     }
 
@@ -52,8 +38,8 @@ class PaymentController extends Controller
         $price = $sponsorship->price;
         $hours = $sponsorship->hours;
         $clicked = true;
-        $clientToken = $this->token();
-        // return view('checkout', compact('clientToken', 'price', 'hours', 'clicked'));
+        // A plain string: sessions are JSON-serialized, objects do not survive
+        $clientToken = $this->gateway->clientToken()->generate();
         session(['clientToken' => $clientToken, 'price' => $price, 'hours' => $hours, 'clicked' => $clicked]);
         return redirect()->route('admin.sponsorship.index');
     }
