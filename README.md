@@ -68,14 +68,21 @@ views keep working until their Vue counterpart is ready.
      11.x release because of open advisories.
    - ✅ PHP 8.5 and Laravel 12 → 13: CSRF middleware renamed to `PreventRequestForgery`,
      no PHP object unserialization from cache, JSON session serialization, PHPUnit 12.
-   - Next: upgrade Braintree, adapt the Breeze default tests (8 of 25 fail because the
-     app customized registration, redirects and profile).
+   - ✅ Braintree PHP SDK 6.40 (gateway bound in the container, keys read from
+     `config/services.php`), Drop-in UI 1.48.
+   - Next: adapt the Breeze default tests (8 fail because the app customized
+     registration, redirects and profile).
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
    (Pint, ESLint, Prettier), CI with GitHub Actions.
 
 Known issues (inherited from the original projects):
+
+- **Security:** `GET /admin/sponsorship/purchase/{sponsorship}` grants a sponsorship
+  without checking that a payment happened: any logged-in villain can open the URL and
+  get it for free. The purchase must be recorded in `PaymentController::checkout` after a
+  successful Braintree transaction, never through a public route.
 
 - Villain images are stored inconsistently (absolute URL from the admin upload, relative
   path from the seeder) and some endpoints apply `asset()` again. The frontend now handles
