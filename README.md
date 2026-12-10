@@ -14,7 +14,7 @@ This monorepo merges two repositories and keeps the full history of both:
 
 ```text
 villfind/
-├── backend/        Laravel 12 (PHP): public API + Blade back office (admin, auth, payments)
+├── backend/        Laravel 13 (PHP 8.5): public API + Blade back office (admin, auth, payments)
 ├── frontend/       Vue 3 + Vite: showcase site that consumes the API
 ├── docs/           documentation (environment setup, ...)
 └── package.json    npm workspaces + scripts to run everything together
@@ -22,7 +22,7 @@ villfind/
 
 ## Quick start
 
-Requirements: Node 26, PHP 8.3, Composer, MySQL. Step-by-step guide for Windows:
+Requirements: Node 26, PHP 8.5, Composer, MySQL. Step-by-step guide for Windows:
 **[docs/SETUP.md](docs/SETUP.md)**.
 
 ```powershell
@@ -66,8 +66,10 @@ views keep working until their Vue counterpart is ready.
    - ✅ Laravel 10 → 12, Sanctum 4, PHPUnit 11, `pacificdev/laravel_9_preset` removed.
      Laravel 11 was skipped: it is out of security support and Composer blocks every
      11.x release because of open advisories.
-   - Laravel 12 → 13 with PHP 8.5, upgrade Braintree, adapt the Breeze default tests
-     (8 of 25 fail because the app customized registration, redirects and profile).
+   - ✅ PHP 8.5 and Laravel 12 → 13: CSRF middleware renamed to `PreventRequestForgery`,
+     no PHP object unserialization from cache, JSON session serialization, PHPUnit 12.
+   - Next: upgrade Braintree, adapt the Breeze default tests (8 of 25 fail because the
+     app customized registration, redirects and profile).
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting

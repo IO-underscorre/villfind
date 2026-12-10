@@ -8,14 +8,14 @@ How to install everything Villfind needs on Windows 11. Everything installs
 | Git | 2.5x | already installed | |
 | Node.js | 26 LTS | **nvm** | see `.nvmrc` |
 | Scoop | latest | official script | command-line package manager, similar to Homebrew |
-| PHP | **8.3** (now) + **8.5** (after the Laravel 13 upgrade) | Scoop, `versions` bucket | switch versions with `scoop reset` |
+| PHP | **8.5** (+ 8.3 as a fallback) | Scoop, `versions` bucket | switch versions with `scoop reset` |
 | Composer | 2.x | Scoop | |
 | MySQL | 9.7 LTS | Scoop (`mysql-lts`) | MySQL 8.4 is not available on Scoop; 9.7 is the current LTS |
 | HeidiSQL | optional | Scoop (`extras/heidisql`) | database GUI |
 
-> **Why two PHP versions?** The backend runs on 8.3 today; the switch to 8.5 is planned
-> together with the Laravel 13 upgrade (Laravel 13 supports PHP 8.3–8.5). Having both
-> installed makes it easy to compare the two and to go back if something breaks.
+> **Why two PHP versions?** The backend runs on PHP 8.5 (Laravel 13 supports 8.3–8.5).
+> Keeping 8.3 installed is optional: it makes it easy to check whether a problem comes
+> from the PHP version. Skip `php83` in the commands below if you don't need it.
 
 ---
 
@@ -39,7 +39,7 @@ scoop install extras/vcredist2022
 
 ```powershell
 scoop install versions/php83 versions/php85
-scoop reset php83     # activate 8.3 (the last installed version becomes the active one)
+scoop reset php85     # make 8.5 the active version
 php -v
 ```
 
