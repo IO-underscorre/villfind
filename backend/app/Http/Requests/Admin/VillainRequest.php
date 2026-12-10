@@ -31,7 +31,7 @@ class VillainRequest extends FormRequest
             'skills' => 'required|array',
             'skills.*' => 'exists:skills,id',
             'services' => 'nullable|array',
-            'service.*' => 'exists:services,id',
+            'services.*' => 'exists:services,id',
         ];
     }
 }

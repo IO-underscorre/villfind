@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\Skill;
 use App\Models\Universe;
 use App\Models\User;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -35,7 +36,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('register'));
+        $response->assertRedirect(RouteServiceProvider::HOME);
 
         $user = User::where('email', 'test@example.com')->firstOrFail();
         $this->assertSame('Test Villain', $user->villain->name);

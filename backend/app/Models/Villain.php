@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Villain extends Model
 {
@@ -54,6 +56,31 @@ class Villain extends Model
     }
     public function sponsorships()
     {
-        return $this->belongsToMany(Sponsorship::class, ('sponsorship_villain'))->withPivot('purchase_price', 'expiration_date', 'created_at')->withTimestamps();
+        return $this->belongsToMany(Sponsorship::class, ('sponsorship_villain'))->withPivot('purchase_price', 'transaction_id', 'expiration_date', 'created_at')->withTimestamps();
+    }
+
+    /**
+     * Record a paid sponsorship. A new plan starts when the active one ends,
+     * so buying again extends the sponsorship instead of overlapping it.
+     *
+     * Call it only after the payment succeeded: it does not check payments.
+     */
+    public function addSponsorship(Sponsorship $sponsorship, string $transactionId): void
+    {
+        DB::transaction(function () use ($sponsorship, $transactionId) {
+            // Lock the villain row so two purchases cannot read the same expiration
+            static::whereKey($this->id)->lockForUpdate()->first();
+
+            $lastExpiration = $this->sponsorships()->max('sponsorship_villain.expiration_date');
+            $start = $lastExpiration && Carbon::parse($lastExpiration)->isFuture()
+                ? Carbon::parse($lastExpiration)
+                : Carbon::now();
+
+            $this->sponsorships()->attach($sponsorship->id, [
+                'expiration_date' => $start->addHours($sponsorship->hours),
+                'purchase_price' => $sponsorship->price,
+                'transaction_id' => $transactionId,
+            ]);
+        });
     }
 }

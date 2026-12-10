@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Controllers\PaymentController;
 use App\Models\Sponsorship;
 use App\Models\Villain;
 use Carbon\Carbon;
@@ -12,14 +12,17 @@ use Illuminate\Support\Facades\Auth;
 class SponsorshipController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display the plans and the villain's orders.
+     *
+     * Plans are bought through PaymentController: a sponsorship is recorded
+     * only after Braintree accepts the payment.
      */
     public function index()
     {
         $villain = Villain::where('user_id', Auth::id())->first();
         $is_sponsored = false;
         if (!$villain) {
-            return redirect()->back()->with('error', 'No villain found for this user.');
+            return redirect()->route('admin.villains.index');
         }
 
         $sponsorships = Sponsorship::orderBy('id')->get();
@@ -52,76 +55,11 @@ class SponsorshipController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Close an open checkout without paying.
      */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
-
-    // Sponsorship purchasing
-    public function purchaseSponsorship(Sponsorship $sponsorship)
-    {
-        $villain = Villain::where('user_id', Auth::id())->first();
-
-        $last_order = $villain->sponsorships()->orderBy('expiration_date', 'desc')->first();;
-
-        if ($last_order && Carbon::parse($last_order->pivot->expiration_date) > Carbon::now()) {
-            $expiration_date = Carbon::parse($last_order->pivot->expiration_date);
-        } else {
-            $expiration_date = Carbon::now();
-        }
-
-        $expiration_date->addHours($sponsorship->hours);
-
-        $villain->sponsorships()->attach($sponsorship->id, ['expiration_date' => $expiration_date, 'purchase_price' => $sponsorship->price]);
-
-        return redirect()->route('admin.sponsorship.index')->with('message', 'Sponsorship purchased successfully! ');
-    }
-
     public function resetSession()
     {
-        session()->forget(['clientToken', 'price', 'hours', 'clicked']);
+        session()->forget(PaymentController::SESSION_KEYS);
         return redirect()->route('admin.sponsorship.index');
     }
 }

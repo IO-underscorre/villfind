@@ -13,14 +13,13 @@
 </head>
 
 <body>
-    <form id="checkout-form" method="post" action="{{ route('checkout.process') }}">
+    <form id="checkout-form" method="post" action="{{ route('admin.checkout.process') }}">
         @csrf
         <div id="bt-dropin"></div>
         <div class="input-container d-none">
             <label for="price">Total:</label>
             <div id="fixed_price">
-                <input class="price-input" type="text" id="price" name="price" value="{{ $price }}"
-                    readonly>
+                <input class="price-input" type="text" id="price" value="{{ $price }}" readonly>
                 <span id="currency">€</span>
             </div>
             <small>You are purchasing {{ $hours }}h at {{ $price }}€.</small>
@@ -70,11 +69,7 @@
                     nonceInput.setAttribute('value', payload.nonce);
                     document.getElementById('checkout-form').appendChild(nonceInput);
 
-                    var priceInput = document.createElement('input');
-                    priceInput.setAttribute('type', 'hidden');
-                    priceInput.setAttribute('name', 'price');
-                    priceInput.setAttribute('value', document.getElementById('price').value);
-
+                    // The server charges the plan chosen earlier, never a price from this form
                     document.getElementById('checkout-form').submit();
 
                     clear();

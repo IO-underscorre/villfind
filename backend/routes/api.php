@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\api\PageController;
+use App\Http\Controllers\Api\PageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,10 +22,11 @@ Route::get('/services', [PageController::class, 'allServices']);
 Route::get('/universes', [PageController::class, 'allUniverses']);
 Route::get('/max-reviews', [PageController::class, 'maxPossibleReviews']);
 Route::get('/max-rating', [PageController::class, 'maxRatingValue']);
-Route::post('/sent-message', [PageController::class, 'storeMessage']);
-Route::post('/sent-rating', [PageController::class, 'storeRating']);
+// Public forms: a few submissions per minute and per IP stop spam and mail floods
+Route::middleware('throttle:5,1')->group(function () {
+    Route::post('/sent-message', [PageController::class, 'storeMessage']);
+    Route::post('/sent-rating', [PageController::class, 'storeRating']);
+});
 Route::get('/villain/{slug}', [PageController::class, 'villainBySlug']);
-Route::get('/list-by-skill/{id}', [PageController::class, 'listBySkill']);
 Route::get('/list-by-filters', [PageController::class, 'listByFilters']);
-Route::get('/villains-rating', [PageController::class, 'villainsRating']);
 Route::get('/active-sponsorship', [PageController::class, 'villainsSponsored']);

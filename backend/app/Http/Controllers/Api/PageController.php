@@ -12,7 +12,6 @@ use App\Models\Universe;
 use App\Models\Villain;
 use App\Models\Rating;
 use App\Models\Sponsorship;
-use App\Models\User;
 use App\Models\View;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -26,9 +25,9 @@ class PageController extends Controller
     public function index()
     {
         // if (isset($_GET['search'])) {
-        //     $villains = Villain::where('name', 'LIKE', '%' . $_GET['search'] . '%')->orderBy('name')->with('skills', 'universe', 'services', 'ratings', 'sponsorships')->paginate(12);
+        //     $villains = Villain::where('name', 'LIKE', '%' . $_GET['search'] . '%')->orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
         // } else {
-        $villains = Villain::orderBy('name')->with('skills', 'universe', 'services', 'ratings', 'sponsorships')->paginate(12);
+        $villains = Villain::orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
         // }
 
         if ($villains) {
@@ -125,7 +124,7 @@ class PageController extends Controller
     // Send villains filtered based by request filters
     public function listByFilters(Request $request)
     {
-        $query = Villain::with('ratings', 'universe', 'skills', 'services', 'sponsorships')
+        $query = Villain::with('ratings', 'universe', 'skills', 'services')
             ->leftJoin('sponsorship_villain', 'villains.id', '=', 'sponsorship_villain.villain_id')
             ->select('villains.*')
             ->addSelect(DB::raw('MAX(CASE WHEN sponsorship_villain.expiration_date > NOW() THEN 1 ELSE 0 END) as active_sponsorship'))
@@ -194,7 +193,8 @@ class PageController extends Controller
         $villain = Villain::where('slug', $slug)->with([
             'skills',
             'universe',
-            'user',
+            // Only the contact email: the showcase shows it on the profile
+            'user:id,email',
             'services',
             'ratings' => function ($query) {
                 $query->orderBy('rating_villain.created_at', 'desc');
@@ -226,14 +226,10 @@ class PageController extends Controller
     // Get and store a message for a villain
     public function storeMessage(MessageRequest $request)
     {
-        $data = $request->all();
+        $new_mess = Message::create($request->validated());
 
-        $new_mess = new Message;
-
-        $new_mess->fill($data);
-        $new_mess->save();
-
-        $villainMail = User::where('id', $request->villain_id)->value('email');
+        // Notify the user who owns the villain (villain ids are not user ids)
+        $villainMail = Villain::findOrFail($new_mess->villain_id)->user()->value('email');
 
         $data = (object) [
             'name' => $request->full_name,
@@ -258,7 +254,7 @@ class PageController extends Controller
 
         $villain->ratings()->attach($validated['rating_id'], [
             'full_name' => $validated['full_name'],
-            'content' => $validated['content']
+            'content' => $validated['content'] ?? null,
         ]);
 
         return response()->json(['message' => 'Rating saved successfully!'], 201);

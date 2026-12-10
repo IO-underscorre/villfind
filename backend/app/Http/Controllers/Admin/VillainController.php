@@ -9,158 +9,169 @@ use App\Models\Service;
 use App\Models\Skill;
 use App\Models\Villain;
 use App\Models\Universe;
-use App\Models\Rating;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class VillainController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display the user's villain profile.
      */
     public function index()
     {
-        $userVillain = Villain::where('user_id', Auth::id())->first();
+        $villain = $this->userVillain();
 
-        if ($userVillain) {
-            $villain = Villain::where('user_id', Auth::id())->first();
+        if ($villain) {
             $average_rating = DB::table('rating_villain')
                 ->join('ratings', 'rating_villain.rating_id', '=', 'ratings.id')
                 ->where('rating_villain.villain_id', $villain->id)
                 ->select(DB::raw('AVG(ratings.value) as average_rating'))
                 ->value('average_rating');
             $average_rating_icons = Helper::iconifyRating($average_rating);
-            $user = Auth::user();
-            $userEmail = $user->email;
+            $userEmail = Auth::user()->email;
 
             return view('admin.villains.index', compact('villain', 'average_rating', 'average_rating_icons', 'userEmail'));
-        } else {
-            return redirect()->route('admin.villains.create')->with('error', 'You need to become a Villain first');
         }
+
+        return redirect()->route('admin.villains.create')->with('error', 'You need to become a Villain first');
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form to create a villain profile: one per user.
      */
-    public function create() {}
-
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function create()
     {
-        $data = $request->all();
-        $data['slug'] = Helper::generateSlug($data['name'], Villain::class);
-        $data['user_id'] =  Auth::id();
-
-        $new_villain = Villain::create($data);
-
-        if (array_key_exists('skills', $data)) {
-            $new_villain->skills()->sync($request->input('skills'));
+        if ($this->userVillain()) {
+            return redirect()->route('admin.villains.index');
         }
+
+        return view('admin.villains.create', $this->formOptions());
     }
 
     /**
-     * Display the specified resource.
+     * Store the user's villain profile: one per user.
      */
-    public function show(Villain $villain) {}
+    public function store(VillainRequest $request)
+    {
+        if ($this->userVillain()) {
+            return redirect()->route('admin.villains.index')->with('error', 'You already have a Villain profile.');
+        }
+
+        $villain = new Villain([
+            'name' => $request->validated('name'),
+            'slug' => Helper::generateSlug($request->validated('name'), Villain::class),
+            'universe_id' => $request->validated('universe_id'),
+            'phone' => $this->phone($request),
+        ]);
+        $villain->user_id = Auth::id();
+        $this->storeUploads($request, $villain);
+        $villain->save();
+
+        $villain->skills()->sync($request->validated('skills', []));
+        $villain->services()->sync($request->validated('services', []));
+
+        return redirect()->route('admin.villains.index')->with('success', 'Villain created successfully!');
+    }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the user's own villain.
      */
     public function edit(Villain $villain)
     {
-        $userVillain = Villain::where('user_id', Auth::id())->first();
-
-        if ($userVillain) {
-            if ($villain->user_id == Auth::id()) {
-                $universes = Universe::orderBy('name')->get();
-                $services = Service::orderBy('name')->get();
-                $skills = Skill::orderBy('name')->get();
-
-                return view('admin.villains.edit', compact('villain', 'universes', 'services', 'skills'));
-            } else {
-                return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
-            }
+        if (!$this->owns($villain)) {
+            return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
         }
+
+        return view('admin.villains.edit', ['villain' => $villain, ...$this->formOptions()]);
+    }
+
+    /**
+     * Update the user's own villain.
+     */
+    public function update(VillainRequest $request, Villain $villain)
+    {
+        if (!$this->owns($villain)) {
+            return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
+        }
+
+        $name = $request->validated('name');
+
+        // Keep the slug, and the showcase URL, unless the name changes
+        if ($name !== $villain->name) {
+            $villain->slug = Helper::generateSlug($name, Villain::class);
+        }
+
+        $villain->name = $name;
+        $villain->universe_id = $request->validated('universe_id');
+        $villain->phone = $this->phone($request);
+        $this->storeUploads($request, $villain);
+        $villain->save();
+
+        $villain->skills()->sync($request->validated('skills', []));
+        $villain->services()->sync($request->validated('services', []));
 
         return redirect()->route('admin.villains.index');
     }
 
-
     /**
-     * Update the specified resource in storage.
-     */
-    public function update(VillainRequest $request, Villain $villain)
-    {
-        $data = $request->all();
-
-        $data['slug'] = Helper::generateSlug($data['name'], Villain::class);
-        $data['user_id'] =  Auth::id();
-
-        if ($request->hasFile('image') || $request->input('image_delete')) {
-            if ($villain->image) {
-                Storage::delete($villain->image);
-            }
-
-            if ($request->hasFile('image')) {
-                $data['image'] = Storage::disk('public')->put('uploads/images', $request->file('image'));
-                $data['image'] = asset('storage/' . $data['image']);
-            } else {
-                $data['image'] = null;
-            }
-        }
-
-        if ($request->hasFile('cv') || $request->input('cv_delete')) {
-            if ($villain->cv) {
-                Storage::delete($villain->cv);
-            }
-
-            if ($request->hasFile('cv')) {
-                $data['cv'] = Storage::disk('public')->put('uploads/cvs', $request->file('cv'));
-                $data['cv'] = asset('storage/' . $data['cv']);
-            } else {
-                $data['cv'] = null;
-            }
-        }
-
-        if ($data['phone']) {
-            $data['phone'] = $data['country_code'] ? Helper::formatInternationalPhone($data['country_code'], $data['phone']) : null;
-        }
-
-        $villain->update($data);
-
-        if (array_key_exists('services', $data)) {
-            $villain->services()->sync($request->input('services'));
-        } else {
-            $villain->services()->detach();
-        }
-
-        if (array_key_exists('skills', $data)) {
-            $villain->skills()->sync($request->input('skills'));
-        } else {
-            $villain->skills()->detach();
-        }
-
-        return redirect()->route('admin.villains.index', $villain);
-    }
-
-    /**
-     * Remove the specified resource from storage.
+     * Delete the user's own villain.
      */
     public function destroy(Villain $villain)
     {
-        $userVillain = Villain::where('user_id', Auth::id())->first();
-
-        if ($userVillain) {
-            $villain->delete();
-
-            return redirect()->route('admin.villains.create')->with('success', 'Villain deleted successfully!');
-        } else {
+        if (!$this->owns($villain)) {
             return redirect()->route('admin.villains.index')->with('error', 'You cannot delete this Villain.');
+        }
+
+        $villain->delete();
+
+        return redirect()->route('admin.villains.create')->with('success', 'Villain deleted successfully!');
+    }
+
+    private function userVillain(): ?Villain
+    {
+        return Villain::where('user_id', Auth::id())->first();
+    }
+
+    private function owns(Villain $villain): bool
+    {
+        return (int) $villain->user_id === Auth::id();
+    }
+
+    private function formOptions(): array
+    {
+        return [
+            'universes' => Universe::orderBy('name')->get(),
+            'services' => Service::orderBy('name')->get(),
+            'skills' => Skill::orderBy('name')->get(),
+        ];
+    }
+
+    private function phone(VillainRequest $request): ?string
+    {
+        $phone = $request->validated('phone');
+        $countryCode = $request->validated('country_code');
+
+        return $phone && $countryCode ? Helper::formatInternationalPhone($countryCode, $phone) : null;
+    }
+
+    /**
+     * Replace or remove the image and the CV, as the form asks.
+     */
+    private function storeUploads(VillainRequest $request, Villain $villain): void
+    {
+        foreach (['image' => 'uploads/images', 'cv' => 'uploads/cvs'] as $field => $folder) {
+            if (!$request->hasFile($field) && !$request->boolean($field . '_delete')) {
+                continue;
+            }
+
+            if ($villain->{$field}) {
+                Storage::delete($villain->{$field});
+            }
+
+            $villain->{$field} = $request->hasFile($field)
+                ? asset('storage/' . Storage::disk('public')->put($folder, $request->file($field)))
+                : null;
         }
     }
 }

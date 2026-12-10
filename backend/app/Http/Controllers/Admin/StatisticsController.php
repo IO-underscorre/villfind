@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\View;
 use App\Models\Rating;
 use App\Models\Message;
+use App\Models\Villain;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,13 @@ class StatisticsController extends Controller
 {
     public function index()
     {
-        $villainId = Auth::id();
+        $villain = Villain::where('user_id', Auth::id())->first();
+
+        if (!$villain) {
+            return redirect()->route('admin.villains.index');
+        }
+
+        $villainId = $villain->id;
 
         $months = [];
         foreach (range(0, 11) as $i) {

@@ -23,7 +23,11 @@ $clicked = session('clicked', false);
                 {{ session('message') }}
             </div>
         @endif
-
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
 
         <div class="d-flex justify-content-center gap-3 flex-wrap">
             @foreach ($sponsorships as $plan)
@@ -48,18 +52,11 @@ $clicked = session('clicked', false);
                         </div>
                     </div>
 
-                    <form action="{{ route('checkout.show', $plan) }}" method="GET">
+                    <form action="{{ route('admin.checkout.show', $plan) }}" method="GET">
                         <button id="active_payment" type="submit" class="btn btn-primary btn-lg">
                             <i class="fa-solid fa-cart-plus"></i>
                         </button>
                     </form>
-
-                    {{-- <form action="{{ route('admin.sponsorship.purchase', $plan) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="fa-solid fa-cart-plus"></i>
-                        </button>
-                    </form> --}}
                 </div>
             @endforeach
         </div>

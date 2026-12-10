@@ -4,22 +4,27 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
-use Illuminate\Http\Request;
+use App\Models\Villain;
 use Illuminate\Support\Facades\Auth;
 
 class MessageController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display the messages received by the user's villain.
      */
     public function index()
     {
-        $messages = Message::orderBy('created_at')->where('villain_id', Auth::id())->paginate(25)->onEachSide(0);
+        $villain = $this->userVillain();
+
+        if (!$villain) {
+            return redirect()->route('admin.villains.index');
+        }
+
+        $messages = Message::orderBy('created_at')->where('villain_id', $villain->id)->paginate(25)->onEachSide(0);
 
         foreach ($messages as $message) {
-            $message->formatted_created_at= $message->created_at->format('d/m/Y - H:i');
+            $message->formatted_created_at = $message->created_at->format('d/m/Y - H:i');
             $message->mobile_created_at = $message->created_at->format('d/m/y');
-
         }
 
         $columns = [
@@ -31,27 +36,11 @@ class MessageController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Display the specified resource.
      */
     public function show(Message $message)
     {
-        if ($message && $message->villain_id == Auth::id()){
+        if ($this->owns($message)) {
             $message->formatted_created_at = $message->created_at->format('d/m/Y - H:i');
             $message->mobile_formatted_created_at = $message->created_at->format('d/m/y');
             return view('admin.messages.show', compact('message'));
@@ -61,28 +50,28 @@ class MessageController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
      * Remove the specified resource from storage.
      */
     public function destroy(Message $message)
     {
+        if (!$this->owns($message)) {
+            return redirect()->route('admin.messages.index')->with('error', 'Message not found!');
+        }
+
         $message->delete();
 
         return redirect()->route('admin.messages.index')->with('success', 'Message deleted successfully');
+    }
+
+    private function userVillain(): ?Villain
+    {
+        return Villain::where('user_id', Auth::id())->first();
+    }
+
+    private function owns(Message $message): bool
+    {
+        $villain = $this->userVillain();
+
+        return $villain && (int) $message->villain_id === $villain->id;
     }
 }

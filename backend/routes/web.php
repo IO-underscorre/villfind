@@ -25,26 +25,18 @@ use App\Models\Sponsorship;
 
 Route::get('/', [PageController::class, 'index'])->name('home');
 
-// Payment routes
-Route::get('/checkout/{sponsorship}', [PaymentController::class, 'showCheckout'])->name('checkout.show');
-Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout.process');
-Route::get('/checkout/success', function () {
-    return 'Transaction completed successfully!';
-})->name('checkout.success');
-Route::get('/checkout/error', function () {
-    return 'An error occurred during the transaction.';
-})->name('checkout.error');
-
-
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DasboardController::class, 'index'])->name('home');
-    Route::resource('villains', VillainController::class)->except(['create', 'show']);
-    Route::resource('ratings', RatingController::class);
-    Route::resource('messages', MessageController::class)->except(['create', 'update']);
-    Route::post('/reset-session', [SponsorshipController::class, 'resetSession'])->name('session.reset');
-    Route::get('sponsorship/purchase/{sponsorship}', [SponsorshipController::class, 'purchaseSponsorship'])->name('sponsorship.purchase');
-    Route::resource('sponsorship', SponsorshipController::class)->except(['create', 'update', 'show', 'destroy']);
-    Route::resource('statistic', StatisticsController::class)->except(['create', 'update', 'show', 'destroy']);;
+    Route::resource('villains', VillainController::class)->except(['show']);
+    Route::resource('ratings', RatingController::class)->only(['index', 'show']);
+    Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('sponsorship', SponsorshipController::class)->only(['index']);
+    Route::resource('statistic', StatisticsController::class)->only(['index']);
+
+    // Sponsorships are recorded only by a successful checkout
+    Route::get('checkout/{sponsorship}', [PaymentController::class, 'showCheckout'])->name('checkout.show');
+    Route::post('checkout', [PaymentController::class, 'checkout'])->name('checkout.process');
+    Route::post('reset-session', [SponsorshipController::class, 'resetSession'])->name('session.reset');
 });
 
 

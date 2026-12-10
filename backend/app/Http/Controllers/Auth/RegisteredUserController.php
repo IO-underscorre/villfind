@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Admin\VillainController;
+use App\Functions\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\Skill;
 use App\Models\Universe;
 use App\Models\User;
+use App\Models\Villain;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -30,35 +29,33 @@ class RegisteredUserController extends Controller
     }
 
     /**
-     * Handle an incoming registration request.
-     *
-     * @throws \Illuminate\Validation\ValidationException
+     * Register the user and their villain from the registration form.
      */
-    public function store(Request $request)
+    public function processForm(RegisterRequest $request)
     {
-        $request->validate([
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
-            'password' => ['required', 'min:8', 'max:32', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%&*!?])[A-Za-z\d@#$%&*!?]{8,32}$/', 'confirmed', Rules\Password::defaults()],
-        ]);
+        // User and villain are created together, or not at all
+        $user = DB::transaction(function () use ($request) {
+            $user = User::create([
+                'email' => $request->validated('email'),
+                'password' => Hash::make($request->validated('password')),
+            ]);
 
-        $user = User::create([
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+            $villain = new Villain([
+                'name' => $request->validated('name'),
+                'slug' => Helper::generateSlug($request->validated('name'), Villain::class),
+                'universe_id' => $request->validated('universe_id'),
+            ]);
+            $villain->user_id = $user->id;
+            $villain->save();
+            $villain->skills()->sync($request->validated('skills'));
+
+            return $user;
+        });
 
         event(new Registered($user));
 
         Auth::login($user);
-    }
 
-    public function processForm(RegisterRequest $request)
-    {
-        $this->store($request);
-
-        $villController = new VillainController();
-        $villController->store($request);
-
-        // Back to the registration page
-        return redirect()->back();
+        return redirect(RouteServiceProvider::HOME);
     }
 }

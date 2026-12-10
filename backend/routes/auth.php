@@ -17,8 +17,6 @@ Route::middleware('guest')->group(function () {
     Route::post('process', [RegisteredUserController::class, 'processForm'])
         ->name('process');
 
-    Route::post('register', [RegisteredUserController::class, 'store']);
-
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
