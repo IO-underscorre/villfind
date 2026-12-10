@@ -14,7 +14,7 @@ This monorepo merges two repositories and keeps the full history of both:
 
 ```text
 villfind/
-├── backend/        Laravel 10 (PHP): public API + Blade back office (admin, auth, payments)
+├── backend/        Laravel 12 (PHP): public API + Blade back office (admin, auth, payments)
 ├── frontend/       Vue 3 + Vite: showcase site that consumes the API
 ├── docs/           documentation (environment setup, ...)
 └── package.json    npm workspaces + scripts to run everything together
@@ -42,7 +42,11 @@ npm run dev        # in another terminal
 
 Configuration:
 
-- `backend/.env` (from `.env.example`): database, Braintree, mail.
+- `backend/.env` (from `.env.example`): database, Braintree, mail. The checkout page needs
+  Braintree sandbox keys, otherwise it fails with a configuration error.
+
+Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` database,
+which must exist: `mysql -u root -e "CREATE DATABASE villfind_testing"`.
 - `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL.
 
 Test data: the seeders create one user per villain (`test1@test` / `test1`, …,
@@ -58,8 +62,12 @@ views keep working until their Vue counterpart is ready.
 1. **Monorepo** ✅ merged histories, npm workspaces, Vite 8, configurable backend URL.
 2. **Local environment** ✅ PHP 8.3, Composer, MySQL 9.7; migrations and seeders, showcase
    and admin checked in the browser.
-3. **Up-to-date backend**: Laravel 10 → 11 → 12 → 13 (one step per commit), PHP 8.5,
-   drop `pacificdev/laravel_9_preset`, upgrade Sanctum/Breeze/Braintree.
+3. **Up-to-date backend**:
+   - ✅ Laravel 10 → 12, Sanctum 4, PHPUnit 11, `pacificdev/laravel_9_preset` removed.
+     Laravel 11 was skipped: it is out of security support and Composer blocks every
+     11.x release because of open advisories.
+   - Laravel 12 → 13 with PHP 8.5, upgrade Braintree, adapt the Breeze default tests
+     (8 of 25 fail because the app customized registration, redirects and profile).
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting

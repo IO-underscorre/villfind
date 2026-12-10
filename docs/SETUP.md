@@ -13,9 +13,9 @@ How to install everything Villfind needs on Windows 11. Everything installs
 | MySQL | 9.7 LTS | Scoop (`mysql-lts`) | MySQL 8.4 is not available on Scoop; 9.7 is the current LTS |
 | HeidiSQL | optional | Scoop (`extras/heidisql`) | database GUI |
 
-> **Why two PHP versions?** Laravel 13 (the latest major) requires PHP 8.3–8.5, while
-> the older majors the backend goes through during the upgrade stop earlier. Start with
-> 8.3, which every step supports, and switch to 8.5 once the backend is on Laravel 13.
+> **Why two PHP versions?** The backend runs on 8.3 today; the switch to 8.5 is planned
+> together with the Laravel 13 upgrade (Laravel 13 supports PHP 8.3–8.5). Having both
+> installed makes it easy to compare the two and to go back if something breaks.
 
 ---
 
