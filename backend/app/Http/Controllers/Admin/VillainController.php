@@ -53,7 +53,6 @@ class VillainController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
-        var_dump(Auth::id());
         $data['slug'] = Helper::generateSlug($data['name'], Villain::class);
         $data['user_id'] =  Auth::id();
 

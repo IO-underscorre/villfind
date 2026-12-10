@@ -9,6 +9,6 @@ class PageController extends Controller
 {
     public function index()
     {
-        return redirect()->away('http://localhost:5174/');
+        return redirect()->away(config('app.frontend_url'));
     }
 }

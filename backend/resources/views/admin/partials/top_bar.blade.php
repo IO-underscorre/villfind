@@ -40,7 +40,7 @@
                        aria-expanded="false" v-pre>
                         <span class="d-inline d-md-none"><i class="fa-solid fa-user"></i></span>
 
-                        <span class="d-none d-md-inline">{{ Auth::user()->villain->name }}</span>
+                        <span class="d-none d-md-inline">{{ Auth::user()->villain?->name ?? Auth::user()->email }}</span>
                     </a>
 
                     <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark"
