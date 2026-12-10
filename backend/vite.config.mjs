@@ -12,7 +12,7 @@ const packageDir = (name) => path.dirname(require.resolve(`${name}/package.json`
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/scss/app.scss', 'resources/js/app.js'],
+            input: ['resources/scss/app.scss', 'resources/js/app.js', 'resources/js/cv_modal.js'],
             refresh: true,
         }),
     ],
