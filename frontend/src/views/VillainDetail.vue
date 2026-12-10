@@ -60,7 +60,7 @@ export default {
                 this.cvExists = false;
             } else {
                 this.cvExists = true;
-                this.cvUrl = `${this.$backendUrl}${this.villain.cv}`;
+                this.cvUrl = this.$asset(this.villain.cv);
             }
         },
 
@@ -95,7 +95,7 @@ export default {
             <h2 class="mb-20">{{ villain.name }}</h2>
             <div class="cont-left">
                 <div class="cont-img mb-30">
-                    <img :src="$backendUrl + villain.image" alt="prova">
+                    <img :src="$asset(villain.image)" alt="prova">
                 </div>
 
                 <div class="cont-reviews">
