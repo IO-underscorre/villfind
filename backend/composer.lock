@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2acad6e0179997153c1a03781fa7b3de",
+    "content-hash": "212311cf69b06094a192d4d9d61186a3",
     "packages": [
         {
             "name": "braintree/braintree_php",
-            "version": "6.20.0",
+            "version": "6.40.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/braintree/braintree_php.git",
-                "reference": "f46d6d570a955561f9474e0c4e5c56ca4cc22c49"
+                "reference": "5b201c452ece50dc96c2125f76843a5a76ef6022"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/braintree/braintree_php/zipball/f46d6d570a955561f9474e0c4e5c56ca4cc22c49",
-                "reference": "f46d6d570a955561f9474e0c4e5c56ca4cc22c49",
+                "url": "https://api.github.com/repos/braintree/braintree_php/zipball/5b201c452ece50dc96c2125f76843a5a76ef6022",
+                "reference": "5b201c452ece50dc96c2125f76843a5a76ef6022",
                 "shasum": ""
             },
             "require": {
@@ -51,10 +51,10 @@
             "description": "Braintree PHP Client Library",
             "support": {
                 "issues": "https://github.com/braintree/braintree_php/issues",
-                "source": "https://github.com/braintree/braintree_php/tree/6.20.0"
+                "source": "https://github.com/braintree/braintree_php/tree/6.40.1"
             },
-            "time": "2024-09-19T21:28:15+00:00",
-            "published-time": "2024-09-19T21:28:55+00:00"
+            "time": "2026-12-01T17:51:04+00:00",
+            "published-time": "2026-12-01T17:51:13+00:00"
         },
         {
             "name": "brick/math",
