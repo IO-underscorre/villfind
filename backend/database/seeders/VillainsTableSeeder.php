@@ -6,6 +6,8 @@ use App\Functions\Helper;
 use App\Models\Universe;
 use App\Models\Villain;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 
 class VillainsTableSeeder extends Seeder
 {
@@ -22,6 +24,11 @@ class VillainsTableSeeder extends Seeder
                 $new_villain->name = $row_data[0];
                 $new_villain->slug = Helper::generateSlug($row_data[0], Villain::class);
                 if ($row_data[1]) {
+                    // Copy the seed image (database/data/images) to the public disk
+                    $source = __DIR__ . '/../data/images/' . $row_data[1];
+                    if (is_file($source)) {
+                        Storage::disk('public')->putFileAs('uploads/images', new File($source), $row_data[1]);
+                    }
                     $new_villain->image = asset('storage/uploads/images/' . $row_data[1]);
                 }
                 if ($row_data[2]) {
