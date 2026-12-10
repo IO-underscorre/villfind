@@ -1,0 +1,50 @@
+// Colors
+$clr-brand-primary: #35005f;
+$clr-brand-secondary: #6A0DAD;
+$clr-brand-tertiary: #008B8B;
+
+// gold
+$clr-brand-gold: rgb(184, 150, 2);
+$clr-brand-gold-light: lighten($clr-brand-gold, 10%);
+$clr-brand-gold-dark: darken($clr-brand-gold, 15%);
+
+$clr-utility-success: #198754;
+$clr-utility-danger: #DC3545;
+
+$clr-neutral-ltst: #F5F5F5;
+$clr-neutral-lt: #CCCCCC;
+$clr-neutral-dk: #666666;
+$clr-neutral-dkst: #0D0D0D;
+
+$clr-rating-stars: #ffd000;
+
+// Gradients
+$grd-brand-dk: linear-gradient(45deg, $clr-brand-primary, $clr-brand-secondary, $clr-brand-tertiary);
+$grd-brand-lt: linear-gradient(45deg, $clr-brand-primary, $clr-brand-secondary, $clr-brand-tertiary, $clr-brand-tertiary);
+$grd-brand-gold: linear-gradient(45deg, $clr-brand-gold, $clr-brand-gold-light);
+
+// Font settings
+$font-size-base: 16px;
+
+$font-size-xs: .75rem;
+$font-size-s: .875rem;
+$font-size-m: 1rem;
+$font-size-l: 1.5rem;
+$font-size-xl: 2rem;
+$font-size-xxl: 2.5rem;
+
+// Margin
+$margin-top-15: 15px;
+$margin-bottom-10: 10px;
+$margin-bottom-20: 20px;
+$margin-bottom-30: 30px;
+$margin-bottom-40: 40px;
+$margin-bottom-50: 50px;
+
+// Buttons
+$btn-padding-y: 0.6em;
+$btn-padding-x: 1.5em;
+$btn-font-size: $font-size-m;
+$btn-border-radius: 0.3em;
+$btn-font-weight: 700;
+$btn-transition: background-color 0.8s, color 0.4s, border-color 0.4s;

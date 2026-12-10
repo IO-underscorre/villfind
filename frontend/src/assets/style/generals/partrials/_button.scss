@@ -1,0 +1,109 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Base Button Styling
+.btn {
+    padding: $btn-padding-y $btn-padding-x;
+    font-size: $btn-font-size;
+    border-radius: $btn-border-radius;
+    font-weight: $btn-font-weight;
+    transition: box-shadow 0.4s ease-in-out;
+    border: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+    }
+}
+
+// Primary Button with Gradient Hover Animation
+.btn-primary {
+    color: $clr-neutral-ltst;
+
+    position: relative;
+    z-index: 1;
+    background: $grd-brand-dk;
+
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 200%;
+        height: 100%;
+        z-index: -1;
+        transition: 0.3s ease-in-out;
+    }
+
+    &:hover {
+        background: $grd-brand-lt;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &:hover:before {
+        left: 0;
+    }
+}
+
+// Secondary Button with Color Inversion Animation
+.btn-secondary {
+    background-color: $clr-brand-secondary;
+    color: $clr-neutral-ltst;
+    border: 2px solid $clr-brand-secondary;
+    position: relative;
+    z-index: 1;
+
+    &:hover {
+        color: $clr-brand-secondary;
+        background-color: rgba($clr-brand-secondary, .05);
+        border-color: $clr-brand-secondary;
+    }
+}
+
+// Button Gold
+.btn-gold {
+    @include gradient-background;
+    color: #000;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    // transition: background 0.3s ease;
+
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 200%;
+        height: 100%;
+        z-index: -1;
+        transition: 0.3s ease-in-out;
+    }
+
+    &:hover {
+        background: $grd-brand-lt;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &:hover:before {
+        left: 0;
+    }
+}
+
+// Disabled Button (No animation, no pointer)
+.btn-disabled {
+    background-color: $clr-neutral-dk;
+    color: $clr-neutral-ltst;
+    border-color: $clr-neutral-dk;
+    cursor: not-allowed;
+    pointer-events: none;
+}
