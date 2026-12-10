@@ -75,6 +75,19 @@ views keep working until their Vue counterpart is ready.
      redirects and soft-deleted users; fixed the bugs they exposed (profile email could
      not be updated, verify-email page crashed, top bar crashed for users without a
      villain, debug `var_dump` in villain creation); checkout covered with a fake gateway.
+   - ✅ Security pass (51 tests):
+     - Sponsorships are recorded only after a successful Braintree sale, at the price
+       stored in the database, with the transaction id. If recording fails, the charge is
+       voided. The unpaid purchase URL is gone and checkout requires login.
+     - Users can edit or delete only their own villain and read or delete only their own
+       messages. Messages and statistics now use the villain id instead of the user id.
+     - Contact emails reach the villain's owner (they went to the user whose id matched
+       the villain id).
+     - The public API no longer exposes purchase prices or user fields other than the
+       contact email. The message and review forms are limited to 5 per minute per IP.
+     - Registration creates the user and the villain in one transaction from validated
+       fields only. Admin routes are limited to the actions that exist, and the dead API
+       routes are removed.
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
@@ -82,17 +95,20 @@ views keep working until their Vue counterpart is ready.
 
 Known issues (inherited from the original projects):
 
-- **Security:** `GET /admin/sponsorship/purchase/{sponsorship}` grants a sponsorship
-  without checking that a payment happened: any logged-in villain can open the URL and
-  get it for free. The purchase must be recorded in `PaymentController::checkout` after a
-  successful Braintree transaction, never through a public route.
-
+- Deleting an account soft-deletes the user but leaves the villain public, with phone,
+  CV and email. Decide whether the villain is hidden, deleted or kept with the user.
+- A villain with sponsorship orders cannot be deleted: `sponsorship_villain` has no
+  `ON DELETE` rule (`onCascade()` is not a real modifier), so the foreign key blocks it.
+  Orders are payment records and should be kept, so the villain needs soft deletes.
+- The showcase shows the owner's login email as the contact email. A separate public
+  contact address would keep login emails private.
+- Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
+  fake reviews.
 - Villain images are stored inconsistently (absolute URL from the admin upload, relative
   path from the seeder) and some endpoints apply `asset()` again. The frontend now handles
   both (`$asset()`), but storage should be normalized: save only the disk path and build
-  the URL with an accessor.
-- `GET /api/villains-rating` points to a method that does not exist (500); the frontend
-  does not use it.
+  the URL with an accessor. Replaced images and CVs are never deleted from disk for the
+  same reason.
 - `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
   detail page spins forever: it needs a 404 and a "not found" page.
 - Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.
