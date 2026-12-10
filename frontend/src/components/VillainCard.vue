@@ -18,7 +18,7 @@ export default {
 <template>
   <router-link v-if="villain" class="villain-card"
                :to="{ name: 'VillainDetail', params: { slug: villain.slug } }">
-    <img :src="'http://localhost:8000' + villain.image" alt="Villain Image" class="villain-img" />
+    <img :src="$backendUrl + villain.image" alt="Villain Image" class="villain-img" />
     <div class="over"></div>
     <h3 class="villain-name">{{ villain.name }}</h3>
     <div class="villain-info">

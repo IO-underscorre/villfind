@@ -47,7 +47,7 @@ export default {
     <!-- Right Section (Button) -->
     <div class="navbar-right">
       <!-- Bottone per desktop -->
-      <a href="http://127.0.0.1:8000/register" class="btn btn-secondary btn-desktop">
+      <a :href="$backendUrl + '/register'" class="btn btn-secondary btn-desktop">
         Become a Villain
       </a>
 
