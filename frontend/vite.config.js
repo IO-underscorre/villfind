@@ -7,8 +7,8 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         additionalData: `
-        @use './src/assets/style/generals/mixins.scss' as *;
-        @use './src/assets/style/generals/variables.scss' as *;
+        @use '@/assets/style/generals/mixins' as *;
+        @use '@/assets/style/generals/variables' as *;
         `,
       },
     },
