@@ -123,10 +123,18 @@ views keep working until their Vue counterpart is ready.
        password, email confirmation, account) with a Pinia store and route guards.
      - Development goes through the Vite proxy; production runs on one domain or on
        subdomains ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+   - ✅ Account settings (148 backend tests): `/account/settings` in the showcase, with the
+     same actions behind the Blade profile.
+     - Email change through a link sent to the new address: the old one keeps working
+       until it is opened, and is told about the change afterwards. An address that
+       already has an account gets a notice instead, with the same answer to the user.
+     - Password change: other devices are signed out and the owner gets an email.
+     - Account deletion with the password and the villain's name typed out: account and
+       villain are soft deleted.
+     - Every action that asks for the password is limited to six tries a minute.
    - Next steps:
      - Admin area migrated from Blade to Vue in `frontend/`, on the session API (new routes
        in the `spa` group, with `verified`), then the Blade auth pages removed.
-     - Profile, password change and account deletion in the SPA.
      - Shared assets (logos, SCSS) in one place.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the

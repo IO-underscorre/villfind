@@ -109,6 +109,47 @@ export const useAuthStore = defineStore('auth', () => {
     return data.status;
   }
 
+  /**
+   * Ask to move the account to another address. The email changes only when
+   * the link sent there is opened; until then it shows as `pending_email`.
+   */
+  async function requestEmailChange({ email, current_password }) {
+    const { data } = await sessionApi.put('/api/user/email', { email, current_password });
+    setUser(data);
+  }
+
+  async function cancelEmailChange() {
+    const { data } = await sessionApi.delete('/api/user/pending-email');
+    setUser(data);
+  }
+
+  /**
+   * Post the id, hash and signed query of the link sent to the new address.
+   *
+   * @returns {Promise<'email-changed'>}
+   */
+  async function confirmEmailChange({ id, hash, query }) {
+    await ensureCsrfCookie();
+    const search = new URLSearchParams(query).toString();
+    const { data } = await sessionApi.post(`/api/email/change/${id}/${hash}?${search}`);
+
+    // The link may be opened while logged in: show the new address at once
+    if (isAuthenticated.value) await fetchUser();
+
+    return data.status;
+  }
+
+  /** The session stays open; other devices are signed out by the server. */
+  async function changePassword(payload) {
+    await sessionApi.put('/api/user/password', payload);
+  }
+
+  async function deleteAccount(password) {
+    await sessionApi.delete('/api/user', { password });
+    signedOut.value = true;
+    user.value = null;
+  }
+
   return {
     user,
     loaded,
@@ -125,5 +166,10 @@ export const useAuthStore = defineStore('auth', () => {
     resetPassword,
     verifyEmail,
     resendVerification,
+    requestEmailChange,
+    cancelEmailChange,
+    confirmEmailChange,
+    changePassword,
+    deleteAccount,
   };
 });

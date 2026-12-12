@@ -55,10 +55,18 @@ async function logout() {
 </script>
 
 <template>
-  <AccountCard :title="title" wide>
+  <!-- The user becomes null a moment before the router leaves the page
+       (sign out, account deleted, session ended): render nothing meanwhile -->
+  <AccountCard v-if="auth.user" :title="title" wide>
     <template #subtitle>{{ auth.user.email }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
+
+    <FormAlert v-if="auth.user.pending_email" variant="info">
+      Your new address <strong>{{ auth.user.pending_email }}</strong> is waiting for confirmation:
+      open the link we sent there.
+      <RouterLink :to="{ name: 'AccountSettings' }">Manage it</RouterLink>
+    </FormAlert>
 
     <FormAlert v-if="!auth.isVerified" variant="info">
       <strong>Confirm your email address.</strong>
@@ -102,13 +110,16 @@ async function logout() {
         >Open the back office</span
       >
 
+      <RouterLink class="btn btn-secondary" :to="{ name: 'AccountSettings' }">
+        Account settings
+      </RouterLink>
       <button class="btn btn-secondary" type="button" :disabled="loggingOut" @click="logout">
         {{ loggingOut ? 'Signing out…' : 'Sign out' }}
       </button>
     </div>
 
     <p class="note">
-      The back office is where you edit your profile, read messages and buy sponsorships. It is
+      The back office is where you edit your villain, read messages and buy sponsorships. It is
       moving to this site step by step.
     </p>
   </AccountCard>

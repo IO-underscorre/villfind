@@ -35,6 +35,12 @@ const router = createRouter({
       meta: { requiresAuth: true, title: 'My account' },
     },
     {
+      path: '/account/settings',
+      name: 'AccountSettings',
+      component: () => import('@/views/account/AccountSettings.vue'),
+      meta: { requiresAuth: true, title: 'Account settings' },
+    },
+    {
       path: '/account/login',
       name: 'AccountLogin',
       component: () => import('@/views/account/AccountLogin.vue'),
@@ -64,6 +70,12 @@ const router = createRouter({
       name: 'AccountVerifyEmail',
       component: () => import('@/views/account/AccountVerifyEmail.vue'),
       meta: { title: 'Email confirmation' },
+    },
+    {
+      path: '/account/confirm-email/:id/:hash',
+      name: 'AccountConfirmEmail',
+      component: () => import('@/views/account/AccountConfirmEmail.vue'),
+      meta: { title: 'New email address' },
     },
   ],
 });

@@ -21,6 +21,7 @@ const busy = ref(false);
 const notices = {
   'password-reset': 'Your password has been changed. Sign in with the new one.',
   'session-ended': 'Your session has ended. Sign in again to continue.',
+  'account-deleted': 'Your account has been deleted, and your villain has left the showcase.',
 };
 const notice = computed(() => notices[route.query.status] ?? '');
 

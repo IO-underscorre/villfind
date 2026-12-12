@@ -46,6 +46,8 @@ async function request(method, url, options, csrfRetried = false) {
 export const sessionApi = {
   get: (url, options) => request('GET', url, options),
   post: (url, body, options) => request('POST', url, { ...options, body }),
+  put: (url, body, options) => request('PUT', url, { ...options, body }),
+  delete: (url, body, options) => request('DELETE', url, { ...options, body }),
 };
 
 /**
