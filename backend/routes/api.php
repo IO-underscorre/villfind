@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
@@ -62,5 +63,11 @@ Route::middleware('spa')->name('api.')->group(function () {
         Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
             ->middleware('throttle:6,1')
             ->name('verification.send');
+
+        // These ask for the current password: the rate limit stops guessing it
+        // with a stolen session
+        Route::middleware('throttle:6,1')->group(function () {
+            Route::put('/user/password', [AccountController::class, 'updatePassword'])->name('user.password.update');
+        });
     });
 });

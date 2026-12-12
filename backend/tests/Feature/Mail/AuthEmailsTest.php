@@ -4,6 +4,7 @@ namespace Tests\Feature\Mail;
 
 use App\Enums\Frontend;
 use App\Models\User;
+use App\Notifications\PasswordChanged;
 use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -64,5 +65,18 @@ class AuthEmailsTest extends TestCase
         $this->assertStringContainsString('Choose a new password', $html);
         $this->assertStringContainsString(e($mail->actionUrl), $html);
         $this->assertStringContainsString(config('app.frontend_url'), $html);
+    }
+
+    public function test_the_password_change_notice_leads_to_a_reset(): void
+    {
+        $user = User::factory()->create();
+
+        $spaMail = (new PasswordChanged(Frontend::Spa))->toMail($user);
+        $bladeMail = (new PasswordChanged(Frontend::Blade))->toMail($user);
+
+        $this->assertSame('Your password was changed', $spaMail->subject);
+        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $spaMail->actionUrl);
+        $this->assertSame(route('password.request'), $bladeMail->actionUrl);
+        $this->assertStringContainsString('#35005f', (string) $spaMail->render());
     }
 }

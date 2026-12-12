@@ -2,9 +2,12 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Enums\Frontend;
 use App\Models\User;
+use App\Notifications\PasswordChanged;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class PasswordUpdateTest extends TestCase
@@ -13,6 +16,7 @@ class PasswordUpdateTest extends TestCase
 
     public function test_password_can_be_updated(): void
     {
+        Notification::fake();
         $user = User::factory()->create();
 
         $response = $this
@@ -29,6 +33,11 @@ class PasswordUpdateTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertTrue(Hash::check('New-Villain#2026', $user->refresh()->password));
+        Notification::assertSentTo(
+            $user,
+            PasswordChanged::class,
+            fn (PasswordChanged $notification) => $notification->frontend === Frontend::Blade,
+        );
     }
 
     public function test_correct_password_must_be_provided_to_update_password(): void
