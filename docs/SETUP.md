@@ -200,4 +200,6 @@ nvm install 26             # latest Node 26 patch
 ## Recommended VS Code extensions
 
 Listed in `.vscode/extensions.json`; VS Code suggests them when you open the folder:
-Vue (Volar), Laravel (official), PHP Intelephense, EditorConfig.
+Vue (Volar), Laravel (official), PHP Intelephense, EditorConfig, ESLint, Prettier and
+Laravel Pint. With them, VS Code formats on save with the project settings in
+`.vscode/settings.json` (Prettier for JavaScript, Vue, styles and JSON; Pint for PHP).

@@ -1,0 +1,12 @@
+# Prettier formats JavaScript, Vue and styles. PHP is Pint's (backend/pint.json); Blade views and
+# Markdown are left as they are written.
+
+# Dependencies, build output and lock files
+node_modules
+vendor
+dist
+backend/public
+backend/storage
+backend/bootstrap/cache
+package-lock.json
+composer.lock

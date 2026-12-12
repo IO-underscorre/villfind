@@ -43,6 +43,8 @@ npm run dev        # in another terminal
 | `npm run build` | production build of backend and frontend |
 | `npm run db:start` | runs MySQL in the foreground |
 | `npm run db:fresh` | recreates the database and seeds it again |
+| `npm run lint` | ESLint on the JavaScript and Vue files |
+| `npm run format` / `format:check` | formats (or checks) PHP with Pint and the rest with Prettier |
 
 Configuration:
 
@@ -101,9 +103,10 @@ views keep working until their Vue counterpart is ready.
      - Slugs are unique across hidden villains too.
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
-5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
-   (Pint, ESLint, Prettier), then add them to CI. CI (backend tests + build) and Dependabot
-   are already in `.github/`.
+5. **Quality**:
+   - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
+     backend tests and the build; Dependabot for Composer, npm and the actions.
+   - `<script setup>` / Composition API, Pinia, tests (Pest, Vitest).
 
 Known issues (inherited from the original projects):
 

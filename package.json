@@ -16,10 +16,22 @@
     "dev:web": "npm run dev -w frontend",
     "build": "npm run build --workspaces",
     "db:start": "mysqld --console",
-    "db:fresh": "php backend/artisan migrate:fresh --seed"
+    "db:fresh": "php backend/artisan migrate:fresh --seed",
+    "lint": "eslint .",
+    "format": "npm run format:js && npm run format:php",
+    "format:check": "npm run format:js:check && npm run format:php:check",
+    "format:js": "prettier --write \"**/*.{js,mjs,vue,css,scss,json}\"",
+    "format:js:check": "prettier --check \"**/*.{js,mjs,vue,css,scss,json}\"",
+    "format:php": "cd backend && php vendor/bin/pint",
+    "format:php:check": "cd backend && php vendor/bin/pint --test"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
   },
   "allowScripts": {
     "esbuild": true,

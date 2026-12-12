@@ -45,10 +45,11 @@ jobs:
       - run: composer install --no-interaction --no-progress --prefer-dist
       - run: cp .env.example .env
       - run: php artisan key:generate
+      - run: php vendor/bin/pint --test
       - run: php artisan test
 
   build:
-    name: Build
+    name: Lint and build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -58,4 +59,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      # Prettier only: Pint runs in the backend job, where PHP is set up.
+      - run: npm run format:js:check
       - run: npm run build

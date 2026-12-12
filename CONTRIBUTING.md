@@ -44,19 +44,28 @@ When something new comes up:
   documentation it makes true go in the same commit. Upgrades (Laravel, PHP, a major package) go
   in small commits of their own.
 - Before committing, these must pass (CI runs the same ones on every push and pull request):
+  - `npm run lint` and `npm run format:check`;
   - `php artisan test` from `backend/` when the change touches the backend. It needs the
-    `villfind_testing` database (see "Quick start" in `README.md`).
+    `villfind_testing` database (see "Quick start" in `README.md`);
   - `npm run build` when the change touches the frontend or the back-office assets.
+- A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
+  it.
 
 ## Code conventions
 
 - The project's language is English: code, comments, test names, interface texts, flash and
   validation messages, commit messages and the Markdown files. Italian text found in touched code
   is translated in the same change.
-- Formatting follows [`.editorconfig`](.editorconfig): four spaces in the backend, two in the
-  frontend's JavaScript, Vue and styles, LF line endings (also enforced by `.gitattributes`).
-  Until a formatter is set up (see step 5 of the roadmap), follow the style of the file you are
-  changing and don't reformat code you aren't otherwise changing.
+- Formatting is the tools' job, not yours: Pint formats PHP (`backend/pint.json`, Laravel
+  preset), Prettier formats JavaScript, Vue, styles and JSON (`.prettierrc.json`). Run
+  `npm run format`, or let VS Code format on save with the recommended extensions, and don't
+  hand-format against them. Indentation comes from [`.editorconfig`](.editorconfig): four spaces
+  in the backend, two in the frontend and in JSON; line endings are LF (also enforced by
+  `.gitattributes`). Blade views and Markdown have no formatter: follow the style of the file
+  you are changing.
+- ESLint (`eslint.config.mjs`) checks correctness only (JavaScript recommended, Vue essential).
+  Don't turn a rule off to get past an error: fix the code, or explain the exception in a
+  comment next to an inline `eslint-disable-next-line`.
 - Backend: the public API lives in `routes/api.php` and its controllers; the Blade back office
   keeps working until its Vue counterpart exists (see the roadmap in `README.md`). Input is
   validated in form requests or `validate()`, never mass-assigned from the raw request.

@@ -3,6 +3,9 @@
     "Vue.volar",
     "laravel.vscode-laravel",
     "bmewburn.vscode-intelephense-client",
-    "EditorConfig.EditorConfig"
+    "EditorConfig.EditorConfig",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "open-southeast.laravel-pint"
   ]
 }
