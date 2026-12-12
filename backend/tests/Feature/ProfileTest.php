@@ -110,6 +110,18 @@ class ProfileTest extends TestCase
         $this->assertSoftDeleted($user);
     }
 
+    public function test_the_profile_page_shows_why_an_account_was_not_deleted(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from('/profile')
+            ->followingRedirects()
+            ->delete('/profile', ['password' => 'wrong-password'])
+            ->assertOk()
+            ->assertSee(trans('validation.current_password'));
+    }
+
     public function test_correct_password_must_be_provided_to_delete_account(): void
     {
         $user = User::factory()->create();

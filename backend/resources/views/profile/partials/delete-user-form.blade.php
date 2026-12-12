@@ -14,6 +14,11 @@
         {{__('Delete Account')}}
     </button>
 
+    {{-- Shown outside the modal, which is closed again after the page reloads --}}
+    @error('password', 'userDeletion')
+    <div class="alert alert-danger mt-3" role="alert">{{ $message }}</div>
+    @enderror
+
     <!-- Modal Body -->
     <!-- if you want to close by clicking outside the modal, delete the last endpoint:data-bs-backdrop and data-bs-keyboard -->
     <div class="modal fade" id="delete-account" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog" aria-labelledby="delete-account" aria-hidden="true">
@@ -41,20 +46,11 @@
 
                         <div class="input-group">
 
-                            <input id="password" name="password" type="password" class="form-control" placeholder="{{ __('Password') }}" />
-
-                            @error('password')
-                            <span class="invalid-feedback mt-2" role="alert">
-                                <strong>{{ $errors->userDeletion->get('password')}}</strong>
-                            </span>
-                            @enderror
-
-
+                            <input id="delete_password" name="password" type="password" class="form-control" placeholder="{{ __('Password') }}" autocomplete="current-password" required />
 
                             <button type="submit" class="btn btn-danger">
                                 {{ __('Delete Account') }}
                             </button>
-                            <!--  -->
                         </div>
                     </form>
 

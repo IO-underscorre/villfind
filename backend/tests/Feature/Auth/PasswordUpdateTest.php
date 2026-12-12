@@ -40,6 +40,22 @@ class PasswordUpdateTest extends TestCase
         );
     }
 
+    public function test_the_profile_page_shows_why_a_password_was_not_changed(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from('/profile')
+            ->followingRedirects()
+            ->put('/password', [
+                'current_password' => 'wrong-password',
+                'password' => 'New-Villain#2026',
+                'password_confirmation' => 'New-Villain#2026',
+            ])
+            ->assertOk()
+            ->assertSee(trans('validation.current_password'));
+    }
+
     public function test_correct_password_must_be_provided_to_update_password(): void
     {
         $user = User::factory()->create();
