@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Frontend;
+use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -59,6 +60,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function sendEmailVerificationNotification(): void
     {
         $this->notify(new VerifyEmailAddress(Frontend::current()));
+    }
+
+    /**
+     * Send the password reset link, leading to the front end of the request.
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordLink($token, Frontend::current()));
     }
 
     /**

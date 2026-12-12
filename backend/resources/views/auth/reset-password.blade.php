@@ -38,8 +38,8 @@
                                     class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
 
                                 <div class="col-md-6">
-                                    <input id="password" type="password" pattern="(?=.*\d)(?=.*[a-zA-Z]).{8,}"
-                                        title="Must contain at least one number, and at least 8 or more characters"
+                                    <input id="password" type="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,32}"
+                                        title="8 to 32 characters, with at least one uppercase letter, one lowercase letter, one number and one symbol"
                                         class="form-control @error('password') is-invalid @enderror" name="password"
                                         required autocomplete="new-password">
 

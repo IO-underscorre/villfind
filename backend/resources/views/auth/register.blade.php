@@ -65,8 +65,8 @@
                                     <input id="password" type="password"
                                            class="form-control @error('password') is-invalid @enderror"
                                            name="password" minlength="8" maxlength="32"
-                                           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%&*!?])[A-Za-z\d@#$%&*!?]{8,32}$"
-                                           title="Password must be at least 8 characters long, include at least one uppercase letter, one lowercase letter, one number, and one special character (@, #, $, %, &, *, !, ?)"
+                                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,32}"
+                                           title="8 to 32 characters, with at least one uppercase letter, one lowercase letter, one number and one symbol"
                                            placeholder="At least 8 characters: require uppers, lowers, digits and symbols"
                                            autocomplete="new-password" required>
 

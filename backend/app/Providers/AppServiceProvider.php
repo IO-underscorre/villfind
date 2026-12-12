@@ -5,6 +5,7 @@ namespace App\Providers;
 use Braintree\Gateway;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,5 +28,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        // One password policy for registration, reset and change (Password::defaults()).
+        // In production, passwords found in known data breaches are refused too: the
+        // check sends only the first characters of the password's SHA-1 hash to
+        // Have I Been Pwned (k-anonymity), never the password.
+        Password::defaults(function () {
+            $rule = Password::min(8)->max(32)->mixedCase()->numbers()->symbols();
+
+            return $this->app->isProduction() ? $rule->uncompromised() : $rule;
+        });
     }
 }

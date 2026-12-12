@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
+use App\Http\Controllers\Api\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,6 +42,11 @@ Route::middleware('spa')->name('api.')->group(function () {
         Route::post('/register', [AuthController::class, 'register'])
             ->middleware('throttle:register')
             ->name('register');
+
+        Route::middleware('throttle:6,1')->group(function () {
+            Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->name('password.email');
+            Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.store');
+        });
     });
 
     // The link of the email, logged in or not (see EmailVerificationController)
