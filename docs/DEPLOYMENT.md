@@ -1,0 +1,136 @@
+# Deployment
+
+How to put Villfind online. The SPA (`frontend/`) logs in with a Laravel session cookie
+(Sanctum), so the browser must treat the SPA and the API as the **same site**. Two layouts
+do that; pick one and set the variables of its section.
+
+| | Same domain | Subdomains |
+| --- | --- | --- |
+| URLs | `https://villfind.example` for everything | SPA on `https://villfind.example`, Laravel on `https://api.villfind.example` |
+| Routing | a reverse proxy sends API and back-office paths to Laravel | DNS: one host each |
+| CORS | not needed by the SPA; the public API stays open to any origin | credentials allowed for the SPA origin only |
+| Back office and SPA | one session: logging in once covers both | one session, shared through `SESSION_DOMAIN` |
+| Recommended when | one server, or a proxy in front of everything | the SPA is served by a CDN or static hosting |
+
+Two domains that are different sites (`villfind.example` and `villfind-api.example`) are
+not supported: Sanctum sends the session cookie with `SameSite=Lax`, which browsers do not
+send to another site.
+
+## Same domain
+
+The reverse proxy serves the built SPA and passes the Laravel paths to PHP. With nginx and
+PHP-FPM:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name villfind.example;
+
+    # The built SPA (npm run build -w frontend)
+    root /srv/villfind/frontend/dist;
+    index index.html;
+
+    # Laravel: API, Sanctum, Blade back office and its assets, uploaded files, email logo
+    location ~ ^/(api|sanctum|admin|profile|login|logout|register|process|forgot-password|reset-password|verify-email|email|confirm-password|password)(/|$) {
+        root /srv/villfind/backend/public;
+        try_files $uri /index.php?$query_string;
+    }
+    location ~ ^/(build|storage|images)/ {
+        root /srv/villfind/backend/public;
+    }
+    location = /index.php {
+        root /srv/villfind/backend/public;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+    }
+
+    # Every other path is a page of the SPA
+    location / {
+        try_files $uri /index.html;
+    }
+}
+```
+
+`backend/.env`:
+
+```dotenv
+APP_URL=https://villfind.example
+FRONTEND_URL=https://villfind.example
+SESSION_DOMAIN=
+SESSION_SECURE_COOKIE=true
+CORS_SUPPORTS_CREDENTIALS=false
+# Only if another proxy or load balancer sits in front of nginx: its IPs, or *
+TRUSTED_PROXIES=
+```
+
+## Subdomains
+
+`backend/.env` on `api.villfind.example`:
+
+```dotenv
+APP_URL=https://api.villfind.example
+FRONTEND_URL=https://villfind.example
+# The leading dot shares the session cookie with every subdomain
+SESSION_DOMAIN=.villfind.example
+SESSION_SECURE_COOKIE=true
+CORS_SUPPORTS_CREDENTIALS=true
+TRUSTED_PROXIES=
+```
+
+With `CORS_SUPPORTS_CREDENTIALS=true` browsers may call the API only from `FRONTEND_URL`,
+the public endpoints included. Allowing credentials for every origin would let any website
+act as the logged-in user, so the configuration never combines them with `*`.
+
+## Common to both
+
+Front end build (`frontend/.env.production` or the build environment):
+
+```dotenv
+VITE_BACKEND_URL=https://villfind.example   # or https://api.villfind.example
+```
+
+Backend:
+
+- `APP_ENV=production` and `APP_DEBUG=false`. In production, passwords that appear in
+  known data breaches are refused (Have I Been Pwned, through k-anonymity: only the first
+  characters of the password's hash leave the server).
+- `TRUSTED_PROXIES`: behind a load balancer or a proxy on another machine, list its IPs (or
+  `*` if it is the only way in). Otherwise every visitor has the proxy's IP, and the rate
+  limits on login, registration and the public forms become one counter shared by all.
+- After each deploy:
+
+  ```bash
+  composer install --no-dev --optimize-autoloader
+  php artisan migrate --force
+  php artisan config:cache && php artisan route:cache && php artisan view:cache
+  php artisan storage:link
+  php artisan queue:restart
+  ```
+
+### Emails
+
+Verification, password reset and contact emails are queued (`QUEUE_CONNECTION=database`).
+Keep a worker running with a process manager (systemd, Supervisor):
+
+```bash
+php artisan queue:work --tries=3 --max-time=3600
+```
+
+`php artisan queue:failed` lists the emails that failed three times; `queue:retry all`
+sends them again.
+
+To deliver them, choose a provider (SMTP, Amazon SES, Postmark, Resend, Mailgun…) and set
+`MAIL_MAILER`, its credentials and `MAIL_FROM_ADDRESS` on the domain. On the domain's DNS
+publish the SPF and DKIM records the provider gives, and a DMARC policy: without them most
+inboxes mark the emails as spam. Some providers need their Symfony mailer package
+(`composer require symfony/postmark-mailer`, …), as the Laravel mail documentation says.
+
+## Checklist
+
+- [ ] HTTPS on every host, `SESSION_SECURE_COOKIE=true`
+- [ ] `APP_URL` and `FRONTEND_URL` match the public URLs
+- [ ] `SESSION_DOMAIN` and `CORS_SUPPORTS_CREDENTIALS` match the chosen layout
+- [ ] `TRUSTED_PROXIES` set if a proxy is in front of Laravel
+- [ ] Queue worker running, mail provider and DNS records in place
+- [ ] `APP_ENV=production`, `APP_DEBUG=false`, caches rebuilt

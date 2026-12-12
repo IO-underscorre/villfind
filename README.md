@@ -16,7 +16,7 @@ This monorepo merges two repositories and keeps the full history of both:
 villfind/
 ├── backend/        Laravel 13 (PHP 8.5): public API + Blade back office (admin, auth, payments)
 ├── frontend/       Vue 3 + Vite: showcase site that consumes the API
-├── docs/           documentation (environment setup, ...)
+├── docs/           guides: development setup, deployment
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces + scripts to run everything together
 ```

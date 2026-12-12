@@ -1,25 +1,39 @@
 <?php
 
-return [
+/*
+|--------------------------------------------------------------------------
+| Cross-Origin Resource Sharing (CORS)
+|--------------------------------------------------------------------------
+|
+| Two deployments are supported (docs/DEPLOYMENT.md):
+|
+| - Same domain (default, and the Vite proxy in development): the SPA calls
+|   the session API from its own origin, so CORS never carries cookies. Any
+|   origin may read the public API, without credentials.
+| - Subdomains (CORS_SUPPORTS_CREDENTIALS=true): the SPA on FRONTEND_URL calls
+|   the API on another subdomain with its cookies. Only FRONTEND_URL is then
+|   allowed: credentials with "*" would let any website act as a logged-in
+|   user.
+|
+*/
 
-    /*
-    |--------------------------------------------------------------------------
-    | Cross-Origin Resource Sharing (CORS) Configuration
-    |--------------------------------------------------------------------------
-    |
-    | Here you may configure your settings for cross-origin resource sharing
-    | or "CORS". This determines what cross-origin operations may execute
-    | in web browsers. You are free to adjust these settings as needed.
-    |
-    | To learn more: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
-    |
-    */
+$withCredentials = (bool) env('CORS_SUPPORTS_CREDENTIALS', false);
+
+// An origin is scheme, host and port: no path, no trailing slash
+$frontendOrigin = (function (string $url): string {
+    $parts = parse_url($url);
+
+    return ($parts['scheme'] ?? 'http').'://'.($parts['host'] ?? 'localhost')
+        .(isset($parts['port']) ? ':'.$parts['port'] : '');
+})((string) env('FRONTEND_URL', 'http://localhost:5174'));
+
+return [
 
     'paths' => ['api/*', 'sanctum/csrf-cookie', 'storage/*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => $withCredentials ? [$frontendOrigin] : ['*'],
 
     'allowed_origins_patterns' => [],
 
@@ -29,6 +43,6 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    'supports_credentials' => $withCredentials,
 
 ];

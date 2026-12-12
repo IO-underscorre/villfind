@@ -15,6 +15,22 @@ class TrustProxies extends Middleware
     protected $proxies;
 
     /**
+     * The proxies of config/app.php (TRUSTED_PROXIES).
+     *
+     * @return array<int, string>|string|null
+     */
+    protected function proxies()
+    {
+        $proxies = config('app.trusted_proxies');
+
+        if (! $proxies) {
+            return null;
+        }
+
+        return $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies));
+    }
+
+    /**
      * The headers that should be used to detect proxies.
      *
      * @var int

@@ -12,6 +12,7 @@ Each kind of text has one home. Everywhere else, link to it instead of repeating
 |---|---|
 | What the project is; how to run and test it; the modernization roadmap and known issues | [`README.md`](README.md) |
 | How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node) | [`docs/SETUP.md`](docs/SETUP.md) |
+| How to deploy: same domain or subdomains, environment, queue worker, mail | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 | Rules for changing the code: commits, checks, conventions | this file |
 | What AI agents must do on top of these rules | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md` |
 | What a class, method or component is or does, and why | its comment, in the code |

@@ -84,6 +84,12 @@ return [
     // Public showcase site (frontend/), where the backend home page redirects
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5174'),
 
+    // Reverse proxies in front of Laravel, whose X-Forwarded-* headers are trusted:
+    // "*" when a proxy is the only way in, or a comma-separated list of IPs. Without
+    // it, behind a proxy every visitor has the proxy's IP and shares its rate limits.
+    // Empty when browsers reach Laravel directly (docs/DEPLOYMENT.md).
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'asset_url' => env('ASSET_URL', '/'),
 
     /*
