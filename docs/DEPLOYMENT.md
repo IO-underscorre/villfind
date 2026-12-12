@@ -55,6 +55,9 @@ server {
 }
 ```
 
+The SPA's own pages (`/account/...`) never collide with the Blade ones (`/login`,
+`/register`, `/reset-password`), so both front ends live side by side.
+
 `backend/.env`:
 
 ```dotenv

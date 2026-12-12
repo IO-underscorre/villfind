@@ -10,6 +10,8 @@ import { ensureCsrfCookie, onUnauthenticated, sessionApi } from '@/api/session';
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(null);
   const loaded = ref(false);
+  // True after the user signed out here, false when the session ended on its own
+  const signedOut = ref(false);
   let pendingFetch = null;
 
   const isAuthenticated = computed(() => user.value !== null);
@@ -24,6 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
   const setUser = (data) => {
     user.value = data.data;
     loaded.value = true;
+    signedOut.value = false;
   };
 
   /**
@@ -66,6 +69,7 @@ export const useAuthStore = defineStore('auth', () => {
       // Already logged out (for example on another tab): the goal is reached
       if (error.response?.status !== 401) throw error;
     }
+    signedOut.value = true;
     user.value = null;
   }
 
@@ -108,6 +112,7 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     user,
     loaded,
+    signedOut,
     isAuthenticated,
     isVerified,
     villain,

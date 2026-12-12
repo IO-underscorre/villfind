@@ -1,6 +1,12 @@
 <script>
+import { useAuthStore } from '@/stores/auth';
+
 export default {
   name: 'AppNavbar',
+
+  setup() {
+    return { auth: useAuthStore() };
+  },
 
   computed: {
     currentRoute() {
@@ -50,17 +56,37 @@ export default {
       </li>
     </menu>
 
-    <!-- Right Section (Button) -->
+    <!-- Right Section (Account) -->
     <div class="navbar-right">
-      <!-- Desktop button -->
-      <a :href="$backendUrl + '/register'" class="btn btn-secondary btn-desktop">
-        Become a Villain
-      </a>
+      <template v-if="auth.isAuthenticated">
+        <router-link :to="{ name: 'AccountHome' }" class="btn btn-secondary btn-desktop">
+          <i class="fa-solid fa-mask" aria-hidden="true"></i>
+          {{ auth.villain?.name ?? 'My account' }}
+        </router-link>
+        <router-link
+          :to="{ name: 'AccountHome' }"
+          class="btn btn-secondary btn-mobile"
+          aria-label="My account"
+        >
+          <i class="fa-solid fa-mask" aria-hidden="true"></i>
+        </router-link>
+      </template>
 
-      <!-- Mobile button with a Font Awesome icon -->
-      <button class="btn btn-secondary btn-mobile">
-        <i class="fa-solid fa-arrow-right-to-bracket"></i>
-      </button>
+      <template v-else>
+        <router-link :to="{ name: 'AccountLogin' }" class="nav-link btn-desktop">
+          Sign in
+        </router-link>
+        <router-link :to="{ name: 'AccountRegister' }" class="btn btn-secondary btn-desktop">
+          Become a Villain
+        </router-link>
+        <router-link
+          :to="{ name: 'AccountLogin' }"
+          class="btn btn-secondary btn-mobile"
+          aria-label="Sign in"
+        >
+          <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+        </router-link>
+      </template>
     </div>
   </nav>
 </template>
@@ -110,6 +136,12 @@ export default {
 .nav-link.active {
   font-weight: 700;
   color: $clr-brand-secondary;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
 }
 
 .navbar-right .btn-mobile {

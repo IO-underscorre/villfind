@@ -52,13 +52,16 @@ Configuration:
   the backend home page redirects). Emails are queued: the `queue` process of `npm run dev`
   sends them (see [docs/SETUP.md](docs/SETUP.md#6-first-run), also for Mailpit). The checkout page needs
   Braintree sandbox keys, otherwise it fails with a configuration error.
+- `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL, and
+  `VITE_API_ORIGIN`, needed only when the API runs on a subdomain.
+- Deploying on one domain or on subdomains: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` database,
 which must exist: `mysql -u root -e "CREATE DATABASE villfind_testing"`.
-- `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL.
 
-Test data: the seeders create one user per villain (`test1@test` / `test1`, …,
-`test49@test` / `test49`). Villain images live in `backend/database/data/images/` and
+Test data: the seeders create one verified user per villain (`test1@test` / `test1`, …,
+`test49@test` / `test49`). They sign in to the back office on <http://127.0.0.1:8000/login>
+and to the showcase on <http://localhost:5174/account/login>. Villain images live in `backend/database/data/images/` and
 the seeder copies them to the public storage.
 
 ## Modernization roadmap
@@ -102,8 +105,29 @@ views keep working until their Vue counterpart is ready.
      - The showcase shows an optional public `contact_email` set in the profile. The login
        email is never published: contact messages are still delivered to it.
      - Slugs are unique across hidden villains too.
-4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
-   to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
+4. **Single front end**:
+   - ✅ SPA authentication (116 backend tests): the showcase signs in with a Laravel session
+     cookie through Sanctum, never a token, and the Blade back office keeps working.
+     - Session API under `/api`: login, logout, registration (user and villain, shared with
+       the Blade form), current user, email verification and password reset. It answers
+       only the SPA (the `spa` middleware group); the public API stays stateless.
+     - Email verification is required for the admin area. Accounts that existed before were
+       marked as verified.
+     - Security: the same login rate limit as Blade, registration and reset links limited
+       per IP, no way to find out which addresses are registered, one password policy
+       (breached passwords refused in production), other sessions ended when the password
+       changes, lockouts logged.
+     - Emails have the Villfind look and are sent in the background by a queue worker, with
+       encrypted jobs.
+     - Account pages in Vue under `/account` (sign in, become a villain, forgot and reset
+       password, email confirmation, account) with a Pinia store and route guards.
+     - Development goes through the Vite proxy; production runs on one domain or on
+       subdomains ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+   - Next steps:
+     - Admin area migrated from Blade to Vue in `frontend/`, on the session API (new routes
+       in the `spa` group, with `verified`), then the Blade auth pages removed.
+     - Profile, password change and account deletion in the SPA.
+     - Shared assets (logos, SCSS) in one place.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
      backend tests and the build; Dependabot for Composer, npm and the actions.
@@ -123,3 +147,9 @@ Known issues (inherited from the original projects):
 - `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
   detail page spins forever: it needs a 404 and a "not found" page.
 - Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.
+- In development the showcase (`localhost:5174`) and the back office (`127.0.0.1:8000`)
+  have separate logins: their cookies belong to different hosts. In production, on one
+  domain or on subdomains sharing `SESSION_DOMAIN`, one login covers both.
+- The seeded passwords (`test1`, …) do not follow the password policy. They still work,
+  since the policy applies only when a password is chosen.
+- The account pages have no automated tests yet: Vitest comes with step 5.

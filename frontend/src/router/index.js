@@ -1,10 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
 import HomeView from '../views/HomeView.vue';
 import AdvancedResearch from '../views/AdvancedResearch.vue';
 import VillainDetail from '@/views/VillainDetail.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // A new page starts at the top; back and forward return where the user was
+  scrollBehavior: (to, from, savedPosition) => savedPosition ?? { top: 0 },
   routes: [
     {
       path: '/',
@@ -21,7 +24,70 @@ const router = createRouter({
       name: 'VillainDetail',
       component: VillainDetail,
     },
+
+    // Account pages live under /account: /login, /register and /reset-password
+    // are the Blade back office's, on the same domain in production.
+    // requiresAuth: logged-in users only. guestOnly: logged-in users go to their account.
+    {
+      path: '/account',
+      name: 'AccountHome',
+      component: () => import('@/views/account/AccountHome.vue'),
+      meta: { requiresAuth: true, title: 'My account' },
+    },
+    {
+      path: '/account/login',
+      name: 'AccountLogin',
+      component: () => import('@/views/account/AccountLogin.vue'),
+      meta: { guestOnly: true, title: 'Sign in' },
+    },
+    {
+      path: '/account/register',
+      name: 'AccountRegister',
+      component: () => import('@/views/account/AccountRegister.vue'),
+      meta: { guestOnly: true, title: 'Become a villain' },
+    },
+    {
+      path: '/account/forgot-password',
+      name: 'AccountForgotPassword',
+      component: () => import('@/views/account/AccountForgotPassword.vue'),
+      meta: { guestOnly: true, title: 'Forgot your password?' },
+    },
+    // Opened from the emails: logged in or not
+    {
+      path: '/account/reset-password/:token',
+      name: 'AccountResetPassword',
+      component: () => import('@/views/account/AccountResetPassword.vue'),
+      meta: { title: 'Choose a new password' },
+    },
+    {
+      path: '/account/verify-email/:id/:hash',
+      name: 'AccountVerifyEmail',
+      component: () => import('@/views/account/AccountVerifyEmail.vue'),
+      meta: { title: 'Email confirmation' },
+    },
   ],
+});
+
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAuth && !to.meta.guestOnly) return true;
+
+  // The first protected page waits for the server to say who is logged in
+  const auth = useAuthStore();
+  await auth.ensureLoaded();
+
+  if (to.meta.requiresAuth && !auth.isAuthenticated) {
+    return { name: 'AccountLogin', query: { redirect: to.fullPath } };
+  }
+  if (to.meta.guestOnly && auth.isAuthenticated) {
+    return { name: 'AccountHome' };
+  }
+
+  return true;
+});
+
+const siteTitle = document.title;
+router.afterEach((to) => {
+  document.title = to.meta.title ? `${to.meta.title} · Villfind` : siteTitle;
 });
 
 export default router;
