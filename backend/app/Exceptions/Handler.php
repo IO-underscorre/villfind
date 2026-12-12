@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Request;
 use Psr\Log\LogLevel;
 use Throwable;
 
@@ -45,5 +46,12 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+
+        // The API always answers in JSON (422 for validation, 401 when not logged
+        // in), even when a client forgets the Accept header: never a redirect to
+        // a Blade page.
+        $this->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson()
+        );
     }
 }

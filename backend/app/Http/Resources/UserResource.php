@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * The authenticated user as the SPA sees it.
+ *
+ * Every field is listed on purpose: a new column on users or villains never
+ * reaches the browser unless it is added here (no password, tokens, owner ids
+ * or soft-delete dates).
+ *
+ * @mixin User
+ */
+class UserResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $villain = $this->villain;
+
+        return [
+            'id' => $this->id,
+            'email' => $this->email,
+            'email_verified_at' => $this->email_verified_at?->toIso8601String(),
+            'villain' => $villain ? [
+                'id' => $villain->id,
+                'name' => $villain->name,
+                'slug' => $villain->slug,
+                'image' => $villain->image,
+            ] : null,
+        ];
+    }
+}

@@ -18,10 +18,19 @@ return [
     |
     */
 
+    // The SPA runs on FRONTEND_URL, so its host (with the port, if any) is
+    // stateful too: in development localhost:5174, behind the Vite proxy.
     'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s',
+        '%s%s%s',
         'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
-        Sanctum::currentApplicationUrlWithPort()
+        Sanctum::currentApplicationUrlWithPort(),
+        (function (?string $url): string {
+            $parts = parse_url((string) $url);
+
+            return isset($parts['host'])
+                ? ','.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '')
+                : '';
+        })(env('FRONTEND_URL', 'http://localhost:5174'))
     ))),
 
     /*

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,3 +30,17 @@ Route::middleware('throttle:5,1')->group(function () {
 Route::get('/villain/{slug}', [PageController::class, 'villainBySlug']);
 Route::get('/list-by-filters', [PageController::class, 'listByFilters']);
 Route::get('/active-sponsorship', [PageController::class, 'villainsSponsored']);
+
+// The SPA's session API (see the "spa" middleware group in App\Http\Kernel).
+// Every route that needs a logged-in user belongs in this group: outside it
+// there is no session, so auth:sanctum would always answer 401.
+Route::middleware('spa')->name('api.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::post('/login', [AuthController::class, 'login'])->name('login');
+    });
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/user', [AuthController::class, 'user'])->name('user');
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    });
+});

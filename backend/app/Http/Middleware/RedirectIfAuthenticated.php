@@ -21,6 +21,11 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
+                // The SPA gets a status it can act on, not a redirect to the Blade admin
+                if ($request->is('api/*') || $request->expectsJson()) {
+                    return response()->json(['message' => 'Already authenticated.'], Response::HTTP_CONFLICT);
+                }
+
                 return redirect(RouteServiceProvider::HOME);
             }
         }
