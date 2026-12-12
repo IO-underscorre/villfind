@@ -4,9 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\Message;
 use App\Models\Villain;
-use Illuminate\Database\Seeder;
-use Faker\Generator as Faker;
 use Carbon\Carbon;
+use Faker\Generator as Faker;
+use Illuminate\Database\Seeder;
 
 class MessagesTableSeeder extends Seeder
 {
@@ -19,9 +19,9 @@ class MessagesTableSeeder extends Seeder
 
         for ($villain_id = 1; $villain_id <= $last_villain_id; $villain_id++) {
             while (rand(0, 2)) {
-                $new_message = new Message();
+                $new_message = new Message;
                 $new_message->villain_id = $villain_id;
-                $new_message->full_name = $faker->firstName() . ' ' . $faker->lastName();
+                $new_message->full_name = $faker->firstName().' '.$faker->lastName();
                 $new_message->email = $faker->email();
                 $new_message->phone = $faker->phoneNumber();
                 $new_message->content = $faker->text();
@@ -32,9 +32,9 @@ class MessagesTableSeeder extends Seeder
         }
 
         for ($i = 0; $i < 300; $i++) {
-            $new_message = new Message();
+            $new_message = new Message;
             $new_message->villain_id = 1;
-            $new_message->full_name = $faker->firstName() . ' ' . $faker->lastName();
+            $new_message->full_name = $faker->firstName().' '.$faker->lastName();
             $new_message->email = $faker->email();
             $new_message->phone = $faker->phoneNumber();
             $new_message->content = $faker->text();

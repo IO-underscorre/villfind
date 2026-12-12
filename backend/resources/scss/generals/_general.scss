@@ -5,14 +5,11 @@
 @import './partials/cv_modal';
 @import './partials/payment';
 
-
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 
 :root {
     font-family: 'Nunito Sans', sans-serif;
@@ -59,7 +56,6 @@ a {
 .bg-dark {
     scrollbar-color: $gray-600 transparent;
 }
-
 
 .app-admin {
     .page-center {
@@ -129,17 +125,16 @@ a {
 }
 
 .fa-star {
-    color: rgb(250, 204, 0, );
+    color: rgb(250, 204, 0);
 }
 
 @media (max-width: 497px) {
     .fa-star {
         font-size: 0.8rem;
     }
-    .star-detail .fa-star{
+    .star-detail .fa-star {
         font-size: 1.2rem;
     }
-
 }
 
 .mobile-date {

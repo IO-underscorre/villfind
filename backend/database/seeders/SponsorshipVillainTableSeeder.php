@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Villain;
 use App\Models\Sponsorship;
+use App\Models\Villain;
 use Carbon\Carbon;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class SponsorshipVillainTableSeeder extends Seeder

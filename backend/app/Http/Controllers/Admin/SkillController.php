@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SkillsRequest;
 use App\Models\Skill;
-use Illuminate\Http\Request;
 
 class SkillController extends Controller
 {
@@ -35,7 +34,7 @@ class SkillController extends Controller
         $exists = Skill::where('name', $request->name)->first();
         if ($exists == null) {
             $data = $request->all();
-            $new_skill = new Skill();
+            $new_skill = new Skill;
             $new_skill->fill($data);
             $new_skill->save();
 

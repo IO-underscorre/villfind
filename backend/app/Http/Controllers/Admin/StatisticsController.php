@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\View;
-use App\Models\Rating;
 use App\Models\Message;
+use App\Models\Rating;
+use App\Models\View;
 use App\Models\Villain;
-use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class StatisticsController extends Controller
 {
@@ -18,7 +17,7 @@ class StatisticsController extends Controller
     {
         $villain = Villain::where('user_id', Auth::id())->first();
 
-        if (!$villain) {
+        if (! $villain) {
             return redirect()->route('admin.villains.index');
         }
 
@@ -50,8 +49,6 @@ class StatisticsController extends Controller
             ->pluck('total', 'month')
             ->toArray();
 
-
-
         // Message statistics
         $monthlyMessages = Message::where('villain_id', $villainId)
             ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as total")
@@ -60,7 +57,7 @@ class StatisticsController extends Controller
             ->pluck('total', 'month')
             ->toArray();
 
-        $messagesMonthly = array_merge($months, $monthlyMessages,);
+        $messagesMonthly = array_merge($months, $monthlyMessages);
         // dd($monthlyViews, $monthlyReviews, $monthlyMessages );
 
         return view('admin.statistic.index', compact('monthlyViews', 'monthlyReviews', 'monthlyMessages', 'months'));

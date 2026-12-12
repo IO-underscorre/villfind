@@ -1,20 +1,18 @@
 <script>
-import { store } from "@/store/store";
-import VillainCard from "../components/VillainCard.vue";
-import axios from "axios";
-import Loader from "@/components/common/Loader.vue";
-import FilterSelector from "@/components/advanced-research/FilterSelector.vue";
+import { store } from '@/store/store';
+import VillainCard from '../components/VillainCard.vue';
+import axios from 'axios';
+import Loader from '@/components/common/Loader.vue';
+import FilterSelector from '@/components/advanced-research/FilterSelector.vue';
 
 export default {
   name: 'AdvancedResearch',
 
-
   components: {
     VillainCard,
     Loader,
-    FilterSelector
+    FilterSelector,
   },
-
 
   data() {
     return {
@@ -66,7 +64,6 @@ export default {
     };
   },
 
-
   methods: {
     getTemporalSelection(queryField) {
       return this.$route.query[queryField] ? Number(this.$route.query[queryField]) : 0;
@@ -88,11 +85,13 @@ export default {
     },
 
     getFilter(filter) {
-      return axios.get(store.urlApi + filter.routeAPI)
-        .then(response => {
-          filter.criteria = response.data[Object.keys(response.data).find(key => key !== 'success')];
+      return axios
+        .get(store.urlApi + filter.routeAPI)
+        .then((response) => {
+          filter.criteria =
+            response.data[Object.keys(response.data).find((key) => key !== 'success')];
         })
-        .catch(error => {
+        .catch((error) => {
           throw error;
         });
     },
@@ -118,13 +117,14 @@ export default {
 
       this.isLoadingVillains = true;
 
-      return axios.get(`${store.urlApi}list-by-filters?${new URLSearchParams(params).toString()}`)
-        .then(response => {
+      return axios
+        .get(`${store.urlApi}list-by-filters?${new URLSearchParams(params).toString()}`)
+        .then((response) => {
           this.villains = response.data.villains;
           this.paginatorLink = response.data.villains.links;
           this.isLoadingVillains = false;
         })
-        .catch(error => {
+        .catch((error) => {
           this.isFailedVillains = true;
           this.isLoadingVillains = false;
           throw error;
@@ -136,13 +136,13 @@ export default {
         name: this.$route.name,
         query: {
           ...this.$route.query,
-          [paramField]: paramValue
-        }
+          [paramField]: paramValue,
+        },
       });
     },
 
     selectFilterFromSelect(filter, selectedId) {
-      filter.temporalSelection = (filter.temporalSelection === selectedId) ? null : selectedId;
+      filter.temporalSelection = filter.temporalSelection === selectedId ? null : selectedId;
 
       this.updateRouteQuery(filter.queryField, filter.temporalSelection);
     },
@@ -172,23 +172,27 @@ export default {
         filter.temporalSelection = 0;
       });
 
-      this.$router.push({
-        name: this.$route.name,
-        query: {}
-      }).then(() => {
-        this.$nextTick(() => {
-          this.$refs.serviceFilter.reset();
-          this.$refs.universeFilter.reset();
-          this.$refs.skillFilter.reset();
+      this.$router
+        .push({
+          name: this.$route.name,
+          query: {},
+        })
+        .then(() => {
+          this.$nextTick(() => {
+            this.$refs.serviceFilter.reset();
+            this.$refs.universeFilter.reset();
+            this.$refs.skillFilter.reset();
 
-          this.getApiResearch().then(() => {
-            this.isLoadingVillains = false;
-          }).catch(() => {
-            this.isLoadingVillains = false;
+            this.getApiResearch()
+              .then(() => {
+                this.isLoadingVillains = false;
+              })
+              .catch(() => {
+                this.isLoadingVillains = false;
+              });
           });
         });
-      });
-    }
+    },
   },
 
   watch: {
@@ -196,8 +200,8 @@ export default {
       immediate: true,
       handler() {
         this.getApiResearch();
-      }
-    }
+      },
+    },
   },
 
   mounted() {
@@ -205,7 +209,6 @@ export default {
   },
 };
 </script>
-
 
 <template>
   <div class="loader" v-if="isLoadingFirst">
@@ -220,11 +223,19 @@ export default {
           <h3>Rating:</h3>
 
           <div class="interactive-stars">
-            <i v-for="star in filters.ratings.criteria" :key="star" class="star cursor "
-               :class="star <= filters.ratings.temporalSelection ? 'fa-solid fa-star' : 'fa-regular fa-star'"
-               @mouseover="filters.ratings.temporalSelection = star"
-               @mouseleave="filters.ratings.temporalSelection = this.$route.query.rating || 0"
-               @click="updateRouteQuery(filters.ratings.queryField, star)"></i>
+            <i
+              v-for="star in filters.ratings.criteria"
+              :key="star"
+              class="star cursor"
+              :class="
+                star <= filters.ratings.temporalSelection
+                  ? 'fa-solid fa-star'
+                  : 'fa-regular fa-star'
+              "
+              @mouseover="filters.ratings.temporalSelection = star"
+              @mouseleave="filters.ratings.temporalSelection = this.$route.query.rating || 0"
+              @click="updateRouteQuery(filters.ratings.queryField, star)"
+            ></i>
           </div>
         </li>
 
@@ -234,9 +245,16 @@ export default {
 
           <div class="progress-container">
             <span>0</span>
-            <input type="range" step="1" :min="0" :max="filters.reviews.criteria"
-                   v-model="filters.reviews.temporalSelection"
-                   @change="updateRouteQuery(filters.reviews.queryField, filters.reviews.temporalSelection)" />
+            <input
+              type="range"
+              step="1"
+              :min="0"
+              :max="filters.reviews.criteria"
+              v-model="filters.reviews.temporalSelection"
+              @change="
+                updateRouteQuery(filters.reviews.queryField, filters.reviews.temporalSelection)
+              "
+            />
             <span>{{ filters.reviews.criteria }}</span>
           </div>
         </li>
@@ -245,31 +263,38 @@ export default {
         <li class="filter-section">
           <h3>Services:</h3>
 
-          <FilterSelector ref="serviceFilter" :filter="filters.services"
-                          @update-filter="updateServiceFilter" />
+          <FilterSelector
+            ref="serviceFilter"
+            :filter="filters.services"
+            @update-filter="updateServiceFilter"
+          />
         </li>
 
         <!-- UNIVERSE FILTER -->
         <li class="filter-section">
           <h3>Universes:</h3>
 
-          <FilterSelector ref="universeFilter" :filter="filters.universes"
-                          @update-filter="updateUniverseFilter" />
+          <FilterSelector
+            ref="universeFilter"
+            :filter="filters.universes"
+            @update-filter="updateUniverseFilter"
+          />
         </li>
 
         <!-- SKILL FILTER -->
         <li class="filter-section">
           <h3>Skills:</h3>
 
-          <FilterSelector ref="skillFilter" :filter="filters.skills"
-                          @update-filter="updateSkillFilter" />
+          <FilterSelector
+            ref="skillFilter"
+            :filter="filters.skills"
+            @update-filter="updateSkillFilter"
+          />
         </li>
 
         <!-- CLEAR FILTERS -->
         <li class="filter-section">
-          <button class="btn btn-primary" @click="resetFilter">
-            Clear Filters
-          </button>
+          <button class="btn btn-primary" @click="resetFilter">Clear Filters</button>
         </li>
       </ul>
     </aside>
@@ -288,8 +313,12 @@ export default {
         </div>
 
         <div class="villains-flex" v-if="villains.length">
-          <VillainCard v-for="(villain, index) in villains" :key="index" :villain="villain"
-                       :class="{ 'sponsored-villain highlight': villain.active_sponsorship }" />
+          <VillainCard
+            v-for="(villain, index) in villains"
+            :key="index"
+            :villain="villain"
+            :class="{ 'sponsored-villain highlight': villain.active_sponsorship }"
+          />
         </div>
 
         <div v-else class="no-villains">
@@ -360,7 +389,7 @@ main {
         h3 {
           font-size: $font-size-l;
           color: $clr-brand-primary;
-          margin-bottom: .75rem;
+          margin-bottom: 0.75rem;
         }
 
         .interactive-stars {
@@ -377,7 +406,7 @@ main {
           display: flex;
           justify-content: center;
           align-items: center;
-          gap: .5rem;
+          gap: 0.5rem;
           color: $clr-neutral-dk;
           line-height: 1;
 
@@ -389,15 +418,15 @@ main {
             background-color: transparent;
 
             &::-webkit-slider-runnable-track {
-              height: .5em;
+              height: 0.5em;
               background-color: $clr-neutral-lt;
-              border-radius: .5em;
+              border-radius: 0.5em;
             }
 
             &::-moz-range-track {
-              height: .5em;
+              height: 0.5em;
               background-color: $clr-neutral-lt;
-              border-radius: .5em;
+              border-radius: 0.5em;
             }
 
             &::-webkit-slider-thumb {
@@ -436,7 +465,7 @@ main {
 
         button.btn.btn-primary {
           width: 100%;
-          margin-top: .5rem;
+          margin-top: 0.5rem;
         }
       }
     }
@@ -536,7 +565,6 @@ main {
   }
 }
 
-
 @media (max-width: 790px) {
   main {
     flex-direction: column;
@@ -574,7 +602,6 @@ main {
     }
   }
 }
-
 
 @media (max-width: 590px) {
   main {

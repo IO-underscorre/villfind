@@ -31,7 +31,7 @@ class PublicApiTest extends TestCase
         [$user, $villain] = $this->createMismatchedVillains();
         $villain->update(['contact_email' => 'lair@example.com']);
 
-        $this->getJson('/api/villain/' . $villain->slug)
+        $this->getJson('/api/villain/'.$villain->slug)
             ->assertOk()
             ->assertJsonPath('villain.contact_email', 'lair@example.com')
             ->assertJsonMissingPath('villain.user')

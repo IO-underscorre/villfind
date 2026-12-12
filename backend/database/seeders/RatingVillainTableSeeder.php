@@ -14,7 +14,7 @@ class RatingVillainTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $csv_file = fopen(__DIR__ . '/../data/reviews.csv', 'r');
+        $csv_file = fopen(__DIR__.'/../data/reviews.csv', 'r');
 
         for ($row_count = 0; ($row_data = fgetcsv($csv_file)) !== false; $row_count++) {
             if ($row_count) {
@@ -34,18 +34,18 @@ class RatingVillainTableSeeder extends Seeder
         // Generated data for Frieza, used to test the statistics
         $villainFrieza = Villain::find(1);
         $names = [
-            "Bob Johnson", "Daniel Wright", "Mary Johnson", "Sarah Thompson", "James White",
-            "Linda Lee", "John Carter", "Patricia Evans", "Robert Brown", "Jennifer Clark"
+            'Bob Johnson', 'Daniel Wright', 'Mary Johnson', 'Sarah Thompson', 'James White',
+            'Linda Lee', 'John Carter', 'Patricia Evans', 'Robert Brown', 'Jennifer Clark',
         ];
         $ratingValues = [1, 2, 3, 4, 5];
         $reviewTexts = [
-            "Efficient and ruthless. Highly recommended!",
-            "Truly a formidable opponent.",
-            "Achieved results beyond expectations.",
-            "Could improve on communication.",
-            "Met expectations, would recommend.",
-            "Exceptional service, as promised!",
-            ""
+            'Efficient and ruthless. Highly recommended!',
+            'Truly a formidable opponent.',
+            'Achieved results beyond expectations.',
+            'Could improve on communication.',
+            'Met expectations, would recommend.',
+            'Exceptional service, as promised!',
+            '',
         ];
 
         for ($i = 0; $i < 500; $i++) {
@@ -56,7 +56,7 @@ class RatingVillainTableSeeder extends Seeder
                 'full_name' => $names[array_rand($names)],
                 'content' => $reviewTexts[array_rand($reviewTexts)],
                 'created_at' => Carbon::now()->subDays(rand(0, 365)),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ]);
         }
     }

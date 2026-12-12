@@ -83,7 +83,7 @@ class CheckoutTest extends TestCase
     {
         // The old unpaid purchase URL is gone
         $this->actingAs($this->user)
-            ->get('/admin/sponsorship/purchase/' . $this->sponsorship->id)
+            ->get('/admin/sponsorship/purchase/'.$this->sponsorship->id)
             ->assertNotFound();
 
         $this->assertDatabaseCount('sponsorship_villain', 0);

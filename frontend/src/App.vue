@@ -11,7 +11,7 @@ export default {
     return {
       lastScrollPosition: 0,
       isSticky: false,
-      isVisible: true
+      isVisible: true,
     };
   },
   mounted() {
@@ -37,14 +37,13 @@ export default {
       }
 
       this.lastScrollPosition = currentScroll;
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
 <template>
   <div id="app">
-
     <!-- Navbar -->
     <div :class="['navbar', { 'navbar-sticky': isSticky, 'navbar-hidden': !isVisible }]">
       <Navbar />
@@ -62,7 +61,7 @@ export default {
 .navbar {
   position: relative;
   width: 100%;
-  transition: top .75s ease-out;
+  transition: top 0.75s ease-out;
 
   &.navbar-sticky {
     position: fixed;

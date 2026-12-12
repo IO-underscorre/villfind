@@ -13,13 +13,13 @@ class Sponsorship extends Model
         'name',
         'price',
         'hours',
-        'description'
+        'description',
     ];
 
     public function villains()
     {
         return $this->belongsToMany(Villain::class, 'sponsorship_villain')
-                    ->withPivot('purchase_price', 'expiration_date')
-                    ->withTimestamps();
+            ->withPivot('purchase_price', 'expiration_date')
+            ->withTimestamps();
     }
 }

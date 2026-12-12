@@ -2,13 +2,12 @@
 export default {
   name: 'Navbar',
 
-
   computed: {
     currentRoute() {
       return this.$route.name;
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
 <template>
@@ -18,11 +17,16 @@ export default {
       <router-link :class="{ active: currentRoute === '/' }" to="/">
         <picture class="logo-container">
           <!-- Small logo for small screens -->
-          <source media="(max-width: 768px)"
-                  srcset="../../assets/images/logo/logo-dk/logo-dk-mark.png">
+          <source
+            media="(max-width: 768px)"
+            srcset="../../assets/images/logo/logo-dk/logo-dk-mark.png"
+          />
           <!-- Logo for larger screens -->
-          <img src="../../assets/images/logo/logo-dk/logo-dk-horizontal.png" alt="Logo"
-               class="logo">
+          <img
+            src="../../assets/images/logo/logo-dk/logo-dk-horizontal.png"
+            alt="Logo"
+            class="logo"
+          />
         </picture>
       </router-link>
     </div>
@@ -36,12 +40,14 @@ export default {
       </li>
 
       <li>
-        <router-link class="nav-link" :class="{ active: currentRoute === 'AdvancedResearch' }"
-                     :to="{ name: 'AdvancedResearch' }">
+        <router-link
+          class="nav-link"
+          :class="{ active: currentRoute === 'AdvancedResearch' }"
+          :to="{ name: 'AdvancedResearch' }"
+        >
           Advanced Research
         </router-link>
       </li>
-
     </menu>
 
     <!-- Right Section (Button) -->
@@ -83,7 +89,7 @@ export default {
   display: flex;
   gap: 2em;
 
-  @media screen and (max-width:420px) {
+  @media screen and (max-width: 420px) {
     display: none;
   }
 }
@@ -92,7 +98,9 @@ export default {
   color: $clr-neutral-dk;
   font-size: $font-size-m;
   position: relative;
-  transition: color 0.4s, transform 0.3s ease;
+  transition:
+    color 0.4s,
+    transform 0.3s ease;
 
   &:hover {
     color: $clr-neutral-lt;
@@ -104,7 +112,6 @@ export default {
   color: $clr-brand-secondary;
 }
 
-
 .navbar-right .btn-mobile {
   display: none;
 }
@@ -114,7 +121,6 @@ export default {
 }
 
 @media (max-width: 768px) {
-
   .navbar-right .btn-mobile {
     display: inline-block;
   }

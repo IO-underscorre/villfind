@@ -25,6 +25,7 @@ class RegisteredUserController extends Controller
     {
         $universes = Universe::orderBy('name')->get();
         $skills = Skill::orderBy('name')->get();
+
         return view('auth.register', compact('universes', 'skills'));
     }
 

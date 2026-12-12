@@ -16,22 +16,22 @@ class VillainsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $csv_file = fopen(__DIR__ . '/../data/villains.csv', 'r');
+        $csv_file = fopen(__DIR__.'/../data/villains.csv', 'r');
 
         for ($row_count = 0; ($row_data = fgetcsv($csv_file)) != false; $row_count++) {
             if ($row_count) {
-                $new_villain = new Villain();
+                $new_villain = new Villain;
                 $new_villain->name = $row_data[0];
                 $new_villain->slug = Helper::generateSlug($row_data[0], Villain::class);
                 // Demo public address, different from the private login email
-                $new_villain->contact_email = $new_villain->slug . "@villfind.test";
+                $new_villain->contact_email = $new_villain->slug.'@villfind.test';
                 if ($row_data[1]) {
                     // Copy the seed image (database/data/images) to the public disk
-                    $source = __DIR__ . '/../data/images/' . $row_data[1];
+                    $source = __DIR__.'/../data/images/'.$row_data[1];
                     if (is_file($source)) {
                         Storage::disk('public')->putFileAs('uploads/images', new File($source), $row_data[1]);
                     }
-                    $new_villain->image = asset('storage/uploads/images/' . $row_data[1]);
+                    $new_villain->image = asset('storage/uploads/images/'.$row_data[1]);
                 }
                 if ($row_data[2]) {
                     $new_villain->phone = $row_data[2];

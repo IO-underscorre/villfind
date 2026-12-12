@@ -15,7 +15,7 @@ trait CreatesVillains
 
         $villain = new Villain([
             'name' => $name,
-            'slug' => Str::slug($name) . '-' . Str::lower(Str::random(6)),
+            'slug' => Str::slug($name).'-'.Str::lower(Str::random(6)),
             'universe_id' => Universe::firstOrCreate(['name' => 'Test Universe'])->id,
         ]);
         $villain->user_id = $user->id;

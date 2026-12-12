@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Functions\Helper;
 use App\Http\Controllers\Controller;
-use App\Models\Rating;
 use App\Models\Villain;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -23,8 +23,8 @@ class RatingController extends Controller
                 ->orderByPivot('created_at', 'desc')->paginate(25)->onEachSide(0);
 
             foreach ($ratings as $rating) {
-                $rating->pivot->formatted_created_at = \Carbon\Carbon::parse($rating->pivot->created_at)->format('d/m/Y');
-                $rating->pivot->mobile_formatted_created_at = \Carbon\Carbon::parse($rating->pivot->created_at)->format('d/m/y');
+                $rating->pivot->formatted_created_at = Carbon::parse($rating->pivot->created_at)->format('d/m/Y');
+                $rating->pivot->mobile_formatted_created_at = Carbon::parse($rating->pivot->created_at)->format('d/m/y');
                 $rating->pivot->stars = Helper::iconifyRating($rating->value);
             }
 
@@ -39,7 +39,7 @@ class RatingController extends Controller
                     ->groupBy('value')->pluck('total', 'value');
 
                 for ($i = 1; $i <= 5; $i++) {
-                    if (!isset($ratings_counts[$i])) {
+                    if (! isset($ratings_counts[$i])) {
                         $ratings_counts[$i] = 0;
                     }
                 }
@@ -77,7 +77,8 @@ class RatingController extends Controller
                 ->withPivot('full_name', 'content', 'created_at')->first();
 
             if ($rating) {
-                $rating->pivot->formatted_created_at = \Carbon\Carbon::parse($rating->pivot->created_at)->format('d/m/Y');
+                $rating->pivot->formatted_created_at = Carbon::parse($rating->pivot->created_at)->format('d/m/Y');
+
                 return view('admin.ratings.show', compact('rating'));
             }
         }

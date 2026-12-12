@@ -9,9 +9,13 @@ use Illuminate\View\Component;
 class Table extends Component
 {
     public $items;
+
     public $columns;
+
     public $is_viewable;
+
     public $is_modifiable;
+
     public $is_deletable;
 
     /**

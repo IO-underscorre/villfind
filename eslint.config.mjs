@@ -5,30 +5,30 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 
 // Correctness rules only (JavaScript recommended + Vue essential): formatting is Prettier's.
 export default defineConfig([
-  globalIgnores([
-    '**/node_modules/**',
-    '**/dist/**',
-    'backend/vendor/**',
-    'backend/public/**',
-    'backend/storage/**',
-  ]),
+    globalIgnores([
+        '**/node_modules/**',
+        '**/dist/**',
+        'backend/vendor/**',
+        'backend/public/**',
+        'backend/storage/**',
+    ]),
 
-  {
-    files: ['**/*.{js,mjs,vue}'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: globals.browser,
+    {
+        files: ['**/*.{js,mjs,vue}'],
+        languageOptions: {
+            ecmaVersion: 'latest',
+            sourceType: 'module',
+            globals: globals.browser,
+        },
     },
-  },
 
-  js.configs.recommended,
-  pluginVue.configs['flat/essential'],
+    js.configs.recommended,
+    pluginVue.configs['flat/essential'],
 
-  {
-    files: ['eslint.config.mjs', '**/vite.config.{js,mjs}'],
-    languageOptions: {
-      globals: globals.node,
+    {
+        files: ['eslint.config.mjs', '**/vite.config.{js,mjs}'],
+        languageOptions: {
+            globals: globals.node,
+        },
     },
-  },
 ]);

@@ -6,13 +6,13 @@ import Loader from './common/Loader.vue';
 export default {
   name: 'ContactForm',
   components: {
-    Loader
+    Loader,
   },
   props: {
     villainData: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -24,37 +24,38 @@ export default {
         full_name: '',
         email: '',
         phone: '',
-        content: ''
+        content: '',
       },
       formErrors: {
         fullName: false,
         email: false,
         phone: false,
-        content: false
-      }
+        content: false,
+      },
     };
   },
   methods: {
     sentMessage() {
-      this.isMessaged = true
-      axios.post(this.urlApi + 'sent-message', {
-        full_name: this.form.full_name,
-        email: this.form.email,
-        phone: this.form.phone,
-        content: this.form.content,
-        villain_id: this.villainData.id
-      })
-        .then(resp => {
+      this.isMessaged = true;
+      axios
+        .post(this.urlApi + 'sent-message', {
+          full_name: this.form.full_name,
+          email: this.form.email,
+          phone: this.form.phone,
+          content: this.form.content,
+          villain_id: this.villainData.id,
+        })
+        .then((resp) => {
           const successSent = resp.data;
           this.isSent = true;
           console.log(successSent);
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          this.isSent = true
-          this.errorSent = true
+          this.isSent = true;
+          this.errorSent = true;
         });
-    }
+    },
   },
 };
 </script>
@@ -76,51 +77,72 @@ export default {
       <!-- Name -->
       <div class="form-group">
         <label for="full_name">Full Name: *</label>
-        <input type="text" name="full_name" id="full_name" pattern=".{3,}" required
-               title="The name must be at least 3 characters long" v-model="form.full_name"
-               :class="{ 'is-invalid': formErrors.fullName }" placeholder="Enter your full name" />
-        <div v-if="formErrors.fullName" class="error-message">
-          Full Name is required.
-        </div>
+        <input
+          type="text"
+          name="full_name"
+          id="full_name"
+          pattern=".{3,}"
+          required
+          title="The name must be at least 3 characters long"
+          v-model="form.full_name"
+          :class="{ 'is-invalid': formErrors.fullName }"
+          placeholder="Enter your full name"
+        />
+        <div v-if="formErrors.fullName" class="error-message">Full Name is required.</div>
       </div>
       <!-- Email -->
       <div class="form-group">
         <label for="email">Email: *</label>
-        <input type="email" name="email" id="email"
-               pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-               title="Please enter a valid lowercase email address." required v-model="form.email"
-               :class="{ 'is-invalid': formErrors.fullName }" placeholder="Enter your email" />
-        <div v-if="formErrors.email" class="error-message">
-          Mail is required.
-        </div>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+          title="Please enter a valid lowercase email address."
+          required
+          v-model="form.email"
+          :class="{ 'is-invalid': formErrors.fullName }"
+          placeholder="Enter your email"
+        />
+        <div v-if="formErrors.email" class="error-message">Mail is required.</div>
       </div>
       <!-- Phone -->
       <div class="form-group">
         <label for="phone">Phone: *</label>
-        <input type="text" name="phone" id="phone" pattern="^\+?[0-9\s]{10,15}$" maxlength="15"
-               title="The phone must be numbers and max 15" required v-model="form.phone"
-               :class="{ 'is-invalid': formErrors.phone }" placeholder="Enter your phone number" />
-        <div v-if="formErrors.fullName" class="error-message">
-          Mail is required.
-        </div>
+        <input
+          type="text"
+          name="phone"
+          id="phone"
+          pattern="^\+?[0-9\s]{10,15}$"
+          maxlength="15"
+          title="The phone must be numbers and max 15"
+          required
+          v-model="form.phone"
+          :class="{ 'is-invalid': formErrors.phone }"
+          placeholder="Enter your phone number"
+        />
+        <div v-if="formErrors.fullName" class="error-message">Mail is required.</div>
       </div>
       <!-- Content -->
       <div class="form-group">
         <label for="content">Message: *</label>
-        <textarea id="content" rows="8" pattern=".{8,}"
-                  title="The message must be at least 8 characters long" required
-                  v-model="form.content" :class="{ 'is-invalid': formErrors.content }"
-                  placeholder="Enter your message"></textarea>
-        <div v-if="formErrors.message" class="error-message">
-          Message is required.
-        </div>
+        <textarea
+          id="content"
+          rows="8"
+          pattern=".{8,}"
+          title="The message must be at least 8 characters long"
+          required
+          v-model="form.content"
+          :class="{ 'is-invalid': formErrors.content }"
+          placeholder="Enter your message"
+        ></textarea>
+        <div v-if="formErrors.message" class="error-message">Message is required.</div>
       </div>
 
       <button class="btn btn-primary" type="submit">Send Message</button>
     </form>
   </div>
 </template>
-
 
 <style scoped lang="scss">
 .contact-form {
@@ -183,7 +205,7 @@ export default {
   text-align: center;
 }
 
-@media screen and (max-width:786px){
+@media screen and (max-width: 786px) {
   .contact-form {
     padding: 0 0.5em;
   }

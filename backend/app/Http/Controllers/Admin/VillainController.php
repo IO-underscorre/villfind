@@ -7,8 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VillainRequest;
 use App\Models\Service;
 use App\Models\Skill;
-use App\Models\Villain;
 use App\Models\Universe;
+use App\Models\Villain;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -29,6 +29,7 @@ class VillainController extends Controller
                 ->select(DB::raw('AVG(ratings.value) as average_rating'))
                 ->value('average_rating');
             $average_rating_icons = Helper::iconifyRating($average_rating);
+
             return view('admin.villains.index', compact('villain', 'average_rating', 'average_rating_icons'));
         }
 
@@ -78,7 +79,7 @@ class VillainController extends Controller
      */
     public function edit(Villain $villain)
     {
-        if (!$this->owns($villain)) {
+        if (! $this->owns($villain)) {
             return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
         }
 
@@ -90,7 +91,7 @@ class VillainController extends Controller
      */
     public function update(VillainRequest $request, Villain $villain)
     {
-        if (!$this->owns($villain)) {
+        if (! $this->owns($villain)) {
             return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
         }
 
@@ -119,7 +120,7 @@ class VillainController extends Controller
      */
     public function destroy(Villain $villain)
     {
-        if (!$this->owns($villain)) {
+        if (! $this->owns($villain)) {
             return redirect()->route('admin.villains.index')->with('error', 'You cannot delete this Villain.');
         }
 
@@ -161,7 +162,7 @@ class VillainController extends Controller
     private function storeUploads(VillainRequest $request, Villain $villain): void
     {
         foreach (['image' => 'uploads/images', 'cv' => 'uploads/cvs'] as $field => $folder) {
-            if (!$request->hasFile($field) && !$request->boolean($field . '_delete')) {
+            if (! $request->hasFile($field) && ! $request->boolean($field.'_delete')) {
                 continue;
             }
 
@@ -170,7 +171,7 @@ class VillainController extends Controller
             }
 
             $villain->{$field} = $request->hasFile($field)
-                ? asset('storage/' . Storage::disk('public')->put($folder, $request->file($field)))
+                ? asset('storage/'.Storage::disk('public')->put($folder, $request->file($field)))
                 : null;
         }
     }

@@ -6,16 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MessageRequest;
 use App\Mail\UserContacted;
 use App\Models\Message;
+use App\Models\Rating;
 use App\Models\Service;
 use App\Models\Skill;
 use App\Models\Universe;
-use App\Models\Villain;
-use App\Models\Rating;
-use App\Models\Sponsorship;
 use App\Models\View;
+use App\Models\Villain;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -58,6 +56,7 @@ class PageController extends Controller
         } else {
             $success = false;
         }
+
         return response()->json(compact('success', 'skills'));
     }
 
@@ -70,6 +69,7 @@ class PageController extends Controller
         } else {
             $success = false;
         }
+
         return response()->json(compact('success', 'services'));
     }
 
@@ -82,6 +82,7 @@ class PageController extends Controller
         } else {
             $success = false;
         }
+
         return response()->json(compact('success', 'universes'));
     }
 
@@ -184,7 +185,6 @@ class PageController extends Controller
             ->first()
             ->ratings_count ?? 0;
 
-
         $success = $villains->isNotEmpty();
 
         return response()->json(compact('success', 'villains'));
@@ -199,7 +199,7 @@ class PageController extends Controller
             'services',
             'ratings' => function ($query) {
                 $query->orderBy('rating_villain.created_at', 'desc');
-            }
+            },
         ])->first();
 
         if ($villain) {
@@ -211,8 +211,8 @@ class PageController extends Controller
             $exists = View::where('visitor_ip', $visitor_ip)->where('villain_id', $villain->id)
                 ->where('created_at', '>', now()->startOfDay())->exists();
 
-            if (!$exists) {
-                $view = new View();
+            if (! $exists) {
+                $view = new View;
                 $view->villain_id = $villain->id;
                 $view->visitor_ip = $visitor_ip;
                 $view->save();
@@ -234,7 +234,7 @@ class PageController extends Controller
 
         $data = (object) [
             'name' => $request->full_name,
-            'villainEmail' => $villainMail
+            'villainEmail' => $villainMail,
         ];
 
         Mail::to($data->villainEmail)->send(new UserContacted($data));
@@ -248,7 +248,7 @@ class PageController extends Controller
             'villain_id' => ['required', Rule::exists('villains', 'id')->whereNull('deleted_at')],
             'rating_id' => 'required|exists:ratings,id',
             'full_name' => 'required|string|min:1|max:255',
-            'content' => 'nullable|string|max:1000'
+            'content' => 'nullable|string|max:1000',
         ]);
 
         $villain = Villain::find($validated['villain_id']);

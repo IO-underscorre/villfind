@@ -38,20 +38,20 @@ class AssociateVillainCVs extends Command
         // Loop through each villain
         foreach ($villains as $villain) {
             // Create the expected filename based on the villain's name
-            $cvFileName = $villain->name . '_CV.pdf';
-            $cvFilePath = $cvFolderPath . $cvFileName;
+            $cvFileName = $villain->name.'_CV.pdf';
+            $cvFilePath = $cvFolderPath.$cvFileName;
 
             // Check if the CV file exists
             if (File::exists($cvFilePath)) {
                 // Update the cv_path field in the database
-                $villain->cv = 'storage/uploads/villain_cvs/' . $cvFileName;
+                $villain->cv = 'storage/uploads/villain_cvs/'.$cvFileName;
                 $villain->save();
 
                 // Output success message to the console
-                $this->info('CV associated for villain: ' . $villain->name);
+                $this->info('CV associated for villain: '.$villain->name);
             } else {
                 // Output failure message to the console
-                $this->warn('No CV found for villain: ' . $villain->name);
+                $this->warn('No CV found for villain: '.$villain->name);
             }
         }
 

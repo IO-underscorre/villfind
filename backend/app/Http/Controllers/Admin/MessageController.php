@@ -16,7 +16,7 @@ class MessageController extends Controller
     {
         $villain = $this->userVillain();
 
-        if (!$villain) {
+        if (! $villain) {
             return redirect()->route('admin.villains.index');
         }
 
@@ -43,6 +43,7 @@ class MessageController extends Controller
         if ($this->owns($message)) {
             $message->formatted_created_at = $message->created_at->format('d/m/Y - H:i');
             $message->mobile_formatted_created_at = $message->created_at->format('d/m/y');
+
             return view('admin.messages.show', compact('message'));
         }
 
@@ -54,7 +55,7 @@ class MessageController extends Controller
      */
     public function destroy(Message $message)
     {
-        if (!$this->owns($message)) {
+        if (! $this->owns($message)) {
             return redirect()->route('admin.messages.index')->with('error', 'Message not found!');
         }
 

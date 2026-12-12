@@ -21,7 +21,7 @@ class SponsorshipController extends Controller
     {
         $villain = Villain::where('user_id', Auth::id())->first();
         $is_sponsored = false;
-        if (!$villain) {
+        if (! $villain) {
             return redirect()->route('admin.villains.index');
         }
 
@@ -38,7 +38,7 @@ class SponsorshipController extends Controller
             $order->pivot->mobile_formatted_expiration_date = Carbon::parse($order->pivot->expiration_date)->format('d/m/y');
             $order->pivot->formatted_created_at = Carbon::parse($order->pivot->created_at)->format('d/m/Y');
             $order->pivot->mobile_formatted_created_at = Carbon::parse($order->pivot->created_at)->format('d/m/y');
-        };
+        }
 
         $columns = [
             ['label' => 'Plan', 'field' => 'name'],
@@ -60,6 +60,7 @@ class SponsorshipController extends Controller
     public function resetSession()
     {
         session()->forget(PaymentController::SESSION_KEYS);
+
         return redirect()->route('admin.sponsorship.index');
     }
 }

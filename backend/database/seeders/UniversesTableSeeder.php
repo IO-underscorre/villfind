@@ -12,11 +12,11 @@ class UniversesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $csv_file = fopen(__DIR__ . '/../data/universes.csv', 'r');
+        $csv_file = fopen(__DIR__.'/../data/universes.csv', 'r');
 
         for ($row_count = 0; ($row_data = fgetcsv($csv_file)) != false; $row_count++) {
             if ($row_count) {
-                $new_universe = new Universe();
+                $new_universe = new Universe;
                 $new_universe->name = $row_data[0];
                 if ($row_data[1]) {
                     $new_universe->description = $row_data[1];

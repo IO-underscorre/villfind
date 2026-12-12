@@ -14,9 +14,7 @@ class PaymentController extends Controller
     /** Session keys that hold an open checkout. */
     public const SESSION_KEYS = ['checkout_sponsorship_id', 'clientToken', 'price', 'hours', 'clicked'];
 
-    public function __construct(private Gateway $gateway)
-    {
-    }
+    public function __construct(private Gateway $gateway) {}
 
     /**
      * Open the checkout for a plan: remember which plan was chosen, so the
@@ -73,7 +71,7 @@ class PaymentController extends Controller
 
         if (! $result->success) {
             return redirect()->route('admin.sponsorship.index')
-                ->with('error', 'Transaction failed: ' . $result->message);
+                ->with('error', 'Transaction failed: '.$result->message);
         }
 
         $transactionId = $result->transaction->id;

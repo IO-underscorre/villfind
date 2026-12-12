@@ -1,9 +1,9 @@
 <script>
-import VillainCard from "../components/VillainCard.vue";
+import VillainCard from '../components/VillainCard.vue';
 import { store } from '@/store/store';
 import axios from 'axios';
 import Jumbotron from '../components/Jumbotron.vue';
-import Loader from "@/components/common/Loader.vue";
+import Loader from '@/components/common/Loader.vue';
 
 export default {
   name: 'Home',
@@ -11,7 +11,7 @@ export default {
   components: {
     VillainCard,
     Jumbotron,
-    Loader
+    Loader,
   },
 
   data() {
@@ -19,19 +19,20 @@ export default {
       store,
       villains: [],
       paginatorLink: [],
-      isLoading: true
+      isLoading: true,
     };
   },
 
   methods: {
     getSponsoredVillains() {
       const urlApi = store.urlApi + 'active-sponsorship';
-      axios.get(urlApi)
-        .then(response => {
+      axios
+        .get(urlApi)
+        .then((response) => {
           this.isLoading = false;
           this.villains = response.data.villains;
         })
-        .catch(error => {
+        .catch((error) => {
           console.log(error);
           this.isLoading = false;
         });
@@ -42,7 +43,6 @@ export default {
     this.getSponsoredVillains();
   },
 };
-
 </script>
 
 <template>
@@ -58,8 +58,12 @@ export default {
       </div>
       <div v-else class="section-card">
         <div class="villains-flex">
-          <VillainCard v-for="(villain, index) in villains" :key="index" :villain="villain"
-                       class="highlight" />
+          <VillainCard
+            v-for="(villain, index) in villains"
+            :key="index"
+            :villain="villain"
+            class="highlight"
+          />
 
           <!-- pagination -->
           <!-- <div  class="pagination">
@@ -73,7 +77,9 @@ export default {
       <div class="text-container hire" id="how-to">
         <div v-for="title in store.howToHireTitle">
           <h2 v-if="!isLoading" class="title">{{ title.title }}</h2>
-          <h3 class="presentation"><strong>{{ title.intro }}</strong></h3>
+          <h3 class="presentation">
+            <strong>{{ title.intro }}</strong>
+          </h3>
         </div>
         <ul>
           <li v-for="instruction in store.howToHireInfo">
@@ -142,20 +148,23 @@ ul {
   }
 
   li {
-    margin: 2rem 0
+    margin: 2rem 0;
   }
-
-  ;
 }
 
 .villains-flex {
   margin: 0;
   width: 90%;
-
 }
 
 .section-card {
-  background: linear-gradient(transparent, rgba($clr-brand-primary, .2), rgba($clr-brand-secondary, .5), rgba($clr-brand-primary, .2), transparent);
+  background: linear-gradient(
+    transparent,
+    rgba($clr-brand-primary, 0.2),
+    rgba($clr-brand-secondary, 0.5),
+    rgba($clr-brand-primary, 0.2),
+    transparent
+  );
   padding: 6rem 0;
   display: flex;
   justify-content: center;
@@ -182,12 +191,9 @@ ul {
     flex: 0 1 calc(100% / 2 - 2em);
   }
 
-
   @media (max-width: 700px) {
     flex: 0 1 calc(100% - 2em);
   }
-
-
 
   .pagination {
     text-align: center;
@@ -206,7 +212,6 @@ ul {
           background-color: $clr-brand-secondary;
           color: $clr-neutral-ltst;
         }
-
       }
     }
   }
@@ -233,10 +238,9 @@ ul {
   p {
     padding: 20px 0 0 35px;
   }
-
 }
 
-@media screen and (max-width:550px) {
+@media screen and (max-width: 550px) {
   .hire {
     p {
       font-size: 0.9rem;

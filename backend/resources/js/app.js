@@ -2,9 +2,7 @@ import './bootstrap';
 import '~resources/scss/app.scss';
 import '~icons/bootstrap-icons.scss';
 import * as bootstrap from 'bootstrap';
-import.meta.glob([
-    '../img/**'
-])
+import.meta.glob(['../img/**']);
 
 let savedPaginationInfos = JSON.parse(localStorage.getItem('paginationInfos'));
 
@@ -14,14 +12,18 @@ if (savedPaginationInfos && !window.location.pathname.includes(savedPaginationIn
 
 savedPaginationInfos = JSON.parse(localStorage.getItem('paginationInfos'));
 
-if (savedPaginationInfos && window.location.pathname === savedPaginationInfos.currentPath && !window.location.search) {
+if (
+    savedPaginationInfos &&
+    window.location.pathname === savedPaginationInfos.currentPath &&
+    !window.location.search
+) {
     window.location.search = `?page=${savedPaginationInfos.currentPage}`;
 }
 
 window.onload = () => {
     const paginationLinks = document.querySelectorAll('a.page-link');
 
-    paginationLinks.forEach(link => {
+    paginationLinks.forEach((link) => {
         link.addEventListener('click', function (clickEvent) {
             const targetUrl = new URL(link.getAttribute('href'));
             const targetPage = targetUrl.searchParams.get('page');
@@ -36,7 +38,6 @@ window.onload = () => {
                 localStorage.setItem('paginationInfos', JSON.stringify(paginationInfos));
             }
         });
-
     });
 };
 
@@ -70,9 +71,9 @@ function checkboxListSelector(listButtonId) {
             selectedItems = selectedItems.filter((item) => item.value !== newItem.value);
         }
 
-        const selectedItemsNames = selectedItems.map(item => item.name);
+        const selectedItemsNames = selectedItems.map((item) => item.name);
 
-        dropdownButton.innerText = selectedItemsNames.length > 0 ? selectedItemsNames.join(
-            ' \u{02219} ') : 'None';
+        dropdownButton.innerText =
+            selectedItemsNames.length > 0 ? selectedItemsNames.join(' \u{02219} ') : 'None';
     }
 }

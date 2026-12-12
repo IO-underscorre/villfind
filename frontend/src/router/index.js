@@ -1,7 +1,7 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import AdvancedResearch from '../views/AdvancedResearch.vue'
-import VillainDetail from '@/views/VillainDetail.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import Home from '../views/Home.vue';
+import AdvancedResearch from '../views/AdvancedResearch.vue';
+import VillainDetail from '@/views/VillainDetail.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,7 +9,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'Home',
-      component: Home
+      component: Home,
     },
     {
       path: '/advanced-research/',
@@ -19,9 +19,9 @@ const router = createRouter({
     {
       path: '/villain-details/:slug',
       name: 'VillainDetail',
-      component: VillainDetail
-    }
+      component: VillainDetail,
+    },
   ],
-})
+});
 
-export default router
+export default router;

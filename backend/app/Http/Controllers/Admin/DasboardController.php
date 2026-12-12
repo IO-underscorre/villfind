@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Villain;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DasboardController extends Controller
 {

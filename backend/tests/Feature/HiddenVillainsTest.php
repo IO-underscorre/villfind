@@ -25,7 +25,7 @@ class HiddenVillainsTest extends TestCase
 
         $this->assertSoftDeleted($user);
         $this->assertSoftDeleted($villain);
-        $this->getJson('/api/villain/' . $villain->slug)->assertJsonPath('success', false);
+        $this->getJson('/api/villain/'.$villain->slug)->assertJsonPath('success', false);
         $this->getJson('/api/villains')->assertJsonPath('villains.total', 0);
         $this->getJson('/api/list-by-filters')->assertJsonPath('villains', []);
     }

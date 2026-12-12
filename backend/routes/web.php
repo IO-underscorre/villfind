@@ -3,14 +3,13 @@
 use App\Http\Controllers\Admin\DasboardController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\RatingController;
-use App\Http\Controllers\Guest\PageController;
-use App\Http\Controllers\Admin\VillainController;
 use App\Http\Controllers\Admin\SponsorshipController;
 use App\Http\Controllers\Admin\StatisticsController;
+use App\Http\Controllers\Admin\VillainController;
+use App\Http\Controllers\Guest\PageController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PaymentController;
-use App\Models\Sponsorship;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,11 +38,10 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::post('reset-session', [SponsorshipController::class, 'resetSession'])->name('session.reset');
 });
 
-
 Route::middleware('auth')->prefix('profile')->name('profile.')->group(function () {
     Route::get('/', [ProfileController::class, 'edit'])->name('edit');
     Route::patch('/', [ProfileController::class, 'update'])->name('update');
     Route::delete('/', [ProfileController::class, 'destroy'])->name('destroy');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

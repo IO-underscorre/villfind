@@ -6,13 +6,13 @@ import Loader from './common/Loader.vue';
 export default {
   name: 'ReviewForm',
   components: {
-    Loader
+    Loader,
   },
   props: {
     villainData: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -24,20 +24,19 @@ export default {
       form: {
         full_name: '',
         rating_id: 0,
-        content: ''
+        content: '',
       },
       formErrors: {
         full_name: false,
         rating_id: 0,
-        content: false
-      }
+        content: false,
+      },
     };
   },
   methods: {
     setStars(star) {
       this.form.rating_id = star;
       this.errorStars = false;
-
     },
     sentReview() {
       if (this.form.rating_id === 0) {
@@ -47,16 +46,17 @@ export default {
         }
         return;
       }
-      this.isReviewed = true
-      axios.post(store.urlApi + 'sent-rating', {
-        full_name: this.form.full_name,
-        rating_id: this.form.rating_id,
-        content: this.form.content || '',
-        villain_id: this.villainData.id
-      })
-        .then(resp => {
-          console.log(resp.data)
-          this.isSent = true
+      this.isReviewed = true;
+      axios
+        .post(store.urlApi + 'sent-rating', {
+          full_name: this.form.full_name,
+          rating_id: this.form.rating_id,
+          content: this.form.content || '',
+          villain_id: this.villainData.id,
+        })
+        .then((resp) => {
+          console.log(resp.data);
+          this.isSent = true;
           // Notify the parent through emit
           this.$emit('review-sent', {
             full_name: this.form.full_name,
@@ -66,13 +66,13 @@ export default {
             created_at: new Date(),
           });
         })
-        .catch(err => {
+        .catch((err) => {
           // console.log(err)
           console.log('Response error:', err.response ? err.response.data : err);
-          this.isSent = true
-          this.errorSent = true
-        })
-    }
+          this.isSent = true;
+          this.errorSent = true;
+        });
+    },
   },
 };
 </script>
@@ -95,23 +95,38 @@ export default {
     <form @submit.prevent="sentReview" method="POST" class="review-form">
       <div class="form-group">
         <label for="fullName">Full Name: *</label>
-        <input type="text" id="fullName" v-model="form.full_name" required
-               placeholder="Your full name" />
+        <input
+          type="text"
+          id="fullName"
+          v-model="form.full_name"
+          required
+          placeholder="Your full name"
+        />
       </div>
 
       <div class="form-group">
         <label for="content">Comment:</label>
-        <textarea id="content" name="content" rows="6" v-model="form.content"
-                  placeholder="Your review"></textarea>
+        <textarea
+          id="content"
+          name="content"
+          rows="6"
+          v-model="form.content"
+          placeholder="Your review"
+        ></textarea>
       </div>
 
       <div class="form-group">
         <label>Stars: *</label>
         <div class="interactive-stars" id="star_review">
-          <i v-for="star in 5" :key="star" class="star"
-             :class="star <= hoverStars ? 'fas fa-star' : 'far fa-star'"
-             @mouseover="hoverStars = star" @mouseleave="hoverStars = form.rating_id || 0"
-             @click="setStars(star)"></i>
+          <i
+            v-for="star in 5"
+            :key="star"
+            class="star"
+            :class="star <= hoverStars ? 'fas fa-star' : 'far fa-star'"
+            @mouseover="hoverStars = star"
+            @mouseleave="hoverStars = form.rating_id || 0"
+            @click="setStars(star)"
+          ></i>
         </div>
         <small v-if="errorStars" class="error-message">Minimun stars 1</small>
       </div>
@@ -131,11 +146,11 @@ export default {
 
   button {
     float: right;
-    margin-bottom: 30px
+    margin-bottom: 30px;
   }
 
   h2 {
-    @include text-clipping-gold;  
+    @include text-clipping-gold;
     font-size: 1.5rem;
     margin-bottom: 20px;
   }
@@ -144,7 +159,6 @@ export default {
 .review-form {
   border-radius: 8px;
   background-color: $clr-neutral-ltst;
-  
 
   .form-group {
     margin-bottom: 20px;
@@ -184,7 +198,6 @@ export default {
 
       &:hover {
         @include text-clipping-gold;
-
       }
     }
   }
@@ -208,7 +221,7 @@ export default {
   margin: 70px 0;
 }
 
-@media screen and (max-width:786px){
+@media screen and (max-width: 786px) {
   .reviews-container {
     padding: 0 0.5em;
   }
