@@ -10,10 +10,11 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,admin,web -c magenta,blue,green \"npm:dev:api\" \"npm:dev:admin\" \"npm:dev:web\"",
+    "dev": "concurrently -k -n api,admin,web,queue -c magenta,blue,green,yellow \"npm:dev:api\" \"npm:dev:admin\" \"npm:dev:web\" \"npm:dev:queue\"",
     "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000",
     "dev:admin": "npm run dev -w backend",
     "dev:web": "npm run dev -w frontend",
+    "dev:queue": "php backend/artisan queue:listen --tries=3 --timeout=60",
     "build": "npm run build --workspaces",
     "db:start": "mysqld --console",
     "db:fresh": "php backend/artisan migrate:fresh --seed",

@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Notifications\SendQueuedNotifications;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class AuthEmailsTest extends TestCase
@@ -24,6 +27,31 @@ class AuthEmailsTest extends TestCase
         $this->assertStringContainsString('#35005f', $html);
         $this->assertStringContainsString(e($mail->actionUrl), $html);
         $this->assertStringNotContainsString('laravel.com', $html);
+    }
+
+    public function test_account_emails_are_queued(): void
+    {
+        Queue::fake();
+        $user = User::factory()->unverified()->create();
+
+        $user->sendEmailVerificationNotification();
+        $user->sendPasswordResetNotification('a-token');
+
+        Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof VerifyEmailAddress);
+        Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof ResetPasswordLink);
+    }
+
+    public function test_queued_emails_do_not_expose_the_address_or_the_token(): void
+    {
+        config(['queue.default' => 'database']);
+        $user = User::factory()->create(['email' => 'doom@example.com']);
+
+        $user->sendPasswordResetNotification('secret-reset-token');
+
+        $payload = DB::table('jobs')->value('payload');
+        $this->assertNotNull($payload);
+        $this->assertStringNotContainsString('secret-reset-token', $payload);
+        $this->assertStringNotContainsString('doom@example.com', $payload);
     }
 
     public function test_the_reset_email_has_the_villfind_look(): void

@@ -12,6 +12,7 @@ How to install everything Villfind needs on Windows 11. Everything installs
 | Composer | 2.x | Scoop | |
 | MySQL | 9.7 LTS | Scoop (`mysql-lts`) | MySQL 8.4 is not available on Scoop; 9.7 is the current LTS |
 | HeidiSQL | optional | Scoop (`extras/heidisql`) | database GUI |
+| Mailpit | optional | Scoop (`mailpit`) | catches the emails the app sends, with a web inbox |
 
 > **Why two PHP versions?** The backend runs on PHP 8.5 (Laravel 13 supports 8.3–8.5).
 > Keeping 8.3 installed is optional: it makes it easy to check whether a problem comes
@@ -178,15 +179,41 @@ copy frontend\.env.example frontend\.env.local   # optional, only to change the 
 npm run dev
 ```
 
-`npm run dev` starts three processes together:
+`npm run dev` starts four processes together:
 
 | Name | What | URL |
 | --- | --- | --- |
 | `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (back office: `/login`, `/admin`) |
 | `admin` | back-office Vite (Blade assets) | port 5173, used by Laravel |
 | `web` | showcase Vite (Vue) | <http://localhost:5174> |
+| `queue` | queue worker (`php artisan queue:listen`) | sends the emails in the background |
 
 The MySQL server is started separately (`npm run db:start`).
+
+With `QUEUE_CONNECTION=database` (the default in `.env.example`) emails wait in the `jobs`
+table until the `queue` process sends them. Jobs that fail three times end up in `failed_jobs`:
+`php artisan queue:failed` lists them, `php artisan queue:retry all` sends them again.
+
+### See the emails (optional)
+
+With `MAIL_MAILER=log` emails are written to `backend/storage/logs/laravel.log`, where the
+verification and reset links can be copied from. To read them as they would arrive, with
+the layout and the buttons, install Mailpit, a local mail server with a web inbox:
+
+```powershell
+scoop install mailpit
+mailpit                # in a dedicated terminal: SMTP on port 1025, inbox on http://localhost:8025
+```
+
+Then set in `backend/.env`:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_HOST=127.0.0.1
+MAIL_PORT=1025
+```
+
+and restart `npm run dev`. Nothing leaves the computer: Mailpit keeps every email.
 
 ## 7. Keeping everything up to date
 

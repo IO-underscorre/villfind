@@ -38,8 +38,8 @@ npm run dev        # in another terminal
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Laravel (:8000) + back-office Vite (:5173) + showcase Vite (:5174) |
-| `npm run dev:api` / `dev:admin` / `dev:web` | each of the three processes on its own |
+| `npm run dev` | Laravel (:8000) + back-office Vite (:5173) + showcase Vite (:5174) + queue worker |
+| `npm run dev:api` / `dev:admin` / `dev:web` / `dev:queue` | each of the four processes on its own |
 | `npm run build` | production build of backend and frontend |
 | `npm run db:start` | runs MySQL in the foreground |
 | `npm run db:fresh` | recreates the database and seeds it again |
@@ -48,8 +48,9 @@ npm run dev        # in another terminal
 
 Configuration:
 
-- `backend/.env` (from `.env.example`): database, Braintree, mail, `FRONTEND_URL` (where the
-  backend home page redirects). The checkout page needs
+- `backend/.env` (from `.env.example`): database, Braintree, mail, queue, `FRONTEND_URL` (where
+  the backend home page redirects). Emails are queued: the `queue` process of `npm run dev`
+  sends them (see [docs/SETUP.md](docs/SETUP.md#6-first-run), also for Mailpit). The checkout page needs
   Braintree sandbox keys, otherwise it fails with a configuration error.
 
 Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` database,

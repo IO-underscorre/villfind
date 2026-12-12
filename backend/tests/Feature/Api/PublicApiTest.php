@@ -22,8 +22,8 @@ class PublicApiTest extends TestCase
 
         $this->postJson('/api/sent-message', $this->message($villain->id))->assertCreated();
 
-        Mail::assertSent(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($user->email));
-        Mail::assertNotSent(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($otherUser->email));
+        Mail::assertQueued(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($user->email));
+        Mail::assertNotQueued(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($otherUser->email));
     }
 
     public function test_a_villain_profile_shows_the_public_email_and_never_the_login_email(): void

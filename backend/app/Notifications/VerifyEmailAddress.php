@@ -4,6 +4,9 @@ namespace App\Notifications;
 
 use App\Enums\Frontend;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -13,9 +16,19 @@ use Illuminate\Support\Facades\URL;
  * The email with the link that verifies an address. The link leads to the
  * front end the user registered from, chosen when the notification is
  * created, so it stays right when the email is sent later by a queue worker.
+ *
+ * Sent in the background; the queued job is encrypted because it holds the
+ * user's address.
  */
-class VerifyEmailAddress extends VerifyEmail
+class VerifyEmailAddress extends VerifyEmail implements ShouldBeEncrypted, ShouldQueue
 {
+    use Queueable;
+
+    // A provider that is down for a moment does not lose the email
+    public $tries = 3;
+
+    public $backoff = [10, 60];
+
     public function __construct(public Frontend $frontend = Frontend::Blade) {}
 
     protected function buildMailMessage($url): MailMessage

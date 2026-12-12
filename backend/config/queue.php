@@ -39,7 +39,9 @@ return [
             'table' => 'jobs',
             'queue' => 'default',
             'retry_after' => 90,
-            'after_commit' => false,
+            // Jobs queued inside a transaction wait for the commit: an email
+            // never goes out for data that was rolled back
+            'after_commit' => true,
         ],
 
         'beanstalkd' => [
