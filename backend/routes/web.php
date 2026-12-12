@@ -43,7 +43,8 @@ Route::middleware(['auth', 'auth.session', 'verified'])->prefix('admin')->name('
 Route::middleware(['auth', 'auth.session'])->prefix('profile')->name('profile.')->group(function () {
     Route::get('/', [ProfileController::class, 'edit'])->name('edit');
     Route::patch('/', [ProfileController::class, 'update'])->name('update');
-    Route::delete('/', [ProfileController::class, 'destroy'])->name('destroy');
+    // It asks for the password: the rate limit stops guessing it
+    Route::delete('/', [ProfileController::class, 'destroy'])->middleware('throttle:6,1')->name('destroy');
 });
 
 require __DIR__.'/auth.php';

@@ -68,6 +68,7 @@ Route::middleware('spa')->name('api.')->group(function () {
         // with a stolen session
         Route::middleware('throttle:6,1')->group(function () {
             Route::put('/user/password', [AccountController::class, 'updatePassword'])->name('user.password.update');
+            Route::delete('/user', [AccountController::class, 'destroy'])->name('user.destroy');
         });
     });
 });
