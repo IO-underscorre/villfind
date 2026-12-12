@@ -17,8 +17,12 @@ villfind/
 ├── backend/        Laravel 13 (PHP 8.5): public API + Blade back office (admin, auth, payments)
 ├── frontend/       Vue 3 + Vite: showcase site that consumes the API
 ├── docs/           documentation (environment setup, ...)
+├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces + scripts to run everything together
 ```
+
+Rules for changing the code (commits, checks, conventions) are in
+[`CONTRIBUTING.md`](CONTRIBUTING.md); AI agents also follow [`AGENTS.md`](AGENTS.md).
 
 ## Quick start
 
@@ -98,7 +102,8 @@ views keep working until their Vue counterpart is ready.
 4. **Single front end**: SPA authentication with Sanctum, admin area migrated from Blade
    to Vue in `frontend/`, shared assets (logos, SCSS) in one place.
 5. **Quality**: `<script setup>` / Composition API, Pinia, tests (Pest, Vitest), linting
-   (Pint, ESLint, Prettier), CI with GitHub Actions.
+   (Pint, ESLint, Prettier), then add them to CI. CI (backend tests + build) and Dependabot
+   are already in `.github/`.
 
 Known issues (inherited from the original projects):
 

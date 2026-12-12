@@ -1,0 +1,74 @@
+# Contributing
+
+The rules for anyone who changes this repository, people and AI agents alike. What the project
+is, how to run and test it, and where it is going are in [`README.md`](README.md); AI agents also
+follow [`AGENTS.md`](AGENTS.md).
+
+## Where things are written
+
+Each kind of text has one home. Everywhere else, link to it instead of repeating it.
+
+| What | Where |
+|---|---|
+| What the project is; how to run and test it; the modernization roadmap and known issues | [`README.md`](README.md) |
+| How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node) | [`docs/SETUP.md`](docs/SETUP.md) |
+| Rules for changing the code: commits, checks, conventions | this file |
+| What AI agents must do on top of these rules | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md` |
+| What a class, method or component is or does, and why | its comment, in the code |
+| The checklist of a pull request | `.github/pull_request_template.md`, repeating rules from this file |
+
+When something new comes up:
+
+- **A new rule** goes in this file, in the section of its topic or in a new one, never in a file of
+  its own.
+- **Something only agents must do** goes in `AGENTS.md`.
+- **A step of the roadmap or a known issue** goes in `README.md`, and is updated in the commit that
+  completes or fixes it.
+- **A guide to the environment** goes in `docs/`. An audit or a report belongs in the commit,
+  pull request or issue it is about; what stays true from it moves to the homes above.
+- A change that makes one of these texts wrong updates it in the same commit.
+- Everything is in English (see "Code conventions").
+
+## Commits
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`
+  - types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `chore`
+  - scope: the workspace it changes (`backend`, `frontend`), or a narrower area (`api`, `admin`,
+    `payments`, `auth`, `deps`); omit it when the change is global
+  - summary in English, lower case, no trailing period, on one line, in the imperative mood, as
+    in "if applied, this commit will …":
+    `fix(backend): void the charge when a sponsorship cannot be recorded`
+  - a body after a blank line, in plain paragraphs or short lists: what changes for the people
+    who use the site or the back office, and why
+- One logical change per commit; unrelated changes go in separate commits. A change and the
+  documentation it makes true go in the same commit. Upgrades (Laravel, PHP, a major package) go
+  in small commits of their own.
+- Before committing, these must pass (CI runs the same ones on every push and pull request):
+  - `php artisan test` from `backend/` when the change touches the backend. It needs the
+    `villfind_testing` database (see "Quick start" in `README.md`).
+  - `npm run build` when the change touches the frontend or the back-office assets.
+
+## Code conventions
+
+- The project's language is English: code, comments, test names, interface texts, flash and
+  validation messages, commit messages and the Markdown files. Italian text found in touched code
+  is translated in the same change.
+- Formatting follows [`.editorconfig`](.editorconfig): four spaces in the backend, two in the
+  frontend's JavaScript, Vue and styles, LF line endings (also enforced by `.gitattributes`).
+  Until a formatter is set up (see step 5 of the roadmap), follow the style of the file you are
+  changing and don't reformat code you aren't otherwise changing.
+- Backend: the public API lives in `routes/api.php` and its controllers; the Blade back office
+  keeps working until its Vue counterpart exists (see the roadmap in `README.md`). Input is
+  validated in form requests or `validate()`, never mass-assigned from the raw request.
+  Ownership checks (a user acts only on their own villain, messages and orders) are covered by
+  tests.
+- Frontend: the backend URL comes from `VITE_BACKEND_URL`, never written in the code; image paths
+  from the API go through `$asset()`.
+- A new setting goes in `.env.example` with a placeholder value, and is read through `config/`
+  in the backend, never with `env()` outside the config files.
+- Comments say what a thing is or does and why, not what the code already says. Use `/** … */`
+  above classes and methods (PHP and JavaScript), `//` next to statements. A comment that explains
+  a security choice, a browser quirk or a library's behaviour is never removed while the choice
+  stays.
+- Dependency updates come from Dependabot (`.github/dependabot.yml`): merge one only when the
+  checks pass.
