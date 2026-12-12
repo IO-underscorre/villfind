@@ -20,6 +20,8 @@ class UsersTableSeeder extends Seeder
                 $new_user = new User;
                 $new_user->email = 'test'.$row_count.'@test';
                 $new_user->password = Hash::make('test'.$row_count);
+                // Test accounts can use the admin area right away
+                $new_user->email_verified_at = now();
 
                 $new_user->save();
             }

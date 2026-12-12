@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,8 +43,18 @@ Route::middleware('spa')->name('api.')->group(function () {
             ->name('register');
     });
 
+    // The link of the email, logged in or not (see EmailVerificationController)
+    Route::post('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed:relative', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    // Routes for verified accounts only (the future admin API) also take the
+    // "verified" middleware
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/user', [AuthController::class, 'user'])->name('user');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
+            ->middleware('throttle:6,1')
+            ->name('verification.send');
     });
 });

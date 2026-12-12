@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Frontend;
+use App\Notifications\VerifyEmailAddress;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+/**
+ * An account of the back office. It must verify its email address before
+ * using the admin area (the "verified" middleware).
+ */
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
@@ -45,6 +51,14 @@ class User extends Authenticatable
     public function villain()
     {
         return $this->hasOne(Villain::class);
+    }
+
+    /**
+     * Send the verification link, leading to the front end of the request.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailAddress(Frontend::current()));
     }
 
     /**
