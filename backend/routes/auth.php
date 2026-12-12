@@ -15,6 +15,7 @@ Route::middleware('guest')->group(function () {
     Route::get('register', [RegisteredUserController::class, 'create'])
         ->name('register');
     Route::post('process', [RegisteredUserController::class, 'processForm'])
+        ->middleware('throttle:register')
         ->name('process');
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])

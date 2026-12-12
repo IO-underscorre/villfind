@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\RegisterVillain;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +30,22 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return new UserResource($request->user()->load('villain'));
+    }
+
+    /**
+     * Register the user and their villain, then log them in.
+     */
+    public function register(RegisterRequest $request, RegisterVillain $registerVillain): JsonResponse
+    {
+        $user = $registerVillain->handle($request->validated());
+
+        Auth::login($user);
+
+        $request->session()->regenerate();
+
+        return (new UserResource($user->load('villain')))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
     }
 
     /**

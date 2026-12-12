@@ -44,5 +44,14 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+
+        // Registration, from the SPA and from the Blade form: a few tries a minute
+        // leave room for validation errors, the daily cap stops mass sign-ups
+        RateLimiter::for('register', function (Request $request) {
+            return [
+                Limit::perMinute(5)->by('minute:'.$request->ip()),
+                Limit::perDay(20)->by('day:'.$request->ip()),
+            ];
+        });
     }
 }

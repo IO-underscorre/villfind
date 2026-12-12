@@ -37,6 +37,9 @@ Route::get('/active-sponsorship', [PageController::class, 'villainsSponsored']);
 Route::middleware('spa')->name('api.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login');
+        Route::post('/register', [AuthController::class, 'register'])
+            ->middleware('throttle:register')
+            ->name('register');
     });
 
     Route::middleware('auth:sanctum')->group(function () {
