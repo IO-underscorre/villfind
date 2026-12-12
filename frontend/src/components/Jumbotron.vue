@@ -70,7 +70,7 @@ export default {
       <h1 class="main-title">FIND YOUR VILLAIN</h1>
     </div>
 
-    <div class="info-container" v-for="data in store.howToHirePresentation">
+    <div class="info-container" v-for="(data, index) in store.howToHirePresentation" :key="index">
       <div class="instructions">
         <a class="btn btn-primary" href="#how-to">
           {{ data.title }}

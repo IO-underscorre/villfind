@@ -1,6 +1,6 @@
 <script>
 export default {
-  name: 'lector',
+  name: 'FilterSelector',
 
   props: {
     filter: {
@@ -8,6 +8,9 @@ export default {
       required: true,
     },
   },
+
+  // Emits the id of the chosen criterion; the parent owns the filter and toggles the selection.
+  emits: ['update-filter'],
 
   data() {
     return {
@@ -18,24 +21,17 @@ export default {
   },
 
   methods: {
-    selectAndUpdateFilter(filter, selectedId, selectedName) {
+    selectAndUpdateFilter(selectedId, selectedName) {
       this.isMenuOpen = false;
       this.searchInFilter = '';
+      this.selectedFilter = this.filter.temporalSelection === selectedId ? '' : selectedName;
 
-      if (filter.temporalSelection === selectedId) {
-        this.selectedFilter = '';
-        filter.temporalSelection = null;
-      } else {
-        this.selectedFilter = selectedName;
-        filter.temporalSelection = selectedId;
-      }
-
-      this.$emit('update-filter', filter);
+      this.$emit('update-filter', selectedId);
     },
 
+    /** Clears the label; the parent has already cleared the selection. */
     reset() {
       this.selectedFilter = '';
-      this.filter.temporalSelection = null;
     },
 
     handleClickOnButton() {
@@ -99,7 +95,7 @@ export default {
           :key="criteria.id"
           v-show="criteria.name.toUpperCase().includes(searchInFilter.toUpperCase())"
           :class="{ selected: criteria.id == filter.temporalSelection }"
-          @click="selectAndUpdateFilter(filter, criteria.id, criteria.name)"
+          @click="selectAndUpdateFilter(criteria.id, criteria.name)"
         >
           {{ criteria.name }}
         </li>

@@ -124,7 +124,7 @@ export default {
           <div class="mb-30">
             <h3>Skills:</h3>
             <ul class="mt-15">
-              <li v-for="skill in villain.skills">
+              <li v-for="skill in villain.skills" :key="skill.id">
                 <i class="fa-solid fa-hand-sparkles mb-10 m-icon"></i>{{ skill.name }}
               </li>
             </ul>
@@ -132,7 +132,7 @@ export default {
           <div class="mb-30">
             <h3>Services:</h3>
             <ul class="mt-15">
-              <li v-for="service in villain.services">
+              <li v-for="service in villain.services" :key="service.id">
                 <i class="fa-solid fa-bell-concierge mb-10 m-icon"></i>{{ service.name }}
               </li>
             </ul>
@@ -151,19 +151,16 @@ export default {
 
           <!-- Modal CV -->
           <div v-if="showCv" class="modal-overlay" @click.self="closeCv">
-            <transition name="fade">
-              <div class="modal-content">
-                <iframe :src="cvUrl" width="100%" height="100%" frameborder="0"></iframe>
-                <div class="modal-actions">
-                  <button @click="downloadCv" class="btn download-btn">Download CV</button>
-                  <button @click="closeCv" class="btn close-btn">Close</button>
-                </div>
+            <div class="modal-content">
+              <iframe :src="cvUrl" width="100%" height="100%" frameborder="0"></iframe>
+              <div class="modal-actions">
+                <button @click="downloadCv" class="btn download-btn">Download CV</button>
+                <button @click="closeCv" class="btn close-btn">Close</button>
               </div>
-            </transition>
+            </div>
           </div>
         </div>
 
-        <span>{{ console.log(villain) }}</span>
         <hr class="mb-20" />
         <h4 class="mb-20">
           <strong>{{ villain.name }}'s Reviews</strong>
@@ -190,7 +187,7 @@ export default {
               <hr class="mb-10" />
             </div>
           </div>
-          <div class="review" v-for="review in villain.ratings">
+          <div class="review" v-for="(review, index) in villain.ratings" :key="index">
             <div>
               <strong>{{ review.pivot.full_name }}</strong>
             </div>

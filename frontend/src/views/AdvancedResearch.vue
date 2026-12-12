@@ -78,7 +78,7 @@ export default {
 
           this.getApiResearch();
         })
-        .catch((error) => {
+        .catch(() => {
           this.isFailedFilters = true;
           this.isLoadingFirst = false;
         });
@@ -143,24 +143,6 @@ export default {
 
     selectFilterFromSelect(filter, selectedId) {
       filter.temporalSelection = filter.temporalSelection === selectedId ? null : selectedId;
-
-      this.updateRouteQuery(filter.queryField, filter.temporalSelection);
-    },
-
-    updateServiceFilter(filter) {
-      this.filters.services = filter;
-
-      this.updateRouteQuery(filter.queryField, filter.temporalSelection);
-    },
-
-    updateUniverseFilter(filter) {
-      this.filters.universes = filter;
-
-      this.updateRouteQuery(filter.queryField, filter.temporalSelection);
-    },
-
-    updateSkillFilter(filter) {
-      this.filters.skills = filter;
 
       this.updateRouteQuery(filter.queryField, filter.temporalSelection);
     },
@@ -266,7 +248,7 @@ export default {
           <FilterSelector
             ref="serviceFilter"
             :filter="filters.services"
-            @update-filter="updateServiceFilter"
+            @update-filter="(id) => selectFilterFromSelect(filters.services, id)"
           />
         </li>
 
@@ -277,7 +259,7 @@ export default {
           <FilterSelector
             ref="universeFilter"
             :filter="filters.universes"
-            @update-filter="updateUniverseFilter"
+            @update-filter="(id) => selectFilterFromSelect(filters.universes, id)"
           />
         </li>
 
@@ -288,7 +270,7 @@ export default {
           <FilterSelector
             ref="skillFilter"
             :filter="filters.skills"
-            @update-filter="updateSkillFilter"
+            @update-filter="(id) => selectFilterFromSelect(filters.skills, id)"
           />
         </li>
 

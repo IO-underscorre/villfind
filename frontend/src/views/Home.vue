@@ -49,7 +49,7 @@ export default {
   <Jumbotron />
   <main>
     <div class="content">
-      <div class="text-container" v-for="data in store.howToHireDiscover">
+      <div class="text-container" v-for="(data, index) in store.howToHireDiscover" :key="index">
         <h2 class="title">{{ data.title }}</h2>
         <p class="presentation">{{ data.text }}</p>
       </div>
@@ -75,14 +75,14 @@ export default {
       </div>
       <!-- Info How to hire a villain -->
       <div class="text-container hire" id="how-to">
-        <div v-for="title in store.howToHireTitle">
+        <div v-for="(title, index) in store.howToHireTitle" :key="index">
           <h2 v-if="!isLoading" class="title">{{ title.title }}</h2>
           <h3 class="presentation">
             <strong>{{ title.intro }}</strong>
           </h3>
         </div>
         <ul>
-          <li v-for="instruction in store.howToHireInfo">
+          <li v-for="(instruction, index) in store.howToHireInfo" :key="index">
             <i :class="instruction.icon"></i>
             <strong>{{ instruction.title }}</strong>
             <p>{{ instruction.info }}</p>

@@ -1,7 +1,8 @@
 import './bootstrap';
 import '~resources/scss/app.scss';
 import '~icons/bootstrap-icons.scss';
-import * as bootstrap from 'bootstrap';
+// Loaded for its side effects: Bootstrap wires its components to the data-bs-* attributes.
+import 'bootstrap';
 import.meta.glob(['../img/**']);
 
 let savedPaginationInfos = JSON.parse(localStorage.getItem('paginationInfos'));
@@ -24,7 +25,7 @@ window.onload = () => {
     const paginationLinks = document.querySelectorAll('a.page-link');
 
     paginationLinks.forEach((link) => {
-        link.addEventListener('click', function (clickEvent) {
+        link.addEventListener('click', function () {
             const targetUrl = new URL(link.getAttribute('href'));
             const targetPage = targetUrl.searchParams.get('page');
 
@@ -32,8 +33,6 @@ window.onload = () => {
                 const paginationInfos = {};
                 paginationInfos.currentPage = targetPage;
                 paginationInfos.currentPath = window.location.pathname;
-
-                console.log(paginationInfos.currentPage);
 
                 localStorage.setItem('paginationInfos', JSON.stringify(paginationInfos));
             }

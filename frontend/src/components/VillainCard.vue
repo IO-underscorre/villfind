@@ -28,7 +28,9 @@ export default {
     <div class="over"></div>
     <h3 class="villain-name">{{ villain.name }}</h3>
     <div class="villain-info">
-      <p v-for="service in villain.services" class="villain-service">{{ service.name }}</p>
+      <p v-for="service in villain.services" :key="service.id" class="villain-service">
+        {{ service.name }}
+      </p>
       <div class="villain-reviews" v-if="villain.ratings && villain.ratings.length">
         <span v-for="star in 5" :key="star" class="star">
           <i
