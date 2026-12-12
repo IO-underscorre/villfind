@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Braintree\Gateway;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        // A Blade session ended by auth.session (password changed elsewhere) goes
+        // to the login page; without this Laravel answers with an empty 401 page
+        AuthenticateSession::redirectUsing(fn () => route('login'));
 
         // One password policy for registration, reset and change (Password::defaults()).
         // In production, passwords found in known data breaches are refused too: the
