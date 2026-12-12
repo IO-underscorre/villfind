@@ -12,6 +12,9 @@ do that; pick one and set the variables of its section.
 | Back office and SPA | one session: logging in once covers both | one session, shared through `SESSION_DOMAIN` |
 | Recommended when | one server, or a proxy in front of everything | the SPA is served by a CDN or static hosting |
 
+Development uses the same-domain layout: the Vite server of the showcase forwards `/api` and
+`/sanctum` to Laravel (see [SETUP.md](SETUP.md#6-first-run)).
+
 Two domains that are different sites (`villfind.example` and `villfind-api.example`) are
 not supported: Sanctum sends the session cookie with `SameSite=Lax`, which browsers do not
 send to another site.

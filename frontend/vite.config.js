@@ -1,27 +1,47 @@
 import { fileURLToPath, URL } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
-export default defineConfig({
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd());
+  const backendUrl = (env.VITE_BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+
+  // The SPA logs in with a Laravel session cookie, which the browser sends only
+  // to its own site: localhost:5174 and 127.0.0.1:8000 are two sites. The dev
+  // server (and `vite preview`) forwards the API to Laravel, so for the browser
+  // it is served by the SPA's own origin, as behind the production reverse
+  // proxy (docs/DEPLOYMENT.md). The Host header is kept, as a proxy would.
+  const proxy = Object.fromEntries(
+    ['/api', '/sanctum'].map((path) => [path, { target: backendUrl, xfwd: true }]),
+  );
+
+  return {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `
         @use '@/assets/style/generals/mixins' as *;
         @use '@/assets/style/generals/variables' as *;
         `,
+        },
       },
     },
-  },
-  plugins: [vue()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    plugins: [vue()],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
     },
-  },
-  server: {
-    // 5173 is taken by the backend's Vite (laravel-vite-plugin)
-    port: 5174,
-    strictPort: true,
-  },
+    server: {
+      // 5173 is taken by the backend's Vite (laravel-vite-plugin)
+      port: 5174,
+      strictPort: true,
+      proxy,
+    },
+    preview: {
+      port: 5174,
+      strictPort: true,
+      proxy,
+    },
+  };
 });
