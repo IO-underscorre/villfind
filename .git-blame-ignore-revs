@@ -1,0 +1,5 @@
+# Commits that only reformat the code: git blame skips them (on GitHub by itself; locally after
+# git config blame.ignoreRevsFile .git-blame-ignore-revs).
+
+# style: format the code with Pint and Prettier
+4979d9c29d7efbecd474da5b57ff8931b488fe9c
