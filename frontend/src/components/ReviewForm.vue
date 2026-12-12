@@ -1,6 +1,6 @@
 <script>
 import { store } from '@/store/store';
-import axios from 'axios';
+import { http } from '@/api/http';
 import AppLoader from './common/AppLoader.vue';
 
 export default {
@@ -47,7 +47,7 @@ export default {
         return;
       }
       this.isReviewed = true;
-      axios
+      http
         .post(store.urlApi + 'sent-rating', {
           full_name: this.form.full_name,
           rating_id: this.form.rating_id,

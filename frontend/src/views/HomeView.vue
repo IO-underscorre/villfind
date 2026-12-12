@@ -1,7 +1,7 @@
 <script>
 import VillainCard from '../components/VillainCard.vue';
 import { store } from '@/store/store';
-import axios from 'axios';
+import { http } from '@/api/http';
 import HomeJumbotron from '../components/HomeJumbotron.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 
@@ -26,7 +26,7 @@ export default {
   methods: {
     getSponsoredVillains() {
       const urlApi = store.urlApi + 'active-sponsorship';
-      axios
+      http
         .get(urlApi)
         .then((response) => {
           this.isLoading = false;

@@ -1,7 +1,7 @@
 <script>
 import { store } from '@/store/store';
 import VillainCard from '../components/VillainCard.vue';
-import axios from 'axios';
+import { http } from '@/api/http';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FilterSelector from '@/components/advanced-research/FilterSelector.vue';
 
@@ -85,7 +85,7 @@ export default {
     },
 
     getFilter(filter) {
-      return axios
+      return http
         .get(store.urlApi + filter.routeAPI)
         .then((response) => {
           filter.criteria =
@@ -117,7 +117,7 @@ export default {
 
       this.isLoadingVillains = true;
 
-      return axios
+      return http
         .get(`${store.urlApi}list-by-filters?${new URLSearchParams(params).toString()}`)
         .then((response) => {
           this.villains = response.data.villains;

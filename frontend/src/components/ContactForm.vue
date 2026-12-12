@@ -1,6 +1,6 @@
 <script>
 import { store } from '@/store/store';
-import axios from 'axios';
+import { http } from '@/api/http';
 import AppLoader from './common/AppLoader.vue';
 
 export default {
@@ -37,7 +37,7 @@ export default {
   methods: {
     sentMessage() {
       this.isMessaged = true;
-      axios
+      http
         .post(this.urlApi + 'sent-message', {
           full_name: this.form.full_name,
           email: this.form.email,

@@ -1,26 +1,14 @@
-import axios from 'axios';
+import { createHttpClient } from '@/api/http';
 import { apiOrigin } from '@/config';
 
-/**
- * HTTP client of the session API: Laravel Sanctum with a session cookie, no
- * tokens. Used for login, registration, the account and, later, the admin area.
- * The public showcase endpoints keep using their own client (store.urlApi).
- */
-export const sessionApi = axios.create({
-  baseURL: apiOrigin,
-  // Send the session cookie, also to the API subdomain
-  withCredentials: true,
-  // axios copies the XSRF-TOKEN cookie into the X-XSRF-TOKEN header; for another
-  // origin (the API subdomain) only with this option
-  withXSRFToken: true,
-  headers: { Accept: 'application/json' },
-});
+// Cookies and the XSRF token go with every request, also to the API subdomain
+const client = createHttpClient({ baseUrl: apiOrigin, withSession: true });
 
 /**
  * Start a session and get the XSRF-TOKEN cookie, before the first request
  * that changes state (login, registration, password reset...).
  */
-export const ensureCsrfCookie = () => sessionApi.get('/sanctum/csrf-cookie');
+export const ensureCsrfCookie = () => client.get('/sanctum/csrf-cookie');
 
 let unauthenticatedHandler = () => {};
 
@@ -32,21 +20,33 @@ export const onUnauthenticated = (handler) => {
   unauthenticatedHandler = handler;
 };
 
-sessionApi.interceptors.response.use(undefined, async (error) => {
-  const { response, config } = error;
+async function request(method, url, options, csrfRetried = false) {
+  try {
+    return await client.request(method, url, options);
+  } catch (error) {
+    const status = error.response?.status;
 
-  // 419: the CSRF token expired with the session. Get a new one and retry once.
-  if (response?.status === 419 && config && !config.csrfRetried) {
-    await ensureCsrfCookie();
-    return sessionApi.request({ ...config, csrfRetried: true });
+    // 419: the CSRF token expired with the session. Get a new one and retry once.
+    if (status === 419 && !csrfRetried) {
+      await ensureCsrfCookie();
+      return request(method, url, options, true);
+    }
+
+    if (status === 401) unauthenticatedHandler();
+
+    throw error;
   }
+}
 
-  if (response?.status === 401) {
-    unauthenticatedHandler();
-  }
-
-  return Promise.reject(error);
-});
+/**
+ * HTTP client of the session API: Laravel Sanctum with a session cookie, no
+ * tokens. Used for login, registration, the account and, later, the admin area.
+ * The public showcase endpoints use `http` from @/api/http.
+ */
+export const sessionApi = {
+  get: (url, options) => request('GET', url, options),
+  post: (url, body, options) => request('POST', url, { ...options, body }),
+};
 
 /**
  * The validation errors of a 422 answer, by field: { email: ['...'] }.

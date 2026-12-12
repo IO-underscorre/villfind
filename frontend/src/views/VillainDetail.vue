@@ -1,6 +1,6 @@
 <script>
 import { store } from '@/store/store';
-import axios from 'axios';
+import { http } from '@/api/http';
 import ContactForm from '../components/ContactForm.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
@@ -26,7 +26,7 @@ export default {
   },
   methods: {
     getApiDetails(slug) {
-      axios
+      http
         .get(store.urlApi + 'villain/' + slug)
         .then((resp) => {
           this.villain = resp.data.villain;

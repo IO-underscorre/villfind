@@ -1,5 +1,5 @@
 <script setup>
-import axios from 'axios';
+import { http } from '@/api/http';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { errorMessage, validationErrors } from '@/api/session';
@@ -33,8 +33,8 @@ const skillQuery = ref('');
 onMounted(async () => {
   try {
     const [universeResponse, skillResponse] = await Promise.all([
-      axios.get(`${store.urlApi}universes`),
-      axios.get(`${store.urlApi}skills`),
+      http.get(`${store.urlApi}universes`),
+      http.get(`${store.urlApi}skills`),
     ]);
     universes.value = universeResponse.data.universes;
     skills.value = skillResponse.data.skills;

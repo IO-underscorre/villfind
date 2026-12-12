@@ -1,6 +1,6 @@
 <script>
 import { store } from '@/store/store';
-import axios from 'axios';
+import { http } from '@/api/http';
 export default {
   name: 'HomeJumbotron',
 
@@ -24,7 +24,7 @@ export default {
     },
 
     getSkills() {
-      return axios
+      return http
         .get(store.urlApi + 'skills')
         .then((response) => {
           this.skills = response.data.skills;
