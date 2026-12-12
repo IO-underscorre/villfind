@@ -42,9 +42,14 @@ Route::middleware(['auth', 'auth.session', 'verified'])->prefix('admin')->name('
 
 Route::middleware(['auth', 'auth.session'])->prefix('profile')->name('profile.')->group(function () {
     Route::get('/', [ProfileController::class, 'edit'])->name('edit');
-    Route::patch('/', [ProfileController::class, 'update'])->name('update');
-    // It asks for the password: the rate limit stops guessing it
-    Route::delete('/', [ProfileController::class, 'destroy'])->middleware('throttle:6,1')->name('destroy');
+    Route::delete('/pending-email', [ProfileController::class, 'cancelEmailChange'])->name('email.cancel');
+
+    // These ask for the password: the rate limit stops guessing it, and
+    // floods of confirmation emails
+    Route::middleware('throttle:6,1')->group(function () {
+        Route::patch('/', [ProfileController::class, 'update'])->name('update');
+        Route::delete('/', [ProfileController::class, 'destroy'])->name('destroy');
+    });
 });
 
 require __DIR__.'/auth.php';

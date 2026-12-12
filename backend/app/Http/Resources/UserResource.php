@@ -28,6 +28,8 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
+            // The address the user asked to move to, until confirmed
+            'pending_email' => $this->pending_email,
             'villain' => $villain ? [
                 'id' => $villain->id,
                 'name' => $villain->name,

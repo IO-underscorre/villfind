@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Notifications\ConfirmNewEmailAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -21,41 +23,72 @@ class ProfileTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_profile_information_can_be_updated(): void
+    public function test_the_profile_shows_a_pending_email_change(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['pending_email' => 'new-lair@example.com']);
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'email' => 'test@example.com',
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
-
-        $user->refresh();
-
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        $this->actingAs($user)
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee('new-lair@example.com');
     }
 
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_an_email_change_waits_for_the_link_sent_to_the_new_address(): void
     {
-        $user = User::factory()->create();
+        Notification::fake();
+        $user = User::factory()->create(['email' => 'old-lair@example.com']);
 
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
-                'email' => $user->email,
+                'email' => 'new-lair@example.com',
+                'current_password' => 'password',
             ]);
 
         $response
             ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile')
+            ->assertSessionHas('status', 'email-change-requested');
+
+        $user->refresh();
+        $this->assertSame('old-lair@example.com', $user->email);
+        $this->assertSame('new-lair@example.com', $user->pending_email);
+        $this->assertNotNull($user->email_verified_at);
+        Notification::assertSentOnDemand(
+            ConfirmNewEmailAddress::class,
+            fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'new-lair@example.com',
+        );
+    }
+
+    public function test_an_email_change_needs_the_current_password(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'email' => 'new-lair@example.com',
+                'current_password' => 'wrong-password',
+            ])
+            ->assertSessionHasErrors('current_password')
             ->assertRedirect('/profile');
 
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        $this->assertNull($user->fresh()->pending_email);
+        Notification::assertNothingSent();
+    }
+
+    public function test_a_pending_email_change_can_be_cancelled(): void
+    {
+        $user = User::factory()->create(['pending_email' => 'new-lair@example.com']);
+
+        $this
+            ->actingAs($user)
+            ->delete('/profile/pending-email')
+            ->assertRedirect('/profile');
+
+        $this->assertNull($user->fresh()->pending_email);
     }
 
     public function test_user_can_delete_their_account(): void

@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Notifications;
+
+use App\Enums\Frontend;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
+
+/**
+ * Sent instead of the confirmation link when someone asks to move their
+ * account to an address that already has one (see RequestEmailChange). The
+ * person asking is not told, so nobody can find out who is registered; the
+ * owner of the address is, and nothing changes.
+ *
+ * Sent in the background; the queued job is encrypted because it holds the
+ * address.
+ */
+class EmailAlreadyRegistered extends Notification implements ShouldBeEncrypted, ShouldQueue
+{
+    use Queueable;
+
+    // A provider that is down for a moment does not lose the email
+    public $tries = 3;
+
+    public $backoff = [10, 60];
+
+    /**
+     * @return array<int, string>
+     */
+    public function via(object $notifiable): array
+    {
+        return ['mail'];
+    }
+
+    public function toMail(object $notifiable): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('This address already has an account')
+            ->greeting('You are already one of us')
+            ->line('Someone asked to move a Villfind account to this address, but it already has an account of its own. Nothing changed.')
+            ->line('If it was you, sign in with this address instead. Forgot its password? Choose a new one.')
+            ->action('Reset your password', Frontend::spaUrl('account/forgot-password'))
+            ->line('If you did not ask for this, ignore this email.')
+            ->salutation('The Villfind crew');
+    }
+}

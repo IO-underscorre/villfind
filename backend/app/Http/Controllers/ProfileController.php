@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Actions\DeleteUserAccount;
+use App\Actions\RequestEmailChange;
 use App\Http\Requests\Auth\DeleteAccountRequest;
-use App\Http\Requests\ProfileUpdateRequest;
+use App\Http\Requests\Auth\UpdateEmailRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,25 +25,24 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information.
+     * Ask to move the account to another address. The email changes only when
+     * the link sent there is opened (see RequestEmailChange).
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(UpdateEmailRequest $request, RequestEmailChange $requestEmailChange): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $requestEmailChange->handle($request->user(), $request->validated('email'));
 
-        $emailChanged = $request->user()->isDirty('email');
-        if ($emailChanged) {
-            $request->user()->email_verified_at = null;
-        }
+        return Redirect::route('profile.edit')->with('status', 'email-change-requested');
+    }
 
-        $request->user()->save();
+    /**
+     * Drop the pending address: its link stops working.
+     */
+    public function cancelEmailChange(Request $request): RedirectResponse
+    {
+        $request->user()->forceFill(['pending_email' => null])->save();
 
-        // A new address must be verified again: send its link right away
-        if ($emailChanged) {
-            $request->user()->sendEmailVerificationNotification();
-        }
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')->with('status', 'email-change-cancelled');
     }
 
     /**

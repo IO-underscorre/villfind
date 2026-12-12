@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\EmailChangeController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\PasswordResetController;
@@ -55,6 +56,11 @@ Route::middleware('spa')->name('api.')->group(function () {
         ->middleware(['signed:relative', 'throttle:6,1'])
         ->name('verification.verify');
 
+    // The link sent to a new address, logged in or not (see EmailChangeController)
+    Route::post('/email/change/{id}/{hash}', [EmailChangeController::class, 'confirm'])
+        ->middleware(['signed:relative', 'throttle:6,1'])
+        ->name('email.change.confirm');
+
     // Routes for verified accounts only (the future admin API) also take the
     // "verified" middleware
     Route::middleware('auth:sanctum')->group(function () {
@@ -64,9 +70,12 @@ Route::middleware('spa')->name('api.')->group(function () {
             ->middleware('throttle:6,1')
             ->name('verification.send');
 
+        Route::delete('/user/pending-email', [AccountController::class, 'cancelEmailChange'])->name('user.email.cancel');
+
         // These ask for the current password: the rate limit stops guessing it
-        // with a stolen session
+        // with a stolen session, and floods of confirmation emails
         Route::middleware('throttle:6,1')->group(function () {
+            Route::put('/user/email', [AccountController::class, 'updateEmail'])->name('user.email.update');
             Route::put('/user/password', [AccountController::class, 'updatePassword'])->name('user.password.update');
             Route::delete('/user', [AccountController::class, 'destroy'])->name('user.destroy');
         });

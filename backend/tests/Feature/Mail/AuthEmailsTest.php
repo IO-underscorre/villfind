@@ -2,14 +2,19 @@
 
 namespace Tests\Feature\Mail;
 
+use App\Actions\RequestEmailChange;
 use App\Enums\Frontend;
 use App\Models\User;
+use App\Notifications\ConfirmNewEmailAddress;
+use App\Notifications\EmailAddressChanged;
+use App\Notifications\EmailAlreadyRegistered;
 use App\Notifications\PasswordChanged;
 use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\SendQueuedNotifications;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
@@ -65,6 +70,42 @@ class AuthEmailsTest extends TestCase
         $this->assertStringContainsString('Choose a new password', $html);
         $this->assertStringContainsString(e($mail->actionUrl), $html);
         $this->assertStringContainsString(config('app.frontend_url'), $html);
+    }
+
+    public function test_the_email_change_emails_have_the_villfind_look(): void
+    {
+        $user = User::factory()->create();
+        $notifiable = Notification::route('mail', 'new-lair@example.com');
+
+        $confirm = (new ConfirmNewEmailAddress($user, 'new-lair@example.com'))->toMail($notifiable);
+        $this->assertSame('Confirm your new email address', $confirm->subject);
+        $this->assertStringStartsWith(
+            config('app.frontend_url')."/account/confirm-email/{$user->id}/".sha1('new-lair@example.com').'?expires=',
+            $confirm->actionUrl,
+        );
+        $this->assertStringContainsString('#35005f', (string) $confirm->render());
+
+        $taken = (new EmailAlreadyRegistered)->toMail($notifiable);
+        $this->assertSame('This address already has an account', $taken->subject);
+        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $taken->actionUrl);
+
+        // The old inbox may no longer be the owner's: the new address is masked
+        $changed = (string) (new EmailAddressChanged('new-lair@example.com'))->toMail($notifiable)->render();
+        $this->assertStringContainsString('n•••@example.com', $changed);
+        $this->assertStringNotContainsString('new-lair@example.com', $changed);
+    }
+
+    public function test_queued_email_change_links_do_not_expose_the_addresses(): void
+    {
+        config(['queue.default' => 'database']);
+        $user = User::factory()->create(['email' => 'doom@example.com']);
+
+        (new RequestEmailChange)->handle($user, 'new-lair@example.com');
+
+        $payload = DB::table('jobs')->value('payload');
+        $this->assertNotNull($payload);
+        $this->assertStringNotContainsString('new-lair@example.com', $payload);
+        $this->assertStringNotContainsString('doom@example.com', $payload);
     }
 
     public function test_the_password_change_notice_leads_to_a_reset(): void

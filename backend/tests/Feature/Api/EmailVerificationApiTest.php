@@ -204,14 +204,15 @@ class EmailVerificationApiTest extends TestCase
         $this->actingAs($user)->get('/admin')->assertRedirect(route('verification.notice'));
     }
 
-    public function test_changing_the_email_sends_a_new_link(): void
+    public function test_asking_for_an_email_change_keeps_the_verified_address(): void
     {
         Notification::fake();
         $user = User::factory()->create();
 
-        $this->actingAs($user)->patch('/profile', ['email' => 'new@example.com']);
+        $this->actingAs($user)->patch('/profile', ['email' => 'new@example.com', 'current_password' => 'password']);
 
-        $this->assertNull($user->fresh()->email_verified_at);
-        Notification::assertSentTo($user, VerifyEmailAddress::class, fn ($notification) => $notification->frontend === Frontend::Blade);
+        // The new address is verified by its own link (see EmailChangeApiTest)
+        $this->assertNotNull($user->fresh()->email_verified_at);
+        Notification::assertNotSentTo($user, VerifyEmailAddress::class);
     }
 }

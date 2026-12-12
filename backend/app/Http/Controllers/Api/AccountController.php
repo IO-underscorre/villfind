@@ -3,10 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Actions\DeleteUserAccount;
+use App\Actions\RequestEmailChange;
 use App\Actions\UpdateUserPassword;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\DeleteAccountRequest;
+use App\Http\Requests\Auth\UpdateEmailRequest;
 use App\Http\Requests\Auth\UpdatePasswordRequest;
+use App\Http\Resources\UserResource;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,6 +21,30 @@ use Illuminate\Support\Facades\Auth;
  */
 class AccountController extends Controller
 {
+    /**
+     * Ask to move the account to another address. The email changes only when
+     * the link sent there is opened; until then the user carries the address
+     * as pending_email.
+     */
+    public function updateEmail(UpdateEmailRequest $request, RequestEmailChange $requestEmailChange): JsonResponse
+    {
+        $requestEmailChange->handle($request->user(), $request->validated('email'));
+
+        return (new UserResource($request->user()->load('villain')))
+            ->response()
+            ->setStatusCode(Response::HTTP_ACCEPTED);
+    }
+
+    /**
+     * Drop the pending address: its link stops working.
+     */
+    public function cancelEmailChange(Request $request): UserResource
+    {
+        $request->user()->forceFill(['pending_email' => null])->save();
+
+        return new UserResource($request->user()->load('villain'));
+    }
+
     /**
      * Change the password. The session stays logged in, with a new id.
      */
