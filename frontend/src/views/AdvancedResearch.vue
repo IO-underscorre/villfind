@@ -2,7 +2,7 @@
 import { store } from '@/store/store';
 import VillainCard from '../components/VillainCard.vue';
 import axios from 'axios';
-import Loader from '@/components/common/Loader.vue';
+import AppLoader from '@/components/common/AppLoader.vue';
 import FilterSelector from '@/components/advanced-research/FilterSelector.vue';
 
 export default {
@@ -10,7 +10,7 @@ export default {
 
   components: {
     VillainCard,
-    Loader,
+    AppLoader,
     FilterSelector,
   },
 
@@ -194,7 +194,7 @@ export default {
 
 <template>
   <div class="loader" v-if="isLoadingFirst">
-    <Loader />
+    <AppLoader />
   </div>
   <main v-else>
     <aside class="left">
@@ -283,7 +283,7 @@ export default {
 
     <div class="right">
       <div class="loader" v-if="isLoadingVillains">
-        <Loader />
+        <AppLoader />
       </div>
       <!-- if="villains.length" -->
       <div v-else>

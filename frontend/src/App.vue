@@ -1,11 +1,11 @@
 <script>
-import Navbar from './components/layouts/Navbar.vue';
-import Footer from './components/layouts/Footer.vue';
+import AppNavbar from './components/layouts/AppNavbar.vue';
+import AppFooter from './components/layouts/AppFooter.vue';
 
 export default {
   components: {
-    Navbar,
-    Footer,
+    AppNavbar,
+    AppFooter,
   },
   data() {
     return {
@@ -44,14 +44,14 @@ export default {
 
 <template>
   <div id="app">
-    <!-- Navbar -->
+    <!-- AppNavbar -->
     <div :class="['navbar', { 'navbar-sticky': isSticky, 'navbar-hidden': !isVisible }]">
-      <Navbar />
+      <AppNavbar />
     </div>
 
     <RouterView />
 
-    <Footer />
+    <AppFooter />
   </div>
 </template>
 

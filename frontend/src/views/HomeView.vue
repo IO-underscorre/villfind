@@ -2,16 +2,16 @@
 import VillainCard from '../components/VillainCard.vue';
 import { store } from '@/store/store';
 import axios from 'axios';
-import Jumbotron from '../components/Jumbotron.vue';
-import Loader from '@/components/common/Loader.vue';
+import HomeJumbotron from '../components/HomeJumbotron.vue';
+import AppLoader from '@/components/common/AppLoader.vue';
 
 export default {
-  name: 'Home',
+  name: 'HomeView',
 
   components: {
     VillainCard,
-    Jumbotron,
-    Loader,
+    HomeJumbotron,
+    AppLoader,
   },
 
   data() {
@@ -46,7 +46,7 @@ export default {
 </script>
 
 <template>
-  <Jumbotron />
+  <HomeJumbotron />
   <main>
     <div class="content">
       <div class="text-container" v-for="(data, index) in store.howToHireDiscover" :key="index">
@@ -54,7 +54,7 @@ export default {
         <p class="presentation">{{ data.text }}</p>
       </div>
       <div class="loader" v-if="isLoading">
-        <Loader />
+        <AppLoader />
       </div>
       <div v-else class="section-card">
         <div class="villains-flex">

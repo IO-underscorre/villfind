@@ -1,12 +1,12 @@
 <script>
 import { store } from '@/store/store';
 import axios from 'axios';
-import Loader from './common/Loader.vue';
+import AppLoader from './common/AppLoader.vue';
 
 export default {
   name: 'ReviewForm',
   components: {
-    Loader,
+    AppLoader,
   },
   props: {
     villainData: {
@@ -82,7 +82,7 @@ export default {
     <h1>Your review has been successfully sent</h1>
   </div>
   <div class="loader" v-else-if="isReviewed && !isSent">
-    <Loader />
+    <AppLoader />
   </div>
   <div class="review_error" v-else-if="errorSent">
     <h1>Error: Review not sent!</h1>

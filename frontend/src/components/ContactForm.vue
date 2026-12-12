@@ -1,12 +1,12 @@
 <script>
 import { store } from '@/store/store';
 import axios from 'axios';
-import Loader from './common/Loader.vue';
+import AppLoader from './common/AppLoader.vue';
 
 export default {
   name: 'ContactForm',
   components: {
-    Loader,
+    AppLoader,
   },
   props: {
     villainData: {
@@ -65,7 +65,7 @@ export default {
     <h1>Thank you! Your message has been successfully sent</h1>
   </div>
   <div class="loader" v-else-if="isMessaged && !isSent">
-    <Loader />
+    <AppLoader />
   </div>
   <div v-else-if="errorSent">
     <h1>Error Message not sent!</h1>

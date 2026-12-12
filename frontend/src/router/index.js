@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Home from '../views/Home.vue';
+import HomeView from '../views/HomeView.vue';
 import AdvancedResearch from '../views/AdvancedResearch.vue';
 import VillainDetail from '@/views/VillainDetail.vue';
 
@@ -9,7 +9,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'Home',
-      component: Home,
+      component: HomeView,
     },
     {
       path: '/advanced-research/',

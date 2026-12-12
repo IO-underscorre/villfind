@@ -2,7 +2,7 @@
 import { store } from '@/store/store';
 import axios from 'axios';
 export default {
-  name: 'Jumbotron',
+  name: 'HomeJumbotron',
 
   data() {
     return {

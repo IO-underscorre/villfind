@@ -3,14 +3,14 @@ import { store } from '@/store/store';
 import axios from 'axios';
 import ContactForm from '../components/ContactForm.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
-import Loader from '@/components/common/Loader.vue';
+import AppLoader from '@/components/common/AppLoader.vue';
 
 export default {
   name: 'VillainDetail',
   components: {
     ContactForm,
     ReviewForm,
-    Loader,
+    AppLoader,
   },
   data() {
     return {
@@ -88,7 +88,7 @@ export default {
 
 <template>
   <div class="loader" v-if="isLoading">
-    <Loader />
+    <AppLoader />
   </div>
   <div v-else>
     <div class="cont-detail">
