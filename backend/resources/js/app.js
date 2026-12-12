@@ -1,4 +1,3 @@
-import './bootstrap';
 import '~resources/scss/app.scss';
 import '~icons/bootstrap-icons.scss';
 // Loaded for its side effects: Bootstrap wires its components to the data-bs-* attributes.
