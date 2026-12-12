@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Enums\Frontend;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\URL;
@@ -16,6 +17,18 @@ use Illuminate\Support\Facades\URL;
 class VerifyEmailAddress extends VerifyEmail
 {
     public function __construct(public Frontend $frontend = Frontend::Blade) {}
+
+    protected function buildMailMessage($url): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('Confirm your email address')
+            ->greeting('Welcome to the dark side!')
+            ->line('Your villain is almost ready to be hired. Confirm that this address is yours to open the back office.')
+            ->action('Confirm email address', $url)
+            ->line('The link expires in '.Config::get('auth.verification.expire', 60).' minutes.')
+            ->line('If you did not create an account on Villfind, ignore this email: nothing happens without the confirmation.')
+            ->salutation('The Villfind crew');
+    }
 
     /**
      * The Blade link opens the web route, which needs the Blade login. The SPA
