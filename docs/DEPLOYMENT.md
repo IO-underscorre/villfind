@@ -90,7 +90,13 @@ act as the logged-in user, so the configuration never combines them with `*`.
 Front end build (`frontend/.env.production` or the build environment):
 
 ```dotenv
-VITE_BACKEND_URL=https://villfind.example   # or https://api.villfind.example
+# Same domain
+VITE_BACKEND_URL=https://villfind.example
+VITE_API_ORIGIN=
+
+# Subdomains: the session API is called on the API host, with its cookies
+VITE_BACKEND_URL=https://api.villfind.example
+VITE_API_ORIGIN=https://api.villfind.example
 ```
 
 Backend:
