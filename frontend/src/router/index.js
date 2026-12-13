@@ -92,6 +92,25 @@ const router = createRouter({
           component: () => import('@/views/dashboard/DashboardVillain.vue'),
           meta: { title: 'My villain' },
         },
+        {
+          path: 'messages',
+          name: 'DashboardMessages',
+          component: () => import('@/views/dashboard/DashboardMessages.vue'),
+          meta: { title: 'Messages', requiresVillain: true },
+        },
+        {
+          path: 'messages/:id(\\d+)',
+          name: 'DashboardMessage',
+          component: () => import('@/views/dashboard/DashboardMessage.vue'),
+          // The sidebar highlights the section it belongs to
+          meta: { title: 'Message', requiresVillain: true, section: 'DashboardMessages' },
+        },
+        {
+          path: 'reviews',
+          name: 'DashboardReviews',
+          component: () => import('@/views/dashboard/DashboardReviews.vue'),
+          meta: { title: 'Reviews', requiresVillain: true },
+        },
       ],
     },
   ],

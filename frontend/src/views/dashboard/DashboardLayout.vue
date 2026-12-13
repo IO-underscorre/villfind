@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import { villainImage } from '@/villainMedia';
 
@@ -9,13 +10,20 @@ import { villainImage } from '@/villainMedia';
  * until it exists (the router sends there the villain page instead).
  */
 const auth = useAuthStore();
+const route = useRoute();
 
-const sections = [{ name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' }];
+const sections = [
+  { name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' },
+  { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
+  { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
+];
 
 const links = computed(() =>
   sections.map((section) => ({
     ...section,
     disabled: section.name !== 'DashboardVillain' && !auth.villain,
+    // A page inside a section (one message) names it in its meta
+    current: (route.meta.section ?? route.name) === section.name,
   })),
 );
 </script>
@@ -45,7 +53,13 @@ const links = computed(() =>
           <span v-if="link.disabled" class="nav-item disabled" title="Create your villain first">
             <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
           </span>
-          <RouterLink v-else :to="{ name: link.name }" class="nav-item">
+          <RouterLink
+            v-else
+            :to="{ name: link.name }"
+            class="nav-item"
+            :class="{ current: link.current }"
+            :aria-current="link.current ? 'page' : undefined"
+          >
             <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
           </RouterLink>
         </template>
@@ -150,8 +164,7 @@ nav {
     background-color: rgba(#fff, 0.12);
   }
 
-  &.router-link-exact-active,
-  &.router-link-active:not(.account) {
+  &.current {
     background-color: #fff;
     color: $clr-brand-primary;
   }
