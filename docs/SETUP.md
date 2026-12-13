@@ -16,7 +16,9 @@ How to install everything Villfind needs on Windows 11. Everything installs
 
 > **Why two PHP versions?** The backend runs on PHP 8.5 (Laravel 13 supports 8.3–8.5).
 > Keeping 8.3 installed is optional: it makes it easy to check whether a problem comes
-> from the PHP version. Skip `php83` in the commands below if you don't need it.
+> from the PHP version. The test tools (Pest 5) need PHP 8.4, so on 8.3 only
+> `composer install --no-dev` works and the tests do not run. Skip `php83` in the commands
+> below if you don't need it.
 
 ---
 
