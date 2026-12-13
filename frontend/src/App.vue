@@ -1,45 +1,36 @@
-<script>
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import AppNavbar from './components/layouts/AppNavbar.vue';
 import AppFooter from './components/layouts/AppFooter.vue';
 
-export default {
-  components: {
-    AppNavbar,
-    AppFooter,
-  },
-  data() {
-    return {
-      lastScrollPosition: 0,
-      isSticky: false,
-      isVisible: true,
-    };
-  },
-  mounted() {
-    this.handleScroll();
-    window.addEventListener('scroll', this.handleScroll);
-  },
-  beforeUnmount() {
-    window.removeEventListener('scroll', this.handleScroll);
-  },
-  methods: {
-    handleScroll() {
-      const currentScroll = window.pageYOffset;
+// The navbar sticks to the top: it hides while scrolling down, shows again
+// while scrolling up, and returns to its place at the top of the page
+const isSticky = ref(false);
+const isVisible = ref(true);
+let lastScrollPosition = 0;
 
-      if (currentScroll > this.lastScrollPosition && currentScroll > 100) {
-        this.isSticky = true;
-        this.isVisible = false;
-      } else if (currentScroll < this.lastScrollPosition) {
-        this.isSticky = true;
-        this.isVisible = true;
-      } else if (currentScroll === 0) {
-        this.isSticky = false;
-        this.isVisible = true;
-      }
+function handleScroll() {
+  const currentScroll = window.scrollY;
 
-      this.lastScrollPosition = currentScroll;
-    },
-  },
-};
+  if (currentScroll > lastScrollPosition && currentScroll > 100) {
+    isSticky.value = true;
+    isVisible.value = false;
+  } else if (currentScroll < lastScrollPosition) {
+    isSticky.value = true;
+    isVisible.value = true;
+  } else if (currentScroll === 0) {
+    isSticky.value = false;
+    isVisible.value = true;
+  }
+
+  lastScrollPosition = currentScroll;
+}
+
+onMounted(() => {
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+});
+onBeforeUnmount(() => window.removeEventListener('scroll', handleScroll));
 </script>
 
 <template>

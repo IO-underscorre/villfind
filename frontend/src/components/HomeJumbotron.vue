@@ -1,67 +1,49 @@
-<script>
-import { store } from '@/store/store';
-import { http } from '@/api/http';
-export default {
-  name: 'HomeJumbotron',
+<script setup>
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { useRouter } from 'vue-router';
+import { showcaseApi } from '@/api/showcase';
 
-  data() {
-    return {
-      store,
-      skills: [],
-      search: '',
-      areSkillsLoaded: false,
-      isSkillsMenuOpen: false,
-    };
-  },
+const router = useRouter();
 
-  methods: {
-    handleClickOutside(event) {
-      const selector = document.querySelector('.skill-selector');
+const skills = ref([]);
+const search = ref('');
+const isSkillsMenuOpen = ref(false);
+const selector = useTemplateRef('selector');
 
-      if (selector && !selector.contains(event.target.parentNode)) {
-        this.isSkillsMenuOpen = false;
-      }
-    },
+function handleClickOutside(event) {
+  if (selector.value && !selector.value.contains(event.target)) {
+    isSkillsMenuOpen.value = false;
+  }
+}
 
-    getSkills() {
-      return http
-        .get(store.urlApi + 'skills')
-        .then((response) => {
-          this.skills = response.data.skills;
-          this.areSkillsLoaded = true;
-        })
-        .catch((error) => {
-          throw error;
-        });
-    },
+function selectSkill(skill) {
+  search.value = search.value === skill.name ? '' : skill.name;
+  isSkillsMenuOpen.value = false;
+}
 
-    selectSkill(skill) {
-      this.search = this.search === skill.name ? '' : skill.name;
-      this.isSkillsMenuOpen = false;
-    },
+// The search leads to the advanced research when it names a skill
+function validateLinkQuery() {
+  if (search.value.length <= 2) return;
 
-    validateLinkQuery() {
-      if (this.search.length > 2) {
-        const skill = this.skills.find(
-          (skill) => skill.name.toUpperCase() === this.search.toUpperCase(),
-        );
+  const skill = skills.value.find(
+    (skill) => skill.name.toUpperCase() === search.value.toUpperCase(),
+  );
+  if (skill) {
+    router.push({ name: 'AdvancedResearch', query: { skill: skill.id } });
+  }
+}
 
-        if (skill) {
-          this.$router.push({ name: 'AdvancedResearch', query: { skill: skill.id } });
-        }
-      }
-    },
-  },
+onMounted(async () => {
+  document.addEventListener('click', handleClickOutside);
 
-  mounted() {
-    this.getSkills();
-    document.addEventListener('click', this.handleClickOutside);
-  },
+  try {
+    skills.value = (await showcaseApi.skills()).data.skills;
+  } catch {
+    // Without the list the menu stays closed: the advanced research still works
+  }
+});
 
-  beforeUnmount() {
-    document.removeEventListener('click', this.handleClickOutside);
-  },
-};
+onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside));
 </script>
 
 <template>
@@ -70,21 +52,21 @@ export default {
       <h1 class="main-title">FIND YOUR VILLAIN</h1>
     </div>
 
-    <div class="info-container" v-for="(data, index) in store.howToHirePresentation" :key="index">
+    <div class="info-container">
       <div class="instructions">
-        <a class="btn btn-primary" href="#how-to">
-          {{ data.title }}
-        </a>
+        <a class="btn btn-primary" href="#how-to"> HOW TO HIRE A VILLAIN </a>
       </div>
 
       <div class="presentation">
         <p>
-          {{ data.text }}
+          At Villfind, we connect clients with the ideal villain for their bold ambitions. Our
+          mission is to provide discreet and expertly matched villains, ensuring satisfaction and
+          success in every engagement.
         </p>
       </div>
 
       <div class="search">
-        <div class="skill-selector">
+        <div ref="selector" class="skill-selector">
           <input
             type="text"
             placeholder="Search"
@@ -92,7 +74,7 @@ export default {
             @focus="isSkillsMenuOpen = true"
           />
 
-          <div class="drop-down" v-if="isSkillsMenuOpen && areSkillsLoaded">
+          <div class="drop-down" v-if="isSkillsMenuOpen && skills.length">
             <menu>
               <li
                 v-for="skill in skills"

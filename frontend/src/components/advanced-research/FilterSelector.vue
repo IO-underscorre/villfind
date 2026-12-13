@@ -1,79 +1,73 @@
-<script>
-export default {
-  name: 'FilterSelector',
+<script setup>
+import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 
-  props: {
-    filter: {
-      type: Object,
-      required: true,
-    },
+/**
+ * A searchable drop-down of one filter's criteria (skills, services or
+ * universes) for the advanced research.
+ */
+const props = defineProps({
+  filter: {
+    type: Object,
+    required: true,
   },
+});
 
-  // Emits the id of the chosen criterion; the parent owns the filter and toggles the selection.
-  emits: ['update-filter'],
+// Emits the id of the chosen criterion; the parent owns the filter and toggles the selection.
+const emit = defineEmits(['update-filter']);
 
-  data() {
-    return {
-      isMenuOpen: false,
-      searchInFilter: '',
-      selectedFilter: '',
-    };
+const isMenuOpen = ref(false);
+const searchInFilter = ref('');
+const selectedFilter = ref('');
+const root = useTemplateRef('root');
+const searchInput = useTemplateRef('searchInput');
+
+function selectAndUpdateFilter(selectedId, selectedName) {
+  isMenuOpen.value = false;
+  searchInFilter.value = '';
+  selectedFilter.value = props.filter.temporalSelection === selectedId ? '' : selectedName;
+
+  emit('update-filter', selectedId);
+}
+
+/** Clears the label; the parent has already cleared the selection. */
+function reset() {
+  selectedFilter.value = '';
+}
+
+defineExpose({ reset });
+
+async function handleClickOnButton() {
+  isMenuOpen.value = true;
+  await nextTick();
+  searchInput.value.focus();
+}
+
+function handleClickOutside(event) {
+  if (!root.value.contains(event.target)) {
+    isMenuOpen.value = false;
+    searchInFilter.value = '';
+  }
+}
+
+// The label follows the selection, also when it comes from the page's URL
+watch(
+  () => props.filter,
+  (updatedFilter) => {
+    const selectedCriteria = updatedFilter.criteria.find(
+      (criteria) => criteria.id === updatedFilter.temporalSelection,
+    );
+
+    selectedFilter.value = selectedCriteria ? selectedCriteria.name : '';
   },
+  { immediate: true },
+);
 
-  methods: {
-    selectAndUpdateFilter(selectedId, selectedName) {
-      this.isMenuOpen = false;
-      this.searchInFilter = '';
-      this.selectedFilter = this.filter.temporalSelection === selectedId ? '' : selectedName;
-
-      this.$emit('update-filter', selectedId);
-    },
-
-    /** Clears the label; the parent has already cleared the selection. */
-    reset() {
-      this.selectedFilter = '';
-    },
-
-    handleClickOnButton() {
-      this.isMenuOpen = true;
-      this.$nextTick(() => {
-        this.$refs.searchInput.focus();
-      });
-    },
-
-    handleClickOutside(event) {
-      if (!this.$el.contains(event.target)) {
-        this.isMenuOpen = false;
-        this.searchInFilter = '';
-      }
-    },
-  },
-
-  watch: {
-    filter: {
-      immediate: true,
-      handler(updatedFilter) {
-        const selectedCriteria = updatedFilter.criteria.find((criteria) => {
-          return criteria.id === updatedFilter.temporalSelection;
-        });
-
-        this.selectedFilter = selectedCriteria ? selectedCriteria.name : '';
-      },
-    },
-  },
-
-  mounted() {
-    document.addEventListener('click', this.handleClickOutside);
-  },
-
-  beforeUnmount() {
-    document.removeEventListener('click', this.handleClickOutside);
-  },
-};
+onMounted(() => document.addEventListener('click', handleClickOutside));
+onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside));
 </script>
 
 <template>
-  <div class="filter-selector">
+  <div ref="root" class="filter-selector">
     <button @focus="handleClickOnButton()" :class="{ set: selectedFilter }">
       {{ selectedFilter ? selectedFilter : 'Set a filter' }}
     </button>

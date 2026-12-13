@@ -1,57 +1,64 @@
-<script>
-import VillainCard from '../components/VillainCard.vue';
-import { store } from '@/store/store';
-import { http } from '@/api/http';
-import HomeJumbotron from '../components/HomeJumbotron.vue';
+<script setup>
+import { onMounted, ref } from 'vue';
+import { showcaseApi } from '@/api/showcase';
+import VillainCard from '@/components/VillainCard.vue';
+import HomeJumbotron from '@/components/HomeJumbotron.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 
-export default {
-  name: 'HomeView',
+const villains = ref([]);
+const isLoading = ref(true);
 
-  components: {
-    VillainCard,
-    HomeJumbotron,
-    AppLoader,
+const howToHireSteps = [
+  {
+    icon: 'fa-solid fa-explosion',
+    title: 'Explore our selection:',
+    info: 'Browse the villain profiles and read their descriptions, skills, and reviews to find the one that best fits your needs.',
   },
+  {
+    icon: 'fa-brands fa-searchengin',
+    title: 'Use the search filter:',
+    info: "Refine your search based on the specific skills you're looking for, such as sabotage, henchman recruitment, or world domination planning.",
+  },
+  {
+    icon: 'fa-solid fa-file-signature',
+    title: 'Contact the chosen villain: ',
+    info: "Once you've found your ideal antagonist, click the contact button and fill out the request form, specifying the details of your mission or adventure.",
+  },
+  {
+    icon: 'fa-solid fa-coins',
+    title: 'Negotiate the terms: ',
+    info: 'After sending your request, the villain will respond with a quote or proposal. You can discuss terms, services, and costs, making sure everything is perfectly planned.',
+  },
+  {
+    icon: 'fa-solid fa-play',
+    title: 'Begin the adventure: ',
+    info: 'Once the agreement is reached, your villain will get to work. Get ready for an adventure full of chaos and plot twists!',
+  },
+];
 
-  data() {
-    return {
-      store,
-      villains: [],
-      paginatorLink: [],
-      isLoading: true,
-    };
-  },
-
-  methods: {
-    getSponsoredVillains() {
-      const urlApi = store.urlApi + 'active-sponsorship';
-      http
-        .get(urlApi)
-        .then((response) => {
-          this.isLoading = false;
-          this.villains = response.data.villains;
-        })
-        .catch((error) => {
-          console.log(error);
-          this.isLoading = false;
-        });
-    },
-  },
-
-  mounted() {
-    this.getSponsoredVillains();
-  },
-};
+// The sponsored villains; without them the section stays empty
+onMounted(async () => {
+  try {
+    villains.value = (await showcaseApi.sponsoredVillains()).data.villains;
+  } catch (error) {
+    console.error(error);
+  } finally {
+    isLoading.value = false;
+  }
+});
 </script>
 
 <template>
   <HomeJumbotron />
   <main>
     <div class="content">
-      <div class="text-container" v-for="(data, index) in store.howToHireDiscover" :key="index">
-        <h2 class="title">{{ data.title }}</h2>
-        <p class="presentation">{{ data.text }}</p>
+      <div class="text-container">
+        <h2 class="title">Discover Premium Villains</h2>
+        <p class="presentation">
+          Welcome to our exclusive selection of sponsored villains! Our antagonists are fearsome and
+          iconic, part of a chosen group offering unique services and top-rated reviews. You can't
+          go wrong with our premium villains!
+        </p>
       </div>
       <div class="loader" v-if="isLoading">
         <AppLoader />
@@ -64,25 +71,20 @@ export default {
             :villain="villain"
             class="highlight"
           />
-
-          <!-- pagination -->
-          <!-- <div  class="pagination">
-            <div v-if="villains.length" class="paginator_btn">
-                <button v-for="link in paginatorLink" v-html="link.label" @click="getApi(link.url)" :disabled="link.active || !link.url" :class="{ 'active': link.active }"></button>
-            </div>
-          </div> -->
         </div>
       </div>
       <!-- Info How to hire a villain -->
       <div class="text-container hire" id="how-to">
-        <div v-for="(title, index) in store.howToHireTitle" :key="index">
-          <h2 v-if="!isLoading" class="title">{{ title.title }}</h2>
+        <div>
+          <h2 v-if="!isLoading" class="title">HOW TO HIRE A VILLAIN</h2>
           <h3 class="presentation">
-            <strong>{{ title.intro }}</strong>
+            <strong>
+              Hiring a villain from our roster is easy and straightforward. Follow these steps:
+            </strong>
           </h3>
         </div>
         <ul>
-          <li v-for="(instruction, index) in store.howToHireInfo" :key="index">
+          <li v-for="(instruction, index) in howToHireSteps" :key="index">
             <i :class="instruction.icon"></i>
             <strong>{{ instruction.title }}</strong>
             <p>{{ instruction.info }}</p>
@@ -193,27 +195,6 @@ ul {
 
   @media (max-width: 700px) {
     flex: 0 1 calc(100% - 2em);
-  }
-
-  .pagination {
-    text-align: center;
-    margin-top: 20px;
-
-    .paginator_btn {
-      padding: 15px 0 50px;
-
-      button {
-        padding: 5px 10px;
-        margin: 0 1px;
-        border: solid $clr-brand-primary 0.1rem;
-        transition: background-color 0.3s ease;
-
-        &:hover {
-          background-color: $clr-brand-secondary;
-          color: $clr-neutral-ltst;
-        }
-      }
-    }
   }
 
   .active {

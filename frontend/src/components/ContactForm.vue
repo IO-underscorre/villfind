@@ -1,79 +1,54 @@
-<script>
-import { store } from '@/store/store';
-import { http } from '@/api/http';
+<script setup>
+import { reactive, ref } from 'vue';
+import { showcaseApi } from '@/api/showcase';
 import AppLoader from './common/AppLoader.vue';
 
-export default {
-  name: 'ContactForm',
-  components: {
-    AppLoader,
+/**
+ * The form that sends a message to a villain: the backend emails its owner.
+ */
+const props = defineProps({
+  villainData: {
+    type: Object,
+    required: true,
   },
-  props: {
-    villainData: {
-      type: Object,
-      required: true,
-    },
-  },
-  data() {
-    return {
-      urlApi: store.urlApi,
-      isSent: false,
-      isMessaged: false,
-      errorSent: false,
-      form: {
-        full_name: '',
-        email: '',
-        phone: '',
-        content: '',
-      },
-      formErrors: {
-        fullName: false,
-        email: false,
-        phone: false,
-        content: false,
-      },
-    };
-  },
-  methods: {
-    sentMessage() {
-      this.isMessaged = true;
-      http
-        .post(this.urlApi + 'sent-message', {
-          full_name: this.form.full_name,
-          email: this.form.email,
-          phone: this.form.phone,
-          content: this.form.content,
-          villain_id: this.villainData.id,
-        })
-        .then((resp) => {
-          const successSent = resp.data;
-          this.isSent = true;
-          console.log(successSent);
-        })
-        .catch((err) => {
-          console.log(err);
-          this.isSent = true;
-          this.errorSent = true;
-        });
-    },
-  },
-};
+});
+
+const form = reactive({
+  full_name: '',
+  email: '',
+  phone: '',
+  content: '',
+});
+// idle, sending, sent or failed
+const status = ref('idle');
+
+async function sendMessage() {
+  status.value = 'sending';
+
+  try {
+    await showcaseApi.sendMessage({ ...form, villain_id: props.villainData.id });
+    status.value = 'sent';
+  } catch (error) {
+    console.error(error);
+    status.value = 'failed';
+  }
+}
 </script>
 
 <template>
-  <div class="message_sent" v-if="isMessaged && isSent && !errorSent">
+  <div class="message_sent" v-if="status === 'sent'">
     <h1>Thank you! Your message has been successfully sent</h1>
   </div>
-  <div class="loader" v-else-if="isMessaged && !isSent">
+  <div class="loader" v-else-if="status === 'sending'">
     <AppLoader />
   </div>
-  <div v-else-if="errorSent">
+  <div v-else-if="status === 'failed'">
     <h1>Error Message not sent!</h1>
   </div>
   <div class="contact-form" v-else>
     <h2>Contact: {{ villainData.name }}</h2>
 
-    <form @submit.prevent="sentMessage" method="POST">
+    <form @submit.prevent="sendMessage" method="POST">
       <!-- Name -->
       <div class="form-group">
         <label for="full_name">Full Name: *</label>
@@ -85,10 +60,8 @@ export default {
           required
           title="The name must be at least 3 characters long"
           v-model="form.full_name"
-          :class="{ 'is-invalid': formErrors.fullName }"
           placeholder="Enter your full name"
         />
-        <div v-if="formErrors.fullName" class="error-message">Full Name is required.</div>
       </div>
       <!-- Email -->
       <div class="form-group">
@@ -101,10 +74,8 @@ export default {
           title="Please enter a valid lowercase email address."
           required
           v-model="form.email"
-          :class="{ 'is-invalid': formErrors.fullName }"
           placeholder="Enter your email"
         />
-        <div v-if="formErrors.email" class="error-message">Mail is required.</div>
       </div>
       <!-- Phone -->
       <div class="form-group">
@@ -118,10 +89,8 @@ export default {
           title="The phone must be numbers and max 15"
           required
           v-model="form.phone"
-          :class="{ 'is-invalid': formErrors.phone }"
           placeholder="Enter your phone number"
         />
-        <div v-if="formErrors.fullName" class="error-message">Mail is required.</div>
       </div>
       <!-- Content -->
       <div class="form-group">
@@ -133,10 +102,8 @@ export default {
           title="The message must be at least 8 characters long"
           required
           v-model="form.content"
-          :class="{ 'is-invalid': formErrors.content }"
           placeholder="Enter your message"
         ></textarea>
-        <div v-if="formErrors.message" class="error-message">Message is required.</div>
       </div>
 
       <button class="btn btn-primary" type="submit">Send Message</button>
@@ -182,15 +149,6 @@ export default {
       &::placeholder {
         color: $clr-neutral-dk;
       }
-
-      &.is-invalid {
-        border-color: $clr-utility-danger;
-      }
-    }
-
-    .error-message {
-      color: $clr-utility-danger;
-      font-size: 0.875rem;
     }
   }
 }

@@ -148,7 +148,11 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
      backend tests and the build; Dependabot for Composer, npm and the actions.
-   - `<script setup>` / Composition API, Pinia, tests (Pest, Vitest).
+   - ✅ Every component on `<script setup>` (Composition API): the public showcase (home,
+     advanced research, villain page and its forms) was the last part on the Options API. It
+     calls the public API through its own client (`src/api/showcase.js`) instead of the old
+     global store, and the villain page loads again when its link changes.
+   - Tests (Pest, Vitest).
 
 Known issues (inherited from the original projects):
 

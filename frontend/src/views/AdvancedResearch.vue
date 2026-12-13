@@ -1,195 +1,146 @@
-<script>
-import { store } from '@/store/store';
-import VillainCard from '../components/VillainCard.vue';
-import { http } from '@/api/http';
+<script setup>
+import { onMounted, reactive, ref, useTemplateRef, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { showcaseApi } from '@/api/showcase';
+import VillainCard from '@/components/VillainCard.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FilterSelector from '@/components/advanced-research/FilterSelector.vue';
 
-export default {
-  name: 'AdvancedResearch',
+const route = useRoute();
+const router = useRouter();
 
-  components: {
-    VillainCard,
-    AppLoader,
-    FilterSelector,
+// The selection lives in the page's URL (?skill=3&rating=4), so a search can be
+// shared and the back button undoes a filter
+const selectionFromQuery = (queryField) =>
+  route.query[queryField] ? Number(route.query[queryField]) : 0;
+
+/**
+ * Each filter: where its criteria come from (a list, or the highest value for
+ * the ratings and the reviews), its field in the URL and its current selection.
+ */
+const filters = reactive({
+  skills: {
+    load: showcaseApi.skills,
+    queryField: 'skill',
+    criteria: [],
+    temporalSelection: selectionFromQuery('skill'),
   },
-
-  data() {
-    return {
-      villains: [],
-      paginatorLink: [],
-
-      filters: {
-        skills: {
-          routeAPI: 'skills',
-          queryField: 'skill',
-          criteria: [],
-          temporalSelection: this.getTemporalSelection('skill'),
-        },
-
-        services: {
-          routeAPI: 'services',
-          queryField: 'service',
-          criteria: [],
-          temporalSelection: this.getTemporalSelection('service'),
-        },
-
-        universes: {
-          routeAPI: 'universes',
-          queryField: 'universe',
-          criteria: [],
-          temporalSelection: this.getTemporalSelection('universe'),
-        },
-
-        reviews: {
-          routeAPI: 'max-reviews',
-          queryField: 'reviews',
-          criteria: 0,
-          temporalSelection: this.getTemporalSelection('reviews'),
-        },
-
-        ratings: {
-          routeAPI: 'max-rating',
-          queryField: 'rating',
-          criteria: 0,
-          temporalSelection: this.getTemporalSelection('rating'),
-        },
-      },
-
-      isLoadingFirst: true,
-      isLoadingVillains: true,
-
-      isFailedFilters: false,
-      isFailedVillains: false,
-    };
+  services: {
+    load: showcaseApi.services,
+    queryField: 'service',
+    criteria: [],
+    temporalSelection: selectionFromQuery('service'),
   },
-
-  methods: {
-    getTemporalSelection(queryField) {
-      return this.$route.query[queryField] ? Number(this.$route.query[queryField]) : 0;
-    },
-
-    getAllFilters() {
-      this.isLoadingFirst = true;
-
-      Promise.all(Object.values(this.filters).map((filter) => this.getFilter(filter)))
-        .then(() => {
-          this.isLoadingFirst = false;
-
-          this.getApiResearch();
-        })
-        .catch(() => {
-          this.isFailedFilters = true;
-          this.isLoadingFirst = false;
-        });
-    },
-
-    getFilter(filter) {
-      return http
-        .get(store.urlApi + filter.routeAPI)
-        .then((response) => {
-          filter.criteria =
-            response.data[Object.keys(response.data).find((key) => key !== 'success')];
-        })
-        .catch((error) => {
-          throw error;
-        });
-    },
-
-    getApiResearch() {
-      const params = {};
-
-      if (this.$route.query.rating) {
-        params.rating = this.$route.query.rating;
-      }
-      if (this.$route.query.reviews) {
-        params.min_reviews = this.$route.query.reviews;
-      }
-      if (this.$route.query.skill) {
-        params.skill_id = this.$route.query.skill;
-      }
-      if (this.$route.query.service) {
-        params.service_id = this.$route.query.service;
-      }
-      if (this.$route.query.universe) {
-        params.universe_id = this.$route.query.universe;
-      }
-
-      this.isLoadingVillains = true;
-
-      return http
-        .get(`${store.urlApi}list-by-filters?${new URLSearchParams(params).toString()}`)
-        .then((response) => {
-          this.villains = response.data.villains;
-          this.paginatorLink = response.data.villains.links;
-          this.isLoadingVillains = false;
-        })
-        .catch((error) => {
-          this.isFailedVillains = true;
-          this.isLoadingVillains = false;
-          throw error;
-        });
-    },
-
-    updateRouteQuery(paramField, paramValue) {
-      this.$router.push({
-        name: this.$route.name,
-        query: {
-          ...this.$route.query,
-          [paramField]: paramValue,
-        },
-      });
-    },
-
-    selectFilterFromSelect(filter, selectedId) {
-      filter.temporalSelection = filter.temporalSelection === selectedId ? null : selectedId;
-
-      this.updateRouteQuery(filter.queryField, filter.temporalSelection);
-    },
-
-    resetFilter() {
-      this.isLoadingVillains = true;
-
-      Object.values(this.filters).forEach((filter) => {
-        filter.temporalSelection = 0;
-      });
-
-      this.$router
-        .push({
-          name: this.$route.name,
-          query: {},
-        })
-        .then(() => {
-          this.$nextTick(() => {
-            this.$refs.serviceFilter.reset();
-            this.$refs.universeFilter.reset();
-            this.$refs.skillFilter.reset();
-
-            this.getApiResearch()
-              .then(() => {
-                this.isLoadingVillains = false;
-              })
-              .catch(() => {
-                this.isLoadingVillains = false;
-              });
-          });
-        });
-    },
+  universes: {
+    load: showcaseApi.universes,
+    queryField: 'universe',
+    criteria: [],
+    temporalSelection: selectionFromQuery('universe'),
   },
-
-  watch: {
-    '$route.query': {
-      immediate: true,
-      handler() {
-        this.getApiResearch();
-      },
-    },
+  reviews: {
+    load: showcaseApi.maxReviews,
+    queryField: 'reviews',
+    criteria: 0,
+    temporalSelection: selectionFromQuery('reviews'),
   },
-
-  mounted() {
-    this.getAllFilters();
+  ratings: {
+    load: showcaseApi.maxRating,
+    queryField: 'rating',
+    criteria: 0,
+    temporalSelection: selectionFromQuery('rating'),
   },
+});
+
+const villains = ref([]);
+const isLoadingFirst = ref(true);
+const isLoadingVillains = ref(true);
+
+const serviceFilter = useTemplateRef('serviceFilter');
+const universeFilter = useTemplateRef('universeFilter');
+const skillFilter = useTemplateRef('skillFilter');
+
+// Each answer holds its criteria under one key next to "success"
+async function loadFilter(filter) {
+  const { data } = await filter.load();
+  filter.criteria = data[Object.keys(data).find((key) => key !== 'success')];
+}
+
+// The URL's fields as the API names them
+const queryToApi = {
+  rating: 'rating',
+  reviews: 'min_reviews',
+  skill: 'skill_id',
+  service: 'service_id',
+  universe: 'universe_id',
 };
+
+async function searchVillains() {
+  const params = {};
+  for (const [queryField, apiField] of Object.entries(queryToApi)) {
+    if (route.query[queryField]) params[apiField] = route.query[queryField];
+  }
+
+  isLoadingVillains.value = true;
+
+  try {
+    villains.value = (await showcaseApi.searchVillains(params)).data.villains;
+  } catch (error) {
+    console.error(error);
+    villains.value = [];
+  } finally {
+    isLoadingVillains.value = false;
+  }
+}
+
+function updateRouteQuery(paramField, paramValue) {
+  router.push({
+    name: route.name,
+    query: {
+      ...route.query,
+      [paramField]: paramValue,
+    },
+  });
+}
+
+// Choosing the selected criterion again clears it
+function selectFilterFromSelect(filter, selectedId) {
+  filter.temporalSelection = filter.temporalSelection === selectedId ? null : selectedId;
+
+  updateRouteQuery(filter.queryField, filter.temporalSelection);
+}
+
+async function resetFilter() {
+  Object.values(filters).forEach((filter) => {
+    filter.temporalSelection = 0;
+  });
+
+  // The search follows the URL (see the watcher below)
+  await router.push({ name: route.name, query: {} });
+
+  serviceFilter.value.reset();
+  universeFilter.value.reset();
+  skillFilter.value.reset();
+}
+
+// Every change of the URL's filters searches again. Leaving the page clears
+// the query before the page goes away: no search then.
+watch(
+  () => route.query,
+  () => {
+    if (route.name === 'AdvancedResearch') searchVillains();
+  },
+  { immediate: true },
+);
+
+onMounted(async () => {
+  try {
+    await Promise.all(Object.values(filters).map(loadFilter));
+  } catch (error) {
+    console.error(error);
+  } finally {
+    isLoadingFirst.value = false;
+  }
+});
 </script>
 
 <template>
@@ -215,7 +166,7 @@ export default {
                   : 'fa-regular fa-star'
               "
               @mouseover="filters.ratings.temporalSelection = star"
-              @mouseleave="filters.ratings.temporalSelection = this.$route.query.rating || 0"
+              @mouseleave="filters.ratings.temporalSelection = Number($route.query.rating) || 0"
               @click="updateRouteQuery(filters.ratings.queryField, star)"
             ></i>
           </div>

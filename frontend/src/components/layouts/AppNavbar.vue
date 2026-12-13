@@ -1,26 +1,18 @@
-<script>
+<script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 
-export default {
-  name: 'AppNavbar',
-
-  setup() {
-    return { auth: useAuthStore() };
-  },
-
-  computed: {
-    currentRoute() {
-      return this.$route.name;
-    },
-  },
-};
+const auth = useAuthStore();
+const route = useRoute();
+const currentRoute = computed(() => route.name);
 </script>
 
 <template>
   <nav class="navbar">
     <!-- Left Section (Logo) -->
     <div class="navbar-left">
-      <router-link :class="{ active: currentRoute === '/' }" to="/">
+      <router-link to="/">
         <picture class="logo-container">
           <!-- Small logo for small screens -->
           <source

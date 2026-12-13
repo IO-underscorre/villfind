@@ -3,11 +3,9 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import router from './router';
 import { useAuthStore } from './stores/auth';
-import { backendUrl } from './config';
 import '@/assets/style/main.scss';
 
 const app = createApp(App);
-app.config.globalProperties.$backendUrl = backendUrl;
 app.use(createPinia()).use(router);
 
 // Ask once who is logged in, for the navbar of every page

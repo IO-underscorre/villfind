@@ -87,8 +87,3 @@ export function createHttpClient({ baseUrl = '', withSession = false } = {}) {
     post: (url, body, options) => request('POST', url, { ...options, body }),
   };
 }
-
-/**
- * Client of the public API (store.urlApi): no cookies, any origin.
- */
-export const http = createHttpClient();

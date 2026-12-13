@@ -1,28 +1,22 @@
-<script>
+<script setup>
+import { computed } from 'vue';
 import { villainImage } from '@/villainMedia';
 
-export default {
-  name: 'VillainCard',
-  props: {
-    villain: {
-      type: Object,
-      required: true,
-    },
+const props = defineProps({
+  villain: {
+    type: Object,
+    required: true,
   },
-  computed: {
-    image() {
-      return villainImage(this.villain);
-    },
-  },
-  methods: {
-    ratingAvg() {
-      return (
-        this.villain.ratings.reduce((sum, rating) => sum + rating.value, 0) /
-        this.villain.ratings.length
-      );
-    },
-  },
-};
+});
+
+const image = computed(() => villainImage(props.villain));
+
+// The average of the villain's reviews, from 1 to 5; 0 without reviews
+const average = computed(() => {
+  const ratings = props.villain.ratings ?? [];
+  if (!ratings.length) return 0;
+  return ratings.reduce((sum, rating) => sum + rating.value, 0) / ratings.length;
+});
 </script>
 
 <template>
@@ -42,10 +36,9 @@ export default {
         <span v-for="star in 5" :key="star" class="star">
           <i
             :class="{
-              'fa-solid fa-star': star <= Math.floor(ratingAvg()),
-              'fa-solid fa-star-half-stroke':
-                star === Math.ceil(ratingAvg()) && ratingAvg() % 1 !== 0,
-              'fa-regular fa-star': star > ratingAvg(),
+              'fa-solid fa-star': star <= Math.floor(average),
+              'fa-solid fa-star-half-stroke': star === Math.ceil(average) && average % 1 !== 0,
+              'fa-regular fa-star': star > average,
             }"
           ></i>
         </span>

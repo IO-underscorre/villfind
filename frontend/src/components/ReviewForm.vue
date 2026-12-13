@@ -1,90 +1,65 @@
-<script>
-import { store } from '@/store/store';
-import { http } from '@/api/http';
+<script setup>
+import { reactive, ref } from 'vue';
+import { showcaseApi } from '@/api/showcase';
 import AppLoader from './common/AppLoader.vue';
 
-export default {
-  name: 'ReviewForm',
-  components: {
-    AppLoader,
+/**
+ * The form that reviews a villain: a name, from 1 to 5 stars and an
+ * optional comment. Emits the review once saved, for the page to show it.
+ */
+const props = defineProps({
+  villainData: {
+    type: Object,
+    required: true,
   },
-  props: {
-    villainData: {
-      type: Object,
-      required: true,
-    },
-  },
-  data() {
-    return {
-      isReviewed: false,
-      isSent: false,
-      errorSent: false,
-      errorStars: false,
-      hoverStars: 0, // Tracks the hovered star
-      form: {
-        full_name: '',
-        rating_id: 0,
-        content: '',
-      },
-      formErrors: {
-        full_name: false,
-        rating_id: 0,
-        content: false,
-      },
-    };
-  },
-  methods: {
-    setStars(star) {
-      this.form.rating_id = star;
-      this.errorStars = false;
-    },
-    sentReview() {
-      if (this.form.rating_id === 0) {
-        const stars = document.getElementById('star_review');
-        if (!stars.querySelector('.error-message')) {
-          this.errorStars = true;
-        }
-        return;
-      }
-      this.isReviewed = true;
-      http
-        .post(store.urlApi + 'sent-rating', {
-          full_name: this.form.full_name,
-          rating_id: this.form.rating_id,
-          content: this.form.content || '',
-          villain_id: this.villainData.id,
-        })
-        .then((resp) => {
-          console.log(resp.data);
-          this.isSent = true;
-          // Notify the parent through emit
-          this.$emit('review-sent', {
-            full_name: this.form.full_name,
-            rating_id: this.form.rating_id,
-            content: this.form.content || '',
-            villain_id: this.villainData.id,
-            created_at: new Date(),
-          });
-        })
-        .catch((err) => {
-          // console.log(err)
-          console.log('Response error:', err.response ? err.response.data : err);
-          this.isSent = true;
-          this.errorSent = true;
-        });
-    },
-  },
-};
+});
+
+const emit = defineEmits(['review-sent']);
+
+const form = reactive({
+  full_name: '',
+  rating_id: 0,
+  content: '',
+});
+// idle, sending, sent or failed
+const status = ref('idle');
+const errorStars = ref(false);
+// The star under the pointer, or the chosen one
+const hoverStars = ref(0);
+
+function setStars(star) {
+  form.rating_id = star;
+  errorStars.value = false;
+}
+
+async function sendReview() {
+  if (form.rating_id === 0) {
+    errorStars.value = true;
+    return;
+  }
+
+  const review = { ...form, villain_id: props.villainData.id };
+  status.value = 'sending';
+
+  try {
+    await showcaseApi.sendReview(review);
+    status.value = 'sent';
+    emit('review-sent', { ...review, created_at: new Date() });
+  } catch (error) {
+    console.error(error);
+    status.value = 'failed';
+  }
+}
 </script>
 
 <template>
-  <div class="review_sent" v-if="isReviewed && isSent && !errorSent">
+  <div class="review_sent" v-if="status === 'sent'">
     <h1>Your review has been successfully sent</h1>
   </div>
-  <div class="loader" v-else-if="isReviewed && !isSent">
+  <div class="loader" v-else-if="status === 'sending'">
     <AppLoader />
   </div>
-  <div class="review_error" v-else-if="errorSent">
+  <div class="review_error" v-else-if="status === 'failed'">
     <h1>Error: Review not sent!</h1>
     <h4>(Stars are required)</h4>
   </div>
@@ -92,7 +67,7 @@ export default {
     <h2>Make a review</h2>
 
     <!-- Form to add a new review -->
-    <form @submit.prevent="sentReview" method="POST" class="review-form">
+    <form @submit.prevent="sendReview" method="POST" class="review-form">
       <div class="form-group">
         <label for="fullName">Full Name: *</label>
         <input

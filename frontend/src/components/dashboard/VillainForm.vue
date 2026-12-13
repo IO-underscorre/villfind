@@ -1,9 +1,8 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
-import { http } from '@/api/http';
+import { showcaseApi } from '@/api/showcase';
 import { dashboardApi } from '@/api/dashboard';
 import { errorMessage, validationErrors } from '@/api/session';
-import { store } from '@/store/store';
 import ChipPicker from '@/components/account/ChipPicker.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 import FormField from '@/components/account/FormField.vue';
@@ -46,9 +45,9 @@ const loadingOptions = ref(true);
 onMounted(async () => {
   try {
     const [universeResponse, skillResponse, serviceResponse] = await Promise.all([
-      http.get(`${store.urlApi}universes`),
-      http.get(`${store.urlApi}skills`),
-      http.get(`${store.urlApi}services`),
+      showcaseApi.universes(),
+      showcaseApi.skills(),
+      showcaseApi.services(),
     ]);
     universes.value = universeResponse.data.universes;
     skills.value = skillResponse.data.skills;

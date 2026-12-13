@@ -1,9 +1,8 @@
 <script setup>
-import { http } from '@/api/http';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { showcaseApi } from '@/api/showcase';
 import { errorMessage, validationErrors } from '@/api/session';
-import { store } from '@/store/store';
 import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -34,8 +33,8 @@ const loadingOptions = ref(true);
 onMounted(async () => {
   try {
     const [universeResponse, skillResponse] = await Promise.all([
-      http.get(`${store.urlApi}universes`),
-      http.get(`${store.urlApi}skills`),
+      showcaseApi.universes(),
+      showcaseApi.skills(),
     ]);
     universes.value = universeResponse.data.universes;
     skills.value = skillResponse.data.skills;

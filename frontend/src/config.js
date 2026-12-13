@@ -5,7 +5,7 @@ export const backendUrl = (import.meta.env.VITE_BACKEND_URL ?? 'http://127.0.0.1
   '',
 );
 
-export const apiUrl = `${backendUrl}/api/`;
+export const apiUrl = `${backendUrl}/api`;
 
 // Origin of the session API (login, account): empty for the SPA's own origin,
 // behind the Vite proxy or a reverse proxy; the API subdomain otherwise.

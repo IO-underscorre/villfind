@@ -1,88 +1,62 @@
-<script>
-import { store } from '@/store/store';
-import { http } from '@/api/http';
-import ContactForm from '../components/ContactForm.vue';
+<script setup>
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { showcaseApi } from '@/api/showcase';
+import ContactForm from '@/components/ContactForm.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import { villainImage } from '@/villainMedia';
 
-export default {
-  name: 'VillainDetail',
-  components: {
-    ContactForm,
-    ReviewForm,
-    AppLoader,
+const route = useRoute();
+
+const villain = ref(null);
+const isLoading = ref(true);
+const showCv = ref(false);
+// The review just sent from this page, shown above the others
+const newReview = ref(null);
+
+const cvUrl = computed(() => villain.value?.cv_url ?? '');
+
+async function loadVillain(slug) {
+  isLoading.value = true;
+  showCv.value = false;
+  newReview.value = null;
+
+  try {
+    villain.value = (await showcaseApi.villain(slug)).data.villain;
+    isLoading.value = false;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// A link to another villain reuses this page: load the new one. Leaving the
+// page clears the slug before the page goes away.
+watch(
+  () => route.params.slug,
+  (slug) => {
+    if (slug) loadVillain(slug);
   },
-  data() {
-    return {
-      villain: [],
-      slug: '',
-      isLoading: true,
-      showCv: false,
-      cvExists: false,
-      cvUrl: '',
-      villainName: '',
-      newReview: {},
-    };
-  },
-  methods: {
-    villainImage,
+  { immediate: true },
+);
 
-    getApiDetails(slug) {
-      http
-        .get(store.urlApi + 'villain/' + slug)
-        .then((resp) => {
-          this.villain = resp.data.villain;
-          this.checkCvExists();
-          this.isLoading = false;
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    },
+const formatDate = (dateString) =>
+  new Date(dateString).toLocaleDateString('it-IT', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
-    handleReviewSent(review) {
-      this.newReview = review;
-    },
+function downloadCv() {
+  if (!cvUrl.value) return;
 
-    formatDate(dateString) {
-      const date = new Date(dateString);
-
-      const formattedDate = date.toLocaleDateString('it-IT', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-
-      return `${formattedDate}`;
-    },
-
-    checkCvExists() {
-      this.cvExists = Boolean(this.villain.cv_url);
-      this.cvUrl = this.villain.cv_url ?? '';
-    },
-
-    closeCv() {
-      this.showCv = false;
-    },
-
-    downloadCv() {
-      if (this.cvExists) {
-        const link = document.createElement('a');
-        link.href = this.cvUrl;
-        link.download = `${this.villainName}_CV.pdf`;
-        link.click();
-      }
-    },
-  },
-  mounted() {
-    this.villainName = this.$route.params.villainName;
-    this.slug = this.$route.params.slug;
-    this.getApiDetails(this.slug);
-  },
-};
+  const link = document.createElement('a');
+  link.href = cvUrl.value;
+  link.download = `${villain.value.name}_CV.pdf`;
+  link.click();
+}
 </script>
 
 <template>
@@ -142,19 +116,19 @@ export default {
         <div class="mb-30">
           <h3 class="mb-20"><strong>CV:</strong></h3>
 
-          <h5 v-if="cvExists" class="mb-50">
+          <h5 v-if="cvUrl" class="mb-50">
             <button @click="showCv = true" class="btn btn-secondary">View CV</button>
           </h5>
 
           <span v-else>CV not available for this villain.</span>
 
           <!-- Modal CV -->
-          <div v-if="showCv" class="modal-overlay" @click.self="closeCv">
+          <div v-if="showCv" class="modal-overlay" @click.self="showCv = false">
             <div class="modal-content">
               <iframe :src="cvUrl" width="100%" height="100%" frameborder="0"></iframe>
               <div class="modal-actions">
                 <button @click="downloadCv" class="btn download-btn">Download CV</button>
-                <button @click="closeCv" class="btn close-btn">Close</button>
+                <button @click="showCv = false" class="btn close-btn">Close</button>
               </div>
             </div>
           </div>
@@ -166,7 +140,7 @@ export default {
         </h4>
         <hr class="mb-20" />
         <div class="cont-reviews">
-          <div v-if="Object.keys(newReview).length !== 0">
+          <div v-if="newReview">
             <div class="review">
               <div>
                 <strong>{{ newReview.full_name }}</strong>
@@ -207,7 +181,11 @@ export default {
       </div>
     </div>
     <ContactForm :villainData="villain" id="contact-villain" />
-    <ReviewForm :villainData="villain" @review-sent="handleReviewSent" id="review-villain" />
+    <ReviewForm
+      :villainData="villain"
+      @review-sent="(review) => (newReview = review)"
+      id="review-villain"
+    />
   </div>
 </template>
 
