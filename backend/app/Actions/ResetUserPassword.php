@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
 /**
- * Sets a new password from a reset token. Used by the Blade form and the SPA.
+ * Sets a new password from a reset token.
  */
 class ResetUserPassword
 {

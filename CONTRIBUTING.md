@@ -34,13 +34,13 @@ When something new comes up:
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`
   - types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `chore`
-  - scope: the workspace it changes (`backend`, `frontend`), or a narrower area (`api`, `admin`,
+  - scope: the workspace it changes (`backend`, `frontend`), or a narrower area (`api`, `dashboard`,
     `payments`, `auth`, `deps`); omit it when the change is global
   - summary in English, lower case, no trailing period, on one line, in the imperative mood, as
     in "if applied, this commit will …":
     `fix(backend): void the charge when a sponsorship cannot be recorded`
   - a body after a blank line, in plain paragraphs or short lists: what changes for the people
-    who use the site or the back office, and why
+    who use the site or the dashboard, and why
 - One logical change per commit; unrelated changes go in separate commits. A change and the
   documentation it makes true go in the same commit. Upgrades (Laravel, PHP, a major package) go
   in small commits of their own.
@@ -67,8 +67,8 @@ When something new comes up:
 - ESLint (`eslint.config.mjs`) checks correctness only (JavaScript recommended, Vue essential).
   Don't turn a rule off to get past an error: fix the code, or explain the exception in a
   comment next to an inline `eslint-disable-next-line`.
-- Backend: the public API lives in `routes/api.php` and its controllers; the Blade back office
-  keeps working until its Vue counterpart exists (see the roadmap in `README.md`). Input is
+- Backend: it serves only the API, in `routes/api.php` and its controllers; every page is the
+  front end's, and Blade renders only the emails. Input is
   validated in form requests or `validate()`, never mass-assigned from the raw request.
   Ownership checks (a user acts only on their own villain, messages and orders) are covered by
   tests.

@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { errorMessage } from '@/api/session';
-import { backendUrl } from '@/config';
 import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -17,9 +16,6 @@ const title = computed(() =>
     ? `${isNew.value ? 'Welcome' : 'Welcome back'}, ${auth.villain.name}`
     : 'Your account',
 );
-
-// The Blade back office stays reachable until the dashboard replaces it
-const backOfficeUrl = `${backendUrl}/admin`;
 
 const resent = ref('');
 const resending = ref(false);
@@ -119,9 +115,7 @@ async function logout() {
     </div>
 
     <p class="note">
-      The dashboard is where you edit your villain, read messages and buy sponsorships. Until it is
-      complete, the <a v-if="auth.isVerified" :href="backOfficeUrl">old back office</a
-      ><template v-else>old back office</template> still works.
+      The dashboard is where you edit your villain, read messages and buy sponsorships.
     </p>
   </AccountCard>
 </template>

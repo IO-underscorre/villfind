@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api;
 
-use App\Enums\Frontend;
 use App\Models\Skill;
 use App\Models\Universe;
 use App\Models\User;
@@ -76,7 +75,7 @@ class EmailVerificationApiTest extends TestCase
         );
     }
 
-    public function test_spa_registration_sends_a_link_to_the_spa(): void
+    public function test_registration_sends_a_link_to_the_front_end(): void
     {
         Notification::fake();
 
@@ -84,18 +83,8 @@ class EmailVerificationApiTest extends TestCase
 
         $user = User::where('email', 'test@example.com')->firstOrFail();
         $this->assertNull($user->email_verified_at);
-        Notification::assertSentTo($user, VerifyEmailAddress::class, fn ($notification) => $notification->frontend === Frontend::Spa);
+        Notification::assertSentTo($user, VerifyEmailAddress::class);
         $this->apiPathFor($this->linkSentTo($user));
-    }
-
-    public function test_blade_registration_sends_a_link_to_the_blade_route(): void
-    {
-        Notification::fake();
-
-        $this->post('/process', $this->registrationForm());
-
-        $user = User::where('email', 'test@example.com')->firstOrFail();
-        $this->assertStringStartsWith(url('/verify-email/'.$user->id), $this->linkSentTo($user));
     }
 
     public function test_the_link_of_the_email_verifies_the_address_without_login(): void
@@ -164,7 +153,7 @@ class EmailVerificationApiTest extends TestCase
             ->assertAccepted()
             ->assertJson(['status' => 'verification-link-sent']);
 
-        Notification::assertSentTo($user, VerifyEmailAddress::class, fn ($notification) => $notification->frontend === Frontend::Spa);
+        Notification::assertSentTo($user, VerifyEmailAddress::class);
     }
 
     public function test_verified_users_get_no_new_link(): void
@@ -195,13 +184,6 @@ class EmailVerificationApiTest extends TestCase
         }
 
         $this->actingAs($user)->postJson('/api/email/verification-notification')->assertTooManyRequests();
-    }
-
-    public function test_unverified_users_cannot_open_the_admin_area(): void
-    {
-        $user = User::factory()->unverified()->create();
-
-        $this->actingAs($user)->get('/admin')->assertRedirect(route('verification.notice'));
     }
 
     public function test_asking_for_an_email_change_keeps_the_verified_address(): void

@@ -119,15 +119,4 @@ class RegistrationApiTest extends TestCase
 
         $this->assertDatabaseCount('users', 0);
     }
-
-    public function test_the_blade_registration_form_is_rate_limited_too(): void
-    {
-        foreach (range(1, 5) as $attempt) {
-            $this->post('/process', []);
-        }
-
-        $this->post('/process', $this->form())->assertTooManyRequests();
-
-        $this->assertGuest();
-    }
 }

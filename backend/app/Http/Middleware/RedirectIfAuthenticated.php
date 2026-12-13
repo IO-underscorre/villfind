@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,12 +20,8 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                // The SPA gets a status it can act on, not a redirect to the Blade admin
-                if ($request->is('api/*') || $request->expectsJson()) {
-                    return response()->json(['message' => 'Already authenticated.'], Response::HTTP_CONFLICT);
-                }
-
-                return redirect(RouteServiceProvider::HOME);
+                // The front end gets a status it can act on, not a redirect
+                return response()->json(['message' => 'Already authenticated.'], Response::HTTP_CONFLICT);
             }
         }
 

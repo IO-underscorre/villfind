@@ -11,8 +11,7 @@ use Illuminate\Support\Facades\Hash;
 
 /**
  * Registers a new account: the user and their villain, created together from
- * the validated fields of a RegisterRequest. Used by the Blade registration
- * form and by the SPA registration endpoint.
+ * the validated fields of a RegisterRequest.
  */
 class RegisterVillain
 {

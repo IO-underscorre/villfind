@@ -48,8 +48,7 @@ class Handler extends ExceptionHandler
         });
 
         // The API always answers in JSON (422 for validation, 401 when not logged
-        // in), even when a client forgets the Accept header: never a redirect to
-        // a Blade page.
+        // in), even when a client forgets the Accept header: never a redirect.
         $this->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson()
         );

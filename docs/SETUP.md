@@ -186,7 +186,7 @@ npm run dev
 
 | Name | What | URL |
 | --- | --- | --- |
-| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (back office: `/login`, `/admin`) |
+| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (the API under `/api`) |
 | `admin` | back-office Vite (Blade assets) | port 5173, used by Laravel |
 | `web` | showcase Vite (Vue) | <http://localhost:5174> (also `/api` and `/sanctum`, forwarded to Laravel) |
 | `queue` | queue worker (`php artisan queue:listen`) | sends the emails in the background |
@@ -198,7 +198,7 @@ site, and `localhost:5174` and `127.0.0.1:8000` are two sites. So its Vite serve
 `/api` and `/sanctum` to Laravel: for the browser the API comes from `localhost:5174`, as it
 does in production behind the reverse proxy ([DEPLOYMENT.md](DEPLOYMENT.md)). Open the
 showcase from <http://localhost:5174>, not from `127.0.0.1:5174`, which is another site
-again. The back office on `127.0.0.1:8000` keeps its own login.
+again.
 
 With `QUEUE_CONNECTION=database` (the default in `.env.example`) emails wait in the `jobs`
 table until the `queue` process sends them. Jobs that fail three times end up in `failed_jobs`:

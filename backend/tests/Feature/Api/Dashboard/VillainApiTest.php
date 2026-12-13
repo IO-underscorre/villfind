@@ -163,6 +163,16 @@ class VillainApiTest extends DashboardTestCase
         ]);
     }
 
+    public function test_the_dashboard_answers_in_json_without_the_accept_header(): void
+    {
+        $this->get('/api/dashboard/villain')->assertUnauthorized()->assertJsonPath('message', 'Unauthenticated.');
+
+        $this->actingAs(User::factory()->unverified()->create())
+            ->get('/api/dashboard/villain')
+            ->assertForbidden()
+            ->assertJsonPath('message', 'Your email address is not verified.');
+    }
+
     public function test_creating_a_villain_needs_a_verified_account(): void
     {
         $this->postJson('/api/dashboard/villain', $this->form())->assertUnauthorized();

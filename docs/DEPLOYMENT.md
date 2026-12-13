@@ -7,9 +7,8 @@ do that; pick one and set the variables of its section.
 | | Same domain | Subdomains |
 | --- | --- | --- |
 | URLs | `https://villfind.example` for everything | SPA on `https://villfind.example`, Laravel on `https://api.villfind.example` |
-| Routing | a reverse proxy sends API and back-office paths to Laravel | DNS: one host each |
+| Routing | a reverse proxy sends the API paths to Laravel | DNS: one host each |
 | CORS | not needed by the SPA; the public API stays open to any origin | credentials allowed for the SPA origin only |
-| Back office and SPA | one session: logging in once covers both | one session, shared through `SESSION_DOMAIN` |
 | Recommended when | one server, or a proxy in front of everything | the SPA is served by a CDN or static hosting |
 
 Development uses the same-domain layout: the Vite server of the showcase forwards `/api` and
@@ -33,8 +32,8 @@ server {
     root /srv/villfind/frontend/dist;
     index index.html;
 
-    # Laravel: API, Sanctum, Blade back office and its assets, uploaded files, email logo
-    location ~ ^/(api|sanctum|admin|profile|login|logout|register|process|forgot-password|reset-password|verify-email|email|confirm-password|password)(/|$) {
+    # Laravel: API and Sanctum, then its files (uploads, email logo)
+    location ~ ^/(api|sanctum)(/|$) {
         root /srv/villfind/backend/public;
         try_files $uri /index.php?$query_string;
     }
@@ -54,9 +53,6 @@ server {
     }
 }
 ```
-
-The SPA's own pages (`/account/...`) never collide with the Blade ones (`/login`,
-`/register`, `/reset-password`), so both front ends live side by side.
 
 `backend/.env`:
 

@@ -1,6 +1,6 @@
 ## What and why
 
-<!-- What changes for the people who use the showcase or the back office, and why. -->
+<!-- What changes for the people who use the showcase or the dashboard, and why. -->
 
 ## Checks
 

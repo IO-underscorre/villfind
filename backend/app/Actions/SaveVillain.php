@@ -11,7 +11,7 @@ use Throwable;
 
 /**
  * Creates or updates a villain from the validated fields of a villain form,
- * with its image and CV. Used by the back office and by the dashboard API.
+ * with its image and CV.
  *
  * Files are stored before the database is touched, so no transaction waits
  * on them. If saving fails the new files are deleted; the files they replace

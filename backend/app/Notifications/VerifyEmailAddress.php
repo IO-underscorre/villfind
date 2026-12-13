@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Enums\Frontend;
+use App\Support\FrontendUrl;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
@@ -13,9 +13,8 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\URL;
 
 /**
- * The email with the link that verifies an address. The link leads to the
- * front end the user registered from, chosen when the notification is
- * created, so it stays right when the email is sent later by a queue worker.
+ * The email with the link that verifies an address. The link opens a page of
+ * the front end, which posts its id, hash and signature to the API.
  *
  * Sent in the background; the queued job is encrypted because it holds the
  * user's address.
@@ -29,31 +28,20 @@ class VerifyEmailAddress extends VerifyEmail implements ShouldBeEncrypted, Shoul
 
     public $backoff = [10, 60];
 
-    public function __construct(public Frontend $frontend = Frontend::Blade) {}
-
     protected function buildMailMessage($url): MailMessage
     {
         return (new MailMessage)
             ->subject('Confirm your email address')
             ->greeting('Welcome to the dark side!')
-            ->line('Your villain is almost ready to be hired. Confirm that this address is yours to open the back office.')
+            ->line('Your villain is almost ready to be hired. Confirm that this address is yours to open your dashboard.')
             ->action('Confirm email address', $url)
             ->line('The link expires in '.Config::get('auth.verification.expire', 60).' minutes.')
             ->line('If you did not create an account on Villfind, ignore this email: nothing happens without the confirmation.')
             ->salutation('The Villfind crew');
     }
 
-    /**
-     * The Blade link opens the web route, which needs the Blade login. The SPA
-     * link opens a page of the SPA that posts the same id, hash and signature
-     * to the API.
-     */
     protected function verificationUrl($notifiable): string
     {
-        if ($this->frontend === Frontend::Blade) {
-            return parent::verificationUrl($notifiable);
-        }
-
         $id = $notifiable->getKey();
         $hash = sha1($notifiable->getEmailForVerification());
 
@@ -66,6 +54,6 @@ class VerifyEmailAddress extends VerifyEmail implements ShouldBeEncrypted, Shoul
             absolute: false,
         );
 
-        return Frontend::spaUrl("account/verify-email/{$id}/{$hash}?".parse_url($signedPath, PHP_URL_QUERY));
+        return FrontendUrl::to("account/verify-email/{$id}/{$hash}?".parse_url($signedPath, PHP_URL_QUERY));
     }
 }

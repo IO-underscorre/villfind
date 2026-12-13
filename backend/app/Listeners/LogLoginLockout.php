@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Writes a warning when an address and IP are locked out after too many failed
- * logins (Blade or SPA), so attacks on an account leave a trace in the logs.
+ * logins, so attacks on an account leave a trace in the logs.
  */
 class LogLoginLockout
 {

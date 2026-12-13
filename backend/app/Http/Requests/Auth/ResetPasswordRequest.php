@@ -7,8 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
 /**
- * A new password chosen from the link of a reset email, from the SPA or the
- * Blade form.
+ * A new password chosen from the link of a reset email.
  */
 class ResetPasswordRequest extends FormRequest
 {

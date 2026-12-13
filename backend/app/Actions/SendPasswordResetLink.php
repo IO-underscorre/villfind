@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\Password;
  * Sends a password reset link, if the address belongs to an account.
  *
  * The answer is the same whether the account exists or not, so the form
- * cannot be used to find out who is registered. Used by the Blade form and
- * the SPA.
+ * cannot be used to find out who is registered.
  */
 class SendPasswordResetLink
 {

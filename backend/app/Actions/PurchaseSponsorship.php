@@ -12,8 +12,7 @@ use Throwable;
 
 /**
  * Charges a sponsorship plan through Braintree and records it for the
- * villain, only once the payment has been accepted. Used by the Blade
- * checkout and by the dashboard API.
+ * villain, only once the payment has been accepted.
  */
 class PurchaseSponsorship
 {

@@ -53,8 +53,8 @@ class VillainController extends Controller
     }
 
     /**
-     * Takes the villain off the showcase. It is soft-deleted, with its files,
-     * as the back office does.
+     * Takes the villain off the showcase. It is soft-deleted and keeps its
+     * files, orders, messages and reviews.
      */
     public function destroy(Request $request): Response
     {

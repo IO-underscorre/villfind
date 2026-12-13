@@ -8,8 +8,7 @@ use App\Notifications\EmailAlreadyRegistered;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Starts moving an account to another address. Used by the Blade profile and
- * the SPA.
+ * Starts moving an account to another address.
  *
  * The email does not change yet: the new address waits in pending_email until
  * the link sent there is opened (ConfirmEmailChange). Until then the user

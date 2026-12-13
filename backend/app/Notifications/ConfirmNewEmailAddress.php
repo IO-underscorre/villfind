@@ -2,8 +2,8 @@
 
 namespace App\Notifications;
 
-use App\Enums\Frontend;
 use App\Models\User;
+use App\Support\FrontendUrl;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -75,6 +75,6 @@ class ConfirmNewEmailAddress extends Notification implements ShouldBeEncrypted, 
             absolute: false,
         );
 
-        return Frontend::spaUrl("account/confirm-email/{$this->userId}/{$hash}?".parse_url($signedPath, PHP_URL_QUERY));
+        return FrontendUrl::to("account/confirm-email/{$this->userId}/{$hash}?".parse_url($signedPath, PHP_URL_QUERY));
     }
 }

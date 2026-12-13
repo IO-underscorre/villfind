@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api;
 
-use App\Enums\Frontend;
 use App\Models\User;
 use App\Notifications\PasswordChanged;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -69,11 +68,7 @@ class PasswordChangeApiTest extends TestCase
 
         $this->actingAs($user)->change()->assertNoContent();
 
-        Notification::assertSentTo(
-            $user,
-            PasswordChanged::class,
-            fn (PasswordChanged $notification) => $notification->frontend === Frontend::Spa,
-        );
+        Notification::assertSentTo($user, PasswordChanged::class);
     }
 
     public function test_the_current_password_must_be_right(): void

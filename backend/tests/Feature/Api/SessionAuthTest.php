@@ -88,19 +88,6 @@ class SessionAuthTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_the_rate_limit_is_shared_with_the_blade_login(): void
-    {
-        $user = User::factory()->create();
-
-        foreach (range(1, 5) as $attempt) {
-            $this->post('/login', ['email' => $user->email, 'password' => 'wrong-password']);
-        }
-
-        $this->postJson('/api/login', ['email' => $user->email, 'password' => 'password'])
-            ->assertUnprocessable()
-            ->assertJsonPath('errors.email.0', fn (string $message) => str_contains($message, 'Too many login attempts'));
-    }
-
     public function test_logged_in_users_cannot_log_in_again(): void
     {
         $user = User::factory()->create();

@@ -3,7 +3,6 @@
 namespace Tests\Feature\Api;
 
 use App\Actions\SendPasswordResetLink;
-use App\Enums\Frontend;
 use App\Models\User;
 use App\Notifications\ResetPasswordLink;
 use Illuminate\Auth\Events\PasswordReset;
@@ -48,8 +47,7 @@ class PasswordResetApiTest extends TestCase
         Notification::assertSentTo($user, ResetPasswordLink::class, function (ResetPasswordLink $notification) use ($user) {
             $link = $notification->toMail($user)->actionUrl;
 
-            return $notification->frontend === Frontend::Spa
-                && $link === config('app.frontend_url').'/account/reset-password/'.$notification->token.'?email='.urlencode($user->email);
+            return $link === config('app.frontend_url').'/account/reset-password/'.$notification->token.'?email='.urlencode($user->email);
         });
     }
 
@@ -62,13 +60,6 @@ class PasswordResetApiTest extends TestCase
             ->assertJson(['message' => SendPasswordResetLink::MESSAGE]);
 
         Notification::assertNothingSent();
-    }
-
-    public function test_the_blade_form_does_not_reveal_unknown_addresses_either(): void
-    {
-        $this->post('/forgot-password', ['email' => 'nobody@example.com'])
-            ->assertSessionHasNoErrors()
-            ->assertSessionHas('status', SendPasswordResetLink::MESSAGE);
     }
 
     public function test_the_link_request_validates_the_address(): void

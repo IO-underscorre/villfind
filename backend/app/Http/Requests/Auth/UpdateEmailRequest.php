@@ -7,9 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * A logged-in user asking to move their account to another address, from the
- * Blade profile or the SPA. The current password proves that whoever holds
- * the session is the owner.
+ * A logged-in user asking to move their account to another address. The
+ * current password proves that whoever holds the session is the owner.
  *
  * There is no "already taken" rule on purpose: it would tell who is
  * registered. RequestEmailChange handles a taken address without saying so.

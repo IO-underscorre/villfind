@@ -3,7 +3,6 @@
 namespace Tests\Feature\Mail;
 
 use App\Actions\RequestEmailChange;
-use App\Enums\Frontend;
 use App\Models\User;
 use App\Notifications\ConfirmNewEmailAddress;
 use App\Notifications\EmailAddressChanged;
@@ -25,7 +24,7 @@ class AuthEmailsTest extends TestCase
     public function test_the_verification_email_has_the_villfind_look(): void
     {
         $user = User::factory()->unverified()->create();
-        $mail = (new VerifyEmailAddress(Frontend::Spa))->toMail($user);
+        $mail = (new VerifyEmailAddress)->toMail($user);
         $html = (string) $mail->render();
 
         $this->assertSame('Confirm your email address', $mail->subject);
@@ -63,7 +62,7 @@ class AuthEmailsTest extends TestCase
     public function test_the_reset_email_has_the_villfind_look(): void
     {
         $user = User::factory()->create();
-        $mail = (new ResetPasswordLink('a-token', Frontend::Spa))->toMail($user);
+        $mail = (new ResetPasswordLink('a-token'))->toMail($user);
         $html = (string) $mail->render();
 
         $this->assertSame('Reset your password', $mail->subject);
@@ -112,12 +111,10 @@ class AuthEmailsTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $spaMail = (new PasswordChanged(Frontend::Spa))->toMail($user);
-        $bladeMail = (new PasswordChanged(Frontend::Blade))->toMail($user);
+        $mail = (new PasswordChanged)->toMail($user);
 
-        $this->assertSame('Your password was changed', $spaMail->subject);
-        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $spaMail->actionUrl);
-        $this->assertSame(route('password.request'), $bladeMail->actionUrl);
-        $this->assertStringContainsString('#35005f', (string) $spaMail->render());
+        $this->assertSame('Your password was changed', $mail->subject);
+        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $mail->actionUrl);
+        $this->assertStringContainsString('#35005f', (string) $mail->render());
     }
 }

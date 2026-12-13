@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Enums\Frontend;
+use App\Support\FrontendUrl;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
@@ -10,8 +10,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
- * The email with the link that resets a password. Like VerifyEmailAddress, the
- * link leads to the front end the request came from.
+ * The email with the link that resets a password, on a page of the front end.
  *
  * Sent in the background; the queued job is encrypted because it holds the
  * reset token, which the database otherwise stores only hashed.
@@ -25,7 +24,7 @@ class ResetPasswordLink extends ResetPassword implements ShouldBeEncrypted, Shou
 
     public $backoff = [10, 60];
 
-    public function __construct(#[\SensitiveParameter] $token, public Frontend $frontend = Frontend::Blade)
+    public function __construct(#[\SensitiveParameter] $token)
     {
         parent::__construct($token);
     }
@@ -46,11 +45,7 @@ class ResetPasswordLink extends ResetPassword implements ShouldBeEncrypted, Shou
 
     protected function resetUrl($notifiable): string
     {
-        if ($this->frontend === Frontend::Blade) {
-            return parent::resetUrl($notifiable);
-        }
-
-        return Frontend::spaUrl('account/reset-password/'.$this->token.'?'.http_build_query([
+        return FrontendUrl::to('account/reset-password/'.$this->token.'?'.http_build_query([
             'email' => $notifiable->getEmailForPasswordReset(),
         ]));
     }

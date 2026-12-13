@@ -6,8 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Deletes the account of the logged-in user. Used by the Blade profile and the
- * SPA; each signs the user out in its own way afterwards.
+ * Deletes the account of the logged-in user, who is then signed out.
  *
  * Users and villains are soft deleted: the villain disappears from the
  * showcase with its account (see User::booted()), while its orders, messages

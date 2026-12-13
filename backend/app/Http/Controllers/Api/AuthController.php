@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
     /**
-     * Log in with the same rules and rate limit as the Blade login form.
+     * Log in, with the rate limit of LoginRequest.
      */
     public function login(LoginRequest $request): UserResource
     {

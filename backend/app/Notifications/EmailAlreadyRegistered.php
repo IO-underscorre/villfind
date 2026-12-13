@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Enums\Frontend;
+use App\Support\FrontendUrl;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -42,7 +42,7 @@ class EmailAlreadyRegistered extends Notification implements ShouldBeEncrypted, 
             ->greeting('You are already one of us')
             ->line('Someone asked to move a Villfind account to this address, but it already has an account of its own. Nothing changed.')
             ->line('If it was you, sign in with this address instead. Forgot its password? Choose a new one.')
-            ->action('Reset your password', Frontend::spaUrl('account/forgot-password'))
+            ->action('Reset your password', FrontendUrl::to('account/forgot-password'))
             ->line('If you did not ask for this, ignore this email.')
             ->salutation('The Villfind crew');
     }

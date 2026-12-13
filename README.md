@@ -1,7 +1,7 @@
 # Villfind
 
-A platform to find and "hire" villains: a Laravel back office for registered villains
-and a Vue showcase site for clients.
+A platform to find and "hire" villains: a Vue site where clients browse the villains and
+their owners manage them from a dashboard, on a Laravel API.
 
 This monorepo merges two repositories and keeps the full history of both:
 
@@ -14,8 +14,8 @@ This monorepo merges two repositories and keeps the full history of both:
 
 ```text
 villfind/
-├── backend/        Laravel 13 (PHP 8.5): public API + Blade back office (admin, auth, payments)
-├── frontend/       Vue 3 + Vite: showcase site that consumes the API
+├── backend/        Laravel 13 (PHP 8.5): the API (public, session, dashboard, payments) and emails
+├── frontend/       Vue 3 + Vite: showcase, account pages and dashboard, on the API
 ├── docs/           guides: development setup, deployment
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces + scripts to run everything together
@@ -50,8 +50,8 @@ Configuration:
 
 - `backend/.env` (from `.env.example`): database, Braintree, mail, queue, `FRONTEND_URL` (where
   the backend home page redirects). Emails are queued: the `queue` process of `npm run dev`
-  sends them (see [docs/SETUP.md](docs/SETUP.md#6-first-run), also for Mailpit). The checkout page needs
-  Braintree sandbox keys, otherwise it fails with a configuration error.
+  sends them (see [docs/SETUP.md](docs/SETUP.md#6-first-run), also for Mailpit). Buying a sponsorship
+  from the dashboard needs Braintree sandbox keys, otherwise the payment form does not load.
 - `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL, and
   `VITE_API_ORIGIN`, needed only when the API runs on a subdomain.
 - Deploying on one domain or on subdomains: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -60,15 +60,15 @@ Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` d
 which must exist: `mysql -u root -e "CREATE DATABASE villfind_testing"`.
 
 Test data: the seeders create one verified user per villain (`test1@test` / `test1`, …,
-`test49@test` / `test49`). They sign in to the back office on <http://127.0.0.1:8000/login>
-and to the showcase on <http://localhost:5174/account/login>. Villain images live in `backend/database/data/images/` and
+`test49@test` / `test49`). They sign in on <http://localhost:5174/account/login>. Villain
+images live in `backend/database/data/images/` and
 the seeder copies them to the public storage.
 
 ## Modernization roadmap
 
 Target architecture: **API-only `backend/`** (Laravel + Sanctum) and **the whole front end
-in `frontend/`** (public showcase + admin area in Vue). The migration is gradual: Blade
-views keep working until their Vue counterpart is ready.
+in `frontend/`** (public showcase, account pages and dashboard in Vue). The Blade back office
+kept working until the dashboard replaced it; now Blade renders only the emails.
 
 1. **Monorepo** ✅ merged histories, npm workspaces, Vite 8, configurable backend URL.
 2. **Local environment** ✅ PHP 8.3, Composer, MySQL 9.7; migrations and seeders, showcase
@@ -139,9 +139,12 @@ views keep working until their Vue counterpart is ready.
        Braintree's drop-in from npm.
      - Images and CVs are stored as paths on a configurable disk (`MEDIA_DISK`); images are
        re-encoded as WebP, scaled down and stripped of their metadata.
+   - ✅ Blade back office removed (137 backend tests): its pages, login forms, controllers
+     and tests are gone, and every link, in the site and in the emails, leads to the SPA.
+     The backend serves only the API (and redirects its home page to the site); API
+     requests always get JSON, even without the `Accept` header.
    - Next steps:
-     - Links lead only to the dashboard, then the Blade back office and auth pages are
-       removed, with Bootstrap and the back office's Vite build.
+     - Bootstrap and the back office's Vite build are removed.
      - Shared assets (logos, SCSS) in one place.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
@@ -157,9 +160,6 @@ Known issues (inherited from the original projects):
 - `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
   detail page spins forever: it needs a 404 and a "not found" page.
 - Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.
-- In development the showcase (`localhost:5174`) and the back office (`127.0.0.1:8000`)
-  have separate logins: their cookies belong to different hosts. In production, on one
-  domain or on subdomains sharing `SESSION_DOMAIN`, one login covers both.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
 - The account pages have no automated tests yet: Vitest comes with step 5.

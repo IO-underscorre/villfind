@@ -2,16 +2,18 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\FrontendUrl;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 
 class Authenticate extends Middleware
 {
     /**
-     * Get the path the user should be redirected to when they are not authenticated.
+     * The login page of the front end, for a browser that opens a protected
+     * route directly. The API answers 401 instead (see Exceptions\Handler).
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        return $request->expectsJson() ? null : FrontendUrl::to('account/login');
     }
 }

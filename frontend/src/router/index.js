@@ -25,8 +25,7 @@ const router = createRouter({
       component: VillainDetail,
     },
 
-    // Account pages live under /account: /login, /register and /reset-password
-    // are the Blade back office's, on the same domain in production.
+    // Account pages live under /account.
     // requiresAuth: logged-in users only. guestOnly: logged-in users go to their account.
     {
       path: '/account',
