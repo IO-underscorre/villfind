@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\PurchaseSponsorship;
+use App\Exceptions\Payments\PaymentDeclined;
+use App\Exceptions\Payments\SponsorshipNotRecorded;
 use App\Models\Sponsorship;
 use Braintree\Gateway;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 class PaymentController extends Controller
 {
@@ -44,7 +45,7 @@ class PaymentController extends Controller
      * Charge the plan chosen in showCheckout() and record the sponsorship
      * only once Braintree has accepted the payment.
      */
-    public function checkout(Request $request): RedirectResponse
+    public function checkout(Request $request, PurchaseSponsorship $purchase): RedirectResponse
     {
         $request->validate([
             'payment_method_nonce' => ['required', 'string', 'max:255'],
@@ -60,29 +61,12 @@ class PaymentController extends Controller
                 ->with('error', 'Your checkout has expired. Please choose a plan again.');
         }
 
-        $result = $this->gateway->transaction()->sale([
-            // The price always comes from the database, never from the request
-            'amount' => number_format((float) $sponsorship->price, 2, '.', ''),
-            'paymentMethodNonce' => $request->input('payment_method_nonce'),
-            'options' => [
-                'submitForSettlement' => true,
-            ],
-        ]);
-
-        if (! $result->success) {
-            return redirect()->route('admin.sponsorship.index')
-                ->with('error', 'Transaction failed: '.$result->message);
-        }
-
-        $transactionId = $result->transaction->id;
-
         try {
-            $villain->addSponsorship($sponsorship, $transactionId);
-        } catch (Throwable $exception) {
-            // The customer paid but nothing was recorded: cancel the charge
-            report($exception);
-            $this->voidTransaction($transactionId);
-
+            $purchase->handle($villain, $sponsorship, $request->input('payment_method_nonce'));
+        } catch (PaymentDeclined $declined) {
+            return redirect()->route('admin.sponsorship.index')
+                ->with('error', 'Transaction failed: '.$declined->getMessage());
+        } catch (SponsorshipNotRecorded) {
             return redirect()->route('admin.sponsorship.index')
                 ->with('error', 'We could not activate your sponsorship and your payment was cancelled. Please try again.');
         }
@@ -91,24 +75,5 @@ class PaymentController extends Controller
 
         return redirect()->route('admin.sponsorship.index')
             ->with('message', 'Sponsorship purchased successfully!');
-    }
-
-    private function voidTransaction(string $transactionId): void
-    {
-        try {
-            $void = $this->gateway->transaction()->void($transactionId);
-
-            if (! $void->success) {
-                Log::critical('Paid sponsorship not recorded and the void failed', [
-                    'transaction_id' => $transactionId,
-                    'message' => $void->message,
-                ]);
-            }
-        } catch (Throwable $exception) {
-            Log::critical('Paid sponsorship not recorded and the void failed', [
-                'transaction_id' => $transactionId,
-            ]);
-            report($exception);
-        }
     }
 }

@@ -88,6 +88,17 @@ Route::middleware('spa')->name('api.')->group(function () {
                 Route::apiResource('messages', Dashboard\MessageController::class)->only(['index', 'show', 'destroy']);
                 Route::apiResource('reviews', Dashboard\ReviewController::class)->only(['index', 'show']);
                 Route::get('statistics', Dashboard\StatisticsController::class)->name('statistics');
+
+                Route::controller(Dashboard\SponsorshipController::class)->prefix('sponsorships')->name('sponsorships.')->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('orders', 'orders')->name('orders');
+
+                    // Each of these calls Braintree
+                    Route::middleware('throttle:payments')->group(function () {
+                        Route::post('client-token', 'clientToken')->name('client-token');
+                        Route::post('{sponsorship}/purchase', 'purchase')->name('purchase');
+                    });
+                });
             });
         });
     });

@@ -36,7 +36,7 @@ Route::middleware(['auth', 'auth.session', 'verified'])->prefix('admin')->name('
 
     // Sponsorships are recorded only by a successful checkout
     Route::get('checkout/{sponsorship}', [PaymentController::class, 'showCheckout'])->name('checkout.show');
-    Route::post('checkout', [PaymentController::class, 'checkout'])->name('checkout.process');
+    Route::post('checkout', [PaymentController::class, 'checkout'])->middleware('throttle:payments')->name('checkout.process');
     Route::post('reset-session', [SponsorshipController::class, 'resetSession'])->name('session.reset');
 });
 

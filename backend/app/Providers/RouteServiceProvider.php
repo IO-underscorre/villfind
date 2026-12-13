@@ -53,5 +53,14 @@ class RouteServiceProvider extends ServiceProvider
                 Limit::perDay(20)->by('day:'.$request->ip()),
             ];
         });
+
+        // Calls to Braintree (client tokens and payments), per user: enough for
+        // a few attempts with a declined card, not for testing stolen ones
+        RateLimiter::for('payments', function (Request $request) {
+            return [
+                Limit::perMinute(10)->by('minute:'.$request->user()?->id),
+                Limit::perDay(50)->by('day:'.$request->user()?->id),
+            ];
+        });
     }
 }

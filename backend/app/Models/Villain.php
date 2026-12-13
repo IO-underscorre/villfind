@@ -78,6 +78,18 @@ class Villain extends Model
     }
 
     /**
+     * When the villain's sponsorship ends, or null when it is not sponsored.
+     */
+    public function sponsoredUntil(): ?Carbon
+    {
+        $lastExpiration = $this->sponsorships()->max('sponsorship_villain.expiration_date');
+
+        return $lastExpiration && Carbon::parse($lastExpiration)->isFuture()
+            ? Carbon::parse($lastExpiration)
+            : null;
+    }
+
+    /**
      * Record a paid sponsorship. A new plan starts when the active one ends,
      * so buying again extends the sponsorship instead of overlapping it.
      *
@@ -89,10 +101,7 @@ class Villain extends Model
             // Lock the villain row so two purchases cannot read the same expiration
             static::whereKey($this->id)->lockForUpdate()->first();
 
-            $lastExpiration = $this->sponsorships()->max('sponsorship_villain.expiration_date');
-            $start = $lastExpiration && Carbon::parse($lastExpiration)->isFuture()
-                ? Carbon::parse($lastExpiration)
-                : Carbon::now();
+            $start = $this->sponsoredUntil() ?? Carbon::now();
 
             $this->sponsorships()->attach($sponsorship->id, [
                 'expiration_date' => $start->addHours($sponsorship->hours),
