@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\SaveVillain;
 use App\Functions\Helper;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\VillainRequest;
+use App\Http\Requests\Dashboard\VillainRequest;
 use App\Models\Service;
 use App\Models\Skill;
 use App\Models\Universe;

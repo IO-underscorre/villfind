@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Dashboard;
 
 use App\Actions\SaveVillain;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\VillainRequest;
+use App\Http\Requests\Dashboard\VillainRequest;
 use App\Http\Resources\Dashboard\VillainResource;
 use App\Models\Villain;
 use Illuminate\Http\JsonResponse;

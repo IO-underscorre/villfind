@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\MessageRequest;
+use App\Http\Requests\MessageRequest;
 use App\Mail\UserContacted;
 use App\Models\Message;
 use App\Models\Rating;

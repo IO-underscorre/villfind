@@ -1,11 +1,15 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+namespace App\Http\Requests\Dashboard;
 
 use App\Media\VillainMedia;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * The villain form of the dashboard, to create the villain or edit it, with
+ * its image and CV.
+ */
 class VillainRequest extends FormRequest
 {
     /**

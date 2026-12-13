@@ -1,11 +1,14 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * A visitor's message to a villain, sent from the public profile page.
+ */
 class MessageRequest extends FormRequest
 {
     /**
