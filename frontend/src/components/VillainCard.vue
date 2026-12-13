@@ -60,9 +60,6 @@ const average = computed(() => {
 </template>
 
 <style scoped lang="scss">
-@use '../assets/style/generals/variables' as *;
-@import '../assets/style/main.scss';
-
 .villain-card {
   background-color: $clr-neutral-ltst;
   padding: 20px;

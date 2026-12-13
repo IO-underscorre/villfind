@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // Colors
 $clr-brand-primary: #35005f;
 $clr-brand-secondary: #6a0dad;
@@ -5,8 +7,8 @@ $clr-brand-tertiary: #008b8b;
 
 // gold
 $clr-brand-gold: rgb(184, 150, 2);
-$clr-brand-gold-light: lighten($clr-brand-gold, 10%);
-$clr-brand-gold-dark: darken($clr-brand-gold, 15%);
+$clr-brand-gold-light: color.adjust($clr-brand-gold, $lightness: 10%);
+$clr-brand-gold-dark: color.adjust($clr-brand-gold, $lightness: -15%);
 
 $clr-utility-success: #198754;
 $clr-utility-danger: #dc3545;

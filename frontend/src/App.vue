@@ -47,8 +47,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', handleScroll));
 </template>
 
 <style lang="scss">
-@import 'assets/style/main.scss';
-
 .navbar {
   position: relative;
   width: 100%;

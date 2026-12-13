@@ -207,6 +207,8 @@ function downloadCv() {
 </template>
 
 <style scoped lang="scss">
+@use 'sass:color';
+
 .cont-detail {
   display: flex;
   align-items: flex-start;
@@ -381,7 +383,7 @@ function downloadCv() {
     color: $clr-neutral-ltst;
 
     &:hover {
-      background-color: lighten($clr-utility-success, 10%);
+      background-color: color.adjust($clr-utility-success, $lightness: 10%);
     }
   }
 
@@ -390,7 +392,7 @@ function downloadCv() {
     color: $clr-neutral-ltst;
 
     &:hover {
-      background-color: lighten($clr-utility-danger, 10%);
+      background-color: color.adjust($clr-utility-danger, $lightness: 10%);
     }
   }
 }

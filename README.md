@@ -160,7 +160,6 @@ Known issues (inherited from the original projects):
   example, purge personal data after N months while keeping orders) is still to define.
 - Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
   fake reviews.
-- Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in the frontend.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
 - The account pages have no automated tests yet: Vitest comes with step 5.
