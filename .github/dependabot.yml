@@ -19,7 +19,7 @@ updates:
     commit-message:
       prefix: build
 
-  # npm workspaces: the root package-lock.json covers backend/ and frontend/.
+  # npm workspaces: the root package-lock.json covers the root tools and frontend/.
   - package-ecosystem: npm
     directory: /
     schedule:

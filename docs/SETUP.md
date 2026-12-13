@@ -167,7 +167,7 @@ nvm use 26
 
 ```powershell
 cd d:\Projects\villfind
-npm install                     # installs the JS dependencies of backend and frontend
+npm install                     # installs the JS dependencies of the frontend and the root tools
 
 cd backend
 composer install
@@ -182,12 +182,11 @@ copy frontend\.env.example frontend\.env.local   # optional, only to change the 
 npm run dev
 ```
 
-`npm run dev` starts four processes together:
+`npm run dev` starts three processes together:
 
 | Name | What | URL |
 | --- | --- | --- |
 | `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (the API under `/api`) |
-| `admin` | back-office Vite (Blade assets) | port 5173, used by Laravel |
 | `web` | showcase Vite (Vue) | <http://localhost:5174> (also `/api` and `/sanctum`, forwarded to Laravel) |
 | `queue` | queue worker (`php artisan queue:listen`) | sends the emails in the background |
 

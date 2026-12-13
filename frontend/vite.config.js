@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      // 5173 is taken by the backend's Vite (laravel-vite-plugin)
+      // The port of FRONTEND_URL and of Sanctum's stateful domains in the backend
       port: 5174,
       strictPort: true,
       proxy,

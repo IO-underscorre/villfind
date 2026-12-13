@@ -48,7 +48,7 @@ When something new comes up:
   - `npm run lint` and `npm run format:check`;
   - `php artisan test` from `backend/` when the change touches the backend. It needs the
     `villfind_testing` database (see "Quick start" in `README.md`);
-  - `npm run build` when the change touches the frontend or the back-office assets.
+  - `npm run build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.
 

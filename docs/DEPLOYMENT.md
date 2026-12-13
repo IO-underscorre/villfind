@@ -37,7 +37,7 @@ server {
         root /srv/villfind/backend/public;
         try_files $uri /index.php?$query_string;
     }
-    location ~ ^/(build|storage|images)/ {
+    location ~ ^/(storage|images)/ {
         root /srv/villfind/backend/public;
     }
     location = /index.php {

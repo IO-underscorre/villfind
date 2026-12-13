@@ -38,9 +38,9 @@ npm run dev        # in another terminal
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Laravel (:8000) + back-office Vite (:5173) + showcase Vite (:5174) + queue worker |
-| `npm run dev:api` / `dev:admin` / `dev:web` / `dev:queue` | each of the four processes on its own |
-| `npm run build` | production build of backend and frontend |
+| `npm run dev` | Laravel (:8000) + showcase Vite (:5174) + queue worker |
+| `npm run dev:api` / `dev:web` / `dev:queue` | each of the three processes on its own |
+| `npm run build` | production build of the frontend |
 | `npm run db:start` | runs MySQL in the foreground |
 | `npm run db:fresh` | recreates the database and seeds it again |
 | `npm run lint` | ESLint on the JavaScript and Vue files |
@@ -143,9 +143,8 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      and tests are gone, and every link, in the site and in the emails, leads to the SPA.
      The backend serves only the API (and redirects its home page to the site); API
      requests always get JSON, even without the `Accept` header.
-   - Next steps:
-     - Bootstrap and the back office's Vite build are removed.
-     - Shared assets (logos, SCSS) in one place.
+   - ✅ Bootstrap, Popper, Bootstrap Icons and the back office's Vite build removed: the
+     backend has no front-end assets left, so logos and styles live only in `frontend/`.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
      backend tests and the build; Dependabot for Composer, npm and the actions.
@@ -159,7 +158,7 @@ Known issues (inherited from the original projects):
   fake reviews.
 - `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
   detail page spins forever: it needs a 404 and a "not found" page.
-- Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.
+- Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in the frontend.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
 - The account pages have no automated tests yet: Vitest comes with step 5.
