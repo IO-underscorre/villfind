@@ -42,21 +42,21 @@ const icons = {
   }
 
   &.info {
-    background-color: rgba($clr-brand-tertiary, 0.08);
-    border-color: $clr-brand-tertiary;
-    color: $clr-brand-tertiary;
+    background-color: translucent(var(--clr-brand-tertiary), 0.08);
+    border-color: var(--clr-brand-tertiary);
+    color: var(--clr-brand-tertiary);
   }
 
   &.success {
-    background-color: rgba($clr-utility-success, 0.08);
-    border-color: $clr-utility-success;
-    color: $clr-utility-success;
+    background-color: translucent(var(--clr-success), 0.08);
+    border-color: var(--clr-success);
+    color: var(--clr-success);
   }
 
   &.error {
-    background-color: rgba($clr-utility-danger, 0.08);
-    border-color: $clr-utility-danger;
-    color: $clr-utility-danger;
+    background-color: translucent(var(--clr-danger), 0.08);
+    border-color: var(--clr-danger);
+    color: var(--clr-danger);
   }
 
   :deep(a),

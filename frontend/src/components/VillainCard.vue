@@ -61,7 +61,7 @@ const average = computed(() => {
 
 <style scoped lang="scss">
 .villain-card {
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
   padding: 20px;
   border-radius: 8px;
   display: flex;
@@ -71,7 +71,7 @@ const average = computed(() => {
   position: relative;
   overflow: hidden;
   max-height: 580px;
-  border: 5px solid $clr-brand-primary;
+  border: 5px solid var(--clr-brand-primary);
   transition: box-shadow 0.8s ease-in-out;
   text-align: center;
 
@@ -102,22 +102,22 @@ const average = computed(() => {
     }
 
     .villain-reviews .fa-star {
-      color: $clr-brand-gold-light;
+      color: var(--clr-brand-gold-light);
     }
 
     &:hover {
-      box-shadow: inset 0 0 30px $clr-brand-gold-light;
+      box-shadow: inset 0 0 30px var(--clr-brand-gold-light);
     }
   }
 
   &:hover {
-    box-shadow: inset 0 0 25px $clr-brand-primary;
+    box-shadow: inset 0 0 25px var(--clr-brand-primary);
   }
 }
 
 .villain-name {
   font-size: $font-size-l;
-  color: $clr-brand-primary;
+  color: var(--clr-heading);
   padding-bottom: 0.1rem;
   @include text-clipping;
 }
@@ -130,7 +130,7 @@ const average = computed(() => {
 
   .villain-service {
     font-size: $font-size-m;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     padding: 0.2rem 0;
   }
 
@@ -139,14 +139,14 @@ const average = computed(() => {
     padding-top: 0.5rem;
 
     .fa-star {
-      color: $clr-brand-primary;
+      color: var(--clr-heading);
       font-size: $font-size-m;
       padding: 0 0.1rem;
       padding-bottom: 0.2em;
     }
 
     .review-count {
-      color: $clr-neutral-dk;
+      color: var(--clr-text-muted);
       margin-top: 0.5rem;
       font-size: $font-size-m;
       display: block;

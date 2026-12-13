@@ -220,7 +220,7 @@ async function submit() {
   margin-bottom: 0.6rem;
 
   legend {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
     font-weight: 700;
     margin-bottom: 0.8rem;
   }

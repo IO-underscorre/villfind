@@ -112,7 +112,7 @@ function clearChoice() {
   gap: 0.35rem;
 
   > label {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-weight: 700;
   }
 }
@@ -129,7 +129,7 @@ function clearChoice() {
   flex-shrink: 0;
   border-radius: $btn-border-radius;
   overflow: hidden;
-  border: 1px solid $clr-neutral-lt;
+  border: 1px solid var(--clr-border);
 
   img {
     width: 100%;
@@ -141,9 +141,9 @@ function clearChoice() {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: $clr-neutral-lt;
+    color: var(--clr-text-faint);
     font-size: 2rem;
-    background-color: $clr-neutral-ltst;
+    background-color: var(--clr-bg);
   }
 }
 
@@ -158,7 +158,7 @@ function clearChoice() {
     max-width: 100%;
 
     &.is-invalid {
-      outline: 1px solid $clr-utility-danger;
+      outline: 1px solid var(--clr-danger);
     }
   }
 }
@@ -166,10 +166,10 @@ function clearChoice() {
 .current,
 .remove {
   font-size: $font-size-s;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
 
   a {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
   }
 }
@@ -186,20 +186,20 @@ function clearChoice() {
   border: none;
   padding: 0;
   font: inherit;
-  color: $clr-brand-secondary;
+  color: var(--clr-accent);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .hint {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-xs;
 }
 
 .errors {
   display: flex;
   flex-direction: column;
-  color: $clr-utility-danger;
+  color: var(--clr-danger);
   font-size: $font-size-s;
 }
 </style>

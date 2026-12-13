@@ -1,0 +1,55 @@
+@use 'sass:color';
+
+// The colours, as CSS custom properties: the brand palette, and the semantic
+// colours (page, surfaces, text, borders, coloured text) that components use.
+
+$brand-gold: rgb(184, 150, 2);
+
+@mixin light {
+  --clr-bg: #f5f5f5; // the page, and fields and wells on a surface
+  --clr-surface: #ffffff; // cards and panels
+  --clr-text: #0d0d0d;
+  --clr-text-muted: #666666;
+  --clr-text-faint: #cccccc; // placeholders, hovered links
+  --clr-border: #cccccc;
+  --clr-divider: #f5f5f5; // rows of a table on a surface
+  --clr-heading: #35005f; // text in the brand's primary colour
+  --clr-accent: #6a0dad; // text in the brand's secondary colour: links, active items
+}
+
+:root {
+  // Brand palette: fills, gradients, borders and shadows
+  --clr-brand-primary: #35005f;
+  --clr-brand-secondary: #6a0dad;
+  --clr-brand-tertiary: #008b8b;
+  --clr-brand-gold: #{$brand-gold};
+  --clr-brand-gold-light: #{color.adjust($brand-gold, $lightness: 10%)};
+  --clr-brand-gold-dark: #{color.adjust($brand-gold, $lightness: -15%)};
+  --clr-success: #198754;
+  --clr-danger: #dc3545;
+  --clr-rating-stars: #ffd000;
+
+  // Parts that stay dark in both themes (the footer)
+  --clr-neutral-dkst: #0d0d0d;
+  --clr-neutral-dk: #666666;
+
+  // Text on a brand fill or a gradient
+  --clr-on-brand: #f5f5f5;
+
+  --grd-brand-dk: linear-gradient(
+    45deg,
+    var(--clr-brand-primary),
+    var(--clr-brand-secondary),
+    var(--clr-brand-tertiary)
+  );
+  --grd-brand-lt: linear-gradient(
+    45deg,
+    var(--clr-brand-primary),
+    var(--clr-brand-secondary),
+    var(--clr-brand-tertiary),
+    var(--clr-brand-tertiary)
+  );
+  --grd-brand-gold: linear-gradient(45deg, var(--clr-brand-gold), var(--clr-brand-gold-light));
+
+  @include light;
+}

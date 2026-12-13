@@ -124,7 +124,7 @@ main {
 }
 
 .title {
-  background: $grd-brand-lt;
+  background: var(--grd-brand-lt);
   background-clip: text;
   color: transparent;
   font-size: 2rem;
@@ -137,7 +137,7 @@ main {
   font-weight: 500;
   font-size: 1.1rem;
   line-height: 1.5rem;
-  color: $clr-brand-primary;
+  color: var(--clr-heading);
   text-align: center;
 }
 
@@ -146,7 +146,7 @@ ul {
   font-size: 1.1rem;
 
   strong {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   li {
@@ -162,9 +162,9 @@ ul {
 .section-card {
   background: linear-gradient(
     transparent,
-    rgba($clr-brand-primary, 0.2),
-    rgba($clr-brand-secondary, 0.5),
-    rgba($clr-brand-primary, 0.2),
+    translucent(var(--clr-brand-primary), 0.2),
+    translucent(var(--clr-brand-secondary), 0.5),
+    translucent(var(--clr-brand-primary), 0.2),
     transparent
   );
   padding: 6rem 0;
@@ -177,7 +177,7 @@ ul {
   box-sizing: border-box;
   margin-bottom: 1em;
   cursor: pointer;
-  border: solid $clr-brand-gold-light 5px;
+  border: solid var(--clr-brand-gold-light) 5px;
   transition: all 0.3s ease;
 
   // Responsive for smaller screens
@@ -198,8 +198,8 @@ ul {
   }
 
   .active {
-    color: $clr-neutral-ltst;
-    background-color: $clr-brand-secondary;
+    color: var(--clr-on-brand);
+    background-color: var(--clr-brand-secondary);
   }
 }
 
@@ -207,7 +207,7 @@ ul {
   padding-bottom: 3rem;
 
   i {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
     font-size: 20px;
     padding-right: 15px;
   }

@@ -170,16 +170,16 @@ async function paid(until) {
   margin-bottom: 0.4em;
 
   i {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 
   &.active i {
-    color: $clr-brand-gold;
+    color: var(--clr-brand-gold);
   }
 }
 
 .hint {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
 }
 
@@ -195,18 +195,18 @@ async function paid(until) {
   flex-direction: column;
   gap: 0.3em;
   padding: 1.4em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.8em;
-  border-top: 4px solid $clr-brand-secondary;
-  box-shadow: 0 4px 20px rgba($clr-brand-primary, 0.08);
+  border-top: 4px solid var(--clr-brand-secondary);
+  box-shadow: 0 4px 20px translucent(var(--clr-brand-primary), 0.08);
 
   &.chosen {
-    outline: 2px solid $clr-brand-secondary;
+    outline: 2px solid var(--clr-brand-secondary);
   }
 
   h2 {
     font-size: $font-size-l;
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   .price {
@@ -215,12 +215,12 @@ async function paid(until) {
   }
 
   .length {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
   }
 
   .description {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     line-height: 1.4;
     flex-grow: 1;
     margin-bottom: 0.8em;
@@ -240,13 +240,13 @@ table {
   td {
     padding: 0.55em 0.8em;
     text-align: left;
-    border-bottom: 1px solid $clr-neutral-ltst;
+    border-bottom: 1px solid var(--clr-divider);
     white-space: nowrap;
   }
 
   thead th {
-    color: $clr-brand-primary;
-    border-bottom-color: $clr-neutral-lt;
+    color: var(--clr-heading);
+    border-bottom-color: var(--clr-border);
   }
 
   .number {
@@ -255,7 +255,7 @@ table {
   }
 
   .transaction {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-family: monospace;
   }
 }

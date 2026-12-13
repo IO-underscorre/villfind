@@ -105,14 +105,14 @@ async function resend() {
   flex-direction: column;
   align-items: center;
   gap: 1em;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
 }
 
 .hint {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
 
   a {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
   }
 }

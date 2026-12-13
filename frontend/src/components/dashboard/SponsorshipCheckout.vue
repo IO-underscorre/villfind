@@ -98,7 +98,7 @@ async function pay() {
 }
 
 .loading {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   margin-bottom: 1em;
 }
 

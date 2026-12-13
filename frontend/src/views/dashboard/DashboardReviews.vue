@@ -101,7 +101,7 @@ watch(
   gap: 0.2em;
 
   .label {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 
@@ -109,11 +109,11 @@ watch(
     font-size: 3rem;
     font-weight: 700;
     line-height: 1.1;
-    color: $clr-neutral-dkst;
+    color: var(--clr-text);
   }
 
   .count {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 }
@@ -137,9 +137,9 @@ watch(
 
 .review {
   padding: 1em 1.2em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.6em;
-  box-shadow: 0 2px 10px rgba($clr-brand-primary, 0.06);
+  box-shadow: 0 2px 10px translucent(var(--clr-brand-primary), 0.06);
 }
 
 .review-head {
@@ -150,12 +150,12 @@ watch(
   margin-bottom: 0.4em;
 
   strong {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   time {
     margin-left: auto;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 }
@@ -165,13 +165,13 @@ watch(
   white-space: pre-line;
 
   &.none {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-style: italic;
   }
 }
 
 .empty {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   display: flex;
   gap: 0.6em;
   align-items: center;

@@ -21,28 +21,28 @@ defineProps({
 .dashboard-panel {
   padding: 1.6em;
   margin-bottom: 1.4em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.8em;
-  box-shadow: 0 4px 20px rgba($clr-brand-primary, 0.08);
+  box-shadow: 0 4px 20px translucent(var(--clr-brand-primary), 0.08);
 
   &.danger {
-    border: 1px solid rgba($clr-utility-danger, 0.4);
+    border: 1px solid translucent(var(--clr-danger), 0.4);
     box-shadow: none;
 
     h2 {
-      color: $clr-utility-danger;
+      color: var(--clr-danger);
     }
   }
 }
 
 h2 {
   font-size: $font-size-l;
-  color: $clr-brand-primary;
+  color: var(--clr-heading);
   margin-bottom: 0.4em;
 }
 
 .description {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   line-height: 1.4;
   margin-bottom: 1.2em;
 }

@@ -100,7 +100,7 @@ async function submit() {
   font-size: $font-size-s;
 
   a {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
   }
 }
@@ -109,11 +109,11 @@ async function submit() {
   display: flex;
   align-items: center;
   gap: 0.4em;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   cursor: pointer;
 
   input {
-    accent-color: $clr-brand-secondary;
+    accent-color: var(--clr-brand-secondary);
   }
 }
 

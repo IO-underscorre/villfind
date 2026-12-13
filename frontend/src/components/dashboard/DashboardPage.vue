@@ -39,7 +39,7 @@ defineProps({
 }
 
 .description {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   line-height: 1.4;
 }
 

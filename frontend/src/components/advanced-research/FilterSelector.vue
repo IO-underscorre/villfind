@@ -107,7 +107,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
 
   & > * {
     border-radius: $btn-border-radius;
-    border: 1px solid $clr-brand-primary;
+    border: 1px solid var(--clr-brand-primary);
     font-size: $filterselector-fnt-size;
     width: 100%;
   }
@@ -117,22 +117,23 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
     z-index: 11;
     padding: calc($filterselector-fnt-size / 4);
     outline: none;
-    background-color: $clr-neutral-ltst;
+    background-color: var(--clr-bg);
     font-weight: 700;
-    color: $clr-neutral-dk;
-    box-shadow: inset 0 0 calc($filterselector-fnt-size / 2) rgba($clr-brand-primary, 0.25);
+    color: var(--clr-text-muted);
+    box-shadow: inset 0 0 calc($filterselector-fnt-size / 2)
+      translucent(var(--clr-brand-primary), 0.25);
     cursor: pointer;
 
     &.set {
-      color: $clr-brand-primary;
-      box-shadow: inset 0 0 calc($filterselector-fnt-size / 2) $clr-brand-primary;
+      color: var(--clr-heading);
+      box-shadow: inset 0 0 calc($filterselector-fnt-size / 2) var(--clr-brand-primary);
     }
   }
 
   .drop-down {
     position: absolute;
     z-index: 10;
-    background-color: $clr-brand-primary;
+    background-color: var(--clr-brand-primary);
     top: 0;
     padding-top: calc(($filterselector-fnt-size * 3) / 2);
     left: 0;
@@ -145,14 +146,14 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
         padding: calc($filterselector-fnt-size / 8) 0;
         outline: 0;
         border: 0;
-        border-bottom: 1px solid $clr-neutral-ltst;
+        border-bottom: 1px solid var(--clr-divider);
         font-size: $filterselector-fnt-size;
         background-color: transparent;
-        color: $clr-neutral-ltst;
+        color: var(--clr-on-brand);
         width: 100%;
 
         &::placeholder {
-          color: $clr-neutral-lt;
+          color: var(--clr-text-faint);
         }
       }
     }
@@ -161,7 +162,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       overflow-y: auto;
       width: 100%;
       max-height: calc((($filterselector-fnt-size * 3) / 2) * 9 + 9px);
-      scrollbar-color: $clr-neutral-ltst $clr-brand-primary;
+      scrollbar-color: var(--clr-on-brand) var(--clr-brand-primary);
       scrollbar-width: thin;
 
       li {
@@ -172,17 +173,17 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
         text-wrap: nowrap;
         border-bottom: 0;
         border: 1px 0;
-        background-color: $clr-neutral-ltst;
-        color: $clr-neutral-dk;
-        border-top: 1px solid $clr-brand-primary;
+        background-color: var(--clr-bg);
+        color: var(--clr-text-muted);
+        border-top: 1px solid var(--clr-brand-primary);
 
         &:hover {
-          color: $clr-brand-primary;
+          color: var(--clr-heading);
         }
 
         &.selected {
-          background-color: $clr-brand-primary;
-          color: $clr-neutral-ltst;
+          background-color: var(--clr-brand-primary);
+          color: var(--clr-on-brand);
         }
       }
     }

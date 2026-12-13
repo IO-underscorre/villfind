@@ -45,20 +45,20 @@ const delta = computed(() => {
   flex-direction: column;
   gap: 0.2em;
   padding: 1.2em 1.4em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.8em;
-  box-shadow: 0 4px 20px rgba($clr-brand-primary, 0.08);
+  box-shadow: 0 4px 20px translucent(var(--clr-brand-primary), 0.08);
 }
 
 .label {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
 }
 
 .value {
   font-size: $font-size-xl;
   font-weight: 700;
-  color: $clr-neutral-dkst;
+  color: var(--clr-text);
   line-height: 1.2;
 }
 
@@ -67,20 +67,20 @@ const delta = computed(() => {
   font-weight: 700;
 
   &.up {
-    color: $clr-utility-success;
+    color: var(--clr-success);
   }
 
   &.down {
-    color: $clr-utility-danger;
+    color: var(--clr-danger);
   }
 
   &.flat {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 
   .period {
     font-weight: 400;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 }
 </style>

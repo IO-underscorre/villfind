@@ -30,7 +30,7 @@ const stars = computed(() =>
 .star-rating {
   display: inline-flex;
   gap: 0.1em;
-  color: $clr-rating-stars;
+  color: var(--clr-rating-stars);
   white-space: nowrap;
 }
 </style>

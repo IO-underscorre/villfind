@@ -321,12 +321,12 @@ main {
 
         h3 {
           font-size: $font-size-l;
-          color: $clr-brand-primary;
+          color: var(--clr-heading);
           margin-bottom: 0.75rem;
         }
 
         .interactive-stars {
-          color: $clr-brand-primary;
+          color: var(--clr-heading);
           @include display-flex('evenly');
 
           i {
@@ -340,7 +340,7 @@ main {
           justify-content: center;
           align-items: center;
           gap: 0.5rem;
-          color: $clr-neutral-dk;
+          color: var(--clr-text-muted);
           line-height: 1;
 
           input {
@@ -352,13 +352,13 @@ main {
 
             &::-webkit-slider-runnable-track {
               height: 0.5em;
-              background-color: $clr-neutral-lt;
+              background-color: var(--clr-border);
               border-radius: 0.5em;
             }
 
             &::-moz-range-track {
               height: 0.5em;
-              background-color: $clr-neutral-lt;
+              background-color: var(--clr-border);
               border-radius: 0.5em;
             }
 
@@ -368,7 +368,7 @@ main {
               top: -50%;
               width: 1em;
               height: 1em;
-              background-color: $clr-brand-primary;
+              background-color: var(--clr-brand-primary);
               border-radius: 50%;
               cursor: pointer;
             }
@@ -376,7 +376,7 @@ main {
             &::-moz-range-thumb {
               width: 1em;
               height: 1em;
-              background-color: $clr-brand-primary;
+              background-color: var(--clr-brand-primary);
               border-radius: 100%;
               cursor: pointer;
             }
@@ -481,7 +481,7 @@ main {
 
     // TO DELETE OR NOT TO DELETE THAT'S THE DILEMMA
     .sponsored-villain {
-      border: solid $clr-brand-gold-light 4px;
+      border: solid var(--clr-brand-gold-light) 4px;
     }
 
     .no-villains {

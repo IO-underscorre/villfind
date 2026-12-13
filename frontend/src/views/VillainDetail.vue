@@ -207,8 +207,6 @@ function downloadCv() {
 </template>
 
 <style scoped lang="scss">
-@use 'sass:color';
-
 .cont-detail {
   display: flex;
   align-items: flex-start;
@@ -228,7 +226,7 @@ function downloadCv() {
   }
 
   h3 {
-    background: $grd-brand-lt;
+    background: var(--grd-brand-lt);
     background-clip: text;
     color: transparent;
   }
@@ -240,8 +238,8 @@ function downloadCv() {
     height: auto;
     padding: 20px;
     border-radius: 20px;
-    border: 1px solid $clr-brand-primary;
-    background: $grd-brand-dk;
+    border: 1px solid var(--clr-brand-primary);
+    background: var(--grd-brand-dk);
 
     img {
       background-color: white;
@@ -278,7 +276,7 @@ function downloadCv() {
   }
 
   .fa-solid {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
     margin-right: 20px;
   }
 
@@ -328,7 +326,7 @@ function downloadCv() {
   }
 
   strong {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   em {
@@ -350,11 +348,11 @@ function downloadCv() {
   }
 
   .modal-content {
-    background-color: $clr-neutral-ltst;
+    background-color: var(--clr-bg);
     padding: 1.5rem 1.5rem 5rem 1.5rem;
     width: 80%;
     height: 80%;
-    box-shadow: 0 4px 12px rgba($clr-neutral-dkst, 0.3);
+    box-shadow: 0 4px 12px translucent(var(--clr-neutral-dkst), 0.3);
     border-radius: 0.5rem;
     position: relative;
     animation: fadeIn 0.5s ease-in-out;
@@ -379,20 +377,20 @@ function downloadCv() {
   }
 
   .download-btn {
-    background-color: $clr-utility-success;
-    color: $clr-neutral-ltst;
+    background-color: var(--clr-success);
+    color: var(--clr-on-brand);
 
     &:hover {
-      background-color: color.adjust($clr-utility-success, $lightness: 10%);
+      background-color: color-mix(in srgb, var(--clr-success), white 20%);
     }
   }
 
   .close-btn {
-    background-color: $clr-utility-danger;
-    color: $clr-neutral-ltst;
+    background-color: var(--clr-danger);
+    color: var(--clr-on-brand);
 
     &:hover {
-      background-color: color.adjust($clr-utility-danger, $lightness: 10%);
+      background-color: color-mix(in srgb, var(--clr-danger), white 20%);
     }
   }
 }

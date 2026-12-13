@@ -33,18 +33,26 @@ defineProps({
   align-items: flex-start;
   padding: 4em 1em;
   background:
-    radial-gradient(circle at 15% 20%, rgba($clr-brand-secondary, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba($clr-brand-tertiary, 0.12), transparent 40%);
+    radial-gradient(
+      circle at 15% 20%,
+      translucent(var(--clr-brand-secondary), 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      translucent(var(--clr-brand-tertiary), 0.12),
+      transparent 40%
+    );
 }
 
 .account-card {
   width: 100%;
   max-width: 28rem;
   padding: 2.5em 2em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.8em;
-  box-shadow: 0 10px 40px rgba($clr-brand-primary, 0.12);
-  border-top: 4px solid $clr-brand-secondary;
+  box-shadow: 0 10px 40px translucent(var(--clr-brand-primary), 0.12);
+  border-top: 4px solid var(--clr-brand-secondary);
 
   &.wide {
     max-width: 44rem;
@@ -58,7 +66,7 @@ defineProps({
 }
 
 .account-subtitle {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   margin-bottom: 1.5em;
   line-height: 1.4;
 }
@@ -66,8 +74,8 @@ defineProps({
 .account-footer {
   margin-top: 1.8em;
   padding-top: 1.2em;
-  border-top: 1px solid $clr-neutral-lt;
-  color: $clr-neutral-dk;
+  border-top: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +83,7 @@ defineProps({
   gap: 0.6em;
 
   :deep(a) {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
 
     &:hover {

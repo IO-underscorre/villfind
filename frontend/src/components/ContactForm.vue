@@ -113,7 +113,7 @@ async function sendMessage() {
 
 <style scoped lang="scss">
 .contact-form {
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
   padding: 2em;
   border-radius: $btn-border-radius;
   max-width: 90%;
@@ -124,30 +124,30 @@ async function sendMessage() {
   }
 
   h2 {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   .form-group {
     margin: 1.2rem 0;
 
     label {
-      color: $clr-neutral-dk;
+      color: var(--clr-text-muted);
       font-weight: 700;
     }
 
     input,
     select,
     textarea {
-      background-color: $clr-neutral-ltst;
-      border: 1px solid $clr-neutral-lt;
+      background-color: var(--clr-bg);
+      border: 1px solid var(--clr-border);
       border-radius: $btn-border-radius;
       padding: 0.8rem;
       width: 100%;
       font-size: $font-size-m;
-      color: $clr-neutral-dkst;
+      color: var(--clr-text);
 
       &::placeholder {
-        color: $clr-neutral-dk;
+        color: var(--clr-text-muted);
       }
     }
   }

@@ -63,8 +63,8 @@
 
 <style lang="scss" scoped>
 footer {
-  background-color: $clr-neutral-dkst;
-  color: $clr-neutral-ltst;
+  background-color: var(--clr-neutral-dkst);
+  color: var(--clr-on-brand);
   width: 100%;
   padding: 3rem 0;
 
@@ -115,7 +115,7 @@ footer {
             transition: color 0.3s;
 
             &:hover {
-              color: $clr-brand-secondary;
+              color: var(--clr-accent);
             }
           }
         }
@@ -135,7 +135,7 @@ footer {
         }
 
         .link-list {
-          color: $clr-neutral-ltst;
+          color: var(--clr-on-brand);
           justify-content: flex-end;
 
           @media (max-width: 420px) {
@@ -146,7 +146,7 @@ footer {
             transition: color 0.3s;
 
             &:hover {
-              color: $clr-brand-secondary;
+              color: var(--clr-accent);
             }
           }
         }
@@ -158,7 +158,7 @@ footer {
     width: 80%;
     border: none;
     height: 1px;
-    background-color: $clr-neutral-dk;
+    background-color: var(--clr-text-muted);
     margin: 2rem auto;
   }
 

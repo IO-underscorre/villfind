@@ -57,14 +57,14 @@ const rows = computed(() =>
 }
 
 .name {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
 }
 
 // The unfilled track is a lighter step of the bar's own hue
 .track {
   height: 12px;
   border-radius: 6px;
-  background-color: rgba($clr-brand-secondary, 0.1);
+  background-color: translucent(var(--clr-brand-secondary), 0.1);
   overflow: hidden;
 }
 
@@ -73,13 +73,13 @@ const rows = computed(() =>
   height: 100%;
   min-width: 4px;
   border-radius: 6px;
-  background-color: $clr-brand-secondary;
+  background-color: var(--clr-brand-secondary);
 }
 
 .count {
   text-align: right;
   font-variant-numeric: tabular-nums;
-  color: $clr-neutral-dkst;
+  color: var(--clr-text);
   font-weight: 700;
 }
 </style>

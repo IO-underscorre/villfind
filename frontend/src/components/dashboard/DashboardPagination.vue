@@ -47,7 +47,7 @@ const hasPages = computed(() => props.meta.last_page > 1);
 }
 
 .position {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
 }
 </style>

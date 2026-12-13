@@ -86,13 +86,13 @@ const links = computed(() =>
   display: grid;
   grid-template-columns: 16rem minmax(0, 1fr);
   min-height: 80vh;
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
 }
 
 // The gradient runs the full height of the page; its content stays in view
 .sidebar {
-  background: $grd-brand-dk;
-  color: $clr-neutral-ltst;
+  background: var(--grd-brand-dk);
+  color: var(--clr-on-brand);
 }
 
 .sidebar-inner {
@@ -173,8 +173,8 @@ nav {
   }
 
   &.current {
-    background-color: #fff;
-    color: $clr-brand-primary;
+    background-color: var(--clr-surface);
+    color: var(--clr-heading);
   }
 
   &.disabled {

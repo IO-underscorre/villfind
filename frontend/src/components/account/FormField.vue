@@ -68,7 +68,7 @@ const describedBy = computed(() =>
 }
 
 label {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-weight: 700;
 }
 
@@ -81,9 +81,9 @@ input {
   padding: 0.8rem;
   font-size: $font-size-m;
   font-family: inherit;
-  color: $clr-neutral-dkst;
-  background-color: $clr-neutral-ltst;
-  border: 1px solid $clr-neutral-lt;
+  color: var(--clr-text);
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-border);
   border-radius: $btn-border-radius;
   transition:
     border-color 0.2s,
@@ -91,12 +91,12 @@ input {
 
   &:focus {
     outline: none;
-    border-color: $clr-brand-secondary;
-    @include box-shadow($clr-brand-secondary);
+    border-color: var(--clr-brand-secondary);
+    @include box-shadow(var(--clr-brand-secondary));
   }
 
   &.is-invalid {
-    border-color: $clr-utility-danger;
+    border-color: var(--clr-danger);
   }
 }
 
@@ -107,25 +107,25 @@ input {
   transform: translateY(-50%);
   border: none;
   background: none;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   cursor: pointer;
   padding: 0.3rem;
 
   &:hover,
   &:focus-visible {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
   }
 }
 
 .hint {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-xs;
 }
 
 .errors {
   display: flex;
   flex-direction: column;
-  color: $clr-utility-danger;
+  color: var(--clr-danger);
   font-size: $font-size-s;
 }
 </style>

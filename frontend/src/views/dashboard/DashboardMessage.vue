@@ -110,15 +110,15 @@ async function remove() {
   gap: 0.6em 2.5em;
   margin-bottom: 1.4em;
   padding-bottom: 1.2em;
-  border-bottom: 1px solid $clr-neutral-lt;
+  border-bottom: 1px solid var(--clr-border);
 
   dt {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 
   dd a {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
     word-break: break-all;
   }

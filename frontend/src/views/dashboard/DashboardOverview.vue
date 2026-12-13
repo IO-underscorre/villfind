@@ -163,24 +163,24 @@ const previousMonth = computed(() =>
   flex-direction: column;
   gap: 0.2em;
   padding: 1.2em 1.4em;
-  background-color: #fff;
+  background-color: var(--clr-surface);
   border-radius: 0.8em;
-  box-shadow: 0 4px 20px rgba($clr-brand-primary, 0.08);
+  box-shadow: 0 4px 20px translucent(var(--clr-brand-primary), 0.08);
 
   .label {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 
   .value {
     font-size: $font-size-xl;
     font-weight: 700;
-    color: $clr-neutral-dkst;
+    color: var(--clr-text);
     line-height: 1.2;
 
     &.none {
       font-size: $font-size-l;
-      color: $clr-neutral-dk;
+      color: var(--clr-text-muted);
     }
   }
 
@@ -189,12 +189,12 @@ const previousMonth = computed(() =>
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5em;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 
   &.sponsored .value i {
-    color: $clr-brand-gold;
+    color: var(--clr-brand-gold);
   }
 }
 
@@ -207,7 +207,7 @@ const previousMonth = computed(() =>
     gap: 1em;
     align-items: baseline;
     padding: 0.7em 0;
-    border-bottom: 1px solid $clr-neutral-ltst;
+    border-bottom: 1px solid var(--clr-divider);
     color: inherit;
 
     &:hover strong,
@@ -217,21 +217,21 @@ const previousMonth = computed(() =>
   }
 
   strong {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .excerpt {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   time {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
     white-space: nowrap;
   }
@@ -242,12 +242,12 @@ const previousMonth = computed(() =>
   gap: 0.4em;
   align-items: center;
   margin-top: 1em;
-  color: $clr-brand-secondary;
+  color: var(--clr-accent);
   font-weight: 700;
 }
 
 .empty {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
 }
 
 @media (max-width: 600px) {

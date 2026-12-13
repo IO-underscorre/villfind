@@ -143,14 +143,14 @@ table {
 
   caption {
     text-align: left;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     margin-bottom: 0.8em;
   }
 
   th,
   td {
     padding: 0.55em 0.8em;
-    border-bottom: 1px solid $clr-neutral-ltst;
+    border-bottom: 1px solid var(--clr-divider);
     text-align: right;
   }
 
@@ -159,13 +159,13 @@ table {
   }
 
   thead th {
-    color: $clr-brand-primary;
-    border-bottom-color: $clr-neutral-lt;
+    color: var(--clr-heading);
+    border-bottom-color: var(--clr-border);
   }
 
   tbody th {
     font-weight: 400;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 
   td {

@@ -89,7 +89,7 @@ const currentRoute = computed(() => route.name);
   justify-content: space-between;
   align-items: center;
   padding: 0.8em 2em;
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
 }
 
 /* Logo with a smoother animation */
@@ -113,7 +113,7 @@ const currentRoute = computed(() => route.name);
 }
 
 .nav-link {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-m;
   position: relative;
   transition:
@@ -121,13 +121,13 @@ const currentRoute = computed(() => route.name);
     transform 0.3s ease;
 
   &:hover {
-    color: $clr-neutral-lt;
+    color: var(--clr-text-faint);
   }
 }
 
 .nav-link.active {
   font-weight: 700;
-  color: $clr-brand-secondary;
+  color: var(--clr-accent);
 }
 
 .navbar-right {

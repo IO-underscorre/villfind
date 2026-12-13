@@ -1,40 +1,4 @@
-@use 'sass:color';
-
-// Colors
-$clr-brand-primary: #35005f;
-$clr-brand-secondary: #6a0dad;
-$clr-brand-tertiary: #008b8b;
-
-// gold
-$clr-brand-gold: rgb(184, 150, 2);
-$clr-brand-gold-light: color.adjust($clr-brand-gold, $lightness: 10%);
-$clr-brand-gold-dark: color.adjust($clr-brand-gold, $lightness: -15%);
-
-$clr-utility-success: #198754;
-$clr-utility-danger: #dc3545;
-
-$clr-neutral-ltst: #f5f5f5;
-$clr-neutral-lt: #cccccc;
-$clr-neutral-dk: #666666;
-$clr-neutral-dkst: #0d0d0d;
-
-$clr-rating-stars: #ffd000;
-
-// Gradients
-$grd-brand-dk: linear-gradient(
-  45deg,
-  $clr-brand-primary,
-  $clr-brand-secondary,
-  $clr-brand-tertiary
-);
-$grd-brand-lt: linear-gradient(
-  45deg,
-  $clr-brand-primary,
-  $clr-brand-secondary,
-  $clr-brand-tertiary,
-  $clr-brand-tertiary
-);
-$grd-brand-gold: linear-gradient(45deg, $clr-brand-gold, $clr-brand-gold-light);
+// Colours are CSS custom properties, in _theme.scss
 
 // Font settings
 $font-size-base: 16px;

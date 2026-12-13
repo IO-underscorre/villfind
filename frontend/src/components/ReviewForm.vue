@@ -116,7 +116,7 @@ async function sendReview() {
   padding: 0 2em;
   max-width: 90%;
   margin: 6em auto;
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
   border-radius: 10px;
 
   button {
@@ -133,7 +133,7 @@ async function sendReview() {
 
 .review-form {
   border-radius: 8px;
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
 
   .form-group {
     margin-bottom: 20px;
@@ -146,8 +146,8 @@ async function sendReview() {
     label {
       font-weight: 700;
       // ??????????????????????????????????
-      // color: $clr-brand-secondary;
-      color: $clr-neutral-dk;
+      // color: var(--clr-brand-secondary);
+      color: var(--clr-text-muted);
     }
 
     input,
@@ -156,9 +156,9 @@ async function sendReview() {
       padding: 12px;
       margin-top: 5px;
       border-radius: $btn-border-radius;
-      border: 1px solid $clr-neutral-lt;
-      background-color: $clr-neutral-ltst;
-      color: $clr-neutral-dkst;
+      border: 1px solid var(--clr-border);
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
     }
   }
 
@@ -190,7 +190,7 @@ async function sendReview() {
 
 .review_error {
   text-align: center;
-  background: $clr-utility-danger;
+  background: var(--clr-danger);
   background-clip: text;
   color: transparent;
   margin: 70px 0;

@@ -82,7 +82,7 @@ async function submit() {
   background: none;
   border: none;
   font: inherit;
-  color: $clr-brand-secondary;
+  color: var(--clr-accent);
   font-weight: 700;
   cursor: pointer;
   padding: 0;

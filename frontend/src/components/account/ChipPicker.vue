@@ -96,7 +96,7 @@ const toggle = (id) => {
 }
 
 legend {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-weight: 700;
   margin-bottom: 0.35rem;
 }
@@ -106,14 +106,14 @@ legend {
   padding: 0.8rem;
   font-size: $font-size-m;
   font-family: inherit;
-  background-color: $clr-neutral-ltst;
-  border: 1px solid $clr-neutral-lt;
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-border);
   border-radius: $btn-border-radius;
 
   &:focus {
     outline: none;
-    border-color: $clr-brand-secondary;
-    @include box-shadow($clr-brand-secondary);
+    border-color: var(--clr-brand-secondary);
+    @include box-shadow(var(--clr-brand-secondary));
   }
 }
 
@@ -131,11 +131,11 @@ legend {
   max-height: 11rem;
   overflow-y: auto;
   padding: 0.6rem;
-  border: 1px solid $clr-neutral-lt;
+  border: 1px solid var(--clr-border);
   border-radius: $btn-border-radius;
 
   &.is-invalid {
-    border-color: $clr-utility-danger;
+    border-color: var(--clr-danger);
   }
 }
 
@@ -146,10 +146,10 @@ legend {
   padding: 0.35em 0.8em;
   font-size: $font-size-s;
   font-family: inherit;
-  border: 1px solid $clr-neutral-lt;
+  border: 1px solid var(--clr-border);
   border-radius: 2em;
-  background-color: #fff;
-  color: $clr-neutral-dk;
+  background-color: var(--clr-surface);
+  color: var(--clr-text-muted);
   font-weight: 400;
   cursor: pointer;
   transition:
@@ -164,26 +164,26 @@ legend {
 
   &:focus-within,
   &:focus-visible {
-    outline: 2px solid $clr-brand-secondary;
+    outline: 2px solid var(--clr-brand-secondary);
     outline-offset: 1px;
   }
 
   &.chosen {
-    background-color: $clr-brand-secondary;
-    border-color: $clr-brand-secondary;
-    color: $clr-neutral-ltst;
+    background-color: var(--clr-brand-secondary);
+    border-color: var(--clr-brand-secondary);
+    color: var(--clr-on-brand);
   }
 }
 
 .empty {
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
 }
 
 .errors {
   display: flex;
   flex-direction: column;
-  color: $clr-utility-danger;
+  color: var(--clr-danger);
   font-size: $font-size-s;
 }
 </style>

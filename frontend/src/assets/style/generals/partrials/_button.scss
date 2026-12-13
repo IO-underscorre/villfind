@@ -22,11 +22,11 @@
 
 // Primary Button with Gradient Hover Animation
 .btn-primary {
-  color: $clr-neutral-ltst;
+  color: var(--clr-on-brand);
 
   position: relative;
   z-index: 1;
-  background: $grd-brand-dk;
+  background: var(--grd-brand-dk);
 
   &:before {
     content: '';
@@ -40,7 +40,7 @@
   }
 
   &:hover {
-    background: $grd-brand-lt;
+    background: var(--grd-brand-lt);
     background-clip: text;
     color: transparent;
   }
@@ -52,16 +52,16 @@
 
 // Secondary Button with Color Inversion Animation
 .btn-secondary {
-  background-color: $clr-brand-secondary;
-  color: $clr-neutral-ltst;
-  border: 2px solid $clr-brand-secondary;
+  background-color: var(--clr-brand-secondary);
+  color: var(--clr-on-brand);
+  border: 2px solid var(--clr-brand-secondary);
   position: relative;
   z-index: 1;
 
   &:hover {
-    color: $clr-brand-secondary;
-    background-color: rgba($clr-brand-secondary, 0.05);
-    border-color: $clr-brand-secondary;
+    color: var(--clr-accent);
+    background-color: translucent(var(--clr-brand-secondary), 0.05);
+    border-color: var(--clr-brand-secondary);
   }
 }
 
@@ -89,7 +89,7 @@
   }
 
   &:hover {
-    background: $grd-brand-lt;
+    background: var(--grd-brand-lt);
     background-clip: text;
     color: transparent;
   }
@@ -101,13 +101,13 @@
 
 // Danger Button: actions that cannot be undone
 .btn-danger {
-  background-color: $clr-utility-danger;
-  color: $clr-neutral-ltst;
-  border: 2px solid $clr-utility-danger;
+  background-color: var(--clr-danger);
+  color: var(--clr-on-brand);
+  border: 2px solid var(--clr-danger);
 
   &:hover:not(:disabled) {
-    color: $clr-utility-danger;
-    background-color: rgba($clr-utility-danger, 0.05);
+    color: var(--clr-danger);
+    background-color: translucent(var(--clr-danger), 0.05);
   }
 
   &:disabled {
@@ -119,20 +119,20 @@
 // Ghost Button: the quiet choice next to another button (cancel, keep)
 .btn-ghost {
   background: none;
-  color: $clr-neutral-dk;
-  border: 2px solid $clr-neutral-lt;
+  color: var(--clr-text-muted);
+  border: 2px solid var(--clr-border);
 
   &:hover {
-    color: $clr-neutral-dkst;
-    border-color: $clr-neutral-dk;
+    color: var(--clr-text);
+    border-color: var(--clr-text-muted);
   }
 }
 
 // Disabled Button (No animation, no pointer)
 .btn-disabled {
-  background-color: $clr-neutral-dk;
-  color: $clr-neutral-ltst;
-  border-color: $clr-neutral-dk;
+  background-color: var(--clr-text-muted);
+  color: var(--clr-on-brand);
+  border-color: var(--clr-text-muted);
   cursor: not-allowed;
   pointer-events: none;
 }

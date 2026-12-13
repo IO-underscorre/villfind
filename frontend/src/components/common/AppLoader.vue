@@ -53,19 +53,19 @@
 #grad1 {
   stop {
     &:nth-child(1) {
-      stop-color: $clr-brand-primary;
+      stop-color: var(--clr-brand-primary);
     }
 
     &:nth-child(2) {
-      stop-color: $clr-brand-secondary;
+      stop-color: var(--clr-brand-secondary);
     }
 
     &:nth-child(3) {
-      stop-color: $clr-brand-tertiary;
+      stop-color: var(--clr-brand-tertiary);
     }
 
     &:nth-child(4) {
-      stop-color: $clr-brand-tertiary;
+      stop-color: var(--clr-brand-tertiary);
     }
   }
 }
@@ -73,19 +73,19 @@
 #grad2 {
   stop {
     &:nth-child(4) {
-      stop-color: $clr-brand-primary;
+      stop-color: var(--clr-brand-primary);
     }
 
     &:nth-child(3) {
-      stop-color: $clr-brand-secondary;
+      stop-color: var(--clr-brand-secondary);
     }
 
     &:nth-child(2) {
-      stop-color: $clr-brand-tertiary;
+      stop-color: var(--clr-brand-tertiary);
     }
 
     &:nth-child(1) {
-      stop-color: $clr-brand-tertiary;
+      stop-color: var(--clr-brand-tertiary);
     }
   }
 }

@@ -128,7 +128,7 @@ async function logout() {
   padding: 1.2em;
   margin-bottom: 1.5em;
   border-radius: 0.8em;
-  background-color: $clr-neutral-ltst;
+  background-color: var(--clr-bg);
 }
 
 .villain-image {
@@ -137,26 +137,26 @@ async function logout() {
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  border: 3px solid $clr-brand-secondary;
+  border: 3px solid var(--clr-brand-secondary);
 
   &.placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2.2rem;
-    color: $clr-neutral-ltst;
-    background: $grd-brand-dk;
+    color: var(--clr-on-brand);
+    background: var(--grd-brand-dk);
   }
 }
 
 .villain-info {
   h2 {
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
     margin-bottom: 0.4em;
   }
 
   a {
-    color: $clr-brand-secondary;
+    color: var(--clr-accent);
     font-weight: 700;
 
     &:hover {
@@ -173,7 +173,7 @@ async function logout() {
 
 .note {
   margin-top: 1.5em;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
   line-height: 1.4;
 }

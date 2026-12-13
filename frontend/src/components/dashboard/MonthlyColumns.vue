@@ -142,11 +142,11 @@ figcaption {
   .title {
     font-size: $font-size-m;
     font-weight: 700;
-    color: $clr-brand-primary;
+    color: var(--clr-heading);
   }
 
   .total {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-s;
   }
 }
@@ -168,7 +168,7 @@ figcaption {
     transform: translateY(50%);
     font-size: $font-size-xs;
     font-variant-numeric: tabular-nums;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 }
 
@@ -184,10 +184,10 @@ figcaption {
   left: 0;
   right: 0;
   height: 1px;
-  background-color: rgba($clr-neutral-lt, 0.6);
+  background-color: translucent(var(--clr-border), 0.6);
 
   &.baseline {
-    background-color: $clr-neutral-lt;
+    background-color: var(--clr-border);
   }
 }
 
@@ -202,7 +202,7 @@ figcaption {
   cursor: default;
 
   &:focus-visible {
-    background-color: rgba($clr-brand-secondary, 0.06);
+    background-color: translucent(var(--clr-brand-secondary), 0.06);
   }
 }
 
@@ -211,7 +211,7 @@ figcaption {
   position: relative;
   width: min(24px, 60%);
   border-radius: 4px 4px 0 0;
-  background-color: $clr-brand-secondary;
+  background-color: var(--clr-brand-secondary);
   transition: filter 0.15s;
 
   .active & {
@@ -224,7 +224,7 @@ figcaption {
   margin-bottom: 0.25em;
   font-size: $font-size-xs;
   font-weight: 700;
-  color: $clr-neutral-dkst;
+  color: var(--clr-text);
 }
 
 .tooltip {
@@ -239,14 +239,14 @@ figcaption {
   padding: 0.4em 0.7em;
   white-space: nowrap;
   font-size: $font-size-s;
-  color: $clr-neutral-dkst;
-  background-color: #fff;
+  color: var(--clr-text);
+  background-color: var(--clr-surface);
   border-radius: $btn-border-radius;
-  box-shadow: 0 4px 16px rgba($clr-brand-primary, 0.18);
+  box-shadow: 0 4px 16px translucent(var(--clr-brand-primary), 0.18);
   pointer-events: none;
 
   span {
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
     font-size: $font-size-xs;
   }
 }
@@ -257,7 +257,7 @@ figcaption {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $clr-neutral-dk;
+  color: var(--clr-text-muted);
   font-size: $font-size-s;
 }
 
@@ -270,7 +270,7 @@ figcaption {
     flex: 1;
     text-align: center;
     font-size: $font-size-xs;
-    color: $clr-neutral-dk;
+    color: var(--clr-text-muted);
   }
 }
 

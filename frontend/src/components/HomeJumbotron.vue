@@ -118,9 +118,9 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
     text-align: center;
 
     .main-title {
-      color: $clr-neutral-ltst;
+      color: var(--clr-on-brand);
       font-weight: bold;
-      text-shadow: 0 0 1rem $clr-brand-primary;
+      text-shadow: 0 0 1rem var(--clr-heading);
       padding-bottom: 6rem;
 
       @media screen and (max-width: 600px) {
@@ -135,12 +135,12 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
     gap: 2rem;
     padding: 1.5rem;
     margin: 0 auto;
-    background-color: $clr-neutral-ltst;
+    background-color: var(--clr-bg);
     border-radius: 1rem;
     position: absolute;
     left: 50%;
     transform: translate(-50%, -55%);
-    box-shadow: 0 0 1rem $clr-neutral-dkst;
+    box-shadow: 0 0 1rem var(--clr-neutral-dkst);
 
     @media screen and (max-width: 600px) {
       width: 90%;
@@ -166,7 +166,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       font-weight: 500;
       font-size: 1.1rem;
       line-height: 1.5rem;
-      color: $clr-brand-primary;
+      color: var(--clr-heading);
       max-width: 80%;
       text-align: center;
 
@@ -183,7 +183,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       @include display-flex('center');
       width: 100%;
       border-radius: 0.3rem;
-      background-color: $clr-brand-primary;
+      background-color: var(--clr-brand-primary);
 
       .skill-selector {
         flex: 1 1;
@@ -210,14 +210,14 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
           left: 0;
           width: calc(100% + 2px);
           padding-top: calc($font-size-l + 0.5rem + 8px);
-          background-color: $clr-brand-primary;
+          background-color: var(--clr-brand-primary);
           border-radius: 0.3rem 0 0 0;
 
           menu {
             max-height: calc(9rem + 14px);
             overflow-y: auto;
             padding: 0 1px;
-            scrollbar-color: $clr-neutral-ltst $clr-brand-primary;
+            scrollbar-color: var(--clr-on-brand) var(--clr-brand-primary);
             scrollbar-width: thin;
 
             li {
@@ -227,11 +227,11 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
               padding: 0.175rem;
               margin-bottom: 1px;
               background-color: white;
-              color: $clr-brand-primary;
+              color: var(--clr-heading);
               cursor: pointer;
 
               &:hover {
-                background-color: $clr-brand-primary;
+                background-color: var(--clr-brand-primary);
                 color: white;
               }
             }
@@ -246,9 +246,9 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
         flex-direction: column;
         padding: 0 1rem;
         cursor: pointer;
-        color: $clr-neutral-ltst;
+        color: var(--clr-on-brand);
         border-radius: 0 0.3rem 0.3rem 0;
-        background: $grd-brand-dk $clr-brand-secondary;
+        background: var(--grd-brand-dk) var(--clr-brand-secondary);
         transition: background-color 0.6s ease;
 
         &:hover {
