@@ -111,6 +111,12 @@ const router = createRouter({
           component: () => import('@/views/dashboard/DashboardReviews.vue'),
           meta: { title: 'Reviews', requiresVillain: true },
         },
+        {
+          path: 'statistics',
+          name: 'DashboardStatistics',
+          component: () => import('@/views/dashboard/DashboardStatistics.vue'),
+          meta: { title: 'Statistics', requiresVillain: true },
+        },
       ],
     },
   ],

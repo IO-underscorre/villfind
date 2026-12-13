@@ -16,6 +16,7 @@ const sections = [
   { name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' },
   { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
   { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
+  { name: 'DashboardStatistics', label: 'Statistics', icon: 'fa-solid fa-chart-column' },
 ];
 
 const links = computed(() =>
@@ -32,42 +33,44 @@ const links = computed(() =>
   <!-- The user becomes null a moment before the router leaves the page -->
   <div v-if="auth.user" class="dashboard">
     <aside class="sidebar">
-      <div class="identity">
-        <img
-          v-if="auth.villain"
-          :src="villainImage(auth.villain)"
-          alt=""
-          class="avatar"
-          width="56"
-          height="56"
-        />
-        <div v-else class="avatar empty" aria-hidden="true"><i class="fa-solid fa-mask"></i></div>
-        <div class="identity-text">
-          <strong>{{ auth.villain?.name ?? 'No villain yet' }}</strong>
-          <small>{{ auth.user.email }}</small>
+      <div class="sidebar-inner">
+        <div class="identity">
+          <img
+            v-if="auth.villain"
+            :src="villainImage(auth.villain)"
+            alt=""
+            class="avatar"
+            width="56"
+            height="56"
+          />
+          <div v-else class="avatar empty" aria-hidden="true"><i class="fa-solid fa-mask"></i></div>
+          <div class="identity-text">
+            <strong>{{ auth.villain?.name ?? 'No villain yet' }}</strong>
+            <small>{{ auth.user.email }}</small>
+          </div>
         </div>
+
+        <nav aria-label="Dashboard">
+          <template v-for="link in links" :key="link.name">
+            <span v-if="link.disabled" class="nav-item disabled" title="Create your villain first">
+              <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
+            </span>
+            <RouterLink
+              v-else
+              :to="{ name: link.name }"
+              class="nav-item"
+              :class="{ current: link.current }"
+              :aria-current="link.current ? 'page' : undefined"
+            >
+              <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
+            </RouterLink>
+          </template>
+        </nav>
+
+        <RouterLink :to="{ name: 'AccountHome' }" class="nav-item account">
+          <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Account
+        </RouterLink>
       </div>
-
-      <nav aria-label="Dashboard">
-        <template v-for="link in links" :key="link.name">
-          <span v-if="link.disabled" class="nav-item disabled" title="Create your villain first">
-            <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
-          </span>
-          <RouterLink
-            v-else
-            :to="{ name: link.name }"
-            class="nav-item"
-            :class="{ current: link.current }"
-            :aria-current="link.current ? 'page' : undefined"
-          >
-            <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
-          </RouterLink>
-        </template>
-      </nav>
-
-      <RouterLink :to="{ name: 'AccountHome' }" class="nav-item account">
-        <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Account
-      </RouterLink>
     </aside>
 
     <main class="content">
@@ -84,17 +87,20 @@ const links = computed(() =>
   background-color: $clr-neutral-ltst;
 }
 
+// The gradient runs the full height of the page; its content stays in view
 .sidebar {
+  background: $grd-brand-dk;
+  color: $clr-neutral-ltst;
+}
+
+.sidebar-inner {
   position: sticky;
   top: 0;
-  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 1.5em;
   min-height: 80vh;
   padding: 2em 1em;
-  background: $grd-brand-dk;
-  color: $clr-neutral-ltst;
 }
 
 .identity {
@@ -193,7 +199,7 @@ nav {
     grid-template-columns: 1fr;
   }
 
-  .sidebar {
+  .sidebar-inner {
     position: static;
     min-height: 0;
     padding: 1.2em 1em;
