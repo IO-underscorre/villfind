@@ -84,7 +84,9 @@ async function submit() {
 
     <template #footer>
       <span>New to Villfind?</span>
-      <RouterLink :to="{ name: 'AccountRegister' }">Become a villain</RouterLink>
+      <RouterLink :to="{ name: 'AccountRegister' }">Create an account</RouterLink>
+      <span>or</span>
+      <RouterLink :to="{ name: 'AccountRegisterVillain' }">become a villain</RouterLink>
     </template>
   </AccountCard>
 </template>

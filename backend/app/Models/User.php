@@ -12,8 +12,9 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
- * An account of a villain's owner. It must verify its email address before
- * using the dashboard (the "verified" middleware).
+ * An account. Every account is a client, which contacts and reviews villains;
+ * one that owns a villain also runs it from the dashboard. It must verify its
+ * email address before using the dashboard (the "verified" middleware).
  */
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -25,6 +26,7 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array<int, string>
      */
     protected $fillable = [
+        'name',
         'email',
         'password',
     ];

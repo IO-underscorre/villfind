@@ -56,9 +56,17 @@ export const useAuthStore = defineStore('auth', () => {
     setUser(data);
   }
 
+  /** A client account: name, email and password. */
   async function register(form) {
     await ensureCsrfCookie();
     const { data } = await sessionApi.post('/api/register', form);
+    setUser(data);
+  }
+
+  /** An account together with its villain, which gives the account its name. */
+  async function registerVillain(form) {
+    await ensureCsrfCookie();
+    const { data } = await sessionApi.post('/api/register/villain', form);
     setUser(data);
   }
 
@@ -139,6 +147,12 @@ export const useAuthStore = defineStore('auth', () => {
     return data.status;
   }
 
+  /** The name shown on the account's reviews and conversations. */
+  async function changeName(name) {
+    const { data } = await sessionApi.put('/api/user/name', { name });
+    setUser(data);
+  }
+
   /** The session stays open; other devices are signed out by the server. */
   async function changePassword(payload) {
     await sessionApi.put('/api/user/password', payload);
@@ -161,6 +175,7 @@ export const useAuthStore = defineStore('auth', () => {
     ensureLoaded,
     login,
     register,
+    registerVillain,
     logout,
     forgotPassword,
     resetPassword,
@@ -169,6 +184,7 @@ export const useAuthStore = defineStore('auth', () => {
     requestEmailChange,
     cancelEmailChange,
     confirmEmailChange,
+    changeName,
     changePassword,
     deleteAccount,
   };

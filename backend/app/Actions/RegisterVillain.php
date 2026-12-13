@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Registers a new account: the user and their villain, created together from
- * the validated fields of a RegisterRequest.
+ * Registers a new account together with its villain, from the validated fields
+ * of a RegisterVillainRequest. The account takes the villain's name.
  */
 class RegisterVillain
 {
@@ -23,6 +23,7 @@ class RegisterVillain
         // User and villain are created together, or not at all
         $user = DB::transaction(function () use ($data) {
             $user = User::create([
+                'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => Hash::make($data['password']),
             ]);

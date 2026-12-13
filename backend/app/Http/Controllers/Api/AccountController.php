@@ -22,6 +22,21 @@ use Illuminate\Support\Facades\Auth;
 class AccountController extends Controller
 {
     /**
+     * Change the name the account shows on its reviews and conversations. A
+     * villain's name is changed with the villain, in the dashboard.
+     */
+    public function updateName(Request $request): UserResource
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|min:2|max:100',
+        ]);
+
+        $request->user()->update(['name' => $validated['name']]);
+
+        return new UserResource($request->user()->load('villain'));
+    }
+
+    /**
      * Ask to move the account to another address. The email changes only when
      * the link sent there is opened; until then the user carries the address
      * as pending_email.

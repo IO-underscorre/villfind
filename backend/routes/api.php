@@ -50,9 +50,10 @@ Route::post('/stripe/webhook', StripeWebhookController::class)
 Route::middleware('spa')->name('api.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login');
-        Route::post('/register', [AuthController::class, 'register'])
-            ->middleware('throttle:register')
-            ->name('register');
+        Route::middleware('throttle:register')->group(function () {
+            Route::post('/register', [AuthController::class, 'register'])->name('register');
+            Route::post('/register/villain', [AuthController::class, 'registerVillain'])->name('register.villain');
+        });
 
         Route::middleware('throttle:6,1')->group(function () {
             Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->name('password.email');
@@ -79,6 +80,7 @@ Route::middleware('spa')->name('api.')->group(function () {
             ->middleware('throttle:6,1')
             ->name('verification.send');
 
+        Route::put('/user/name', [AccountController::class, 'updateName'])->name('user.name.update');
         Route::delete('/user/pending-email', [AccountController::class, 'cancelEmailChange'])->name('user.email.cancel');
 
         // These ask for the current password: the rate limit stops guessing it

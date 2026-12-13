@@ -56,6 +56,38 @@ describe('auth store', () => {
     expect(auth.signedOut).toBe(false);
   });
 
+  it('registers clients and villains on their own endpoints', async () => {
+    const client = { ...joker, name: 'Jane', villain: null };
+    const fetch = mockFetch(
+      jsonResponse(204),
+      jsonResponse(201, { data: client }),
+      jsonResponse(204),
+      jsonResponse(201, { data: joker }),
+    );
+    const auth = useAuthStore();
+
+    await auth.register({ name: 'Jane' });
+    expect(auth.villain).toBeNull();
+    await auth.registerVillain({ name: 'Joker' });
+
+    expect(paths(fetch)).toEqual([
+      ['GET', '/sanctum/csrf-cookie'],
+      ['POST', '/api/register'],
+      ['GET', '/sanctum/csrf-cookie'],
+      ['POST', '/api/register/villain'],
+    ]);
+    expect(auth.villain).toEqual({ id: 4, name: 'Joker' });
+  });
+
+  it('keeps the user the server returns after a name change', async () => {
+    mockFetch(jsonResponse(200, { data: { ...joker, name: 'The Joker' } }));
+    const auth = useAuthStore();
+
+    await auth.changeName('The Joker');
+
+    expect(auth.user.name).toBe('The Joker');
+  });
+
   it('logs out also when the session had already ended', async () => {
     mockFetch(jsonResponse(200, { data: joker }), jsonResponse(401));
     const auth = useAuthStore();

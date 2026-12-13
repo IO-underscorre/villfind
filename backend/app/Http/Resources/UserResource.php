@@ -26,6 +26,7 @@ class UserResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'name' => $this->name,
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
             // The address the user asked to move to, until confirmed

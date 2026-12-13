@@ -11,10 +11,8 @@ const route = useRoute();
 const router = useRouter();
 
 const isNew = computed(() => route.query.welcome === '1');
-const title = computed(() =>
-  auth.villain
-    ? `${isNew.value ? 'Welcome' : 'Welcome back'}, ${auth.villain.name}`
-    : 'Your account',
+const title = computed(
+  () => `${isNew.value ? 'Welcome' : 'Welcome back'}, ${auth.villain?.name ?? auth.user.name}`,
 );
 
 const resent = ref('');
@@ -66,7 +64,7 @@ async function logout() {
 
     <FormAlert v-if="!auth.isVerified" variant="info">
       <strong>Confirm your email address.</strong>
-      We sent a link to {{ auth.user.email }}: open it to unlock your dashboard.
+      We sent a link to {{ auth.user.email }}: open it to unlock your account.
       <template v-if="resent"><br />{{ resent }}</template>
       <template v-else>
         Nothing arrived?
@@ -94,17 +92,28 @@ async function logout() {
         </RouterLink>
       </div>
     </article>
-    <FormAlert v-else variant="info">
-      Your account has no villain yet: create it in your dashboard.
-    </FormAlert>
+    <article v-else class="villain become">
+      <div class="villain-image placeholder" aria-hidden="true">
+        <i class="fa-solid fa-mask"></i>
+      </div>
+      <div class="villain-info">
+        <h2>A villain yourself?</h2>
+        <p>Create your villain profile and clients will find you by universe and skills.</p>
+      </div>
+    </article>
 
     <div class="actions">
-      <RouterLink v-if="auth.isVerified" class="btn btn-primary" :to="{ name: 'Dashboard' }">
-        Open the dashboard
-      </RouterLink>
-      <span v-else class="btn btn-disabled" title="Confirm your email address first"
-        >Open the dashboard</span
-      >
+      <template v-if="auth.isVerified">
+        <RouterLink v-if="auth.villain" class="btn btn-primary" :to="{ name: 'Dashboard' }">
+          Open the dashboard
+        </RouterLink>
+        <RouterLink v-else class="btn btn-primary" :to="{ name: 'DashboardVillain' }">
+          Create your villain
+        </RouterLink>
+      </template>
+      <span v-else class="btn btn-disabled" title="Confirm your email address first">{{
+        auth.villain ? 'Open the dashboard' : 'Create your villain'
+      }}</span>
 
       <RouterLink class="btn btn-secondary" :to="{ name: 'AccountSettings' }">
         Account settings
@@ -114,7 +123,7 @@ async function logout() {
       </button>
     </div>
 
-    <p class="note">
+    <p v-if="auth.villain" class="note">
       The dashboard is where you edit your villain, read messages and buy sponsorships.
     </p>
   </AccountCard>
@@ -150,6 +159,10 @@ async function logout() {
 }
 
 .villain-info {
+  p {
+    color: var(--clr-text-muted);
+  }
+
   h2 {
     color: var(--clr-heading);
     margin-bottom: 0.4em;

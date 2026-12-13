@@ -169,14 +169,29 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      both record a payment once, by its id. Payments that arrive later (bank debits) are
      recorded when the money does, and a payment whose plan or villain is gone is logged
      for a refund by hand. The order keeps the amount paid.
-7. **User roles** (to define): today every account is there to run a villain, and everyone
-   else is an anonymous visitor. The idea is distinct roles, checked by the backend (policies and
-   middleware) and by the route guards:
-   - visitors, not registered: browse the showcase and contact the villains;
-   - registered clients: an account without a villain, which hires villains, keeps its
-     conversations and leaves reviews tied to the account (see the known issue on reviews);
-   - villains: the accounts of today, with their dashboard;
-   - administrators: moderate villains and reviews, follow sponsorships.
+7. **User roles**: capabilities rather than exclusive roles, checked by the backend (policies
+   and middleware) and by the route guards:
+   - visitors, not registered: browse the showcase and contact the villains through the
+     anonymous form;
+   - every account is a client: it hires villains, keeps its conversations with them and leaves
+     reviews tied to the account (see the known issue on reviews);
+   - an account that owns a villain also runs it from its dashboard, and can still hire others;
+   - administrators moderate villains and reviews and follow sponsorships. The first one is
+     made on the server (`php artisan villfind:admin <email>`), the others by an administrator
+     from the admin area.
+
+   Steps:
+   - ✅ Client accounts (154 backend tests, 51 front-end tests): an account has a name, shown
+     on its reviews and conversations and changed in the settings. `/account/register` creates
+     a client account, `/account/register/villain` an account with its villain (named after
+     it); a client creates its villain later from the dashboard. Existing accounts took their
+     villain's name.
+   - Reviews tied to accounts: one per account and villain, changed or deleted by its author,
+     never on one's own villain. Anonymous reviews already written stay, marked as such.
+   - Conversations between a client and a villain, with replies on both sides and an email for
+     each new message; the anonymous form stays for visitors.
+   - Admin area (`/admin`): hide and restore villains, remove reviews, list sponsorships,
+     grant and revoke the administrator role.
 8. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
    from the navbar and remembered on the device. The colours are CSS custom properties with
    semantic names (`frontend/src/assets/style/generals/_theme.scss`), so the theme changes

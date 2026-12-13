@@ -73,7 +73,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
       <template v-if="auth.isAuthenticated">
         <router-link :to="{ name: 'AccountHome' }" class="btn btn-secondary btn-desktop">
           <i class="fa-solid fa-mask" aria-hidden="true"></i>
-          {{ auth.villain?.name ?? 'My account' }}
+          {{ auth.villain?.name ?? auth.user.name }}
         </router-link>
         <router-link
           :to="{ name: 'AccountHome' }"
@@ -88,7 +88,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
         <router-link :to="{ name: 'AccountLogin' }" class="nav-link btn-desktop">
           Sign in
         </router-link>
-        <router-link :to="{ name: 'AccountRegister' }" class="btn btn-secondary btn-desktop">
+        <router-link :to="{ name: 'AccountRegisterVillain' }" class="btn btn-secondary btn-desktop">
           Become a Villain
         </router-link>
         <router-link

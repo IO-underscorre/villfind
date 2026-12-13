@@ -49,6 +49,12 @@ const router = createRouter({
       path: '/account/register',
       name: 'AccountRegister',
       component: () => import('@/views/account/AccountRegister.vue'),
+      meta: { guestOnly: true, title: 'Create an account' },
+    },
+    {
+      path: '/account/register/villain',
+      name: 'AccountRegisterVillain',
+      component: () => import('@/views/account/AccountRegisterVillain.vue'),
       meta: { guestOnly: true, title: 'Become a villain' },
     },
     {
