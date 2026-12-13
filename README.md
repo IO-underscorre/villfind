@@ -157,6 +157,23 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    - ✅ Front-end tests with Vitest (38 tests), run in CI: the HTTP clients (CSRF retry, expired
      sessions), the auth store, the route guards, the villain card and the villain page.
    - Backend tests on Pest.
+6. **User roles** (to define): today every account is there to run a villain, and everyone
+   else is an anonymous visitor. The idea is distinct roles, checked by the backend (policies and
+   middleware) and by the route guards:
+   - visitors, not registered: browse the showcase and contact the villains;
+   - registered clients: an account without a villain, which hires villains, keeps its
+     conversations and leaves reviews tied to the account (see the known issue on reviews);
+   - villains: the accounts of today, with their dashboard;
+   - administrators: moderate villains and reviews, follow sponsorships.
+7. **Themes**: light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
+   from the navbar and remembered on the device. The colours move from Sass variables, fixed
+   at build time, to CSS custom properties, so the theme changes without reloading.
+8. **Languages**: the site, the dashboard and the emails in more than one language (English
+   first, Italian next), taken from the browser and changeable from the navbar; an account
+   keeps its choice, so emails arrive in it. Texts move out of the components into
+   translation files (vue-i18n in `frontend/`, Laravel's `lang/` for the API's validation
+   messages and the emails); dates and numbers follow the chosen language. What villains
+   write about themselves stays as they wrote it.
 
 Known issues (inherited from the original projects):
 
