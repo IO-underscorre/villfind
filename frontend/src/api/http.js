@@ -1,6 +1,9 @@
 /**
  * A small HTTP client on fetch for the backend's JSON API.
  *
+ * A body is sent as JSON, or as multipart when it is a FormData (files): the
+ * browser then sets the Content-Type with its boundary.
+ *
  * A request resolves to { status, data } and rejects for any status outside
  * 2xx with an HttpError whose `response` holds { status, data }, so callers
  * read error.response?.status and error.response.data. A request that never
@@ -49,8 +52,9 @@ export function createHttpClient({ baseUrl = '', withSession = false } = {}) {
     const query = params ? new URLSearchParams(params).toString() : '';
     if (query) target += (target.includes('?') ? '&' : '?') + query;
 
+    const isForm = body instanceof FormData;
     const headers = { Accept: 'application/json' };
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
     if (withSession && method !== 'GET') {
       const token = readCookie('XSRF-TOKEN');
       if (token) headers['X-XSRF-TOKEN'] = token;
@@ -61,7 +65,7 @@ export function createHttpClient({ baseUrl = '', withSession = false } = {}) {
       response = await fetch(target, {
         method,
         headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined || isForm ? body : JSON.stringify(body),
         // Without the session, cookies go to the SPA's own origin only
         credentials: withSession ? 'include' : 'same-origin',
       });

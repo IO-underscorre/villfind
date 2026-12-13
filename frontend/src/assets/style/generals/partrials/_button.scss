@@ -99,6 +99,35 @@
   }
 }
 
+// Danger Button: actions that cannot be undone
+.btn-danger {
+  background-color: $clr-utility-danger;
+  color: $clr-neutral-ltst;
+  border: 2px solid $clr-utility-danger;
+
+  &:hover:not(:disabled) {
+    color: $clr-utility-danger;
+    background-color: rgba($clr-utility-danger, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Ghost Button: the quiet choice next to another button (cancel, keep)
+.btn-ghost {
+  background: none;
+  color: $clr-neutral-dk;
+  border: 2px solid $clr-neutral-lt;
+
+  &:hover {
+    color: $clr-neutral-dkst;
+    border-color: $clr-neutral-dk;
+  }
+}
+
 // Disabled Button (No animation, no pointer)
 .btn-disabled {
   background-color: $clr-neutral-dk;

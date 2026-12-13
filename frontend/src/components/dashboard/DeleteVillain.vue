@@ -1,0 +1,89 @@
+<script setup>
+import { computed, nextTick, ref } from 'vue';
+import { dashboardApi } from '@/api/dashboard';
+import { errorMessage } from '@/api/session';
+import FormAlert from '@/components/account/FormAlert.vue';
+import FormField from '@/components/account/FormField.vue';
+import DashboardPanel from './DashboardPanel.vue';
+
+/**
+ * Takes the villain off the showcase. The account stays: the user can create
+ * another villain. The form opens only on request and asks to type the name.
+ */
+const props = defineProps({
+  name: { type: String, required: true },
+});
+const emit = defineEmits(['deleted']);
+
+const open = ref(false);
+const typed = ref('');
+const failure = ref('');
+const busy = ref(false);
+
+const confirmed = computed(() => typed.value.trim().toLowerCase() === props.name.toLowerCase());
+
+async function start() {
+  open.value = true;
+  await nextTick();
+  document.getElementById('delete-villain-confirmation')?.focus();
+}
+
+function stop() {
+  open.value = false;
+  typed.value = '';
+  failure.value = '';
+}
+
+async function submit() {
+  if (!confirmed.value) return;
+
+  busy.value = true;
+  failure.value = '';
+  try {
+    await dashboardApi.deleteVillain();
+    emit('deleted');
+  } catch (error) {
+    failure.value = errorMessage(error);
+    busy.value = false;
+  }
+}
+</script>
+
+<template>
+  <DashboardPanel title="Delete the villain" danger>
+    <template #description>
+      {{ name }} disappears from the showcase and you lose its messages, reviews, statistics and
+      sponsorship: this cannot be undone. Your account stays, and you can create a new villain.
+    </template>
+
+    <button v-if="!open" class="btn btn-danger" type="button" @click="start">
+      Delete {{ name }}
+    </button>
+
+    <form v-else novalidate @submit.prevent="submit">
+      <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
+      <FormField
+        id="delete-villain-confirmation"
+        v-model="typed"
+        :label="`Type ${name} to confirm`"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      />
+      <div class="actions">
+        <button class="btn btn-danger" type="submit" :disabled="!confirmed || busy">
+          {{ busy ? 'Deleting…' : 'Delete the villain' }}
+        </button>
+        <button class="btn btn-ghost" type="button" :disabled="busy" @click="stop">Keep it</button>
+      </div>
+    </form>
+  </DashboardPanel>
+</template>
+
+<style scoped lang="scss">
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+</style>

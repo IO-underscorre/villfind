@@ -77,6 +77,23 @@ const router = createRouter({
       component: () => import('@/views/account/AccountConfirmEmail.vue'),
       meta: { title: 'New email address' },
     },
+
+    // The dashboard: a verified account managing its villain. requiresVillain:
+    // sections about the villain, which send to its creation until it exists.
+    {
+      path: '/dashboard',
+      component: () => import('@/views/dashboard/DashboardLayout.vue'),
+      meta: { requiresAuth: true, requiresVerified: true },
+      children: [
+        { path: '', name: 'Dashboard', redirect: { name: 'DashboardVillain' } },
+        {
+          path: 'villain',
+          name: 'DashboardVillain',
+          component: () => import('@/views/dashboard/DashboardVillain.vue'),
+          meta: { title: 'My villain' },
+        },
+      ],
+    },
   ],
 });
 
@@ -92,6 +109,13 @@ router.beforeEach(async (to) => {
   }
   if (to.meta.guestOnly && auth.isAuthenticated) {
     return { name: 'AccountHome' };
+  }
+  // The account page says how to confirm the address
+  if (to.meta.requiresVerified && !auth.isVerified) {
+    return { name: 'AccountHome' };
+  }
+  if (to.meta.requiresVillain && !auth.villain) {
+    return { name: 'DashboardVillain' };
   }
 
   return true;

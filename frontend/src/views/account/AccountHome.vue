@@ -18,7 +18,7 @@ const title = computed(() =>
     : 'Your account',
 );
 
-// Until the Vue admin area exists, the villain is managed in the Blade back office
+// The Blade back office stays reachable until the dashboard replaces it
 const backOfficeUrl = `${backendUrl}/admin`;
 
 const resent = ref('');
@@ -70,7 +70,7 @@ async function logout() {
 
     <FormAlert v-if="!auth.isVerified" variant="info">
       <strong>Confirm your email address.</strong>
-      We sent a link to {{ auth.user.email }}: open it to unlock the back office.
+      We sent a link to {{ auth.user.email }}: open it to unlock your dashboard.
       <template v-if="resent"><br />{{ resent }}</template>
       <template v-else>
         Nothing arrived?
@@ -98,16 +98,16 @@ async function logout() {
         </RouterLink>
       </div>
     </article>
-    <FormAlert v-else variant="info"
-      >Your account has no villain yet: create it in the back office.</FormAlert
-    >
+    <FormAlert v-else variant="info">
+      Your account has no villain yet: create it in your dashboard.
+    </FormAlert>
 
     <div class="actions">
-      <a v-if="auth.isVerified" class="btn btn-primary" :href="backOfficeUrl">
-        Open the back office
-      </a>
+      <RouterLink v-if="auth.isVerified" class="btn btn-primary" :to="{ name: 'Dashboard' }">
+        Open the dashboard
+      </RouterLink>
       <span v-else class="btn btn-disabled" title="Confirm your email address first"
-        >Open the back office</span
+        >Open the dashboard</span
       >
 
       <RouterLink class="btn btn-secondary" :to="{ name: 'AccountSettings' }">
@@ -119,8 +119,9 @@ async function logout() {
     </div>
 
     <p class="note">
-      The back office is where you edit your villain, read messages and buy sponsorships. It is
-      moving to this site step by step.
+      The dashboard is where you edit your villain, read messages and buy sponsorships. Until it is
+      complete, the <a v-if="auth.isVerified" :href="backOfficeUrl">old back office</a
+      ><template v-else>old back office</template> still works.
     </p>
   </AccountCard>
 </template>

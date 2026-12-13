@@ -102,33 +102,6 @@ async function submit() {
 </template>
 
 <style scoped lang="scss">
-.btn-danger {
-  background-color: $clr-utility-danger;
-  color: $clr-neutral-ltst;
-  border: 2px solid $clr-utility-danger;
-
-  &:hover:not(:disabled) {
-    color: $clr-utility-danger;
-    background-color: rgba($clr-utility-danger, 0.05);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.btn-ghost {
-  background: none;
-  color: $clr-neutral-dk;
-  border: 2px solid $clr-neutral-lt;
-
-  &:hover {
-    color: $clr-neutral-dkst;
-    border-color: $clr-neutral-dk;
-  }
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
