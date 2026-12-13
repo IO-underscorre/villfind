@@ -40,8 +40,8 @@ async function request(method, url, options, csrfRetried = false) {
 
 /**
  * HTTP client of the session API: Laravel Sanctum with a session cookie, no
- * tokens. Used for login, registration, the account and, later, the admin area.
- * The public showcase endpoints use `http` from @/api/http.
+ * tokens. Used for login, registration, the account and the dashboard. The
+ * public showcase endpoints use `showcaseApi` from @/api/showcase.
  */
 export const sessionApi = {
   get: (url, options) => request('GET', url, options),
