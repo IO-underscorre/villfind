@@ -34,7 +34,7 @@ class UserResource extends JsonResource
                 'id' => $villain->id,
                 'name' => $villain->name,
                 'slug' => $villain->slug,
-                'image' => $villain->image,
+                'image_url' => $villain->image_url,
             ] : null,
         ];
     }

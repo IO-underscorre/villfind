@@ -128,7 +128,7 @@ class SessionAuthTest extends TestCase
                         'id' => $villain->id,
                         'name' => $villain->name,
                         'slug' => $villain->slug,
-                        'image' => null,
+                        'image_url' => null,
                     ],
                 ],
             ]);
@@ -142,7 +142,7 @@ class SessionAuthTest extends TestCase
         $response = $this->actingAs($user)->getJson('/api/user')->assertOk();
 
         $response->assertExactJsonStructure([
-            'data' => ['id', 'email', 'email_verified_at', 'pending_email', 'villain' => ['id', 'name', 'slug', 'image']],
+            'data' => ['id', 'email', 'email_verified_at', 'pending_email', 'villain' => ['id', 'name', 'slug', 'image_url']],
         ]);
         $response->assertJsonMissingPaths([
             'data.password',

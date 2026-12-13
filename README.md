@@ -147,11 +147,6 @@ Known issues (inherited from the original projects):
   example, purge personal data after N months while keeping orders) is still to define.
 - Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
   fake reviews.
-- Villain images are stored inconsistently (absolute URL from the admin upload, relative
-  path from the seeder) and some endpoints apply `asset()` again. The frontend now handles
-  both (`$asset()`), but storage should be normalized: save only the disk path and build
-  the URL with an accessor. Replaced images and CVs are never deleted from disk for the
-  same reason.
 - `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
   detail page spins forever: it needs a 404 and a "not found" page.
 - Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in both projects.

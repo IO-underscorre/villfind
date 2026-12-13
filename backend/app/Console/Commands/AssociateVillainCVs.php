@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Models\Villain;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 
 class AssociateVillainCVs extends Command
 {
@@ -29,8 +28,8 @@ class AssociateVillainCVs extends Command
      */
     public function handle()
     {
-        // Path to the folder where the villain CVs are stored
-        $cvFolderPath = public_path('storage/uploads/villain_cvs/');
+        // The folder of the media disk where the villain CVs are stored
+        $cvFolder = 'uploads/villain_cvs/';
 
         // Get all villains from the database
         $villains = Villain::all();
@@ -39,12 +38,12 @@ class AssociateVillainCVs extends Command
         foreach ($villains as $villain) {
             // Create the expected filename based on the villain's name
             $cvFileName = $villain->name.'_CV.pdf';
-            $cvFilePath = $cvFolderPath.$cvFileName;
+            $cvFilePath = $cvFolder.$cvFileName;
 
             // Check if the CV file exists
-            if (File::exists($cvFilePath)) {
-                // Update the cv_path field in the database
-                $villain->cv = 'storage/uploads/villain_cvs/'.$cvFileName;
+            if (Villain::mediaDisk()->exists($cvFilePath)) {
+                // Store its path on the media disk
+                $villain->cv = $cvFilePath;
                 $villain->save();
 
                 // Output success message to the console

@@ -72,8 +72,9 @@ When something new comes up:
   validated in form requests or `validate()`, never mass-assigned from the raw request.
   Ownership checks (a user acts only on their own villain, messages and orders) are covered by
   tests.
-- Frontend: the backend URL comes from `VITE_BACKEND_URL`, never written in the code; image paths
-  from the API go through `$asset()`.
+- Frontend: the backend URL comes from `VITE_BACKEND_URL`, never written in the code.
+- Uploaded files are stored on the media disk (`MEDIA_DISK`) and the database keeps only their
+  path on it; the models build the URLs (`image_url`, `cv_url`), which the API returns absolute.
 - A new setting goes in `.env.example` with a placeholder value, and is read through `config/`
   in the backend, never with `env()` outside the config files.
 - Comments say what a thing is or does and why, not what the code already says. Use `/** … */`

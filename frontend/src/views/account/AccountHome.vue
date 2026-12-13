@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { errorMessage } from '@/api/session';
-import { backendAsset, backendUrl } from '@/config';
+import { backendUrl } from '@/config';
 import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -82,8 +82,8 @@ async function logout() {
 
     <article v-if="auth.villain" class="villain">
       <img
-        v-if="auth.villain.image"
-        :src="backendAsset(auth.villain.image)"
+        v-if="auth.villain.image_url"
+        :src="auth.villain.image_url"
         :alt="auth.villain.name"
         class="villain-image"
       />

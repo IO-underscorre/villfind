@@ -17,6 +17,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | The disk that holds the villains' images and CVs. The database stores
+    | only paths on it ("villains/images/….webp") and Villain builds the URLs,
+    | so the files can move (to "s3", say) without touching the records. The
+    | disk must serve its files publicly.
+    |
+    */
+
+    'media' => env('MEDIA_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

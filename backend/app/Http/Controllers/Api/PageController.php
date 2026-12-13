@@ -16,7 +16,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class PageController extends Controller
@@ -29,20 +28,7 @@ class PageController extends Controller
         $villains = Villain::orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
         // }
 
-        if ($villains) {
-            $success = true;
-            foreach ($villains as $villain) {
-
-                if ($villain->image) {
-                    $villain->image = asset($villain->image);
-                } else {
-                    // ??????????????????????????????????????????????
-                    $villain->image = Storage::url('placeholder_img.jpg');
-                }
-            }
-        } else {
-            $success = false;
-        }
+        $success = true;
 
         return response()->json(compact('success', 'villains'));
     }
@@ -204,8 +190,6 @@ class PageController extends Controller
 
         if ($villain) {
             $success = true;
-
-            $villain->image = $villain->image ? asset($villain->image) : Storage::url('placeholder_img.jpg');
 
             $visitor_ip = $request->ip();
             $exists = View::where('visitor_ip', $visitor_ip)->where('villain_id', $villain->id)

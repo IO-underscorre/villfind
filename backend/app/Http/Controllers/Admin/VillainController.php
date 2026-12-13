@@ -11,7 +11,6 @@ use App\Models\Universe;
 use App\Models\Villain;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 class VillainController extends Controller
 {
@@ -161,17 +160,17 @@ class VillainController extends Controller
      */
     private function storeUploads(VillainRequest $request, Villain $villain): void
     {
-        foreach (['image' => 'uploads/images', 'cv' => 'uploads/cvs'] as $field => $folder) {
+        foreach (['image' => 'villains/images', 'cv' => 'villains/cvs'] as $field => $folder) {
             if (! $request->hasFile($field) && ! $request->boolean($field.'_delete')) {
                 continue;
             }
 
             if ($villain->{$field}) {
-                Storage::delete($villain->{$field});
+                Villain::mediaDisk()->delete($villain->{$field});
             }
 
             $villain->{$field} = $request->hasFile($field)
-                ? asset('storage/'.Storage::disk('public')->put($folder, $request->file($field)))
+                ? Villain::mediaDisk()->putFile($folder, $request->file($field))
                 : null;
         }
     }

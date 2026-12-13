@@ -1,10 +1,17 @@
 <script>
+import { villainImage } from '@/villainMedia';
+
 export default {
   name: 'VillainCard',
   props: {
     villain: {
       type: Object,
       required: true,
+    },
+  },
+  computed: {
+    image() {
+      return villainImage(this.villain);
     },
   },
   methods: {
@@ -24,7 +31,7 @@ export default {
     class="villain-card"
     :to="{ name: 'VillainDetail', params: { slug: villain.slug } }"
   >
-    <img :src="$asset(villain.image)" alt="Villain Image" class="villain-img" />
+    <img :src="image" :alt="villain.name" class="villain-img" />
     <div class="over"></div>
     <h3 class="villain-name">{{ villain.name }}</h3>
     <div class="villain-info">

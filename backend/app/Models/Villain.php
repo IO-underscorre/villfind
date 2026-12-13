@@ -3,10 +3,14 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Villain extends Model
 {
@@ -23,11 +27,54 @@ class Villain extends Model
         'universe_id',
     ];
 
-    // The public API shows contact_email, never the owner's account
+    // The public API shows contact_email, never the owner's account. The
+    // image and the CV are paths on the media disk: the API shows their URLs
     protected $hidden = [
         'user_id',
         'deleted_at',
+        'image',
+        'cv',
     ];
+
+    protected $appends = [
+        'image_url',
+        'cv_url',
+    ];
+
+    /**
+     * The disk that holds the villains' images and CVs (config/filesystems.php).
+     */
+    public static function mediaDisk(): Filesystem
+    {
+        return Storage::disk(config('filesystems.media'));
+    }
+
+    /**
+     * The public URL of the image, or null when the villain has none.
+     */
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->mediaUrl($this->image));
+    }
+
+    /**
+     * The public URL of the CV, or null when the villain has none.
+     */
+    protected function cvUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->mediaUrl($this->cv));
+    }
+
+    private function mediaUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        // An address outside the media disk, which the migration to paths
+        // could not convert, is kept as it is
+        return Str::startsWith($path, ['http://', 'https://']) ? $path : static::mediaDisk()->url($path);
+    }
 
     public function user()
     {

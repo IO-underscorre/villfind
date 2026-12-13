@@ -6,9 +6,9 @@
             <div class="card mb-3 p-0 col-11 col-lg-9 col-xl-8 overflow-hidden">
                 <div class="row g-0 p-0">
                     <div class="col-lg-5 p-0">
-                        <img src="{!! $villain->image !!}" alt="{!! $villain->name !!}" alt="{!! $villain->name !!}"
+                        <img src="{{ $villain->image_url }}" alt="{!! $villain->name !!}" alt="{!! $villain->name !!}"
                             class="img-fluid p-0 h-100 w-100 object-fit-cover"
-                            data-original-image-path="{!! $villain->image !!}"
+                            data-original-image-path="{{ $villain->image_url }}"
                             onerror="this.onerror=null; this.src='{!! Vite::asset('resources/images/placeholders/image-placeholder-vertical.jpg') !!}'">
                     </div>
 
@@ -136,14 +136,14 @@
                                         <div id="cvModal" class="modal-overlay">
                                             <div class="modal-content">
                                                 <div class="position-relative w-100 h-0" style="padding-bottom: 100%">
-                                                    <iframe src="{{ asset($villain->cv) }}"
+                                                    <iframe src="{{ $villain->cv_url }}"
                                                         class="position-absolute top-0 start-0 w-100 h-100"
                                                         frameborder="0"></iframe>
                                                 </div>
                                             </div>
 
                                             <div class="modal-actions">
-                                                <a href="{{ asset($villain->cv) }}" class="btn btn-primary" download>
+                                                <a href="{{ $villain->cv_url }}" class="btn btn-primary" download>
                                                     Download
                                                 </a>
 

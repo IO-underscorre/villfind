@@ -4,6 +4,7 @@ import { http } from '@/api/http';
 import ContactForm from '../components/ContactForm.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
+import { villainImage } from '@/villainMedia';
 
 export default {
   name: 'VillainDetail',
@@ -25,6 +26,8 @@ export default {
     };
   },
   methods: {
+    villainImage,
+
     getApiDetails(slug) {
       http
         .get(store.urlApi + 'villain/' + slug)
@@ -57,12 +60,8 @@ export default {
     },
 
     checkCvExists() {
-      if (!this.villain.cv || this.villain.cv === null) {
-        this.cvExists = false;
-      } else {
-        this.cvExists = true;
-        this.cvUrl = this.$asset(this.villain.cv);
-      }
+      this.cvExists = Boolean(this.villain.cv_url);
+      this.cvUrl = this.villain.cv_url ?? '';
     },
 
     closeCv() {
@@ -95,7 +94,7 @@ export default {
       <h2 class="mb-20">{{ villain.name }}</h2>
       <div class="cont-left">
         <div class="cont-img mb-30">
-          <img :src="$asset(villain.image)" alt="prova" />
+          <img :src="villainImage(villain)" :alt="villain.name" />
         </div>
 
         <div class="cont-reviews">
