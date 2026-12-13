@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\SaveVillain;
 use App\Functions\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VillainRequest;
@@ -50,25 +51,15 @@ class VillainController extends Controller
     /**
      * Store the user's villain profile: one per user.
      */
-    public function store(VillainRequest $request)
+    public function store(VillainRequest $request, SaveVillain $save)
     {
         if ($this->userVillain()) {
             return redirect()->route('admin.villains.index')->with('error', 'You already have a Villain profile.');
         }
 
-        $villain = new Villain([
-            'name' => $request->validated('name'),
-            'slug' => Helper::generateSlug($request->validated('name'), Villain::class),
-            'universe_id' => $request->validated('universe_id'),
-            'phone' => $this->phone($request),
-            'contact_email' => $request->validated('contact_email'),
-        ]);
+        $villain = new Villain;
         $villain->user_id = Auth::id();
-        $this->storeUploads($request, $villain);
-        $villain->save();
-
-        $villain->skills()->sync($request->validated('skills', []));
-        $villain->services()->sync($request->validated('services', []));
+        $save->handle($villain, $request->validated());
 
         return redirect()->route('admin.villains.index')->with('success', 'Villain created successfully!');
     }
@@ -88,28 +79,16 @@ class VillainController extends Controller
     /**
      * Update the user's own villain.
      */
-    public function update(VillainRequest $request, Villain $villain)
+    public function update(VillainRequest $request, Villain $villain, SaveVillain $save)
     {
         if (! $this->owns($villain)) {
             return redirect()->route('admin.villains.index')->with('error', 'You cannot edit this Villain');
         }
 
-        $name = $request->validated('name');
-
-        // Keep the slug, and the showcase URL, unless the name changes
-        if ($name !== $villain->name) {
-            $villain->slug = Helper::generateSlug($name, Villain::class);
-        }
-
-        $villain->name = $name;
-        $villain->universe_id = $request->validated('universe_id');
-        $villain->phone = $this->phone($request);
-        $villain->contact_email = $request->validated('contact_email');
-        $this->storeUploads($request, $villain);
-        $villain->save();
-
-        $villain->skills()->sync($request->validated('skills', []));
-        $villain->services()->sync($request->validated('services', []));
+        $save->handle($villain, $request->validated(), [
+            'image' => $request->boolean('image_delete'),
+            'cv' => $request->boolean('cv_delete'),
+        ]);
 
         return redirect()->route('admin.villains.index');
     }
@@ -145,33 +124,5 @@ class VillainController extends Controller
             'services' => Service::orderBy('name')->get(),
             'skills' => Skill::orderBy('name')->get(),
         ];
-    }
-
-    private function phone(VillainRequest $request): ?string
-    {
-        $phone = $request->validated('phone');
-        $countryCode = $request->validated('country_code');
-
-        return $phone && $countryCode ? Helper::formatInternationalPhone($countryCode, $phone) : null;
-    }
-
-    /**
-     * Replace or remove the image and the CV, as the form asks.
-     */
-    private function storeUploads(VillainRequest $request, Villain $villain): void
-    {
-        foreach (['image' => 'villains/images', 'cv' => 'villains/cvs'] as $field => $folder) {
-            if (! $request->hasFile($field) && ! $request->boolean($field.'_delete')) {
-                continue;
-            }
-
-            if ($villain->{$field}) {
-                Villain::mediaDisk()->delete($villain->{$field});
-            }
-
-            $villain->{$field} = $request->hasFile($field)
-                ? Villain::mediaDisk()->putFile($folder, $request->file($field))
-                : null;
-        }
     }
 }

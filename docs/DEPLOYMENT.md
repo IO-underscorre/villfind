@@ -110,6 +110,11 @@ Backend:
 - `TRUSTED_PROXIES`: behind a load balancer or a proxy on another machine, list its IPs (or
   `*` if it is the only way in). Otherwise every visitor has the proxy's IP, and the rate
   limits on login, registration and the public forms become one counter shared by all.
+- PHP needs the `gd` (with WebP support) and `exif` extensions: uploaded images are
+  re-encoded before they are stored.
+- `MEDIA_DISK`: where images and CVs go, the `public` disk by default (served through
+  `storage:link`). Any disk that serves files publicly works, `s3` included; the database
+  keeps only paths, so switching disk means copying the files, not editing records.
 - After each deploy:
 
   ```bash

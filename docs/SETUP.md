@@ -46,7 +46,8 @@ php -v
 
 ### Enable the extensions Laravel needs
 
-Windows PHP builds ship with almost every extension disabled. This script creates a
+Windows PHP builds ship with almost every extension disabled. GD and EXIF re-encode the
+uploaded images (resize, WebP, upright orientation). This script creates a
 `laravel.ini` file in the `conf.d` folder of **each** installed version (Scoop reads it
 automatically):
 
@@ -55,7 +56,9 @@ foreach ($v in 'php83', 'php85') {
     $confd = Join-Path (scoop prefix $v) 'cli\conf.d'
     @'
 extension=curl
+extension=exif
 extension=fileinfo
+extension=gd
 extension=intl
 extension=mbstring
 extension=openssl
@@ -69,7 +72,7 @@ post_max_size = 25M
 '@ | Set-Content -Encoding ascii (Join-Path $confd 'laravel.ini')
 }
 
-php -m   # must list curl, fileinfo, intl, mbstring, openssl, pdo_mysql, sodium, zip
+php -m   # must list curl, exif, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, sodium, zip
 ```
 
 If you install another version later (e.g. `php86`), run the script for it as well.

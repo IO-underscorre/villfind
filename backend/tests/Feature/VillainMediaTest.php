@@ -2,9 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Actions\SaveVillain;
+use App\Models\Skill;
+use App\Models\Universe;
+use App\Models\Villain;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Tests\CreatesVillains;
 use Tests\TestCase;
 
@@ -63,5 +70,111 @@ class VillainMediaTest extends TestCase
         $images = DB::table('villains')->orderBy('id')->pluck('image')->all();
         $this->assertSame([...array_values($stored), 'uploads/images/gone.webp'], $images);
         $this->assertSame('uploads/images/joker.webp', DB::table('villains')->orderBy('id')->value('cv'));
+    }
+
+    /**
+     * The back-office form with a new image or CV.
+     *
+     * @param  array<string, mixed>  $extra
+     */
+    private function updateVillain(Villain $villain, array $extra): TestResponse
+    {
+        return $this->actingAs($villain->user)->put(route('admin.villains.update', $villain), [
+            'name' => $villain->name,
+            'universe_id' => $villain->universe_id,
+            'skills' => [Skill::firstOrCreate(['name' => 'Teleportation'])->id],
+            ...$extra,
+        ]);
+    }
+
+    public function test_uploaded_images_are_stored_as_webp_no_larger_than_the_limit(): void
+    {
+        $disk = Storage::fake(config('filesystems.media'));
+        $villain = $this->createVillain();
+
+        $this->updateVillain($villain, ['image' => UploadedFile::fake()->image('portrait.jpg', 3200, 2000)])
+            ->assertSessionHasNoErrors();
+
+        $path = $villain->fresh()->image;
+        $this->assertMatchesRegularExpression('#^villains/images/[0-9a-f-]{36}\.webp$#', $path);
+        $disk->assertExists($path);
+        [$width, $height, $type] = getimagesizefromstring($disk->get($path));
+        $this->assertSame([1600, 1000, IMAGETYPE_WEBP], [$width, $height, $type]);
+    }
+
+    public function test_anything_hidden_in_an_uploaded_image_is_dropped(): void
+    {
+        $disk = Storage::fake(config('filesystems.media'));
+        $villain = $this->createVillain();
+
+        // A valid PNG carrying a script after its last chunk
+        $file = UploadedFile::fake()->image('trojan.png', 40, 40);
+        file_put_contents($file->getRealPath(), '<?php system($_GET["c"]); ?>', FILE_APPEND);
+
+        $this->updateVillain($villain, ['image' => $file])->assertSessionHasNoErrors();
+
+        $this->assertStringNotContainsString('<?php', $disk->get($villain->fresh()->image));
+    }
+
+    public function test_files_that_are_not_images_or_too_large_are_refused(): void
+    {
+        $disk = Storage::fake(config('filesystems.media'));
+        $villain = $this->createVillain();
+
+        $this->updateVillain($villain, ['image' => UploadedFile::fake()->create('notes.jpg', 10, 'text/plain')])
+            ->assertSessionHasErrors('image');
+        $this->updateVillain($villain, ['image' => UploadedFile::fake()->image('huge.png', 4001, 10)])
+            ->assertSessionHasErrors('image');
+        $this->updateVillain($villain, ['image' => UploadedFile::fake()->create('vector.svg', 1, 'image/svg+xml')])
+            ->assertSessionHasErrors('image');
+
+        $this->assertNull($villain->fresh()->image);
+        $this->assertSame([], $disk->allFiles());
+    }
+
+    public function test_replaced_and_removed_media_are_deleted(): void
+    {
+        $disk = Storage::fake(config('filesystems.media'));
+        $villain = $this->createVillain();
+
+        $this->updateVillain($villain, [
+            'image' => UploadedFile::fake()->image('first.jpg'),
+            'cv' => UploadedFile::fake()->create('cv.pdf', 20, 'application/pdf'),
+        ]);
+        $first = $villain->fresh();
+        $this->assertMatchesRegularExpression('#^villains/cvs/[0-9a-f-]{36}\.pdf$#', $first->cv);
+
+        $this->updateVillain($villain, ['image' => UploadedFile::fake()->image('second.jpg')]);
+        $second = $villain->fresh();
+        $disk->assertMissing($first->image);
+        $disk->assertExists($second->image);
+        $disk->assertExists($first->cv);
+
+        $this->updateVillain($villain, ['image_delete' => 'on', 'cv_delete' => 'on']);
+        $this->assertNull($villain->fresh()->image);
+        $this->assertNull($villain->fresh()->cv);
+        $this->assertSame([], $disk->allFiles());
+    }
+
+    public function test_a_failed_save_keeps_the_old_image_and_drops_the_new_one(): void
+    {
+        $disk = Storage::fake(config('filesystems.media'));
+        $villain = $this->createVillain();
+        $disk->put('villains/images/old.webp', 'old');
+        $villain->forceFill(['image' => 'villains/images/old.webp'])->save();
+
+        try {
+            app(SaveVillain::class)->handle($villain, [
+                'name' => $villain->name,
+                'universe_id' => Universe::firstOrCreate(['name' => 'Test Universe'])->id,
+                'skills' => [999999], // no such skill: the database refuses it
+                'image' => UploadedFile::fake()->image('new.jpg'),
+            ]);
+            $this->fail('The save should have failed.');
+        } catch (QueryException) {
+        }
+
+        $this->assertSame('villains/images/old.webp', $villain->fresh()->image);
+        $this->assertSame(['villains/images/old.webp'], $disk->allFiles());
     }
 }

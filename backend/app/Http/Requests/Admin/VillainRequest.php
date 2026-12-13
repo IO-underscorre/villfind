@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Media\VillainMedia;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -24,7 +25,14 @@ class VillainRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:250',
-            'image' => 'nullable|image|max:4096',
+            // Stored re-encoded (see VillainMedia)
+            'image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:4096',
+                'dimensions:max_width='.VillainMedia::UPLOAD_MAX_SIDE.',max_height='.VillainMedia::UPLOAD_MAX_SIDE,
+            ],
             'cv' => 'nullable|file|mimes:pdf|max:2048',
             'phone' => 'nullable|string|min:8|max:25|regex:/^(?=(?:[^\d]*\d){8,15}[^\d]*$)[\d().,\s-]+$/',
             'country_code' => 'required_with:phone|string|min:2|max:4|regex:/^\+\d{1,3}$/',
