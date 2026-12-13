@@ -57,7 +57,9 @@ Configuration:
 - Deploying on one domain or on subdomains: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Tests: `php artisan test` (from `backend/`) uses a separate `villfind_testing` database,
-which must exist: `mysql -u root -e "CREATE DATABASE villfind_testing"`.
+which must exist: `mysql -u root -e "CREATE DATABASE villfind_testing"`. The front-end tests
+run with `npm run test:web` (Vitest, in `frontend/tests/`), or keep running on every change with
+`npm run test:watch -w frontend`.
 
 Test data: the seeders create one verified user per villain (`test1@test` / `test1`, …,
 `test49@test` / `test49`). They sign in on <http://localhost:5174/account/login>. Villain
@@ -152,7 +154,9 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      advanced research, villain page and its forms) was the last part on the Options API. It
      calls the public API through its own client (`src/api/showcase.js`) instead of the old
      global store, and the villain page loads again when its link changes.
-   - Tests (Pest, Vitest).
+   - ✅ Front-end tests with Vitest (38 tests), run in CI: the HTTP clients (CSRF retry, expired
+     sessions), the auth store, the route guards, the villain card and the villain page.
+   - Backend tests on Pest.
 
 Known issues (inherited from the original projects):
 
@@ -162,4 +166,5 @@ Known issues (inherited from the original projects):
   fake reviews.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
-- The account pages have no automated tests yet: Vitest comes with step 5.
+- The account and dashboard pages have no component tests yet: Vitest covers the clients,
+  the auth store and the route guards they rely on.

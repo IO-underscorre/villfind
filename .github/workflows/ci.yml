@@ -49,7 +49,7 @@ jobs:
       - run: php artisan test
 
   build:
-    name: Lint and build
+    name: Lint, test and build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -62,4 +62,5 @@ jobs:
       - run: npm run lint
       # Prettier only: Pint runs in the backend job, where PHP is set up.
       - run: npm run format:js:check
+      - run: npm run test:web
       - run: npm run build

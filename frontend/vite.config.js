@@ -43,5 +43,10 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       proxy,
     },
+    // Vitest: components and stores run in a simulated browser
+    test: {
+      environment: 'jsdom',
+      include: ['tests/**/*.test.js'],
+    },
   };
 });
