@@ -132,9 +132,16 @@ views keep working until their Vue counterpart is ready.
      - Account deletion with the password and the villain's name typed out: account and
        villain are soft deleted.
      - Every action that asks for the password is limited to six tries a minute.
+   - ✅ Dashboard (191 backend tests): `/dashboard` in the showcase, on the dashboard API
+     (`/api/dashboard`, verified accounts, the villain always taken from the session).
+     - Overview, villain profile (create, edit, delete), messages, reviews with their
+       summary, monthly statistics (own charts, with a table view) and sponsorships with
+       Braintree's drop-in from npm.
+     - Images and CVs are stored as paths on a configurable disk (`MEDIA_DISK`); images are
+       re-encoded as WebP, scaled down and stripped of their metadata.
    - Next steps:
-     - Admin area migrated from Blade to Vue in `frontend/`, on the session API (new routes
-       in the `spa` group, with `verified`), then the Blade auth pages removed.
+     - Links lead only to the dashboard, then the Blade back office and auth pages are
+       removed, with Bootstrap and the back office's Vite build.
      - Shared assets (logos, SCSS) in one place.
 5. **Quality**:
    - ✅ Formatting and linting (Pint, Prettier, ESLint), checked in CI together with the
