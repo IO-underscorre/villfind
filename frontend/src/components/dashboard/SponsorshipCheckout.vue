@@ -1,5 +1,4 @@
 <script setup>
-import dropin from 'braintree-web-drop-in';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { dashboardApi, formatHours, formatPrice } from '@/api/dashboard';
 import { errorMessage } from '@/api/session';
@@ -25,7 +24,11 @@ let instance = null;
 
 onMounted(async () => {
   try {
-    const { data } = await dashboardApi.clientToken();
+    // The drop-in is large: it loads only when someone is about to pay
+    const [{ data }, { default: dropin }] = await Promise.all([
+      dashboardApi.clientToken(),
+      import('braintree-web-drop-in'),
+    ]);
     instance = await dropin.create({
       authorization: data.data.client_token,
       container: container.value,
