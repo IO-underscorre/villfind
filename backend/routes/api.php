@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\Dashboard;
 use App\Http\Controllers\Api\EmailChangeController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
@@ -78,6 +79,14 @@ Route::middleware('spa')->name('api.')->group(function () {
             Route::put('/user/email', [AccountController::class, 'updateEmail'])->name('user.email.update');
             Route::put('/user/password', [AccountController::class, 'updatePassword'])->name('user.password.update');
             Route::delete('/user', [AccountController::class, 'destroy'])->name('user.destroy');
+        });
+
+        // The dashboard: a verified account managing its villain. Pages about
+        // the villain also need one to exist (see EnsureUserHasVillain).
+        Route::middleware('verified')->prefix('dashboard')->name('dashboard.')->group(function () {
+            Route::middleware('villain')->group(function () {
+                Route::apiResource('messages', Dashboard\MessageController::class)->only(['index', 'show', 'destroy']);
+            });
         });
     });
 });

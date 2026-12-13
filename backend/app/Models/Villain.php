@@ -56,7 +56,7 @@ class Villain extends Model
 
     public function messages()
     {
-        return $this->belongsToMany(Message::class);
+        return $this->hasMany(Message::class);
     }
 
     public function views()
