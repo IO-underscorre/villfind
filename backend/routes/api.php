@@ -84,7 +84,15 @@ Route::middleware('spa')->name('api.')->group(function () {
         // The dashboard: a verified account managing its villain. Pages about
         // the villain also need one to exist (see EnsureUserHasVillain).
         Route::middleware('verified')->prefix('dashboard')->name('dashboard.')->group(function () {
+            Route::post('villain', [Dashboard\VillainController::class, 'store'])->name('villain.store');
+
             Route::middleware('villain')->group(function () {
+                Route::controller(Dashboard\VillainController::class)->prefix('villain')->name('villain.')->group(function () {
+                    Route::get('/', 'show')->name('show');
+                    Route::put('/', 'update')->name('update');
+                    Route::delete('/', 'destroy')->name('destroy');
+                });
+
                 Route::apiResource('messages', Dashboard\MessageController::class)->only(['index', 'show', 'destroy']);
                 Route::apiResource('reviews', Dashboard\ReviewController::class)->only(['index', 'show']);
                 Route::get('statistics', Dashboard\StatisticsController::class)->name('statistics');
