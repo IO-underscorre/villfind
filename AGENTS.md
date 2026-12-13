@@ -20,7 +20,7 @@ and [`docs/SETUP.md`](docs/SETUP.md). This file holds only what agents must do o
   nvm) following [`docs/SETUP.md`](docs/SETUP.md). Don't install them: if a tool or version is
   missing, give the commands and ask.
 - Never print or commit `backend/.env`, `frontend/.env.local` or any key or password in them
-  (Braintree, mail, `APP_KEY`). When a new setting is needed, add it to the matching
+  (Stripe, mail, `APP_KEY`). When a new setting is needed, add it to the matching
   `.env.example` with a placeholder value.
 - Don't run `npm run db:fresh` or `migrate:fresh` on the development database without asking: it
   wipes the data. Tests use their own `villfind_testing` database.

@@ -139,6 +139,26 @@ publish the SPF and DKIM records the provider gives, and a DMARC policy: without
 inboxes mark the emails as spam. Some providers need their Symfony mailer package
 (`composer require symfony/postmark-mailer`, …), as the Laravel mail documentation says.
 
+### Payments
+
+Sponsorships are paid through Stripe Checkout. Set the live keys of the Stripe account
+(<https://dashboard.stripe.com/apikeys>) and the currency of the prices:
+
+```dotenv
+STRIPE_KEY=pk_live_...
+STRIPE_SECRET=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_CURRENCY=eur
+```
+
+In the Stripe dashboard, under Developers → Webhooks, add an endpoint on
+`https://<API host>/api/stripe/webhook` (the site's own host in the same-domain layout)
+with the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`,
+and copy its signing secret into `STRIPE_WEBHOOK_SECRET`. The webhook records the payments
+whose customer did not come back to the dashboard, and the ones that arrive later (bank
+debits). A paid sponsorship that cannot be recorded (its plan or villain gone) is logged as
+critical: refund it from the Stripe dashboard.
+
 ## Checklist
 
 - [ ] HTTPS on every host, `SESSION_SECURE_COOKIE=true`
@@ -146,4 +166,5 @@ inboxes mark the emails as spam. Some providers need their Symfony mailer packag
 - [ ] `SESSION_DOMAIN` and `CORS_SUPPORTS_CREDENTIALS` match the chosen layout
 - [ ] `TRUSTED_PROXIES` set if a proxy is in front of Laravel
 - [ ] Queue worker running, mail provider and DNS records in place
+- [ ] Stripe live keys set and the webhook endpoint added, with its secret
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, caches rebuilt

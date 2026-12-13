@@ -137,24 +137,35 @@ class Villain extends Model
     }
 
     /**
-     * Record a paid sponsorship. A new plan starts when the active one ends,
-     * so buying again extends the sponsorship instead of overlapping it.
+     * Record a paid sponsorship, once per payment: recording the same
+     * transaction again does nothing. A new plan starts when the active one
+     * ends, so buying again extends the sponsorship instead of overlapping it.
      *
      * Call it only after the payment succeeded: it does not check payments.
+     *
+     * @param  string  $pricePaid  the amount charged, which may differ from the plan's current price
+     * @return bool whether this call recorded it
      */
-    public function addSponsorship(Sponsorship $sponsorship, string $transactionId): void
+    public function addSponsorship(Sponsorship $sponsorship, string $transactionId, string $pricePaid): bool
     {
-        DB::transaction(function () use ($sponsorship, $transactionId) {
-            // Lock the villain row so two purchases cannot read the same expiration
-            static::whereKey($this->id)->lockForUpdate()->first();
+        return DB::transaction(function () use ($sponsorship, $transactionId, $pricePaid) {
+            // Lock the villain row so that two calls cannot read the same
+            // expiration, nor both find the transaction missing
+            static::withTrashed()->whereKey($this->id)->lockForUpdate()->first();
+
+            if (DB::table('sponsorship_villain')->where('transaction_id', $transactionId)->exists()) {
+                return false;
+            }
 
             $start = $this->sponsoredUntil() ?? Carbon::now();
 
             $this->sponsorships()->attach($sponsorship->id, [
                 'expiration_date' => $start->addHours($sponsorship->hours),
-                'purchase_price' => $sponsorship->price,
+                'purchase_price' => $pricePaid,
                 'transaction_id' => $transactionId,
             ]);
+
+            return true;
         });
     }
 }

@@ -48,10 +48,11 @@ npm run dev        # in another terminal
 
 Configuration:
 
-- `backend/.env` (from `.env.example`): database, Braintree, mail, queue, `FRONTEND_URL` (where
+- `backend/.env` (from `.env.example`): database, Stripe, mail, queue, `FRONTEND_URL` (where
   the backend home page redirects). Emails are queued: the `queue` process of `npm run dev`
   sends them (see [docs/SETUP.md](docs/SETUP.md#6-first-run), also for Mailpit). Buying a sponsorship
-  from the dashboard needs Braintree sandbox keys, otherwise the payment form does not load.
+  from the dashboard needs Stripe test mode keys, otherwise the payment form does not load
+  (see [docs/SETUP.md](docs/SETUP.md#pay-with-stripe-optional)).
 - `frontend/.env.local` (from `.env.example`): `VITE_BACKEND_URL`, the backend URL, and
   `VITE_API_ORIGIN`, needed only when the API runs on a subdomain.
 - Deploying on one domain or on subdomains: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -82,15 +83,15 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    - ✅ PHP 8.5 and Laravel 12 → 13: CSRF middleware renamed to `PreventRequestForgery`,
      no PHP object unserialization from cache, JSON session serialization, PHPUnit 12.
    - ✅ Braintree PHP SDK 6.40 (gateway bound in the container, keys read from
-     `config/services.php`), Drop-in UI 1.48.
+     `config/services.php`), Drop-in UI 1.48. Replaced by Stripe since (step 6).
    - ✅ Test suite green (28 tests): Breeze tests adapted to the custom registration,
      redirects and soft-deleted users; fixed the bugs they exposed (profile email could
      not be updated, verify-email page crashed, top bar crashed for users without a
      villain, debug `var_dump` in villain creation); checkout covered with a fake gateway.
    - ✅ Security pass (51 tests):
-     - Sponsorships are recorded only after a successful Braintree sale, at the price
-       stored in the database, with the transaction id. If recording fails, the charge is
-       voided. The unpaid purchase URL is gone and checkout requires login.
+     - Sponsorships are recorded only after a successful payment, at the price stored in
+       the database, with the transaction id. The unpaid purchase URL is gone and checkout
+       requires login.
      - Users can edit or delete only their own villain and read or delete only their own
        messages. Messages and statistics now use the villain id instead of the user id.
      - Contact emails reach the villain's owner (they went to the user whose id matched
@@ -137,8 +138,8 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    - ✅ Dashboard (191 backend tests): `/dashboard` in the showcase, on the dashboard API
      (`/api/dashboard`, verified accounts, the villain always taken from the session).
      - Overview, villain profile (create, edit, delete), messages, reviews with their
-       summary, monthly statistics (own charts, with a table view) and sponsorships with
-       Braintree's drop-in from npm.
+       summary, monthly statistics (own charts, with a table view) and sponsorships (paid
+       through Stripe since step 6).
      - Images and CVs are stored as paths on a configurable disk (`MEDIA_DISK`); images are
        re-encoded as WebP, scaled down and stripped of their metadata.
    - ✅ Blade back office removed (137 backend tests): its pages, login forms, controllers
@@ -159,7 +160,16 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    - ✅ Backend tests on Pest 5 (138 tests): written as `test()` closures with `expect()`;
      `tests/Pest.php` binds the feature tests to the application, the testing database and
      the shared helpers.
-6. **User roles** (to define): today every account is there to run a villain, and everyone
+6. **Payments** ✅ Stripe instead of Braintree (148 backend tests, 49 front-end tests).
+   - The dashboard embeds Stripe Checkout, opened by the API at the plan's price from the
+     database. Stripe's form takes the card and runs 3D Secure, which European banks
+     require (PSD2): no payment detail reaches Villfind. Stripe.js loads only at checkout.
+   - A sponsorship is recorded once it is paid, by the webhook (`/api/stripe/webhook`,
+     signed events) or when the customer comes back from paying, whichever comes first:
+     both record a payment once, by its id. Payments that arrive later (bank debits) are
+     recorded when the money does, and a payment whose plan or villain is gone is logged
+     for a refund by hand. The order keeps the amount paid.
+7. **User roles** (to define): today every account is there to run a villain, and everyone
    else is an anonymous visitor. The idea is distinct roles, checked by the backend (policies and
    middleware) and by the route guards:
    - visitors, not registered: browse the showcase and contact the villains;
@@ -167,12 +177,12 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      conversations and leaves reviews tied to the account (see the known issue on reviews);
    - villains: the accounts of today, with their dashboard;
    - administrators: moderate villains and reviews, follow sponsorships.
-7. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
+8. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
    from the navbar and remembered on the device. The colours are CSS custom properties with
    semantic names (`frontend/src/assets/style/generals/_theme.scss`), so the theme changes
    without reloading, and an inline script in `index.html` applies the choice before the first
    paint. The navbar shows the light logo on the dark theme.
-8. **Languages**: the site, the dashboard and the emails in more than one language (English
+9. **Languages**: the site, the dashboard and the emails in more than one language (English
    first, Italian next), taken from the browser and changeable from the navbar; an account
    keeps its choice, so emails arrive in it. Texts move out of the components into
    translation files (vue-i18n in `frontend/`, Laravel's `lang/` for the API's validation
@@ -187,5 +197,5 @@ Known issues (inherited from the original projects):
   fake reviews.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
-- The account and dashboard pages have no component tests yet: Vitest covers the clients,
-  the auth store and the route guards they rely on.
+- The account and dashboard pages have no component tests yet, apart from the sponsorship
+  checkout: Vitest covers the clients, the auth store and the route guards they rely on.

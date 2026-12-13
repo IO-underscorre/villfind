@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Keep the Braintree transaction id of every paid sponsorship, so each
+     * Keep the payment provider's id of every paid sponsorship, so each
      * order can be matched with its payment (refunds, disputes, audits).
      */
     public function up(): void

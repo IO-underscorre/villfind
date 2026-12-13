@@ -55,7 +55,7 @@ test('a villain with orders can be deleted and the orders are kept', function ()
     $user = User::factory()->create();
     $villain = $this->createVillain($user);
     $sponsorship = Sponsorship::create(['name' => 'Gold', 'price' => 2.99, 'hours' => 24, 'description' => 'Test plan']);
-    $villain->addSponsorship($sponsorship, 'txn-1');
+    $villain->addSponsorship($sponsorship, 'txn-1', '2.99');
 
     $this->actingAs($user)
         ->withHeader('Referer', config('app.frontend_url').'/')

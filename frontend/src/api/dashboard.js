@@ -42,11 +42,11 @@ export const dashboardApi = {
   sponsorships: () => sessionApi.get('/api/dashboard/sponsorships'),
   sponsorshipOrders: (page = 1) =>
     sessionApi.get('/api/dashboard/sponsorships/orders', { params: { page } }),
-  clientToken: () => sessionApi.post('/api/dashboard/sponsorships/client-token'),
-  purchase: (planId, nonce) =>
-    sessionApi.post(`/api/dashboard/sponsorships/${planId}/purchase`, {
-      payment_method_nonce: nonce,
-    }),
+  // Opens a Stripe Checkout Session for the plan: its client secret and the publishable key
+  startCheckout: (planId) => sessionApi.post(`/api/dashboard/sponsorships/${planId}/checkout`),
+  // Where a checkout stands; a paid one is recorded on the way
+  checkoutStatus: (sessionId) =>
+    sessionApi.get(`/api/dashboard/sponsorships/checkout/${encodeURIComponent(sessionId)}`),
 };
 
 /**

@@ -226,6 +226,35 @@ MAIL_PORT=1025
 
 and restart `npm run dev`. Nothing leaves the computer: Mailpit keeps every email.
 
+### Pay with Stripe (optional)
+
+Sponsorships are paid through Stripe. Its test mode charges nobody: create a free account
+on <https://dashboard.stripe.com/register> (no business details needed for test mode), copy
+the two keys from <https://dashboard.stripe.com/test/apikeys> and set in `backend/.env`:
+
+```dotenv
+STRIPE_KEY=pk_test_...
+STRIPE_SECRET=sk_test_...
+```
+
+In the checkout use the card `4242 4242 4242 4242`, any future date and any CVC; the card
+`4000 0027 6000 3184` asks for 3D Secure, like most European cards do. Stripe's
+[test cards](https://docs.stripe.com/testing) list more, declined ones included.
+
+This is enough to buy a sponsorship: when the payment completes, the dashboard asks the API,
+which records it. To receive Stripe's events too, as production does (they record payments
+whose page was closed, and those that arrive days later), forward them with the Stripe CLI:
+
+```powershell
+scoop bucket add stripe https://github.com/stripe/scoop-stripe-cli.git
+scoop install stripe
+stripe login
+stripe listen --forward-to http://127.0.0.1:8000/api/stripe/webhook   # in a dedicated terminal
+```
+
+`stripe listen` prints a signing secret (`whsec_...`), the same at every start: set it as
+`STRIPE_WEBHOOK_SECRET` in `backend/.env`.
+
 ## 7. Keeping everything up to date
 
 ```powershell

@@ -2,9 +2,10 @@
 
 namespace App\Providers;
 
-use Braintree\Gateway;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Stripe\Service\Checkout\SessionService;
+use Stripe\StripeClient;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -13,12 +14,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(Gateway::class, fn () => new Gateway([
-            'environment' => config('services.braintree.environment'),
-            'merchantId' => config('services.braintree.merchant_id'),
-            'publicKey' => config('services.braintree.public_key'),
-            'privateKey' => config('services.braintree.private_key'),
+        // Without a secret key the client still builds: only its calls fail
+        $this->app->singleton(StripeClient::class, fn () => new StripeClient([
+            'api_key' => config('services.stripe.secret') ?: null,
         ]));
+
+        // Checkout Sessions, the only Stripe API the app calls: bound on its
+        // own so that tests can replace it without touching the network
+        $this->app->bind(SessionService::class, fn ($app) => $app->make(StripeClient::class)->checkout->sessions);
     }
 
     /**

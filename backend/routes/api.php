@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\EmailChangeController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\PasswordResetController;
+use App\Http\Controllers\Api\StripeWebhookController;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,6 +37,12 @@ Route::middleware('throttle:5,1')->group(function () {
 Route::get('/villain/{slug}', [PageController::class, 'villainBySlug']);
 Route::get('/list-by-filters', [PageController::class, 'listByFilters']);
 Route::get('/active-sponsorship', [PageController::class, 'villainsSponsored']);
+
+// Stripe's events, authenticated by their signature (see StripeWebhookController).
+// No per-IP limit: Stripe sends them in bursts from a few addresses.
+Route::post('/stripe/webhook', StripeWebhookController::class)
+    ->withoutMiddleware(ThrottleRequests::class.':api')
+    ->name('stripe.webhook');
 
 // The SPA's session API (see the "spa" middleware group in App\Http\Kernel).
 // Every route that needs a logged-in user belongs in this group: outside it
@@ -101,10 +109,12 @@ Route::middleware('spa')->name('api.')->group(function () {
                     Route::get('/', 'index')->name('index');
                     Route::get('orders', 'orders')->name('orders');
 
-                    // Each of these calls Braintree
+                    // Each of these calls Stripe
                     Route::middleware('throttle:payments')->group(function () {
-                        Route::post('client-token', 'clientToken')->name('client-token');
-                        Route::post('{sponsorship}/purchase', 'purchase')->name('purchase');
+                        Route::post('{sponsorship}/checkout', 'checkout')->name('checkout');
+                        Route::get('checkout/{session}', 'checkoutStatus')
+                            ->where('session', 'cs_[A-Za-z0-9_]+')
+                            ->name('checkout.status');
                     });
                 });
             });

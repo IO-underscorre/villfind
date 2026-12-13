@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { dashboardApi, formatDate, formatHours, formatPrice } from '@/api/dashboard';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -12,9 +12,11 @@ import SponsorshipCheckout from '@/components/dashboard/SponsorshipCheckout.vue'
 
 /**
  * Sponsorships: whether the villain is sponsored now, the plans on sale with
- * their checkout, and every purchase made.
+ * their checkout, and every purchase made. A customer whose bank took them
+ * away to pay comes back here with `?checkout=<session id>`.
  */
 const route = useRoute();
+const router = useRouter();
 
 const plans = ref([]);
 const activeUntil = ref(null);
@@ -41,6 +43,8 @@ async function loadOrders(page) {
 
 (async () => {
   try {
+    // A returning checkout is recorded first, so the plans and orders include it
+    if (route.query.checkout) await returnFromCheckout(String(route.query.checkout));
     await Promise.all([loadPlans(), loadOrders(route.query.page)]);
   } catch (error) {
     failure.value = errorMessage(error);
@@ -56,6 +60,7 @@ watch(
 
 async function choose(plan) {
   notice.value = '';
+  failure.value = '';
   chosenPlan.value = plan;
   await nextTick();
   document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' });
@@ -63,10 +68,42 @@ async function choose(plan) {
 
 async function paid(until) {
   notice.value = `Thank you! You are sponsored until ${formatDate(until, true)}.`;
-  chosenPlan.value = null;
+  await afterPayment();
   activeUntil.value = until;
+}
+
+async function pending() {
+  notice.value = PENDING_NOTICE;
+  await afterPayment();
+}
+
+async function afterPayment() {
+  chosenPlan.value = null;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   await loadOrders(1).catch(() => {});
+}
+
+const PENDING_NOTICE =
+  'Thank you! Your payment went through: the sponsorship starts as soon as Stripe confirms it.';
+
+async function returnFromCheckout(sessionId) {
+  try {
+    const { data } = await dashboardApi.checkoutStatus(sessionId);
+    if (data.data.paid) {
+      notice.value = `Thank you! You are sponsored until ${formatDate(data.data.active_until, true)}.`;
+    } else if (data.data.status === 'complete') {
+      notice.value = PENDING_NOTICE;
+    } else {
+      failure.value = 'The payment was not completed, and nothing was charged. You can try again.';
+    }
+  } catch (error) {
+    failure.value = errorMessage(error);
+  }
+
+  // Reloading the page must not show the message again
+  const query = { ...route.query };
+  delete query.checkout;
+  router.replace({ query });
 }
 </script>
 
@@ -80,6 +117,7 @@ async function paid(until) {
     <FormAlert v-else-if="failure && !plans.length" variant="error">{{ failure }}</FormAlert>
     <template v-else>
       <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
+      <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
       <DashboardPanel>
         <p class="status" :class="{ active: isActive }">
@@ -127,6 +165,7 @@ async function paid(until) {
           :key="chosenPlan.id"
           :plan="chosenPlan"
           @paid="paid"
+          @pending="pending"
           @cancel="chosenPlan = null"
         />
       </div>

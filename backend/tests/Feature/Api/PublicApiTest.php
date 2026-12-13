@@ -53,7 +53,7 @@ test('an unknown villain is not found', function () {
 test('villain lists do not expose purchase prices', function () {
     [, $villain] = $this->createMismatchedVillains();
     $sponsorship = Sponsorship::create(['name' => 'Gold', 'price' => 2.99, 'hours' => 24, 'description' => 'Test plan']);
-    $villain->addSponsorship($sponsorship, 'txn-1');
+    $villain->addSponsorship($sponsorship, 'txn-1', '2.99');
 
     foreach (['/api/villains', '/api/list-by-filters'] as $url) {
         $this->getJson($url)->assertOk()->assertDontSee('purchase_price')->assertDontSee('txn-1');

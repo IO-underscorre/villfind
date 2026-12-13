@@ -45,8 +45,9 @@ class RouteServiceProvider extends ServiceProvider
             ];
         });
 
-        // Calls to Braintree (client tokens and payments), per user: enough for
-        // a few attempts with a declined card, not for testing stolen ones
+        // Calls to Stripe (opening and checking checkouts), per user: enough to
+        // change plan or retry a few times, not to open sessions in a loop. The
+        // card attempts inside the checkout are limited by Stripe itself
         RateLimiter::for('payments', function (Request $request) {
             return [
                 Limit::perMinute(10)->by('minute:'.$request->user()?->id),

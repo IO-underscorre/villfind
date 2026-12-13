@@ -6,65 +6,77 @@ import FormAlert from '@/components/account/FormAlert.vue';
 import DashboardPanel from './DashboardPanel.vue';
 
 /**
- * Pays for one plan with Braintree's drop-in. The card details go from the
- * drop-in straight to Braintree, which returns a one-time nonce; only the
- * nonce reaches the API, which charges the plan's price from the database.
- * Emits `paid` with the new end of the sponsorship, or `cancel`.
+ * Pays for one plan with Stripe's embedded Checkout. The API opens a Checkout
+ * Session at the plan's price from the database; Stripe's form, in its own
+ * iframe, takes the card and asks the bank for 3D Secure when needed, so no
+ * payment detail passes through this page or the API. Once Stripe completes
+ * it, the API is asked where the session stands, which records the plan if
+ * the webhook has not done it yet.
+ * Emits `paid` with the new end of the sponsorship, `pending` when the payment
+ * went through but is not on record yet, or `cancel`.
  */
 const props = defineProps({
   plan: { type: Object, required: true },
 });
-const emit = defineEmits(['paid', 'cancel']);
+const emit = defineEmits(['paid', 'pending', 'cancel']);
 
 const container = ref(null);
 const ready = ref(false);
-const paying = ref(false);
+const completing = ref(false);
 const failure = ref('');
-let instance = null;
+let checkout = null;
+let unmounted = false;
 
 onMounted(async () => {
   try {
-    // The drop-in is large: it loads only when someone is about to pay
-    const [{ data }, { default: dropin }] = await Promise.all([
-      dashboardApi.clientToken(),
-      import('braintree-web-drop-in'),
+    // Stripe.js is loaded from Stripe only when someone is about to pay
+    const [{ data }, { loadStripe }] = await Promise.all([
+      dashboardApi.startCheckout(props.plan.id),
+      import('@stripe/stripe-js'),
     ]);
-    instance = await dropin.create({
-      authorization: data.data.client_token,
-      container: container.value,
+    const { session_id: sessionId, client_secret: clientSecret, publishable_key: key } = data.data;
+
+    const stripe = await loadStripe(key);
+    if (!stripe) throw new Error('Stripe.js did not load');
+
+    const instance = await stripe.createEmbeddedCheckoutPage({
+      fetchClientSecret: async () => clientSecret,
+      onComplete: () => complete(sessionId),
     });
+
+    // Closed while loading: Stripe allows one embedded checkout at a time
+    if (unmounted) return instance.destroy();
+
+    checkout = instance;
+    checkout.mount(container.value);
     ready.value = true;
   } catch (error) {
-    failure.value = error.response
-      ? errorMessage(error)
-      : 'The payment form could not load. Try again in a moment.';
+    failure.value = loadFailure(error);
   }
 });
 
-// The drop-in keeps listeners and iframes until it is torn down
-onBeforeUnmount(() => instance?.teardown());
+onBeforeUnmount(() => {
+  unmounted = true;
+  checkout?.destroy();
+});
 
-async function pay() {
-  paying.value = true;
-  failure.value = '';
+function loadFailure(error) {
+  if (!error.response) return 'The payment form could not load. Try again in a moment.';
 
-  let nonce;
+  // The API explains these itself: payments not set up, Stripe unreachable
+  return error.response.data?.reason ? error.response.data.message : errorMessage(error);
+}
+
+async function complete(sessionId) {
+  completing.value = true;
+
   try {
-    ({ nonce } = await instance.requestPaymentMethod());
+    const { data } = await dashboardApi.checkoutStatus(sessionId);
+    if (data.data.paid) emit('paid', data.data.active_until);
+    else emit('pending');
   } catch {
-    // The drop-in already says what is missing in the card form
-    paying.value = false;
-    return;
-  }
-
-  try {
-    const { data } = await dashboardApi.purchase(props.plan.id, nonce);
-    emit('paid', data.data.active_until);
-  } catch (error) {
-    failure.value = errorMessage(error);
-    // A nonce is good for one try: the next one needs the card again
-    instance.clearSelectedPaymentMethod();
-    paying.value = false;
+    // Stripe took the payment all the same: the webhook records it
+    emit('pending');
   }
 }
 </script>
@@ -73,28 +85,27 @@ async function pay() {
   <DashboardPanel :title="`${plan.name}: ${formatPrice(plan.price)}`">
     <template #description>
       {{ formatHours(plan.hours) }} at the top of the showcase. Your card is charged once; nothing
-      renews by itself.
+      renews by itself. The payment form is Stripe's: your card details never reach Villfind.
     </template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
-    <div ref="container" class="dropin"></div>
+    <div ref="container" class="checkout"></div>
     <p v-if="!ready && !failure" class="loading">Loading the secure payment form…</p>
+    <p v-if="completing" class="loading">Confirming your payment…</p>
 
-    <div class="actions">
-      <button class="btn btn-primary" type="button" :disabled="!ready || paying" @click="pay">
-        {{ paying ? 'Paying…' : `Pay ${formatPrice(plan.price)}` }}
-      </button>
-      <button class="btn btn-ghost" type="button" :disabled="paying" @click="emit('cancel')">
-        Cancel
-      </button>
+    <div v-if="!completing" class="actions">
+      <button class="btn btn-ghost" type="button" @click="emit('cancel')">Cancel</button>
     </div>
   </DashboardPanel>
 </template>
 
 <style scoped lang="scss">
-.dropin {
-  max-width: 34rem;
+.checkout {
+  max-width: 40rem;
+  // Stripe's form has its own light background, also in the dark theme
+  border-radius: 0.8em;
+  overflow: hidden;
 }
 
 .loading {
@@ -107,10 +118,5 @@ async function pay() {
   flex-wrap: wrap;
   gap: 0.8em;
   margin-top: 1em;
-
-  .btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 }
 </style>
