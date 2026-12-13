@@ -129,6 +129,14 @@ const router = createRouter({
         },
       ],
     },
+
+    // Any other address
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: () => import('@/views/NotFound.vue'),
+      meta: { title: 'Page not found' },
+    },
   ],
 });
 

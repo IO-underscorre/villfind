@@ -5,12 +5,14 @@ import { showcaseApi } from '@/api/showcase';
 import ContactForm from '@/components/ContactForm.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
+import NotFound from '@/views/NotFound.vue';
 import { villainImage } from '@/villainMedia';
 
 const route = useRoute();
 
 const villain = ref(null);
-const isLoading = ref(true);
+// loading → ready | missing (unknown or hidden villain) | failed
+const state = ref('loading');
 const showCv = ref(false);
 // The review just sent from this page, shown above the others
 const newReview = ref(null);
@@ -18,15 +20,20 @@ const newReview = ref(null);
 const cvUrl = computed(() => villain.value?.cv_url ?? '');
 
 async function loadVillain(slug) {
-  isLoading.value = true;
+  state.value = 'loading';
   showCv.value = false;
   newReview.value = null;
 
   try {
     villain.value = (await showcaseApi.villain(slug)).data.villain;
-    isLoading.value = false;
+    state.value = 'ready';
   } catch (error) {
-    console.error(error);
+    if (error.response?.status === 404) {
+      state.value = 'missing';
+    } else {
+      console.error(error);
+      state.value = 'failed';
+    }
   }
 }
 
@@ -60,9 +67,19 @@ function downloadCv() {
 </script>
 
 <template>
-  <div class="loader" v-if="isLoading">
+  <div class="loader" v-if="state === 'loading'">
     <AppLoader />
   </div>
+  <NotFound
+    v-else-if="state === 'missing'"
+    title="Villain not found"
+    message="This villain does not exist or is no longer on Villfind."
+  />
+  <NotFound
+    v-else-if="state === 'failed'"
+    title="Something went wrong"
+    message="The villain could not be loaded. Try again in a few moments."
+  />
   <div v-else>
     <div class="cont-detail">
       <h2 class="mb-20">{{ villain.name }}</h2>

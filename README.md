@@ -160,8 +160,6 @@ Known issues (inherited from the original projects):
   example, purge personal data after N months while keeping orders) is still to define.
 - Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
   fake reviews.
-- `GET /api/villain/{slug}` with an unknown slug returns 200 with `success: false` and the
-  detail page spins forever: it needs a 404 and a "not found" page.
 - Sass deprecation warnings (`@import`, `darken()`/`lighten()`) in the frontend.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.

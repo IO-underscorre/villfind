@@ -39,6 +39,15 @@ class PublicApiTest extends TestCase
             ->assertDontSee($user->email);
     }
 
+    public function test_an_unknown_villain_is_not_found(): void
+    {
+        $this->getJson('/api/villain/nobody')
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Villain not found.');
+
+        $this->assertDatabaseCount('views', 0);
+    }
+
     public function test_villain_lists_do_not_expose_purchase_prices(): void
     {
         [, $villain] = $this->createMismatchedVillains();

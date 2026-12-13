@@ -47,7 +47,7 @@ class AccountDeletionApiTest extends TestCase
         $this->assertSoftDeleted($user);
         // The villain leaves the showcase with its account
         $this->assertSoftDeleted($villain);
-        $this->getJson('/api/villain/doctor-test')->assertJsonPath('success', false);
+        $this->getJson('/api/villain/doctor-test')->assertNotFound();
     }
 
     public function test_a_deleted_account_cannot_log_in(): void

@@ -176,8 +176,11 @@ class PageController extends Controller
         return response()->json(compact('success', 'villains'));
     }
 
-    // Send single villain data and log view
-    public function villainBySlug($slug, Request $request)
+    /**
+     * A villain's public page, with its reviews from the newest. Counts one view
+     * per visitor and day. An unknown or hidden villain is a 404.
+     */
+    public function villainBySlug(string $slug, Request $request)
     {
         $villain = Villain::where('slug', $slug)->with([
             'skills',
@@ -188,22 +191,20 @@ class PageController extends Controller
             },
         ])->first();
 
-        if ($villain) {
-            $success = true;
+        abort_unless($villain, 404, 'Villain not found.');
 
-            $visitor_ip = $request->ip();
-            $exists = View::where('visitor_ip', $visitor_ip)->where('villain_id', $villain->id)
-                ->where('created_at', '>', now()->startOfDay())->exists();
+        $visitor_ip = $request->ip();
+        $exists = View::where('visitor_ip', $visitor_ip)->where('villain_id', $villain->id)
+            ->where('created_at', '>', now()->startOfDay())->exists();
 
-            if (! $exists) {
-                $view = new View;
-                $view->villain_id = $villain->id;
-                $view->visitor_ip = $visitor_ip;
-                $view->save();
-            }
-        } else {
-            $success = false;
+        if (! $exists) {
+            $view = new View;
+            $view->villain_id = $villain->id;
+            $view->visitor_ip = $visitor_ip;
+            $view->save();
         }
+
+        $success = true;
 
         return response()->json(compact('success', 'villain'));
     }
