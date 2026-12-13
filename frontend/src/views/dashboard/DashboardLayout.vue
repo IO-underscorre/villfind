@@ -17,6 +17,7 @@ const sections = [
   { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
   { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
   { name: 'DashboardStatistics', label: 'Statistics', icon: 'fa-solid fa-chart-column' },
+  { name: 'DashboardSponsorships', label: 'Sponsorships', icon: 'fa-solid fa-crown' },
 ];
 
 const links = computed(() =>

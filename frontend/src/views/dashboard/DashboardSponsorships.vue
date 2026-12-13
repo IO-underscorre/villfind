@@ -1,0 +1,262 @@
+<script setup>
+import { computed, nextTick, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { dashboardApi, formatDate, formatHours, formatPrice } from '@/api/dashboard';
+import { errorMessage } from '@/api/session';
+import FormAlert from '@/components/account/FormAlert.vue';
+import AppLoader from '@/components/common/AppLoader.vue';
+import DashboardPage from '@/components/dashboard/DashboardPage.vue';
+import DashboardPagination from '@/components/dashboard/DashboardPagination.vue';
+import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
+import SponsorshipCheckout from '@/components/dashboard/SponsorshipCheckout.vue';
+
+/**
+ * Sponsorships: whether the villain is sponsored now, the plans on sale with
+ * their checkout, and every purchase made.
+ */
+const route = useRoute();
+
+const plans = ref([]);
+const activeUntil = ref(null);
+const orders = ref([]);
+const ordersMeta = ref(null);
+const loading = ref(true);
+const failure = ref('');
+const notice = ref('');
+const chosenPlan = ref(null);
+
+const isActive = computed(() => Boolean(activeUntil.value));
+
+async function loadPlans() {
+  const { data } = await dashboardApi.sponsorships();
+  plans.value = data.data.plans;
+  activeUntil.value = data.data.active_until;
+}
+
+async function loadOrders(page) {
+  const { data } = await dashboardApi.sponsorshipOrders(Number(page) || 1);
+  orders.value = data.data;
+  ordersMeta.value = data.meta;
+}
+
+(async () => {
+  try {
+    await Promise.all([loadPlans(), loadOrders(route.query.page)]);
+  } catch (error) {
+    failure.value = errorMessage(error);
+  } finally {
+    loading.value = false;
+  }
+})();
+
+watch(
+  () => route.query.page,
+  (page) => loadOrders(page).catch((error) => (failure.value = errorMessage(error))),
+);
+
+async function choose(plan) {
+  notice.value = '';
+  chosenPlan.value = plan;
+  await nextTick();
+  document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function paid(until) {
+  notice.value = `Thank you! You are sponsored until ${formatDate(until, true)}.`;
+  chosenPlan.value = null;
+  activeUntil.value = until;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  await loadOrders(1).catch(() => {});
+}
+</script>
+
+<template>
+  <DashboardPage title="Sponsorships">
+    <template #description>
+      Sponsored villains appear on the home page and first in every search.
+    </template>
+
+    <AppLoader v-if="loading" />
+    <FormAlert v-else-if="failure && !plans.length" variant="error">{{ failure }}</FormAlert>
+    <template v-else>
+      <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
+
+      <DashboardPanel>
+        <p class="status" :class="{ active: isActive }">
+          <i
+            :class="isActive ? 'fa-solid fa-crown' : 'fa-regular fa-circle'"
+            aria-hidden="true"
+          ></i>
+          <span v-if="isActive">
+            <strong>Sponsored</strong> until
+            <time :datetime="activeUntil">{{ formatDate(activeUntil, true) }}</time>
+          </span>
+          <span v-else><strong>Not sponsored</strong> right now.</span>
+        </p>
+        <p class="hint">
+          A new plan starts when the current one ends, so buying again extends your sponsorship.
+        </p>
+      </DashboardPanel>
+
+      <section class="plans" aria-label="Plans">
+        <article
+          v-for="plan in plans"
+          :key="plan.id"
+          class="plan"
+          :class="{ chosen: chosenPlan?.id === plan.id }"
+        >
+          <h2>{{ plan.name }}</h2>
+          <p class="price">{{ formatPrice(plan.price) }}</p>
+          <p class="length">{{ formatHours(plan.hours) }}</p>
+          <p class="description">{{ plan.description }}</p>
+          <button
+            class="btn"
+            :class="chosenPlan?.id === plan.id ? 'btn-secondary' : 'btn-primary'"
+            type="button"
+            :disabled="chosenPlan?.id === plan.id"
+            @click="choose(plan)"
+          >
+            {{ chosenPlan?.id === plan.id ? 'Chosen' : 'Choose' }}
+          </button>
+        </article>
+      </section>
+
+      <div id="checkout">
+        <SponsorshipCheckout
+          v-if="chosenPlan"
+          :key="chosenPlan.id"
+          :plan="chosenPlan"
+          @paid="paid"
+          @cancel="chosenPlan = null"
+        />
+      </div>
+
+      <DashboardPanel title="Your purchases">
+        <p v-if="!orders.length" class="hint">No purchases yet.</p>
+        <div v-else class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Bought</th>
+                <th scope="col">Ends</th>
+                <th scope="col" class="number">Paid</th>
+                <th scope="col">Transaction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="order in orders" :key="order.id">
+                <th scope="row">{{ order.plan }}</th>
+                <td>{{ formatDate(order.purchased_at, true) }}</td>
+                <td>{{ formatDate(order.expires_at, true) }}</td>
+                <td class="number">{{ formatPrice(order.price) }}</td>
+                <td class="transaction">{{ order.transaction_id ?? '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <DashboardPagination v-if="ordersMeta" :meta="ordersMeta" />
+      </DashboardPanel>
+    </template>
+  </DashboardPage>
+</template>
+
+<style scoped lang="scss">
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: $font-size-m;
+  margin-bottom: 0.4em;
+
+  i {
+    color: $clr-neutral-dk;
+  }
+
+  &.active i {
+    color: $clr-brand-gold;
+  }
+}
+
+.hint {
+  color: $clr-neutral-dk;
+  font-size: $font-size-s;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1em;
+  margin-bottom: 1.4em;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 1.4em;
+  background-color: #fff;
+  border-radius: 0.8em;
+  border-top: 4px solid $clr-brand-secondary;
+  box-shadow: 0 4px 20px rgba($clr-brand-primary, 0.08);
+
+  &.chosen {
+    outline: 2px solid $clr-brand-secondary;
+  }
+
+  h2 {
+    font-size: $font-size-l;
+    color: $clr-brand-primary;
+  }
+
+  .price {
+    font-size: $font-size-xl;
+    font-weight: 700;
+  }
+
+  .length {
+    color: $clr-brand-secondary;
+    font-weight: 700;
+  }
+
+  .description {
+    color: $clr-neutral-dk;
+    line-height: 1.4;
+    flex-grow: 1;
+    margin-bottom: 0.8em;
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-s;
+
+  th,
+  td {
+    padding: 0.55em 0.8em;
+    text-align: left;
+    border-bottom: 1px solid $clr-neutral-ltst;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: $clr-brand-primary;
+    border-bottom-color: $clr-neutral-lt;
+  }
+
+  .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .transaction {
+    color: $clr-neutral-dk;
+    font-family: monospace;
+  }
+}
+</style>
