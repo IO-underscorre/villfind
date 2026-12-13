@@ -3,10 +3,14 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import router from './router';
 import { useAuthStore } from './stores/auth';
+import { useThemeStore } from './stores/theme';
 import '@/assets/style/main.scss';
 
 const app = createApp(App);
 app.use(createPinia()).use(router);
+
+// Apply the theme chosen on this device, and follow the system on 'auto'
+useThemeStore();
 
 // Ask once who is logged in, for the navbar of every page
 const auth = useAuthStore();

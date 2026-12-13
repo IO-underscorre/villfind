@@ -73,6 +73,12 @@ When something new comes up:
   Ownership checks (a user acts only on their own villain, messages and orders) are covered by
   tests.
 - Frontend: the backend URL comes from `VITE_BACKEND_URL`, never written in the code.
+- Colours come from the custom properties of `frontend/src/assets/style/generals/_theme.scss`,
+  never written in a component: use the semantic ones (`--clr-bg`, `--clr-surface`,
+  `--clr-text`, `--clr-heading`, …), which change with the theme, and the brand palette for
+  fills. A colour that the dark theme needs different gets a new semantic property there.
+  For a see-through colour use `translucent(var(--clr-…), 0.1)`: `rgba()` cannot take a
+  custom property.
 - Uploaded files are stored on the media disk (`MEDIA_DISK`) and the database keeps only their
   path on it; the models build the URLs (`image_url`, `cv_url`), which the API returns absolute.
 - A new setting goes in `.env.example` with a placeholder value, and is read through `config/`

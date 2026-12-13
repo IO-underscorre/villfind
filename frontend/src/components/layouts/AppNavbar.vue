@@ -2,10 +2,27 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
+import { useThemeStore } from '@/stores/theme';
+import logoDkMark from '@/assets/images/logo/logo-dk/logo-dk-mark.png';
+import logoDkHorizontal from '@/assets/images/logo/logo-dk/logo-dk-horizontal.png';
+import logoLtMark from '@/assets/images/logo/logo-lt/logo-lt-mark.png';
+import logoLtHorizontal from '@/assets/images/logo/logo-lt/logo-lt-horizontal.png';
 
 const auth = useAuthStore();
+const theme = useThemeStore();
 const route = useRoute();
 const currentRoute = computed(() => route.name);
+
+// The dark logo on the light theme, the light one on the dark theme
+const logo = computed(() =>
+  theme.resolved === 'dark'
+    ? { mark: logoLtMark, horizontal: logoLtHorizontal }
+    : { mark: logoDkMark, horizontal: logoDkHorizontal },
+);
+
+const themeNames = { auto: 'automatic', light: 'light', dark: 'dark' };
+const themeIcons = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' };
+const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change theme`);
 </script>
 
 <template>
@@ -15,16 +32,9 @@ const currentRoute = computed(() => route.name);
       <router-link to="/">
         <picture class="logo-container">
           <!-- Small logo for small screens -->
-          <source
-            media="(max-width: 768px)"
-            srcset="../../assets/images/logo/logo-dk/logo-dk-mark.png"
-          />
+          <source media="(max-width: 768px)" :srcset="logo.mark" />
           <!-- Logo for larger screens -->
-          <img
-            src="../../assets/images/logo/logo-dk/logo-dk-horizontal.png"
-            alt="Logo"
-            class="logo"
-          />
+          <img :src="logo.horizontal" alt="Logo" class="logo" />
         </picture>
       </router-link>
     </div>
@@ -50,6 +60,16 @@ const currentRoute = computed(() => route.name);
 
     <!-- Right Section (Account) -->
     <div class="navbar-right">
+      <button
+        type="button"
+        class="theme-toggle"
+        :title="themeLabel"
+        :aria-label="themeLabel"
+        @click="theme.cycle()"
+      >
+        <i :class="['fa-solid', themeIcons[theme.choice]]" aria-hidden="true"></i>
+      </button>
+
       <template v-if="auth.isAuthenticated">
         <router-link :to="{ name: 'AccountHome' }" class="btn btn-secondary btn-desktop">
           <i class="fa-solid fa-mask" aria-hidden="true"></i>
@@ -134,6 +154,29 @@ const currentRoute = computed(() => route.name);
   display: flex;
   align-items: center;
   gap: 1.2em;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2em;
+  height: 2.2em;
+  border: 1px solid var(--clr-border);
+  border-radius: 50%;
+  background: none;
+  color: var(--clr-text-muted);
+  font-size: $font-size-m;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--clr-accent);
+    border-color: var(--clr-accent);
+  }
 }
 
 .navbar-right .btn-mobile {

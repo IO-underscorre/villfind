@@ -1,11 +1,18 @@
 @use 'sass:color';
 
-// The colours, as CSS custom properties: the brand palette, and the semantic
-// colours (page, surfaces, text, borders, coloured text) that components use.
+// The colours, as CSS custom properties so the theme changes without a
+// reload. The brand palette is the same in both themes; the semantic colours
+// (page, surfaces, text, borders, coloured text) change with it.
+//
+// <html data-theme="light|dark"> forces a theme; without the attribute the
+// system's prefers-color-scheme decides (src/stores/theme.js sets it, and an
+// inline script in index.html sets it before the first paint).
 
 $brand-gold: rgb(184, 150, 2);
 
 @mixin light {
+  color-scheme: light;
+
   --clr-bg: #f5f5f5; // the page, and fields and wells on a surface
   --clr-surface: #ffffff; // cards and panels
   --clr-text: #0d0d0d;
@@ -15,6 +22,21 @@ $brand-gold: rgb(184, 150, 2);
   --clr-divider: #f5f5f5; // rows of a table on a surface
   --clr-heading: #35005f; // text in the brand's primary colour
   --clr-accent: #6a0dad; // text in the brand's secondary colour: links, active items
+}
+
+@mixin dark {
+  color-scheme: dark;
+
+  --clr-bg: #121015;
+  --clr-surface: #1d1a23;
+  --clr-text: #ececf1;
+  --clr-text-muted: #a8a3b3;
+  --clr-text-faint: #6f6a78;
+  --clr-border: #3b3644;
+  --clr-divider: #2a2631;
+  --clr-heading: #d4b5ff;
+  --clr-accent: #c38fff;
+  --grd-brand-lt: linear-gradient(45deg, #b07cf0, #c38fff, #3cc8c8, #3cc8c8);
 }
 
 :root {
@@ -42,6 +64,7 @@ $brand-gold: rgb(184, 150, 2);
     var(--clr-brand-secondary),
     var(--clr-brand-tertiary)
   );
+  // The gradient of coloured text (titles, hovered buttons): lighter in the dark theme
   --grd-brand-lt: linear-gradient(
     45deg,
     var(--clr-brand-primary),
@@ -52,4 +75,14 @@ $brand-gold: rgb(184, 150, 2);
   --grd-brand-gold: linear-gradient(45deg, var(--clr-brand-gold), var(--clr-brand-gold-light));
 
   @include light;
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
 }

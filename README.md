@@ -167,9 +167,11 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      conversations and leaves reviews tied to the account (see the known issue on reviews);
    - villains: the accounts of today, with their dashboard;
    - administrators: moderate villains and reviews, follow sponsorships.
-7. **Themes**: light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
-   from the navbar and remembered on the device. The colours move from Sass variables, fixed
-   at build time, to CSS custom properties, so the theme changes without reloading.
+7. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
+   from the navbar and remembered on the device. The colours are CSS custom properties with
+   semantic names (`frontend/src/assets/style/generals/_theme.scss`), so the theme changes
+   without reloading, and an inline script in `index.html` applies the choice before the first
+   paint. The navbar shows the light logo on the dark theme.
 8. **Languages**: the site, the dashboard and the emails in more than one language (English
    first, Italian next), taken from the browser and changeable from the navbar; an account
    keeps its choice, so emails arrive in it. Texts move out of the components into
