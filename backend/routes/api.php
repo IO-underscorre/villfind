@@ -86,6 +86,7 @@ Route::middleware('spa')->name('api.')->group(function () {
         Route::middleware('verified')->prefix('dashboard')->name('dashboard.')->group(function () {
             Route::middleware('villain')->group(function () {
                 Route::apiResource('messages', Dashboard\MessageController::class)->only(['index', 'show', 'destroy']);
+                Route::apiResource('reviews', Dashboard\ReviewController::class)->only(['index', 'show']);
             });
         });
     });

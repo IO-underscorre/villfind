@@ -40,19 +40,27 @@ abstract class DashboardTestCase extends TestCase
 
     /**
      * Checks shared by every page about the villain: guests, unverified
-     * accounts and accounts without a villain are turned away.
+     * accounts and accounts without a villain are turned away. A test calls it
+     * once, with all its pages, since each step leaves its user signed in.
+     *
+     * @param  array<int, array{0: string, 1: string}>  $requests  method and uri
      */
-    protected function assertVillainPagesAreGuarded(string $method, string $uri): void
+    protected function assertVillainPagesAreGuarded(array $requests): void
     {
-        $this->json($method, $uri)->assertUnauthorized();
+        foreach ($requests as [$method, $uri]) {
+            $this->json($method, $uri)->assertUnauthorized();
+        }
 
-        $this->actingAs(User::factory()->unverified()->create())
-            ->json($method, $uri)
-            ->assertForbidden();
+        $this->actingAs(User::factory()->unverified()->create());
+        foreach ($requests as [$method, $uri]) {
+            $this->json($method, $uri)->assertForbidden();
+        }
 
-        $this->actingAs(User::factory()->create())
-            ->json($method, $uri)
-            ->assertNotFound()
-            ->assertJsonPath('reason', 'no-villain');
+        $this->actingAs(User::factory()->create());
+        foreach ($requests as [$method, $uri]) {
+            $this->json($method, $uri)
+                ->assertNotFound()
+                ->assertJsonPath('reason', 'no-villain');
+        }
     }
 }

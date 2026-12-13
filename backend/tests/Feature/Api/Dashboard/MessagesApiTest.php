@@ -89,6 +89,10 @@ class MessagesApiTest extends DashboardTestCase
 
     public function test_the_messages_are_guarded(): void
     {
-        $this->assertVillainPagesAreGuarded('GET', '/api/dashboard/messages');
+        $this->assertVillainPagesAreGuarded([
+            ['GET', '/api/dashboard/messages'],
+            ['GET', '/api/dashboard/messages/1'],
+            ['DELETE', '/api/dashboard/messages/1'],
+        ]);
     }
 }

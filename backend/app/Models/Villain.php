@@ -54,6 +54,14 @@ class Villain extends Model
         return $this->belongsToMany(Rating::class, ('rating_villain'))->withPivot('id', 'villain_id', 'rating_id', 'full_name', 'content', 'created_at')->withTimestamps();
     }
 
+    /**
+     * The same rows as ratings(), as Review models.
+     */
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
     public function messages()
     {
         return $this->hasMany(Message::class);
