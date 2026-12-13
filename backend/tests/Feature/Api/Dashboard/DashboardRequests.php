@@ -4,26 +4,19 @@ namespace Tests\Feature\Api\Dashboard;
 
 use App\Models\User;
 use App\Models\Villain;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\CreatesVillains;
 use Tests\TestCase;
 
 /**
- * Requests to the dashboard API, made from the SPA by verified users.
+ * Helpers for the tests of the dashboard API, which the SPA calls for verified
+ * users. tests/Pest.php binds them to those tests, together with
+ * CreatesVillains, which they rely on.
+ *
+ * @mixin TestCase
+ * @mixin CreatesVillains
  */
-abstract class DashboardTestCase extends TestCase
+trait DashboardRequests
 {
-    use CreatesVillains;
-    use RefreshDatabase;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        // Requests come from the SPA, as Sanctum's stateful check expects
-        $this->withHeader('Referer', config('app.frontend_url').'/');
-    }
-
     /**
      * A verified user signed in with their villain.
      *

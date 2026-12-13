@@ -156,7 +156,9 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      global store, and the villain page loads again when its link changes.
    - ✅ Front-end tests with Vitest (38 tests), run in CI: the HTTP clients (CSRF retry, expired
      sessions), the auth store, the route guards, the villain card and the villain page.
-   - Backend tests on Pest.
+   - ✅ Backend tests on Pest 5 (138 tests): written as `test()` closures with `expect()`;
+     `tests/Pest.php` binds the feature tests to the application, the testing database and
+     the shared helpers.
 6. **User roles** (to define): today every account is there to run a villain, and everyone
    else is an anonymous visitor. The idea is distinct roles, checked by the backend (policies and
    middleware) and by the route guards:

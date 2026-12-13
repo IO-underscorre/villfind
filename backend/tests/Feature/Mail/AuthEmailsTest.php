@@ -1,7 +1,5 @@
 <?php
 
-namespace Tests\Feature\Mail;
-
 use App\Actions\RequestEmailChange;
 use App\Models\User;
 use App\Notifications\ConfirmNewEmailAddress;
@@ -10,111 +8,94 @@ use App\Notifications\EmailAlreadyRegistered;
 use App\Notifications\PasswordChanged;
 use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\SendQueuedNotifications;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
-use Tests\TestCase;
 
-class AuthEmailsTest extends TestCase
-{
-    use RefreshDatabase;
+test('the verification email has the villfind look', function () {
+    $user = User::factory()->unverified()->create();
+    $mail = (new VerifyEmailAddress)->toMail($user);
+    $html = (string) $mail->render();
 
-    public function test_the_verification_email_has_the_villfind_look(): void
-    {
-        $user = User::factory()->unverified()->create();
-        $mail = (new VerifyEmailAddress)->toMail($user);
-        $html = (string) $mail->render();
+    expect($mail->subject)->toBe('Confirm your email address');
+    expect($html)->toContain(asset('images/mail/logo.png'));
+    expect($html)->toContain('#35005f');
+    expect($html)->toContain(e($mail->actionUrl));
+    expect($html)->not->toContain('laravel.com');
+});
 
-        $this->assertSame('Confirm your email address', $mail->subject);
-        $this->assertStringContainsString(asset('images/mail/logo.png'), $html);
-        $this->assertStringContainsString('#35005f', $html);
-        $this->assertStringContainsString(e($mail->actionUrl), $html);
-        $this->assertStringNotContainsString('laravel.com', $html);
-    }
+test('account emails are queued', function () {
+    Queue::fake();
+    $user = User::factory()->unverified()->create();
 
-    public function test_account_emails_are_queued(): void
-    {
-        Queue::fake();
-        $user = User::factory()->unverified()->create();
+    $user->sendEmailVerificationNotification();
+    $user->sendPasswordResetNotification('a-token');
 
-        $user->sendEmailVerificationNotification();
-        $user->sendPasswordResetNotification('a-token');
+    Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof VerifyEmailAddress);
+    Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof ResetPasswordLink);
+});
 
-        Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof VerifyEmailAddress);
-        Queue::assertPushed(SendQueuedNotifications::class, fn ($job) => $job->notification instanceof ResetPasswordLink);
-    }
+test('queued emails do not expose the address or the token', function () {
+    config(['queue.default' => 'database']);
+    $user = User::factory()->create(['email' => 'doom@example.com']);
 
-    public function test_queued_emails_do_not_expose_the_address_or_the_token(): void
-    {
-        config(['queue.default' => 'database']);
-        $user = User::factory()->create(['email' => 'doom@example.com']);
+    $user->sendPasswordResetNotification('secret-reset-token');
 
-        $user->sendPasswordResetNotification('secret-reset-token');
+    $payload = DB::table('jobs')->value('payload');
+    expect($payload)->not->toBeNull();
+    expect($payload)->not->toContain('secret-reset-token');
+    expect($payload)->not->toContain('doom@example.com');
+});
 
-        $payload = DB::table('jobs')->value('payload');
-        $this->assertNotNull($payload);
-        $this->assertStringNotContainsString('secret-reset-token', $payload);
-        $this->assertStringNotContainsString('doom@example.com', $payload);
-    }
+test('the reset email has the villfind look', function () {
+    $user = User::factory()->create();
+    $mail = (new ResetPasswordLink('a-token'))->toMail($user);
+    $html = (string) $mail->render();
 
-    public function test_the_reset_email_has_the_villfind_look(): void
-    {
-        $user = User::factory()->create();
-        $mail = (new ResetPasswordLink('a-token'))->toMail($user);
-        $html = (string) $mail->render();
+    expect($mail->subject)->toBe('Reset your password');
+    expect($html)->toContain('Choose a new password');
+    expect($html)->toContain(e($mail->actionUrl));
+    expect($html)->toContain(config('app.frontend_url'));
+});
 
-        $this->assertSame('Reset your password', $mail->subject);
-        $this->assertStringContainsString('Choose a new password', $html);
-        $this->assertStringContainsString(e($mail->actionUrl), $html);
-        $this->assertStringContainsString(config('app.frontend_url'), $html);
-    }
+test('the email change emails have the villfind look', function () {
+    $user = User::factory()->create();
+    $notifiable = Notification::route('mail', 'new-lair@example.com');
 
-    public function test_the_email_change_emails_have_the_villfind_look(): void
-    {
-        $user = User::factory()->create();
-        $notifiable = Notification::route('mail', 'new-lair@example.com');
+    $confirm = (new ConfirmNewEmailAddress($user, 'new-lair@example.com'))->toMail($notifiable);
+    expect($confirm->subject)->toBe('Confirm your new email address');
+    expect($confirm->actionUrl)->toStartWith(config('app.frontend_url')."/account/confirm-email/{$user->id}/".sha1('new-lair@example.com').'?expires=');
+    expect((string) $confirm->render())->toContain('#35005f');
 
-        $confirm = (new ConfirmNewEmailAddress($user, 'new-lair@example.com'))->toMail($notifiable);
-        $this->assertSame('Confirm your new email address', $confirm->subject);
-        $this->assertStringStartsWith(
-            config('app.frontend_url')."/account/confirm-email/{$user->id}/".sha1('new-lair@example.com').'?expires=',
-            $confirm->actionUrl,
-        );
-        $this->assertStringContainsString('#35005f', (string) $confirm->render());
+    $taken = (new EmailAlreadyRegistered)->toMail($notifiable);
+    expect($taken->subject)->toBe('This address already has an account');
+    expect($taken->actionUrl)->toBe(config('app.frontend_url').'/account/forgot-password');
 
-        $taken = (new EmailAlreadyRegistered)->toMail($notifiable);
-        $this->assertSame('This address already has an account', $taken->subject);
-        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $taken->actionUrl);
+    // The old inbox may no longer be the owner's: the new address is masked
+    $changed = (string) (new EmailAddressChanged('new-lair@example.com'))->toMail($notifiable)->render();
+    expect($changed)->toContain('n•••@example.com');
+    expect($changed)->not->toContain('new-lair@example.com');
+});
 
-        // The old inbox may no longer be the owner's: the new address is masked
-        $changed = (string) (new EmailAddressChanged('new-lair@example.com'))->toMail($notifiable)->render();
-        $this->assertStringContainsString('n•••@example.com', $changed);
-        $this->assertStringNotContainsString('new-lair@example.com', $changed);
-    }
+test('queued email change links do not expose the addresses', function () {
+    config(['queue.default' => 'database']);
+    $user = User::factory()->create(['email' => 'doom@example.com']);
 
-    public function test_queued_email_change_links_do_not_expose_the_addresses(): void
-    {
-        config(['queue.default' => 'database']);
-        $user = User::factory()->create(['email' => 'doom@example.com']);
+    (new RequestEmailChange)->handle($user, 'new-lair@example.com');
 
-        (new RequestEmailChange)->handle($user, 'new-lair@example.com');
+    $payload = DB::table('jobs')->value('payload');
+    expect($payload)->not->toBeNull();
+    expect($payload)->not->toContain('new-lair@example.com');
+    expect($payload)->not->toContain('doom@example.com');
+});
 
-        $payload = DB::table('jobs')->value('payload');
-        $this->assertNotNull($payload);
-        $this->assertStringNotContainsString('new-lair@example.com', $payload);
-        $this->assertStringNotContainsString('doom@example.com', $payload);
-    }
+test('the password change notice leads to a reset', function () {
+    $user = User::factory()->create();
 
-    public function test_the_password_change_notice_leads_to_a_reset(): void
-    {
-        $user = User::factory()->create();
+    $mail = (new PasswordChanged)->toMail($user);
 
-        $mail = (new PasswordChanged)->toMail($user);
-
-        $this->assertSame('Your password was changed', $mail->subject);
-        $this->assertSame(config('app.frontend_url').'/account/forgot-password', $mail->actionUrl);
-        $this->assertStringContainsString('#35005f', (string) $mail->render());
-    }
-}
+    expect($mail->subject)->toBe('Your password was changed');
+    expect($mail->actionUrl)->toBe(config('app.frontend_url').'/account/forgot-password');
+    expect((string) $mail->render())->toContain('#35005f');
+});

@@ -1,7 +1,10 @@
 <?php
 
+use App\Models\Skill;
+use App\Models\Universe;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\CreatesVillains;
+use Tests\Feature\Api\Dashboard\DashboardRequests;
 use Tests\TestCase;
 
 /*
@@ -12,3 +15,30 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class, CreatesVillains::class)
     ->in('Feature');
+
+pest()->use(DashboardRequests::class)
+    ->beforeEach(function () {
+        // Requests come from the SPA, as Sanctum's stateful check expects
+        $this->withHeader('Referer', config('app.frontend_url').'/');
+    })
+    ->in('Feature/Api/Dashboard');
+
+/**
+ * The fields of the registration form, for a user and their villain.
+ *
+ * @return array<string, mixed>
+ */
+function registrationForm(array $overrides = []): array
+{
+    $universe = Universe::firstOrCreate(['name' => 'Test Universe']);
+    $skills = collect(['Teleportation', 'Mind Control'])->map(fn ($name) => Skill::firstOrCreate(['name' => $name]));
+
+    return array_merge([
+        'name' => 'Test Villain',
+        'email' => 'test@example.com',
+        'universe_id' => $universe->id,
+        'skills' => $skills->pluck('id')->all(),
+        'password' => 'Villain#2026',
+        'password_confirmation' => 'Villain#2026',
+    ], $overrides);
+}
