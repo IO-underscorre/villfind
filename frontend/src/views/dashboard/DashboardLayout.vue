@@ -13,6 +13,7 @@ const auth = useAuthStore();
 const route = useRoute();
 
 const sections = [
+  { name: 'Dashboard', label: 'Overview', icon: 'fa-solid fa-gauge' },
   { name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' },
   { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
   { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },

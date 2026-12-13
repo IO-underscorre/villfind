@@ -85,7 +85,12 @@ const router = createRouter({
       component: () => import('@/views/dashboard/DashboardLayout.vue'),
       meta: { requiresAuth: true, requiresVerified: true },
       children: [
-        { path: '', name: 'Dashboard', redirect: { name: 'DashboardVillain' } },
+        {
+          path: '',
+          name: 'Dashboard',
+          component: () => import('@/views/dashboard/DashboardOverview.vue'),
+          meta: { title: 'Dashboard', requiresVillain: true },
+        },
         {
           path: 'villain',
           name: 'DashboardVillain',
