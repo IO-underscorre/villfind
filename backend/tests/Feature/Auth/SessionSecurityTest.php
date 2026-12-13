@@ -55,6 +55,17 @@ class SessionSecurityTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_an_spa_session_with_the_current_password_stays_open(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->withHeader('Referer', config('app.frontend_url').'/')
+            ->withSession(['password_hash_web' => $this->sessionHashOf($user)])
+            ->getJson('/api/user')
+            ->assertOk();
+    }
+
     public function test_an_spa_session_ends_when_the_password_changes_elsewhere(): void
     {
         $user = User::factory()->create();
@@ -84,6 +95,23 @@ class SessionSecurityTest extends TestCase
         // The session now holds the new password, so its next requests pass
         $this->assertAuthenticatedAs($user);
         $this->assertSame($this->sessionHashOf($user->fresh()), session('password_hash_web'));
+    }
+
+    public function test_spa_login_lockouts_are_logged(): void
+    {
+        Log::spy();
+        $user = User::factory()->create();
+
+        foreach (range(1, 6) as $attempt) {
+            $this->withHeader('Referer', config('app.frontend_url').'/')
+                ->postJson('/api/login', ['email' => $user->email, 'password' => 'wrong-password']);
+        }
+
+        Log::shouldHaveReceived('warning')
+            ->withArgs(fn (string $message, array $context) => str_contains($message, 'locked out')
+                && $context['email'] === $user->email
+                && $context['ip'] === '127.0.0.1')
+            ->once();
     }
 
     public function test_login_lockouts_are_logged(): void

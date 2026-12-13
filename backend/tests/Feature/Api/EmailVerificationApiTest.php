@@ -209,7 +209,9 @@ class EmailVerificationApiTest extends TestCase
         Notification::fake();
         $user = User::factory()->create();
 
-        $this->actingAs($user)->patch('/profile', ['email' => 'new@example.com', 'current_password' => 'password']);
+        $this->actingAs($user)
+            ->putJson('/api/user/email', ['email' => 'new@example.com', 'current_password' => 'password'])
+            ->assertAccepted();
 
         // The new address is verified by its own link (see EmailChangeApiTest)
         $this->assertNotNull($user->fresh()->email_verified_at);

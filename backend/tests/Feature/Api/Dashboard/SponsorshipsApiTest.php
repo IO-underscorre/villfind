@@ -131,6 +131,25 @@ class SponsorshipsApiTest extends DashboardTestCase
         ]);
     }
 
+    public function test_a_new_purchase_extends_the_active_sponsorship(): void
+    {
+        $this->travelTo('2026-12-13 10:00:00');
+        $this->signInWithVillain();
+
+        $this->transactions->shouldReceive('sale')->twice()
+            ->andReturn($this->successfulSale('txn-1'), $this->successfulSale('txn-2'));
+
+        foreach (range(1, 2) as $purchase) {
+            $this->postJson("/api/dashboard/sponsorships/{$this->gold->id}/purchase", ['payment_method_nonce' => 'fake-valid-nonce'])
+                ->assertCreated();
+        }
+
+        $this->assertDatabaseHas('sponsorship_villain', [
+            'transaction_id' => 'txn-2',
+            'expiration_date' => '2026-12-19 10:00:00',
+        ]);
+    }
+
     public function test_a_declined_payment_records_nothing(): void
     {
         $this->signInWithVillain();

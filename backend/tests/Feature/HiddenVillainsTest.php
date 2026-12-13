@@ -21,7 +21,10 @@ class HiddenVillainsTest extends TestCase
         $user = User::factory()->create();
         $villain = $this->createVillain($user);
 
-        $this->actingAs($user)->delete('/profile', ['password' => 'password'])->assertRedirect('/');
+        $this->actingAs($user)
+            ->withHeader('Referer', config('app.frontend_url').'/')
+            ->deleteJson('/api/user', ['password' => 'password'])
+            ->assertNoContent();
 
         $this->assertSoftDeleted($user);
         $this->assertSoftDeleted($villain);
@@ -69,8 +72,9 @@ class HiddenVillainsTest extends TestCase
         $villain->addSponsorship($sponsorship, 'txn-1');
 
         $this->actingAs($user)
-            ->delete(route('admin.villains.destroy', $villain))
-            ->assertRedirect(route('admin.villains.create'));
+            ->withHeader('Referer', config('app.frontend_url').'/')
+            ->deleteJson('/api/dashboard/villain')
+            ->assertNoContent();
 
         $this->assertSoftDeleted($villain);
         $this->assertDatabaseHas('sponsorship_villain', ['villain_id' => $villain->id, 'transaction_id' => 'txn-1']);

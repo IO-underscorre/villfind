@@ -73,18 +73,22 @@ class VillainMediaTest extends TestCase
     }
 
     /**
-     * The back-office form with a new image or CV.
+     * The dashboard form with a new image or CV: a multipart POST that
+     * overrides the method, as the SPA sends it.
      *
      * @param  array<string, mixed>  $extra
      */
     private function updateVillain(Villain $villain, array $extra): TestResponse
     {
-        return $this->actingAs($villain->user)->put(route('admin.villains.update', $villain), [
-            'name' => $villain->name,
-            'universe_id' => $villain->universe_id,
-            'skills' => [Skill::firstOrCreate(['name' => 'Teleportation'])->id],
-            ...$extra,
-        ]);
+        return $this->actingAs($villain->user)
+            ->withHeader('Referer', config('app.frontend_url').'/')
+            ->post('/api/dashboard/villain', [
+                '_method' => 'PUT',
+                'name' => $villain->name,
+                'universe_id' => $villain->universe_id,
+                'skills' => [Skill::firstOrCreate(['name' => 'Teleportation'])->id],
+                ...$extra,
+            ], ['Accept' => 'application/json']);
     }
 
     public function test_uploaded_images_are_stored_as_webp_no_larger_than_the_limit(): void
@@ -93,7 +97,7 @@ class VillainMediaTest extends TestCase
         $villain = $this->createVillain();
 
         $this->updateVillain($villain, ['image' => UploadedFile::fake()->image('portrait.jpg', 3200, 2000)])
-            ->assertSessionHasNoErrors();
+            ->assertOk();
 
         $path = $villain->fresh()->image;
         $this->assertMatchesRegularExpression('#^villains/images/[0-9a-f-]{36}\.webp$#', $path);
@@ -111,7 +115,7 @@ class VillainMediaTest extends TestCase
         $file = UploadedFile::fake()->image('trojan.png', 40, 40);
         file_put_contents($file->getRealPath(), '<?php system($_GET["c"]); ?>', FILE_APPEND);
 
-        $this->updateVillain($villain, ['image' => $file])->assertSessionHasNoErrors();
+        $this->updateVillain($villain, ['image' => $file])->assertOk();
 
         $this->assertStringNotContainsString('<?php', $disk->get($villain->fresh()->image));
     }
@@ -122,11 +126,11 @@ class VillainMediaTest extends TestCase
         $villain = $this->createVillain();
 
         $this->updateVillain($villain, ['image' => UploadedFile::fake()->create('notes.jpg', 10, 'text/plain')])
-            ->assertSessionHasErrors('image');
+            ->assertJsonValidationErrors('image');
         $this->updateVillain($villain, ['image' => UploadedFile::fake()->image('huge.png', 4001, 10)])
-            ->assertSessionHasErrors('image');
+            ->assertJsonValidationErrors('image');
         $this->updateVillain($villain, ['image' => UploadedFile::fake()->create('vector.svg', 1, 'image/svg+xml')])
-            ->assertSessionHasErrors('image');
+            ->assertJsonValidationErrors('image');
 
         $this->assertNull($villain->fresh()->image);
         $this->assertSame([], $disk->allFiles());
@@ -150,7 +154,7 @@ class VillainMediaTest extends TestCase
         $disk->assertExists($second->image);
         $disk->assertExists($first->cv);
 
-        $this->updateVillain($villain, ['image_delete' => 'on', 'cv_delete' => 'on']);
+        $this->updateVillain($villain, ['image_delete' => '1', 'cv_delete' => '1']);
         $this->assertNull($villain->fresh()->image);
         $this->assertNull($villain->fresh()->cv);
         $this->assertSame([], $disk->allFiles());

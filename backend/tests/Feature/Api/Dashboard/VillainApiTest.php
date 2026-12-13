@@ -111,6 +111,18 @@ class VillainApiTest extends DashboardTestCase
         $this->assertSame([], $disk->allFiles());
     }
 
+    public function test_users_can_clear_their_public_email(): void
+    {
+        [, $villain] = $this->signInWithVillain('The Baron');
+        $villain->forceFill(['contact_email' => 'lair@example.com'])->save();
+
+        $this->putJson('/api/dashboard/villain', $this->form('The Baron', ['contact_email' => null]))
+            ->assertOk()
+            ->assertJsonPath('data.contact_email', null);
+
+        $this->assertNull($villain->fresh()->contact_email);
+    }
+
     public function test_users_only_ever_update_their_own_villain(): void
     {
         [$first, $firstVillain, , $secondVillain] = $this->createMismatchedVillains();
