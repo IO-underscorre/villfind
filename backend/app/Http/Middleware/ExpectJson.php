@@ -14,6 +14,8 @@ use Symfony\Component\HttpFoundation\Response;
 class ExpectJson
 {
     /**
+     * Sets the Accept header to JSON, then lets the request through.
+     *
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response

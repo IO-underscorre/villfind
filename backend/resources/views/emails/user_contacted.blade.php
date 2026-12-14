@@ -1,3 +1,4 @@
+{{-- To a villain's owner, for a message from the contact form (App\Mail\UserContacted). It names the sender, but the message itself is read in the dashboard. --}}
 <x-mail::message>
 # {{ __(':name wrote to you', ['name' => $name]) }}
 

@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 class RequireFrontendSession
 {
     /**
+     * Answers 403 to a request without a session, or lets it through.
+     *
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
