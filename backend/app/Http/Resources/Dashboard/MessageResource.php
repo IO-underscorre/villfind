@@ -15,6 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class MessageResource extends JsonResource
 {
     /**
+     * The sender's name and contacts, and the text.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

@@ -16,6 +16,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class VillainResource extends JsonResource
 {
     /**
+     * The villain, its owner and whether and why it left the showcase.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

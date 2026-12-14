@@ -15,6 +15,9 @@ use Illuminate\Http\Request;
 class ReviewResource extends PublicReviewResource
 {
     /**
+     * The public review, with the villain's id, name, slug and whether it is
+     * hidden; null if the villain no longer exists.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

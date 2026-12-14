@@ -16,6 +16,8 @@ use Illuminate\Support\Carbon;
 class SponsorshipOrderResource extends JsonResource
 {
     /**
+     * The order, its villain, plan and price, and whether it is still running.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

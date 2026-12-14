@@ -16,6 +16,9 @@ use Illuminate\Validation\Rule;
 class UpdateEmailRequest extends FormRequest
 {
     /**
+     * A lower case address other than the current one, checked one rule at a
+     * time, and the current password.
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
@@ -30,6 +33,8 @@ class UpdateEmailRequest extends FormRequest
     }
 
     /**
+     * The message for the current address, in place of the generic not_in one.
+     *
      * @return array<string, string>
      */
     public function messages(): array

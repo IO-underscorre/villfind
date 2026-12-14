@@ -13,6 +13,9 @@ use Illuminate\Validation\Rules\Password;
 class UpdatePasswordRequest extends FormRequest
 {
     /**
+     * The current password, and the new one, which follows
+     * Password::defaults() (AppServiceProvider).
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array

@@ -13,7 +13,8 @@ use Illuminate\Foundation\Http\FormRequest;
 class VillainRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Any account with access to the route: the controller acts only on the
+     * account's own villain.
      */
     public function authorize(): bool
     {
@@ -21,7 +22,9 @@ class VillainRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Image and CV are optional, so an edit can keep the stored ones. The phone
+     * holds 8 to 15 digits, with spaces, dots, dashes or brackets between them,
+     * and needs the international prefix beside it.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */

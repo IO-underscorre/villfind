@@ -15,6 +15,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class ReviewResource extends JsonResource
 {
     /**
+     * The author's name, the stars and the text, and when it was posted and
+     * last edited (null if never).
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

@@ -15,6 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class SponsorshipPlanResource extends JsonResource
 {
     /**
+     * The plan, its price and how many hours it lasts.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

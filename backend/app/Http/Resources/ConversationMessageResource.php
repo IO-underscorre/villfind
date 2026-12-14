@@ -15,6 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class ConversationMessageResource extends JsonResource
 {
     /**
+     * The text, which side wrote it, and when it was sent and read.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

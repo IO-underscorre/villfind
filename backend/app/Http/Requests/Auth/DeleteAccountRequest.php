@@ -12,6 +12,8 @@ use Illuminate\Foundation\Http\FormRequest;
 class DeleteAccountRequest extends FormRequest
 {
     /**
+     * The password of the signed-in account.
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array

@@ -7,12 +7,14 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * A visitor's message to a villain, sent from the public profile page.
+ * A visitor's message to a villain, sent from the contact form of the public
+ * profile page. No account is needed: the visitor leaves a name and an
+ * address for the villain to answer by email.
  */
 class MessageRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Anyone may write: the route limits it to a few messages a minute per IP.
      */
     public function authorize(): bool
     {
@@ -20,7 +22,8 @@ class MessageRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * The villain must exist and not be deleted. The phone is free text, up to
+     * 15 characters.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */

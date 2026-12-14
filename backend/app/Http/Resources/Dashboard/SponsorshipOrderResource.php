@@ -17,6 +17,8 @@ use Illuminate\Support\Carbon;
 class SponsorshipOrderResource extends JsonResource
 {
     /**
+     * The purchase, from the pivot row, with the plan's name.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

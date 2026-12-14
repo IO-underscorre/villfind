@@ -10,10 +10,15 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Signing in with email and password, and the "remember me" choice. At most
+ * five wrong attempts for the same address from the same IP, then a lockout
+ * until the limiter's minute expires.
+ */
 class LoginRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Anyone may try: the "guest" middleware keeps signed-in accounts out.
      */
     public function authorize(): bool
     {
@@ -21,7 +26,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Only the shape is checked here: authenticate() checks the credentials.
      *
      * @return array<string, Rule|array|string>
      */
@@ -34,7 +39,9 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Starts the session for the credentials. A wrong attempt counts against
+     * the limit and answers the same message whether the address exists or
+     * not; a right one clears the count.
      *
      * @throws ValidationException
      */
@@ -54,7 +61,8 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Ensure the login request is not rate limited.
+     * Refuses the attempt after five wrong ones, with the wait in the message.
+     * The Lockout event is logged (see LogLoginLockout).
      *
      * @throws ValidationException
      */
@@ -77,7 +85,8 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the rate limiting throttle key for the request.
+     * The limiter's key: the address, lower case and transliterated so
+     * variants of it share the count, together with the IP.
      */
     public function throttleKey(): string
     {

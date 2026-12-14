@@ -18,6 +18,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
+     * The account, its address and role, and its villain, if any.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

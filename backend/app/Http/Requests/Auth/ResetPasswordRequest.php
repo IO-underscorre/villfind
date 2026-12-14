@@ -11,12 +11,19 @@ use Illuminate\Validation\Rules\Password;
  */
 class ResetPasswordRequest extends FormRequest
 {
+    /**
+     * Anyone holding the link may reset: the token proves it came from the
+     * email.
+     */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
+     * The token and address of the link, and the new password, which follows
+     * Password::defaults() (AppServiceProvider).
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array

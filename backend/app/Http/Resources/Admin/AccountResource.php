@@ -15,6 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AccountResource extends JsonResource
 {
     /**
+     * The account, its address and role, and the villain it owns, if any.
+     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

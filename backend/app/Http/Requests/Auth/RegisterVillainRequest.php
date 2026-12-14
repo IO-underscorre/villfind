@@ -11,6 +11,9 @@ use Illuminate\Contracts\Validation\ValidationRule;
 class RegisterVillainRequest extends RegisterRequest
 {
     /**
+     * The account's rules, with the villain's longer name, its universe and at
+     * least one skill.
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array

@@ -11,12 +11,19 @@ use Illuminate\Validation\Rules\Password;
  */
 class RegisterRequest extends FormRequest
 {
+    /**
+     * Anyone may register: the "guest" middleware keeps signed-in accounts
+     * out.
+     */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
+     * The address must be new, written in lower case, and have a domain with
+     * a dot. The password follows Password::defaults() (AppServiceProvider).
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
