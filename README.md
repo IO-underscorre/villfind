@@ -16,7 +16,8 @@ This monorepo merges two repositories and keeps the full history of both:
 villfind/
 ├── backend/        Laravel 13 (PHP 8.5): the API (public, session, dashboard, payments) and emails
 ├── frontend/       Vue 3 + Vite: showcase, account pages and dashboard, on the API
-├── docs/           guides: development setup, deployment
+├── docs/           guides: development setup, development tools, deployment
+├── scripts/        npm run dev (docs/DEV-TOOLS.md)
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces + scripts to run everything together
 ```
@@ -31,15 +32,15 @@ Requirements: Node 26, PHP 8.5, Composer, MySQL. Step-by-step guide for Windows:
 
 ```powershell
 npm install
-cd backend; composer install; copy .env.example .env; php artisan key:generate; php artisan storage:link; php artisan migrate --seed; cd ..
-npm run db:start   # in a dedicated terminal
-npm run dev        # in another terminal
+cd backend; composer install; copy .env.example .env; php artisan key:generate; php artisan storage:link; cd ..
+npm run dev        # MySQL too, unless it is already running
+# the first time, from another terminal: cd backend; php artisan migrate --seed
 ```
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Laravel (:8000) + showcase Vite (:5174) + queue worker |
-| `npm run dev:api` / `dev:web` / `dev:queue` | each of the three processes on its own |
+| `npm run dev` | showcase Vite (:5174) + Laravel (:8000) + queue worker + MySQL (+ Stripe CLI, Mailpit), with a status row for each ([DEV-TOOLS.md](docs/DEV-TOOLS.md)) |
+| `npm run dev:api` / `dev:web` / `dev:queue` | each of the three processes on its own, with all its output |
 | `npm run build` | production build of the frontend |
 | `npm run db:start` | runs MySQL in the foreground |
 | `npm run db:fresh` | recreates the database and seeds it again |

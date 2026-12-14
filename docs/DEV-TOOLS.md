@@ -1,0 +1,140 @@
+# Development tools: `npm run dev`
+
+`npm run dev` starts everything the site needs locally, keeps it running and shows it on a
+board at the bottom of the terminal.
+
+How to install the tools they start is in [SETUP.md](SETUP.md); the list of all the scripts is
+in [README.md](../README.md#quick-start).
+
+## The board
+
+```text
+10:42:03 laravel error QueryException: SQLSTATE[42S02]… · backend/app/Http/Controllers/Api/VillainController.php:42
+── villfind ───────────────────────────── ready in 1.8 s ──
+ ● web      http://localhost:5174   0.3 s · 4 updates
+ ● api      http://127.0.0.1:8000   0.5 s · 12 requests · 1 error
+ ● queue    database queue          0.3 s · 2 jobs done
+ ● db       mysql://127.0.0.1:3306  1.5 s
+ Ctrl+C stops everything · full output in .dev-logs/
+```
+
+- The **heading** sums everything up: `starting…`, `ready in 1.8 s`, `1 down`, `stopped`.
+- Each **row** is a process: its symbol, its name, where it answers, then how long it took and
+  what it has done.
+- The **last line** says how to stop it, and where the rest of the output is.
+- **Above the board** scroll the lines worth reading: errors and warnings, nothing else.
+
+The symbol at the start of a row:
+
+| Symbol | Meaning |
+| --- | --- |
+| spinner (cyan) | the process is at work: starting |
+| ● green | it runs and reported nothing |
+| ● yellow | it runs, and reported a warning |
+| ● red | it reported an error, or crashed |
+| ○ empty | there is no process: not started yet, or stopped |
+
+Without a terminal (output piped to a file, CI) there is no board: each change is written as a
+line instead.
+
+## `npm run dev`
+
+### What it starts
+
+| Row | What | Where |
+| --- | --- | --- |
+| `web` | showcase Vite (Vue) | <http://localhost:5174>, also `/api` and `/sanctum`, forwarded to Laravel |
+| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000>, the API under `/api` |
+| `queue` | queue worker (`php artisan queue:listen`) | sends the emails in the background |
+| `stripe` | Stripe CLI (`stripe listen`), only when `STRIPE_WEBHOOK_SECRET` is set | forwards Stripe's events to the API |
+| `mail` | Mailpit, only when `backend/.env` sends the emails to port 1025 | <http://127.0.0.1:8025> |
+| `db` | MySQL (`mysqld --console`) | `DB_HOST`:`DB_PORT` of `backend/.env` |
+
+The `stripe` and `mail` rows appear only when `backend/.env` uses them: see
+[Pay with Stripe](SETUP.md#pay-with-stripe-optional) and
+[See the emails](SETUP.md#see-the-emails-optional) in SETUP.md. Mailpit is started listening
+on this computer only.
+
+MySQL and Mailpit are started only when nothing answers on their port yet. A server already
+running, started by `npm run db:start` in another terminal or as a Windows service, is used as
+it is (`already running`) and stays up after Ctrl+C. The queue worker waits for MySQL
+(`waiting for db`), since it reads its jobs from the database.
+
+A fresh clone that lacks something gets a red row that says what to do instead of a crash:
+`backend/.env missing`, `run composer install in backend/`, `run npm install`. A port taken by
+another program gives `port 8000 already in use`.
+
+### What the rows count
+
+After the start time each row counts what its process has done, a quick sign that it is
+alive:
+
+- `web`: hot updates and page reloads of the showcase;
+- `api`: requests to Laravel;
+- `queue`: jobs done;
+- `stripe`: events forwarded.
+
+Then come the errors and warnings it reported since it started. The colour of the dot follows
+them, and stays until the next start.
+
+### What scrolls above
+
+Only errors and warnings, recognized by the words the tools use (`error`, `failed`,
+`warning`, `deprecated`…), from two sources:
+
+- **The processes' output.** MySQL shows only its `[ERROR]` lines: it prints the same warnings
+  at every start. A webhook that the API answers with 4xx or 5xx is an error of `stripe`.
+- **Laravel's log** (`backend/storage/logs/*.log`), as `laravel`. `artisan serve` does not
+  show the exceptions of the requests: the log does. They count in the `api` row. An exception
+  is shown in one line, with its class and the first file of the app it went through, which
+  VS Code opens on click; the framework's files are skipped, since the mistake is rarely there.
+
+The same line repeated right after itself is counted on it, `(×3)`, instead of filling the
+screen. When a process crashes, its last lines are shown too, since the reason is often in
+lines that did not look like errors.
+
+### The full output
+
+Each process writes everything it prints to `.dev-logs/<row>.log` (ignored by Git), emptied at
+every start. To follow one while it runs:
+
+```powershell
+Get-Content -Wait .dev-logs\api.log
+```
+
+To see a single process with all its output in the terminal, run it alone: `npm run dev:api`,
+`dev:web`, `dev:queue`, `db:start`.
+
+### Stopping
+
+Ctrl+C stops everything. The rows stay on screen with empty dots and their start times, as a
+summary of the session. Pressed twice, Ctrl+C kills what is still stopping.
+
+On Windows npm gives the prompt back as soon as Ctrl+C arrives, while the processes may still be
+closing. So the board is drawn one last time at once and nothing is written after it. MySQL
+takes a few seconds to write its data to disk (the last line says so): it receives the same
+Ctrl+C and stops cleanly. If it is still up after 30 seconds it is killed, and it recovers its
+tables at the next start.
+
+## Changing them
+
+| File | What |
+| --- | --- |
+| [`scripts/dev.mjs`](../scripts/dev.mjs) | the services of `npm run dev` and how each is started, checked and stopped |
+| [`scripts/lib/board.mjs`](../scripts/lib/board.mjs) | the board: rows, symbols, the lines above |
+| [`scripts/lib/processes.mjs`](../scripts/lib/processes.mjs) | starting a process, reading its output, killing it with its children |
+
+They use Node only, with no packages. The fields of a service are described in the comment
+above their list.
+
+- **A new service** for `npm run dev`: an entry in the list of services at the top of
+  `dev.mjs`, with its command (the same as its `dev:*` script, if it has one) and how to tell
+  it is ready: a `port` that answers, or a `readyLine` in its output.
+
+Two choices to keep:
+
+- **No keyboard shortcuts.** Reading single keys turns off, on Windows, the Ctrl+C that the
+  console sends to every process, and MySQL needs it to stop cleanly.
+- **A process is killed with its children** (`taskkill /T` on Windows): `artisan serve` and
+  `queue:listen` run PHP in children of their own, and Scoop starts each program through a
+  shim.

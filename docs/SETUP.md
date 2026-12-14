@@ -133,7 +133,8 @@ Scoop keeps `my.ini` across updates, so this is a one-time step.
 
 ### Start the server
 
-In a dedicated terminal (Ctrl+C to stop it):
+`npm run dev` starts it together with the rest of the project (see [First run](#6-first-run)).
+To run it alone, as now to create the database, use a dedicated terminal (Ctrl+C to stop it):
 
 ```powershell
 npm run db:start      # from the project root, same as: mysqld --console
@@ -176,7 +177,7 @@ composer install
 copy .env.example .env
 php artisan key:generate
 php artisan storage:link        # exposes uploaded files (images, CVs)
-php artisan migrate --seed      # creates the tables and the sample data
+php artisan migrate --seed      # creates the tables and the sample data (MySQL must be running)
 cd ..
 
 copy frontend\.env.example frontend\.env.local   # optional, only to change the backend URL
@@ -184,15 +185,10 @@ copy frontend\.env.example frontend\.env.local   # optional, only to change the 
 npm run dev
 ```
 
-`npm run dev` starts three processes together:
-
-| Name | What | URL |
-| --- | --- | --- |
-| `api` | Laravel (`php artisan serve`) | <http://127.0.0.1:8000> (the API under `/api`) |
-| `web` | showcase Vite (Vue) | <http://localhost:5174> (also `/api` and `/sanctum`, forwarded to Laravel) |
-| `queue` | queue worker (`php artisan queue:listen`) | sends the emails in the background |
-
-The MySQL server is started separately (`npm run db:start`).
+`npm run dev` starts the showcase on <http://localhost:5174>, Laravel on
+<http://127.0.0.1:8000>, the queue worker and MySQL (unless it is already running), with a
+status row for each at the bottom of the terminal. What the rows say, where the full output
+goes and how it stops: [DEV-TOOLS.md](DEV-TOOLS.md).
 
 The showcase logs in with a Laravel session cookie, which browsers send only to the same
 site, and `localhost:5174` and `127.0.0.1:8000` are two sites. So its Vite server forwards
@@ -213,7 +209,6 @@ the layout and the buttons, install Mailpit, a local mail server with a web inbo
 
 ```powershell
 scoop install mailpit
-mailpit                # in a dedicated terminal: SMTP on port 1025, inbox on http://localhost:8025
 ```
 
 Then set in `backend/.env`:
@@ -224,7 +219,9 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=1025
 ```
 
-and restart `npm run dev`. Nothing leaves the computer: Mailpit keeps every email.
+and restart `npm run dev`: it starts Mailpit too, listening on this computer only (SMTP on
+port 1025, inbox on <http://127.0.0.1:8025>). Nothing leaves the computer: Mailpit keeps every
+email.
 
 ### Pay with Stripe (optional)
 
@@ -249,11 +246,12 @@ whose page was closed, and those that arrive days later), forward them with the 
 scoop bucket add stripe https://github.com/stripe/scoop-stripe-cli.git
 scoop install stripe
 stripe login
-stripe listen --forward-to http://127.0.0.1:8000/api/stripe/webhook   # in a dedicated terminal
+stripe listen --forward-to http://127.0.0.1:8000/api/stripe/webhook
 ```
 
 `stripe listen` prints a signing secret (`whsec_...`), the same at every start: set it as
-`STRIPE_WEBHOOK_SECRET` in `backend/.env`.
+`STRIPE_WEBHOOK_SECRET` in `backend/.env` and stop it with Ctrl+C. From then on `npm run dev`
+starts it, as the `stripe` row.
 
 ## 7. Keeping everything up to date
 

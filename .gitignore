@@ -12,3 +12,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Full output of each process of `npm run dev`
+.dev-logs/

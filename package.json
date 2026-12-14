@@ -9,7 +9,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,web,queue -c magenta,green,yellow \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:queue\"",
+    "dev": "node scripts/dev.mjs",
     "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000",
     "dev:web": "npm run dev -w frontend",
     "dev:queue": "php backend/artisan queue:listen --tries=3 --timeout=60",
@@ -27,7 +27,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
