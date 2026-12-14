@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "advancedResearch": "Ricerca avanzata",
+    "signIn": "Accedi",
+    "becomeVillain": "Diventa un villain",
+    "myAccount": "Il mio account",
+    "logo": "Villfind, pagina iniziale",
+    "theme": "Tema: {name}. Cambia tema",
+    "themes": { "auto": "automatico", "light": "chiaro", "dark": "scuro" },
+    "language": "Lingua: {name}. Cambia lingua"
+  },
+  "footer": {
+    "mission": "Trova il villain ideale per ogni missione malvagia. Entra in contatto con i migliori villain in circolazione!",
+    "usefulLinks": "Link utili",
+    "aboutUs": "Chi siamo",
+    "services": "Servizi",
+    "contact": "Contatti",
+    "faq": "FAQ",
+    "followUs": "Seguici",
+    "rights": "Tutti i diritti riservati."
+  }
+}

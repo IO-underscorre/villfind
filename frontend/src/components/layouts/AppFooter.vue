@@ -4,33 +4,33 @@
       <div class="mission">
         <h5 class="footer-title">Villfind</h5>
         <p class="footer-text">
-          Find your ideal villain for any evil mission. Connect with the best villains around!
+          {{ $t('footer.mission') }}
         </p>
       </div>
 
       <nav>
-        <h5 class="footer-title">Useful Links</h5>
+        <h5 class="footer-title">{{ $t('footer.usefulLinks') }}</h5>
         <menu class="link-list">
           <li>
-            <a href="#" class="link"> About Us </a>
+            <a href="#" class="link">{{ $t('footer.aboutUs') }}</a>
           </li>
 
           <li>
-            <a href="#" class="link"> Services </a>
+            <a href="#" class="link">{{ $t('footer.services') }}</a>
           </li>
 
           <li>
-            <a href="#" class="link"> Contact </a>
+            <a href="#" class="link">{{ $t('footer.contact') }}</a>
           </li>
 
           <li>
-            <a href="#" class="link"> FAQ </a>
+            <a href="#" class="link">{{ $t('footer.faq') }}</a>
           </li>
         </menu>
       </nav>
 
       <div class="socials">
-        <h5 class="footer-title">Follow Us</h5>
+        <h5 class="footer-title">{{ $t('footer.followUs') }}</h5>
         <menu class="link-list">
           <li>
             <a href="#" class="link">
@@ -56,7 +56,7 @@
     <hr class="divider" />
 
     <section class="copyright">
-      <p>&copy; 2024 Villfind. All rights reserved.</p>
+      <p>&copy; 2024 Villfind. {{ $t('footer.rights') }}</p>
     </section>
   </footer>
 </template>

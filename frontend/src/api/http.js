@@ -17,6 +17,17 @@ export class HttpError extends Error {
   }
 }
 
+// The language of the page, asked of the API with every request
+let language = null;
+
+/**
+ * Sets the Accept-Language of every request, so the API answers its messages
+ * in the language of the page. Called by the locale store.
+ */
+export const setRequestLanguage = (locale) => {
+  language = locale;
+};
+
 /**
  * The value of a cookie readable from JavaScript, or null.
  */
@@ -55,6 +66,7 @@ export function createHttpClient({ baseUrl = '', withSession = false } = {}) {
     const isForm = body instanceof FormData;
     const headers = { Accept: 'application/json' };
     if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
+    if (language) headers['Accept-Language'] = language;
     if (withSession && method !== 'GET') {
       const token = readCookie('XSRF-TOKEN');
       if (token) headers['X-XSRF-TOKEN'] = token;

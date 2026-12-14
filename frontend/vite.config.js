@@ -27,6 +27,12 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [vue()],
+    // vue-i18n's build flags: the Composition API only, no devtools in production
+    define: {
+      __VUE_I18N_FULL_INSTALL__: true,
+      __VUE_I18N_LEGACY_API__: false,
+      __INTLIFY_PROD_DEVTOOLS__: false,
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -47,6 +53,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       include: ['tests/**/*.test.js'],
+      setupFiles: ['tests/setup.js'],
     },
   };
 });

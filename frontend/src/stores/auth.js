@@ -154,6 +154,12 @@ export const useAuthStore = defineStore('auth', () => {
     setUser(data);
   }
 
+  /** The language the account's emails are written in. */
+  async function changeLocale(locale) {
+    const { data } = await sessionApi.put('/api/user/locale', { locale });
+    setUser(data);
+  }
+
   /** The session stays open; other devices are signed out by the server. */
   async function changePassword(payload) {
     await sessionApi.put('/api/user/password', payload);
@@ -187,6 +193,7 @@ export const useAuthStore = defineStore('auth', () => {
     cancelEmailChange,
     confirmEmailChange,
     changeName,
+    changeLocale,
     changePassword,
     deleteAccount,
   };

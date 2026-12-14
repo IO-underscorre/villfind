@@ -1,15 +1,20 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { LOCALE_NAMES } from '@/i18n';
 import { useAuthStore } from '@/stores/auth';
+import { useLocaleStore } from '@/stores/locale';
 import { useThemeStore } from '@/stores/theme';
 import logoDkMark from '@/assets/images/logo/logo-dk/logo-dk-mark.png';
 import logoDkHorizontal from '@/assets/images/logo/logo-dk/logo-dk-horizontal.png';
 import logoLtMark from '@/assets/images/logo/logo-lt/logo-lt-mark.png';
 import logoLtHorizontal from '@/assets/images/logo/logo-lt/logo-lt-horizontal.png';
 
+const { t } = useI18n();
 const auth = useAuthStore();
 const theme = useThemeStore();
+const locale = useLocaleStore();
 const route = useRoute();
 const currentRoute = computed(() => route.name);
 
@@ -20,9 +25,9 @@ const logo = computed(() =>
     : { mark: logoDkMark, horizontal: logoDkHorizontal },
 );
 
-const themeNames = { auto: 'automatic', light: 'light', dark: 'dark' };
 const themeIcons = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' };
-const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change theme`);
+const themeLabel = computed(() => t('nav.theme', { name: t(`nav.themes.${theme.choice}`) }));
+const localeLabel = computed(() => t('nav.language', { name: LOCALE_NAMES[locale.current] }));
 </script>
 
 <template>
@@ -34,7 +39,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
           <!-- Small logo for small screens -->
           <source media="(max-width: 768px)" :srcset="logo.mark" />
           <!-- Logo for larger screens -->
-          <img :src="logo.horizontal" alt="Logo" class="logo" />
+          <img :src="logo.horizontal" :alt="t('nav.logo')" class="logo" />
         </picture>
       </router-link>
     </div>
@@ -43,7 +48,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
     <menu class="navbar-center">
       <li>
         <router-link class="nav-link" :class="{ active: currentRoute === 'Home' }" to="/">
-          Home
+          {{ t('nav.home') }}
         </router-link>
       </li>
 
@@ -53,7 +58,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
           :class="{ active: currentRoute === 'AdvancedResearch' }"
           :to="{ name: 'AdvancedResearch' }"
         >
-          Advanced Research
+          {{ t('nav.advancedResearch') }}
         </router-link>
       </li>
     </menu>
@@ -62,7 +67,17 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
     <div class="navbar-right">
       <button
         type="button"
-        class="theme-toggle"
+        class="nav-toggle locale-toggle"
+        :title="localeLabel"
+        :aria-label="localeLabel"
+        @click="locale.cycle()"
+      >
+        {{ locale.current.toUpperCase() }}
+      </button>
+
+      <button
+        type="button"
+        class="nav-toggle"
         :title="themeLabel"
         :aria-label="themeLabel"
         @click="theme.cycle()"
@@ -78,7 +93,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
         <router-link
           :to="{ name: 'AccountHome' }"
           class="btn btn-secondary btn-mobile"
-          aria-label="My account"
+          :aria-label="t('nav.myAccount')"
         >
           <i class="fa-solid fa-mask" aria-hidden="true"></i>
         </router-link>
@@ -86,15 +101,15 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
 
       <template v-else>
         <router-link :to="{ name: 'AccountLogin' }" class="nav-link btn-desktop">
-          Sign in
+          {{ t('nav.signIn') }}
         </router-link>
         <router-link :to="{ name: 'AccountRegisterVillain' }" class="btn btn-secondary btn-desktop">
-          Become a Villain
+          {{ t('nav.becomeVillain') }}
         </router-link>
         <router-link
           :to="{ name: 'AccountLogin' }"
           class="btn btn-secondary btn-mobile"
-          aria-label="Sign in"
+          :aria-label="t('nav.signIn')"
         >
           <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
         </router-link>
@@ -156,7 +171,7 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
   gap: 1.2em;
 }
 
-.theme-toggle {
+.nav-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,6 +192,12 @@ const themeLabel = computed(() => `Theme: ${themeNames[theme.choice]}. Change th
     color: var(--clr-accent);
     border-color: var(--clr-accent);
   }
+}
+
+// The language code, sized to sit in the same circle as the theme icon
+.locale-toggle {
+  font-size: $font-size-s;
+  font-weight: 700;
 }
 
 .navbar-right .btn-mobile {
