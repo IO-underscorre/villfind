@@ -13,8 +13,10 @@ use Laravel\Sanctum\HasApiTokens;
 
 /**
  * An account. Every account is a client, which contacts and reviews villains;
- * one that owns a villain also runs it from the dashboard. It must verify its
- * email address before using the dashboard (the "verified" middleware).
+ * one that owns a villain also runs it from the dashboard, and an
+ * administrator (is_admin, never mass assigned) also moderates the site. It
+ * must verify its email address before using the dashboard or the admin area
+ * (the "verified" middleware).
  */
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -29,6 +31,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
+    ];
+
+    /**
+     * The column's default, also on a model just created.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'is_admin' => false,
     ];
 
     /**
@@ -48,6 +59,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'is_admin' => 'boolean',
     ];
 
     public function villain()
