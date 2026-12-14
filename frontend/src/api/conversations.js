@@ -6,11 +6,13 @@ import { i18n } from '@/i18n';
  * (/api/conversations). The villain's side is in the dashboard API.
  */
 export const conversationsApi = {
+  /** The conversations, latest message first, with their unread counts. */
   list: (page = 1) => sessionApi.get('/api/conversations', { params: { page } }),
   /** The conversation with its messages; the villain's replies count as read. */
   show: (id) => sessionApi.get(`/api/conversations/${id}`),
   /** Write from the villain's page: starts the conversation, or continues it. */
   start: (villainId, body) => sessionApi.post(`/api/villains/${villainId}/conversation`, { body }),
+  /** Adds the client's message (409 once the villain left the showcase). */
   reply: (id, body) => sessionApi.post(`/api/conversations/${id}/messages`, { body }),
 };
 

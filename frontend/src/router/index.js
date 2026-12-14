@@ -210,6 +210,8 @@ const router = createRouter({
   ],
 });
 
+// Guests, unverified accounts, non-administrators and accounts without a
+// villain are sent where they can go on, in this order
 router.beforeEach(async (to) => {
   if (!to.meta.requiresAuth && !to.meta.guestOnly) return true;
 

@@ -7,8 +7,10 @@ export const STORAGE_KEY = 'villfind-theme';
 /** The choices, in the order the navbar button goes through them. */
 export const THEMES = ['auto', 'light', 'dark'];
 
+/** The system's dark mode query, where the browser has matchMedia. */
 const darkQuery = () => window.matchMedia?.('(prefers-color-scheme: dark)');
 
+/** The choice kept on the device, or 'auto'. */
 function readChoice() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -41,12 +43,14 @@ export const useThemeStore = defineStore('theme', () => {
     return systemDark.value ? 'dark' : 'light';
   });
 
+  /** Sets or removes <html data-theme> for the current choice. */
   function apply() {
     const root = document.documentElement;
     if (choice.value === 'auto') root.removeAttribute('data-theme');
     else root.dataset.theme = choice.value;
   }
 
+  /** Applies the theme and keeps it on the device; 'auto' forgets the choice. */
   function choose(theme) {
     if (!THEMES.includes(theme)) return;
     choice.value = theme;

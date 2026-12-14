@@ -9,5 +9,6 @@ export const reviewsApi = {
   mine: (villainId) => sessionApi.get(`/api/villains/${villainId}/review`),
   /** @param {{ stars: number, content: string }} review writes it, or changes the one there is */
   save: (villainId, review) => sessionApi.put(`/api/villains/${villainId}/review`, review),
+  /** Deletes the account's review of the villain. */
   remove: (villainId) => sessionApi.delete(`/api/villains/${villainId}/review`),
 };

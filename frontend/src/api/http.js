@@ -58,6 +58,12 @@ const parseBody = async (response) => {
  *   X-XSRF-TOKEN header of requests that change state, as Laravel's CSRF check expects
  */
 export function createHttpClient({ baseUrl = '', withSession = false } = {}) {
+  /**
+   * Sends one request: the params become the query, the body JSON or
+   * multipart.
+   *
+   * @returns {Promise<{ status: number, data: any }>}
+   */
   async function request(method, url, { body, params } = {}) {
     let target = baseUrl + url;
     const query = params ? new URLSearchParams(params).toString() : '';

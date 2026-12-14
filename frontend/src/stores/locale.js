@@ -18,6 +18,7 @@ export const useLocaleStore = defineStore('locale', () => {
   const current = ref(i18n.global.locale.value);
   const auth = useAuthStore();
 
+  /** Switches the texts, the page's lang attribute and the API's language. */
   function apply(locale) {
     current.value = locale;
     i18n.global.locale.value = locale;
@@ -25,6 +26,7 @@ export const useLocaleStore = defineStore('locale', () => {
     setRequestLanguage(locale);
   }
 
+  /** A choice from the navbar: applied, kept on the device, saved to the account. */
   async function choose(locale) {
     if (!LOCALES.includes(locale) || locale === current.value) return;
 
@@ -41,6 +43,7 @@ export const useLocaleStore = defineStore('locale', () => {
   /** Moves to the next language, for the navbar button. */
   const cycle = () => choose(LOCALES[(LOCALES.indexOf(current.value) + 1) % LOCALES.length]);
 
+  /** Saves the language to the signed-in account, for its emails. */
   async function saveToAccount(locale) {
     try {
       await auth.changeLocale(locale);
@@ -49,6 +52,7 @@ export const useLocaleStore = defineStore('locale', () => {
     }
   }
 
+  // On sign-in, the device's choice wins over the account's
   watch(
     () => auth.user,
     (user) => {

@@ -24,6 +24,7 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null;
   });
 
+  /** Keeps the account of an answer ({ data: user }), as signed in. */
   const setUser = (data) => {
     user.value = data.data;
     loaded.value = true;
@@ -49,8 +50,10 @@ export const useAuthStore = defineStore('auth', () => {
     return pendingFetch;
   }
 
+  /** Asks the server once; later calls resolve at once. */
   const ensureLoaded = () => (loaded.value ? Promise.resolve() : fetchUser());
 
+  /** Signs in with email, password and "remember"; a 422 carries the reason. */
   async function login(credentials) {
     await ensureCsrfCookie();
     const { data } = await sessionApi.post('/api/login', credentials);
@@ -71,6 +74,7 @@ export const useAuthStore = defineStore('auth', () => {
     setUser(data);
   }
 
+  /** Ends the session on the server, then here. */
   async function logout() {
     try {
       await sessionApi.post('/api/logout');
@@ -127,6 +131,7 @@ export const useAuthStore = defineStore('auth', () => {
     setUser(data);
   }
 
+  /** Drops the pending address: the link sent there stops working. */
   async function cancelEmailChange() {
     const { data } = await sessionApi.delete('/api/user/pending-email');
     setUser(data);
@@ -165,6 +170,7 @@ export const useAuthStore = defineStore('auth', () => {
     await sessionApi.put('/api/user/password', payload);
   }
 
+  /** Deletes the account, which signs it out. */
   async function deleteAccount(password) {
     await sessionApi.delete('/api/user', { password });
     signedOut.value = true;

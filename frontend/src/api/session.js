@@ -11,6 +11,7 @@ const client = createHttpClient({ baseUrl: apiOrigin, withSession: true });
  */
 export const ensureCsrfCookie = () => client.get('/sanctum/csrf-cookie');
 
+// Replaced by the auth store; nothing happens before it is created
 let unauthenticatedHandler = () => {};
 
 /**
@@ -21,6 +22,11 @@ export const onUnauthenticated = (handler) => {
   unauthenticatedHandler = handler;
 };
 
+/**
+ * Sends a request of the session API, retrying it once with a new CSRF token
+ * when the old one expired, and telling the auth store when the session is
+ * over.
+ */
 async function request(method, url, options, csrfRetried = false) {
   try {
     return await client.request(method, url, options);
