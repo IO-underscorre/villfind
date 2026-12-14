@@ -11,21 +11,22 @@ import { villainImage } from '@/villainMedia';
 const route = useRoute();
 
 const villain = ref(null);
+// Newest first, as the API sends them
+const reviews = ref([]);
 // loading → ready | missing (unknown or hidden villain) | failed
 const state = ref('loading');
 const showCv = ref(false);
-// The review just sent from this page, shown above the others
-const newReview = ref(null);
 
 const cvUrl = computed(() => villain.value?.cv_url ?? '');
 
 async function loadVillain(slug) {
   state.value = 'loading';
   showCv.value = false;
-  newReview.value = null;
 
   try {
-    villain.value = (await showcaseApi.villain(slug)).data.villain;
+    const { data } = await showcaseApi.villain(slug);
+    villain.value = data.villain;
+    reviews.value = data.reviews;
     state.value = 'ready';
   } catch (error) {
     if (error.response?.status === 404) {
@@ -34,6 +35,19 @@ async function loadVillain(slug) {
       console.error(error);
       state.value = 'failed';
     }
+  }
+}
+
+/**
+ * Show the reviews again after the account wrote, changed or deleted its own,
+ * leaving the rest of the page as it is.
+ */
+async function refreshReviews() {
+  try {
+    reviews.value = (await showcaseApi.villain(villain.value.slug)).data.reviews;
+  } catch (error) {
+    // The form already said the review was saved: the list catches up next time
+    console.error(error);
   }
 }
 
@@ -157,40 +171,29 @@ function downloadCv() {
         </h4>
         <hr class="mb-20" />
         <div class="cont-reviews">
-          <div v-if="newReview">
-            <div class="review">
-              <div>
-                <strong>{{ newReview.full_name }}</strong>
-              </div>
-              <div>
-                <em>{{ formatDate(newReview.created_at) }}</em>
-              </div>
-              <div class="villain-reviews mb-10">
-                <span v-for="star in 5" :key="star" class="star">
-                  {{ star <= newReview.rating_id ? '★' : '☆' }}
-                </span>
-              </div>
-
-              <p class="mb-10">
-                {{ newReview.content }}
-              </p>
-              <hr class="mb-10" />
-            </div>
-          </div>
-          <div class="review" v-for="(review, index) in villain.ratings" :key="index">
+          <p v-if="!reviews.length" class="no-reviews">No reviews yet.</p>
+          <div class="review" v-for="review in reviews" :key="review.id">
             <div>
-              <strong>{{ review.pivot.full_name }}</strong>
+              <strong>{{ review.author ?? 'Former client' }}</strong>
+              <small
+                v-if="review.anonymous"
+                class="anonymous"
+                title="Written without an account, before reviews needed one"
+              >
+                anonymous</small
+              >
             </div>
             <div>
-              <em>{{ formatDate(review.pivot.created_at) }}</em>
+              <em>{{ formatDate(review.posted_at) }}</em>
+              <em v-if="review.edited_at"> · edited</em>
             </div>
-            <div class="villain-reviews mb-10" v-if="review.value">
+            <div class="villain-reviews mb-10">
               <span v-for="star in 5" :key="star" class="star">
-                {{ star <= review.value ? '★' : '☆' }}
+                {{ star <= review.stars ? '★' : '☆' }}
               </span>
             </div>
-            <p class="mb-10">
-              {{ review.pivot.content }}
+            <p class="mb-10" v-if="review.content">
+              {{ review.content }}
             </p>
             <hr class="mb-10" />
           </div>
@@ -198,11 +201,7 @@ function downloadCv() {
       </div>
     </div>
     <ContactForm :villainData="villain" id="contact-villain" />
-    <ReviewForm
-      :villainData="villain"
-      @review-sent="(review) => (newReview = review)"
-      id="review-villain"
-    />
+    <ReviewForm :villainData="villain" @changed="refreshReviews" id="review-villain" />
   </div>
 </template>
 
@@ -269,8 +268,17 @@ function downloadCv() {
       height: 200px;
       overflow-y: auto;
 
-      span {
+      .star {
         @include text-clipping-gold;
+      }
+
+      .anonymous {
+        margin-left: 0.5em;
+        color: var(--clr-text-muted);
+      }
+
+      .no-reviews {
+        color: var(--clr-text-muted);
       }
     }
   }

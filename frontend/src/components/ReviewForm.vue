@@ -1,11 +1,20 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { showcaseApi } from '@/api/showcase';
+import { computed, reactive, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { reviewsApi } from '@/api/reviews';
+import { errorMessage, validationErrors } from '@/api/session';
+import { useAuthStore } from '@/stores/auth';
+import FormAlert from './account/FormAlert.vue';
 import AppLoader from './common/AppLoader.vue';
 
 /**
- * The form that reviews a villain: a name, from 1 to 5 stars and an
- * optional comment. Emits the review once saved, for the page to show it.
+ * The signed-in account's review of a villain: from 1 to 5 stars and an
+ * optional comment, under the account's name. The account writes it once,
+ * then changes or deletes it here. Guests are asked to sign in, unconfirmed
+ * accounts to confirm their address, and a villain's owner cannot review it.
+ *
+ * Emits "changed" after every save or deletion, for the page to show the
+ * reviews again.
  */
 const props = defineProps({
   villainData: {
@@ -14,99 +23,190 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['review-sent']);
+const emit = defineEmits(['changed']);
 
-const form = reactive({
-  full_name: '',
-  rating_id: 0,
-  content: '',
-});
-// idle, sending, sent or failed
-const status = ref('idle');
-const errorStars = ref(false);
+const auth = useAuthStore();
+const route = useRoute();
+
+// The account's review as saved, or null
+const saved = ref(null);
+const form = reactive({ stars: 0, content: '' });
+// loading, ready, saving or deleting
+const status = ref('loading');
+const errors = ref({});
+const failure = ref('');
+const notice = ref('');
 // The star under the pointer, or the chosen one
 const hoverStars = ref(0);
 
-function setStars(star) {
-  form.rating_id = star;
-  errorStars.value = false;
+const isOwnVillain = computed(() => auth.villain?.id === props.villainData.id);
+const canReview = computed(() => auth.isAuthenticated && auth.isVerified && !isOwnVillain.value);
+const busy = computed(() => status.value === 'saving' || status.value === 'deleting');
+// Back to this page after signing in
+const loginLink = computed(() => ({ name: 'AccountLogin', query: { redirect: route.path } }));
+
+function fill(review) {
+  saved.value = review;
+  form.stars = review?.stars ?? 0;
+  form.content = review?.content ?? '';
+  hoverStars.value = form.stars;
 }
 
-async function sendReview() {
-  if (form.rating_id === 0) {
-    errorStars.value = true;
+async function loadReview() {
+  status.value = 'loading';
+  failure.value = '';
+  notice.value = '';
+  errors.value = {};
+
+  try {
+    fill((await reviewsApi.mine(props.villainData.id)).data.data);
+  } catch (error) {
+    fill(null);
+    failure.value = errorMessage(error);
+  } finally {
+    status.value = 'ready';
+  }
+}
+
+// The page is public: ask who is signed in, then load the account's review,
+// again when another villain opens or the account changes
+auth.ensureLoaded();
+watch(
+  [() => props.villainData.id, canReview],
+  ([, allowed]) => {
+    if (allowed) loadReview();
+  },
+  { immediate: true },
+);
+
+function setStars(star) {
+  form.stars = star;
+  hoverStars.value = star;
+  errors.value = { ...errors.value, stars: undefined };
+}
+
+async function save() {
+  if (!form.stars) {
+    errors.value = { stars: ['Choose from 1 to 5 stars.'] };
     return;
   }
 
-  const review = { ...form, villain_id: props.villainData.id };
-  status.value = 'sending';
+  status.value = 'saving';
+  failure.value = '';
+  notice.value = '';
+  errors.value = {};
+  const isNew = !saved.value;
 
   try {
-    await showcaseApi.sendReview(review);
-    status.value = 'sent';
-    emit('review-sent', { ...review, created_at: new Date() });
+    fill((await reviewsApi.save(props.villainData.id, { ...form })).data.data);
+    notice.value = isNew ? 'Your review is published.' : 'Your review is updated.';
+    emit('changed');
   } catch (error) {
-    console.error(error);
-    status.value = 'failed';
+    errors.value = validationErrors(error);
+    if (!Object.keys(errors.value).length) failure.value = errorMessage(error);
+  } finally {
+    status.value = 'ready';
+  }
+}
+
+async function remove() {
+  status.value = 'deleting';
+  failure.value = '';
+  notice.value = '';
+
+  try {
+    await reviewsApi.remove(props.villainData.id);
+    fill(null);
+    notice.value = 'Your review is deleted.';
+    emit('changed');
+  } catch (error) {
+    failure.value = errorMessage(error);
+  } finally {
+    status.value = 'ready';
   }
 }
 </script>
 
 <template>
-  <div class="review_sent" v-if="status === 'sent'">
-    <h1>Your review has been successfully sent</h1>
-  </div>
-  <div class="loader" v-else-if="status === 'sending'">
-    <AppLoader />
-  </div>
-  <div class="review_error" v-else-if="status === 'failed'">
-    <h1>Error: Review not sent!</h1>
-    <h4>(Stars are required)</h4>
-  </div>
-  <div v-else class="reviews-container">
-    <h2>Make a review</h2>
+  <div class="reviews-container">
+    <h2>{{ saved ? 'Your review' : 'Make a review' }}</h2>
 
-    <!-- Form to add a new review -->
-    <form @submit.prevent="sendReview" method="POST" class="review-form">
+    <div v-if="!auth.loaded" class="loader"><AppLoader /></div>
+
+    <p v-else-if="!auth.isAuthenticated" class="prompt">
+      <RouterLink :to="loginLink">Sign in</RouterLink> or
+      <RouterLink :to="{ name: 'AccountRegister' }">create an account</RouterLink>
+      to review {{ villainData.name }}.
+    </p>
+
+    <p v-else-if="isOwnVillain" class="prompt">
+      This is your villain: clients review it here, and you read their reviews in the
+      <RouterLink :to="{ name: 'DashboardReviews' }">dashboard</RouterLink>.
+    </p>
+
+    <p v-else-if="!auth.isVerified" class="prompt">
+      Confirm your email address to write reviews: we sent you a link.
+      <RouterLink :to="{ name: 'AccountHome' }">Send it again</RouterLink>
+    </p>
+
+    <div v-else-if="status === 'loading'" class="loader"><AppLoader /></div>
+
+    <form v-else @submit.prevent="save" class="review-form" novalidate>
+      <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
+      <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
+
+      <p class="author">
+        Signed as <strong>{{ auth.user.name }}</strong>: your name is shown with your review.
+      </p>
+
       <div class="form-group">
-        <label for="fullName">Full Name: *</label>
-        <input
-          type="text"
-          id="fullName"
-          v-model="form.full_name"
-          required
-          placeholder="Your full name"
-        />
+        <label id="review-stars-label">Stars: *</label>
+        <div class="interactive-stars" role="radiogroup" aria-labelledby="review-stars-label">
+          <button
+            v-for="star in 5"
+            :key="star"
+            type="button"
+            class="star"
+            role="radio"
+            :aria-checked="form.stars === star"
+            :aria-label="`${star} ${star === 1 ? 'star' : 'stars'}`"
+            @mouseover="hoverStars = star"
+            @mouseleave="hoverStars = form.stars"
+            @click="setStars(star)"
+          >
+            <i :class="star <= hoverStars ? 'fas fa-star' : 'far fa-star'" aria-hidden="true"></i>
+          </button>
+        </div>
+        <small v-if="errors.stars" class="error-message">{{ errors.stars[0] }}</small>
       </div>
 
       <div class="form-group">
-        <label for="content">Comment:</label>
+        <label for="review-content">Comment:</label>
         <textarea
-          id="content"
-          name="content"
+          id="review-content"
           rows="6"
+          maxlength="1000"
           v-model="form.content"
           placeholder="Your review"
         ></textarea>
+        <small v-if="errors.content" class="error-message">{{ errors.content[0] }}</small>
       </div>
 
-      <div class="form-group">
-        <label>Stars: *</label>
-        <div class="interactive-stars" id="star_review">
-          <i
-            v-for="star in 5"
-            :key="star"
-            class="star"
-            :class="star <= hoverStars ? 'fas fa-star' : 'far fa-star'"
-            @mouseover="hoverStars = star"
-            @mouseleave="hoverStars = form.rating_id || 0"
-            @click="setStars(star)"
-          ></i>
-        </div>
-        <small v-if="errorStars" class="error-message">Minimun stars 1</small>
+      <div class="actions">
+        <button
+          v-if="saved"
+          type="button"
+          class="btn btn-secondary"
+          :disabled="busy"
+          @click="remove"
+        >
+          {{ status === 'deleting' ? 'Deleting…' : 'Delete review' }}
+        </button>
+        <button type="submit" class="btn btn-gold" :disabled="busy">
+          <template v-if="status === 'saving'">Saving…</template>
+          <template v-else>{{ saved ? 'Save changes' : 'Publish review' }}</template>
+        </button>
       </div>
-
-      <button type="submit" class="btn btn-gold">Submit Review</button>
     </form>
   </div>
 </template>
@@ -119,16 +219,34 @@ async function sendReview() {
   background-color: var(--clr-bg);
   border-radius: 10px;
 
-  button {
-    float: right;
-    margin-bottom: 30px;
-  }
-
   h2 {
     @include text-clipping-gold;
     font-size: 1.5rem;
     margin-bottom: 20px;
   }
+}
+
+.prompt,
+.author {
+  color: var(--clr-text-muted);
+  line-height: 1.5;
+
+  a {
+    color: var(--clr-accent);
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  strong {
+    color: var(--clr-heading);
+  }
+}
+
+.author {
+  margin-bottom: 20px;
 }
 
 .review-form {
@@ -140,17 +258,14 @@ async function sendReview() {
 
     small.error-message {
       display: block;
-      color: red;
+      color: var(--clr-danger);
     }
 
     label {
       font-weight: 700;
-      // ??????????????????????????????????
-      // color: var(--clr-brand-secondary);
       color: var(--clr-text-muted);
     }
 
-    input,
     textarea {
       width: 100%;
       padding: 12px;
@@ -167,33 +282,24 @@ async function sendReview() {
     font-size: 1.5rem;
 
     .star {
+      padding: 0 0.1em;
+      border: none;
+      background: none;
+      font-size: inherit;
       cursor: pointer;
-      transition: color 0.2s;
-      @include text-clipping-gold;
 
-      &:hover {
+      i {
         @include text-clipping-gold;
       }
     }
   }
-}
 
-.review_sent {
-  @include text-clipping-gold;
-  min-height: 50vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  text-align: center;
-}
-
-.review_error {
-  text-align: center;
-  background: var(--clr-danger);
-  background-clip: text;
-  color: transparent;
-  margin: 70px 0;
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8em;
+    margin-bottom: 30px;
+  }
 }
 
 @media screen and (max-width: 786px) {
