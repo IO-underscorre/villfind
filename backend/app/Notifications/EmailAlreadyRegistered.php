@@ -38,12 +38,12 @@ class EmailAlreadyRegistered extends Notification implements ShouldBeEncrypted, 
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('This address already has an account')
-            ->greeting('You are already one of us')
-            ->line('Someone asked to move a Villfind account to this address, but it already has an account of its own. Nothing changed.')
-            ->line('If it was you, sign in with this address instead. Forgot its password? Choose a new one.')
-            ->action('Reset your password', FrontendUrl::to('account/forgot-password'))
-            ->line('If you did not ask for this, ignore this email.')
-            ->salutation('The Villfind crew');
+            ->subject(__('This address already has an account'))
+            ->greeting(__('You are already one of us'))
+            ->line(__('Someone asked to move a Villfind account to this address, but it already has an account of its own. Nothing changed.'))
+            ->line(__('If it was you, sign in with this address instead. Forgot its password? Choose a new one.'))
+            ->action(__('Reset your password'), FrontendUrl::to('account/forgot-password'))
+            ->line(__('If you did not ask for this, ignore this email.'))
+            ->salutation(__('The Villfind crew'));
     }
 }

@@ -38,11 +38,11 @@ class PasswordChanged extends Notification implements ShouldBeEncrypted, ShouldQ
     public function toMail(User $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Your password was changed')
-            ->greeting('Your password was changed')
-            ->line('The password of your Villfind account was just changed. If it was you, there is nothing else to do.')
-            ->line('If it was not you, someone may know your password: reset it now. A reset signs everyone else out.')
-            ->action('Reset your password', FrontendUrl::to('account/forgot-password'))
-            ->salutation('The Villfind crew');
+            ->subject(__('Your password was changed'))
+            ->greeting(__('Your password was changed'))
+            ->line(__('The password of your Villfind account was just changed. If it was you, there is nothing else to do.'))
+            ->line(__('If it was not you, someone may know your password: reset it now. A reset signs everyone else out.'))
+            ->action(__('Reset your password'), FrontendUrl::to('account/forgot-password'))
+            ->salutation(__('The Villfind crew'));
     }
 }

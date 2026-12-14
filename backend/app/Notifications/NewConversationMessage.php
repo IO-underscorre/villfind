@@ -48,10 +48,10 @@ class NewConversationMessage extends Notification implements ShouldBeEncrypted, 
             : [$conversation->user?->name, "dashboard/conversations/{$conversation->id}"];
 
         return (new MailMessage)
-            ->subject("New message from {$sender}")
-            ->greeting("{$sender} wrote to you")
+            ->subject(__('New message from :name', ['name' => $sender]))
+            ->greeting(__(':name wrote to you', ['name' => $sender]))
             ->line(Str::limit($this->message->body, 300))
-            ->action('Read and reply', FrontendUrl::to($link))
-            ->salutation('The Villfind crew');
+            ->action(__('Read and reply'), FrontendUrl::to($link))
+            ->salutation(__('The Villfind crew'));
     }
 }

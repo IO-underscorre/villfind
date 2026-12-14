@@ -26,10 +26,15 @@ class RequestEmailChange
         // An address that already has an account (deleted ones included, as
         // the unique index counts them) gets a notice instead of a link, and
         // the user sees the same answer: who is registered stays private
-        $taken = User::withTrashed()->where('email', $email)->exists();
+        // The locale column is never null, so a value means the address is taken
+        $ownerLocale = User::withTrashed()->where('email', $email)->value('locale');
 
-        Notification::route('mail', $email)->notify(
-            $taken ? new EmailAlreadyRegistered : new ConfirmNewEmailAddress($user, $email)
-        );
+        // Written in the language of whoever reads it: the account that owns
+        // the address, or the user who asked for the link
+        $notification = $ownerLocale !== null
+            ? (new EmailAlreadyRegistered)->locale($ownerLocale)
+            : (new ConfirmNewEmailAddress($user, $email))->locale($user->preferredLocale());
+
+        Notification::route('mail', $email)->notify($notification);
     }
 }

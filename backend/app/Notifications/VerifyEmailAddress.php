@@ -31,13 +31,13 @@ class VerifyEmailAddress extends VerifyEmail implements ShouldBeEncrypted, Shoul
     protected function buildMailMessage($url): MailMessage
     {
         return (new MailMessage)
-            ->subject('Confirm your email address')
-            ->greeting('Welcome to the dark side!')
-            ->line('Your villain is almost ready to be hired. Confirm that this address is yours to open your dashboard.')
-            ->action('Confirm email address', $url)
-            ->line('The link expires in '.Config::get('auth.verification.expire', 60).' minutes.')
-            ->line('If you did not create an account on Villfind, ignore this email: nothing happens without the confirmation.')
-            ->salutation('The Villfind crew');
+            ->subject(__('Confirm your email address'))
+            ->greeting(__('Welcome to the dark side!'))
+            ->line(__('Your account is almost ready. Confirm that this address is yours to write to villains, review them and open your dashboard.'))
+            ->action(__('Confirm email address'), $url)
+            ->line(__('The link expires in :minutes minutes.', ['minutes' => Config::get('auth.verification.expire', 60)]))
+            ->line(__('If you did not create an account on Villfind, ignore this email: nothing happens without the confirmation.'))
+            ->salutation(__('The Villfind crew'));
     }
 
     protected function verificationUrl($notifiable): string

@@ -75,13 +75,14 @@ test('the api writes its own messages in italian', function () {
         ->assertJsonPath('message', 'Non hai ancora un villain: crealo prima.');
 });
 
-test('every message the api translates has its italian line', function () {
+test('every message the api and its emails translate has its italian line', function () {
     $italian = json_decode(file_get_contents(lang_path('it.json')), true);
-    $sources = collect(File::allFiles(app_path()))
+    $sources = collect([...File::allFiles(app_path()), ...File::allFiles(resource_path('views'))])
         ->map(fn ($file) => $file->getContents())
         ->implode("\n");
 
-    preg_match_all("/__\\('((?:[^'\\\\]|\\\\.)+)'\\)/", $sources, $matches);
+    // Keys with placeholders are followed by their replacements
+    preg_match_all("/__\\('((?:[^'\\\\]|\\\\.)+)'\\s*[,)]/", $sources, $matches);
 
     $missing = collect($matches[1])
         ->map(fn (string $key) => stripslashes($key))

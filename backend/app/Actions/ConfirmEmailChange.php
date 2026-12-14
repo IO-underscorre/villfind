@@ -49,6 +49,6 @@ class ConfirmEmailChange
 
         // Sent to the old address: if someone else moved the account, its
         // owner still hears about it
-        Notification::route('mail', $oldEmail)->notify(new EmailAddressChanged($newEmail));
+        Notification::route('mail', $oldEmail)->notify((new EmailAddressChanged($newEmail))->locale($user->preferredLocale()));
     }
 }

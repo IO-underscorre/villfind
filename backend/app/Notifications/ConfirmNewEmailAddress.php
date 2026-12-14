@@ -53,13 +53,13 @@ class ConfirmNewEmailAddress extends Notification implements ShouldBeEncrypted, 
         $minutes = Config::get('auth.verification.expire', 60);
 
         return (new MailMessage)
-            ->subject('Confirm your new email address')
-            ->greeting('A new address for your lair')
-            ->line('You asked to move your Villfind account to this address. Confirm it, and from then on you sign in with it.')
-            ->action('Confirm new address', $this->confirmationUrl($minutes))
-            ->line("The link expires in {$minutes} minutes. Until you open it, nothing changes: you keep signing in with your current address.")
-            ->line('If you did not ask for this, ignore this email.')
-            ->salutation('The Villfind crew');
+            ->subject(__('Confirm your new email address'))
+            ->greeting(__('A new address for your lair'))
+            ->line(__('You asked to move your Villfind account to this address. Confirm it, and from then on you sign in with it.'))
+            ->action(__('Confirm new address'), $this->confirmationUrl($minutes))
+            ->line(__('The link expires in :minutes minutes. Until you open it, nothing changes: you keep signing in with your current address.', ['minutes' => $minutes]))
+            ->line(__('If you did not ask for this, ignore this email.'))
+            ->salutation(__('The Villfind crew'));
     }
 
     private function confirmationUrl(int $minutes): string

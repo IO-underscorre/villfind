@@ -212,15 +212,11 @@ class PageController extends Controller
     {
         $new_mess = Message::create($request->validated());
 
-        // Notify the user who owns the villain (villain ids are not user ids)
-        $villainMail = Villain::findOrFail($new_mess->villain_id)->user()->value('email');
+        // Notify the user who owns the villain (villain ids are not user ids),
+        // in the language their account keeps
+        $owner = Villain::findOrFail($new_mess->villain_id)->user;
 
-        $data = (object) [
-            'name' => $request->full_name,
-            'villainEmail' => $villainMail,
-        ];
-
-        Mail::to($data->villainEmail)->send(new UserContacted($data));
+        Mail::to($owner)->send(new UserContacted($new_mess));
 
         return response()->json(['message' => __('Message saved successfully!'), 'data' => $new_mess], 201);
     }

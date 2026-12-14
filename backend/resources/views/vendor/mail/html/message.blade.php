@@ -22,9 +22,9 @@
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
-You received this email because this address is used by an account on {{ config('app.name') }}.
+{{ __('You received this email because this address is used by an account on :app.', ['app' => config('app.name')]) }}
 
-© {{ date('Y') }} {{ config('app.name') }}. Villains for hire, heroes not included.
+© {{ date('Y') }} {{ config('app.name') }}. {{ __('Villains for hire, heroes not included.') }}
 </x-mail::footer>
 </x-slot:footer>
 </x-mail::layout>

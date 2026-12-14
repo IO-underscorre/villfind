@@ -40,11 +40,11 @@ class EmailAddressChanged extends Notification implements ShouldBeEncrypted, Sho
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Your email address was changed')
-            ->greeting('Your account has moved')
-            ->line('Your Villfind account now uses '.self::mask($this->newEmail).' to sign in and receive emails. This address no longer does.')
-            ->line('If it was you, there is nothing else to do. If it was not, someone may have access to your account: write to us right away at '.Config::get('mail.from.address').'.')
-            ->salutation('The Villfind crew');
+            ->subject(__('Your email address was changed'))
+            ->greeting(__('Your account has moved'))
+            ->line(__('Your Villfind account now uses :email to sign in and receive emails. This address no longer does.', ['email' => self::mask($this->newEmail)]))
+            ->line(__('If it was you, there is nothing else to do. If it was not, someone may have access to your account: write to us right away at :address.', ['address' => Config::get('mail.from.address')]))
+            ->salutation(__('The Villfind crew'));
     }
 
     /**

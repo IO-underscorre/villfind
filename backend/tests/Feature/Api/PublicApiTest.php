@@ -5,21 +5,6 @@ use App\Models\Rating;
 use App\Models\Sponsorship;
 use Illuminate\Support\Facades\Mail;
 
-/**
- * The fields of the contact form on a villain's page.
- *
- * @return array<string, mixed>
- */
-function contactMessage(int $villainId): array
-{
-    return [
-        'villain_id' => $villainId,
-        'full_name' => 'A Fan',
-        'email' => 'fan@example.com',
-        'content' => 'A message long enough to be valid.',
-    ];
-}
-
 test('a message is mailed to the owner of the villain', function () {
     Mail::fake();
     [$user, $villain, $otherUser] = $this->createMismatchedVillains();

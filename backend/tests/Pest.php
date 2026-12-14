@@ -57,3 +57,18 @@ function conversationBetween(User $client, Villain $villain, string $body = 'Can
 
     return $conversation;
 }
+
+/**
+ * The fields of the contact form on a villain's page.
+ *
+ * @return array<string, mixed>
+ */
+function contactMessage(int $villainId): array
+{
+    return [
+        'villain_id' => $villainId,
+        'full_name' => 'A Fan',
+        'email' => 'fan@example.com',
+        'content' => 'A message long enough to be valid.',
+    ];
+}

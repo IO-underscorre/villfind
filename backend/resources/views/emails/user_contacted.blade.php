@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html>
+<x-mail::message>
+# {{ __(':name wrote to you', ['name' => $name]) }}
 
-<head>
-    <title>Contact Confirmation</title>
-</head>
+{{ __('A client sent a message to your villain through the contact form.') }}
 
-<body>
-    <p>You have received a new message from: {{ $data->name }}.</p>
-</body>
+<x-mail::button :url="$url">
+{{ __('Read the message') }}
+</x-mail::button>
 
-</html>
+{{ __('The Villfind crew') }}
+</x-mail::message>

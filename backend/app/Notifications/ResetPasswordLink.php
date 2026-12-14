@@ -34,13 +34,13 @@ class ResetPasswordLink extends ResetPassword implements ShouldBeEncrypted, Shou
         $expire = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
         return (new MailMessage)
-            ->subject('Reset your password')
-            ->greeting('Lost your secret code?')
-            ->line('Someone asked to reset the password of your Villfind account. If it was you, choose a new one:')
-            ->action('Choose a new password', $url)
-            ->line("The link expires in {$expire} minutes and works only once.")
-            ->line('If you did not ask for it, ignore this email: your password stays the same.')
-            ->salutation('The Villfind crew');
+            ->subject(__('Reset your password'))
+            ->greeting(__('Lost your secret code?'))
+            ->line(__('Someone asked to reset the password of your Villfind account. If it was you, choose a new one:'))
+            ->action(__('Choose a new password'), $url)
+            ->line(__('The link expires in :minutes minutes and works only once.', ['minutes' => $expire]))
+            ->line(__('If you did not ask for it, ignore this email: your password stays the same.'))
+            ->salutation(__('The Villfind crew'));
     }
 
     protected function resetUrl($notifiable): string
