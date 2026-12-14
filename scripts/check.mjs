@@ -164,7 +164,7 @@ async function start(c) {
         const db = { host: env.DB_HOST || '127.0.0.1', port: Number(env.DB_PORT) || 3306 };
         if (!(await isListening(db))) {
             c.output = [
-                `Nothing answers on ${db.host}:${db.port}: start it with npm run db:start, or npm run dev.`,
+                `Nothing answers on ${db.host}:${db.port}: start it with npm run dev -- db, or the whole stack with npm run dev.`,
             ];
             return finish(c, false, 'MySQL is not running');
         }

@@ -138,10 +138,10 @@ Scoop keeps `my.ini` across updates, so this is a one-time step.
 To run it alone, as now to create the database, use a dedicated terminal (Ctrl+C to stop it):
 
 ```powershell
-npm run db:start      # from the project root, same as: mysqld --console
+npm run dev -- db     # from the project root: only MySQL, of the services of npm run dev
 ```
 
-The server is up when `ready for connections` appears.
+The server is up when its row gets a green dot and the heading says `ready`.
 
 ### Create the databases
 

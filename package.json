@@ -10,13 +10,9 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000",
-    "dev:web": "npm run dev -w frontend",
-    "dev:queue": "php backend/artisan queue:listen --tries=3 --timeout=60",
     "build": "npm run build --workspaces",
     "test:web": "npm run test -w frontend",
     "test:api": "cd backend && php artisan test",
-    "db:start": "mysqld --console",
     "db:fresh": "php backend/artisan migrate:fresh --seed",
     "check": "node scripts/check.mjs",
     "lint": "eslint .",

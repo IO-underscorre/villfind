@@ -7,9 +7,7 @@ start is in [SETUP.md](SETUP.md).
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | starts the whole stack and keeps it running, on [the board](#the-board) |
-| `npm run dev:api` / `dev:web` / `dev:queue` | one process of it alone, with all its output: Laravel on :8000, Vite on :5174, the queue worker |
-| `npm run db:start` | MySQL in the foreground |
+| `npm run dev` | starts the whole stack and keeps it running, on [the board](#the-board); `npm run dev -- db` [only the services named](#only-some-services) |
 | `npm run db:fresh` | drops every table and seeds the database again: it wipes the data |
 | `npm run check` | runs every check CI runs, on the board; `npm run check -- eslint pest` only those named |
 | `npm run lint` | ESLint on the JavaScript and Vue files |
@@ -71,13 +69,27 @@ The `stripe` and `mail` rows appear only when `backend/.env` uses them: see
 on this computer only.
 
 MySQL and Mailpit are started only when nothing answers on their port yet. A server already
-running, started by `npm run db:start` in another terminal or as a Windows service, is used as
+running, started by `npm run dev -- db` in another terminal or as a Windows service, is used as
 it is (`already running`) and stays up after Ctrl+C. The queue worker waits for MySQL
 (`waiting for db`), since it reads its jobs from the database.
 
 A fresh clone that lacks something gets a red row that says what to do instead of a crash:
 `backend/.env missing`, `run composer install in backend/`, `run npm install`. A port taken by
 another program gives `port 8000 already in use`.
+
+### Only some services
+
+Name the rows to start only them:
+
+```powershell
+npm run dev -- db          # MySQL alone: for the backend tests, npm run db:fresh, the mysql client
+npm run dev -- api queue   # the API and the queue worker, with MySQL, which the worker waits for
+```
+
+A service comes with the one it waits for. The board is the same, with fewer rows; Laravel's
+log is read when `api` or `queue` runs. A name that is not a row stops at once with exit code 2,
+and so do `stripe` and `mail` when `backend/.env` does not use them: the message says what to
+set.
 
 ### What the rows count
 
@@ -117,8 +129,9 @@ every start. To follow one while it runs:
 Get-Content -Wait .dev-logs\api.log
 ```
 
-To see a single process with all its output in the terminal, run it alone: `npm run dev:api`,
-`dev:web`, `dev:queue`, `db:start`.
+To read a process's output in the terminal as it comes, without the board, run its command from
+[What it starts](#what-it-starts) in a terminal of its own: `mysqld --console`,
+`php artisan serve` in `backend/`, `npm run dev -w frontend`…
 
 ### Stopping
 
@@ -168,7 +181,7 @@ npm run check -- eslint vitest
 
 `pest` needs MySQL running: when nothing answers on the port of `backend/.env` it fails at once
 with `MySQL is not running`, without waiting for the tests to time out. Start it with
-`npm run db:start` or `npm run dev`.
+`npm run dev -- db`, or with the whole stack.
 
 The exit code is 0 when everything passed, 1 when a check failed, 2 for a check name that does
 not exist, 130 when stopped with Ctrl+C.
@@ -186,14 +199,19 @@ They use Node only, with no packages. The fields of a service and of a check are
 the comment above their list.
 
 - **A new service** for `npm run dev`: an entry in the list of services at the top of
-  `dev.mjs`, with its command (the same as its `dev:*` script, if it has one) and how to tell
-  it is ready: a `port` that answers, or a `readyLine` in its output.
+  `dev.mjs`, with its command and how to tell it is ready: a `port` that answers, or a
+  `readyLine` in its output. An optional one gets `unused` too: what to set in `backend/.env`
+  to use it.
 - **A new check** for `npm run check`: a script in `package.json`, then an entry naming it
   in the list of checks at the top of `check.mjs`, with a `result` that reads the short
   result from its output.
 
-Two choices to keep:
+Three choices to keep:
 
+- **The commands of the services are written only in `dev.mjs`**, not as scripts of
+  `package.json`. Through npm each would run under a process of npm, and its row would follow
+  that process (its start, its end, the kill) instead of the service's. The checks are the
+  opposite: commands that end, run as the scripts they are.
 - **No keyboard shortcuts.** Reading single keys turns off, on Windows, the Ctrl+C that the
   console sends to every process, and MySQL needs it to stop cleanly.
 - **A process is killed with its children** (`taskkill /T` on Windows): `artisan serve` and

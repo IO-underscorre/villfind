@@ -6,8 +6,11 @@
  * scroll only errors and warnings, from the processes' output and from Laravel's log in
  * backend/storage/logs; the full output of each process goes to .dev-logs/<name>.log.
  *
+ * `npm run dev -- db` starts only the services named, with the ones they wait for: `queue`
+ * brings `db`. A name that is not a service, or one that backend/.env does not use, exits with 2.
+ *
  * MySQL and Mailpit are started only when nothing listens on their port yet: a server already
- * running (a Windows service, `npm run db:start` in another terminal) is used and left running.
+ * running (a Windows service, `npm run dev -- db` in another terminal) is used and left running.
  * Ctrl+C stops the rest; pressed twice, it kills what is still stopping.
  *
  * There are no keyboard shortcuts on purpose: reading single keys turns off, on Windows, the
@@ -68,13 +71,17 @@ function classify(line) {
 }
 
 /**
- * The processes, in the order of their rows, with the same commands as the `dev:*` and
- * `db:start` scripts of package.json. `port` is where the service answers once ready;
- * `readyLine` marks it ready instead, for a service without a port; `reuse` takes a server
- * already on the port as it is; `after` names the service it waits for; `activity` counts the
- * lines that mean work done, for the row.
+ * The processes, in the order of their rows. Their commands are written only here, not as
+ * scripts of package.json: through npm each would run under a process of npm, which its row
+ * would follow (its start, its end, the kill) instead of the service's.
+ *
+ * `missing` is what a fresh clone lacks to start it, said in its row; `unused` why backend/.env
+ * does not use an optional service, which then has no row. `port` is where the service answers
+ * once ready; `readyLine` marks it ready instead, for a service without a port; `reuse` takes a
+ * server already on the port as it is; `after` names the service it waits for; `activity`
+ * counts the lines that mean work done, for the row.
  */
-const services = [
+const all = [
     {
         name: 'web',
         label: 'http://localhost:5174',
@@ -111,8 +118,9 @@ const services = [
         after: usesMysql ? 'db' : null,
         activity: { line: /\bDONE$/, text: (n) => `${plural(n, 'job')} done` },
     },
-    usesStripeCli && {
+    {
         name: 'stripe',
+        unused: usesStripeCli ? null : 'set STRIPE_WEBHOOK_SECRET in backend/.env (docs/SETUP.md)',
         label: 'webhooks → api',
         command: 'stripe',
         args: ['listen', '--forward-to', 'http://127.0.0.1:8000/api/stripe/webhook'],
@@ -122,8 +130,11 @@ const services = [
         classify: (line) => (/<--\s+\[[45]\d\d\]/.test(line) ? 'error' : classify(line)),
         activity: { line: /-->/, text: (n) => plural(n, 'event') },
     },
-    usesMailpit && {
+    {
         name: 'mail',
+        unused: usesMailpit
+            ? null
+            : 'send the emails to 127.0.0.1:1025 in backend/.env (docs/SETUP.md)',
         label: 'http://127.0.0.1:8025',
         command: 'mailpit',
         // Mailpit listens on every network interface by default: the inbox stays on this computer
@@ -132,8 +143,9 @@ const services = [
         port: { host: '127.0.0.1', port: 1025 },
         reuse: true,
     },
-    usesMysql && {
+    {
         name: 'db',
+        unused: usesMysql ? null : `backend/.env uses ${env.DB_CONNECTION}, not MySQL`,
         label: `mysql://${dbHost}:${dbPort}`,
         command: localHosts.includes(dbHost) ? 'mysqld' : null,
         args: ['--console'],
@@ -145,19 +157,53 @@ const services = [
         // InnoDB writes its buffers to disk before stopping
         graceMs: 30000,
     },
-]
-    .filter(Boolean)
-    .map((service) => ({
-        classify,
-        graceMs: 5000,
-        state: 'pending',
-        recent: [],
-        done: 0,
-        errors: 0,
-        warnings: 0,
-        ...service,
-    }));
-const api = services.find((s) => s.name === 'api');
+].map((service) => ({
+    classify,
+    graceMs: 5000,
+    state: 'pending',
+    recent: [],
+    done: 0,
+    errors: 0,
+    warnings: 0,
+    ...service,
+}));
+
+/** Ends before anything starts, with exit code 2 as `npm run check` does for a wrong name. */
+function refuse(message) {
+    console.error(message);
+    process.exit(2);
+}
+
+/**
+ * The services named after `npm run dev --`, each with the ones it waits for, in the order of
+ * the rows; every service in use when none is named.
+ */
+function select(names) {
+    const unknown = names.filter((name) => !all.some((s) => s.name === name));
+    if (unknown.length) {
+        refuse(
+            `Unknown service: ${unknown.join(', ')}. The services: ${all.map((s) => s.name).join(', ')}.`,
+        );
+    }
+    if (!names.length) return all.filter((s) => !s.unused);
+
+    const wanted = new Set();
+    const add = (name) => {
+        if (!name || wanted.has(name)) return;
+        wanted.add(name);
+        add(all.find((s) => s.name === name).after);
+    };
+    names.forEach(add);
+    const selected = all.filter((s) => wanted.has(s.name));
+    const unused = selected.filter((s) => s.unused);
+    if (unused.length) refuse(unused.map((s) => `${s.name} is not used: ${s.unused}.`).join('\n'));
+    return selected;
+}
+
+const services = select(process.argv.slice(2));
+// Laravel's log is read while Laravel runs. Most of what it logs comes from the API's requests:
+// it counts in that row, or in the queue's when the API is not started.
+const laravel = services.find((s) => s.name === 'api') ?? services.find((s) => s.name === 'queue');
 
 // ---- Board ------------------------------------------------------------------------------
 
@@ -221,7 +267,7 @@ const board = createBoard({
     summary,
     hint: () => hint,
     busy: () => services.some((s) => s.state === 'starting'),
-    sources: ['laravel'],
+    sources: laravel ? ['laravel'] : [],
 });
 
 /** Shows an error or a warning of a service, and counts it in the service's row. */
@@ -398,9 +444,8 @@ function scanLaravelLogs(initial = false) {
             // A line still being written is read at the next look
             const end = buffer.lastIndexOf(0x0a) + 1;
             offset += end;
-            // Most of what Laravel logs comes from the API's requests: it counts in that row
             for (const entry of logEntries(buffer.subarray(0, end).toString('utf8'))) {
-                report(api, entry.level, describe(entry), 'laravel');
+                report(laravel, entry.level, describe(entry), 'laravel');
             }
         }
         logOffsets.set(file, offset);
@@ -447,8 +492,8 @@ fs.mkdirSync(logDir, { recursive: true });
 process.on('exit', () => services.forEach((s) => forceKill(s.child)));
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, stop);
 
-scanLaravelLogs(true);
-const logWatcher = setInterval(scanLaravelLogs, 1000);
+if (laravel) scanLaravelLogs(true);
+const logWatcher = laravel ? setInterval(scanLaravelLogs, 1000) : null;
 
 board.refresh();
 for (const s of services) if (!s.after) start(s);
