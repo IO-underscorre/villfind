@@ -121,6 +121,8 @@ Route::middleware('spa')->name('api.')->group(function () {
             });
 
             Route::apiResource('reviews', Admin\ReviewController::class)->only(['index', 'destroy'])->whereNumber('review');
+
+            Route::get('sponsorships', [Admin\SponsorshipController::class, 'index'])->name('sponsorships.index');
         });
 
         // The dashboard: a verified account managing its villain. Pages about
