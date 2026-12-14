@@ -1,5 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
+import { i18n } from '@/i18n';
 import router from '@/router';
 import { useAuthStore } from '@/stores/auth';
 
@@ -23,6 +25,7 @@ async function landOn(path) {
 beforeAll(() => vi.spyOn(window, 'scrollTo').mockImplementation(() => {}));
 
 beforeEach(async () => {
+  i18n.global.locale.value = 'en';
   setActivePinia(createPinia());
   signIn(null);
   await router.push('/');
@@ -83,5 +86,13 @@ describe('route guards', () => {
   it('shows the not found page for an unknown address, with its title', async () => {
     expect(await landOn('/no/such/page')).toMatchObject({ name: 'NotFound' });
     expect(document.title).toBe('Page not found · Villfind');
+  });
+
+  it('writes the title in the language of the page, also after a change', async () => {
+    await landOn('/no/such/page');
+
+    i18n.global.locale.value = 'it';
+    await nextTick();
+    expect(document.title).toBe('Pagina non trovata · Villfind');
   });
 });

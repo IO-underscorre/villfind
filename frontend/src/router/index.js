@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { watch } from 'vue';
+import { i18n } from '@/i18n';
 import { useAuthStore } from '@/stores/auth';
 import HomeView from '../views/HomeView.vue';
 import AdvancedResearch from '../views/AdvancedResearch.vue';
@@ -31,68 +33,68 @@ const router = createRouter({
       path: '/account',
       name: 'AccountHome',
       component: () => import('@/views/account/AccountHome.vue'),
-      meta: { requiresAuth: true, title: 'My account' },
+      meta: { requiresAuth: true, title: 'titles.myAccount' },
     },
     {
       path: '/account/settings',
       name: 'AccountSettings',
       component: () => import('@/views/account/AccountSettings.vue'),
-      meta: { requiresAuth: true, title: 'Account settings' },
+      meta: { requiresAuth: true, title: 'titles.accountSettings' },
     },
     {
       path: '/account/conversations',
       name: 'AccountConversations',
       component: () => import('@/views/account/AccountConversations.vue'),
-      meta: { requiresAuth: true, requiresVerified: true, title: 'Conversations' },
+      meta: { requiresAuth: true, requiresVerified: true, title: 'titles.conversations' },
     },
     {
       path: '/account/conversations/:id(\\d+)',
       name: 'AccountConversation',
       component: () => import('@/views/account/AccountConversation.vue'),
-      meta: { requiresAuth: true, requiresVerified: true, title: 'Conversation' },
+      meta: { requiresAuth: true, requiresVerified: true, title: 'titles.conversation' },
     },
     {
       path: '/account/login',
       name: 'AccountLogin',
       component: () => import('@/views/account/AccountLogin.vue'),
-      meta: { guestOnly: true, title: 'Sign in' },
+      meta: { guestOnly: true, title: 'titles.signIn' },
     },
     {
       path: '/account/register',
       name: 'AccountRegister',
       component: () => import('@/views/account/AccountRegister.vue'),
-      meta: { guestOnly: true, title: 'Create an account' },
+      meta: { guestOnly: true, title: 'titles.createAccount' },
     },
     {
       path: '/account/register/villain',
       name: 'AccountRegisterVillain',
       component: () => import('@/views/account/AccountRegisterVillain.vue'),
-      meta: { guestOnly: true, title: 'Become a villain' },
+      meta: { guestOnly: true, title: 'titles.becomeVillain' },
     },
     {
       path: '/account/forgot-password',
       name: 'AccountForgotPassword',
       component: () => import('@/views/account/AccountForgotPassword.vue'),
-      meta: { guestOnly: true, title: 'Forgot your password?' },
+      meta: { guestOnly: true, title: 'titles.forgotPassword' },
     },
     // Opened from the emails: logged in or not
     {
       path: '/account/reset-password/:token',
       name: 'AccountResetPassword',
       component: () => import('@/views/account/AccountResetPassword.vue'),
-      meta: { title: 'Choose a new password' },
+      meta: { title: 'titles.choosePassword' },
     },
     {
       path: '/account/verify-email/:id/:hash',
       name: 'AccountVerifyEmail',
       component: () => import('@/views/account/AccountVerifyEmail.vue'),
-      meta: { title: 'Email confirmation' },
+      meta: { title: 'titles.emailConfirmation' },
     },
     {
       path: '/account/confirm-email/:id/:hash',
       name: 'AccountConfirmEmail',
       component: () => import('@/views/account/AccountConfirmEmail.vue'),
-      meta: { title: 'New email address' },
+      meta: { title: 'titles.newEmail' },
     },
 
     // The dashboard: a verified account managing its villain. requiresVillain:
@@ -106,56 +108,60 @@ const router = createRouter({
           path: '',
           name: 'Dashboard',
           component: () => import('@/views/dashboard/DashboardOverview.vue'),
-          meta: { title: 'Dashboard', requiresVillain: true },
+          meta: { title: 'titles.dashboard', requiresVillain: true },
         },
         {
           path: 'villain',
           name: 'DashboardVillain',
           component: () => import('@/views/dashboard/DashboardVillain.vue'),
-          meta: { title: 'My villain' },
+          meta: { title: 'titles.myVillain' },
         },
         {
           path: 'messages',
           name: 'DashboardMessages',
           component: () => import('@/views/dashboard/DashboardMessages.vue'),
-          meta: { title: 'Messages', requiresVillain: true },
+          meta: { title: 'titles.messages', requiresVillain: true },
         },
         {
           path: 'messages/:id(\\d+)',
           name: 'DashboardMessage',
           component: () => import('@/views/dashboard/DashboardMessage.vue'),
           // The sidebar highlights the section it belongs to
-          meta: { title: 'Message', requiresVillain: true, section: 'DashboardMessages' },
+          meta: { title: 'titles.message', requiresVillain: true, section: 'DashboardMessages' },
         },
         {
           path: 'conversations',
           name: 'DashboardConversations',
           component: () => import('@/views/dashboard/DashboardConversations.vue'),
-          meta: { title: 'Conversations', requiresVillain: true },
+          meta: { title: 'titles.conversations', requiresVillain: true },
         },
         {
           path: 'conversations/:id(\\d+)',
           name: 'DashboardConversation',
           component: () => import('@/views/dashboard/DashboardConversation.vue'),
-          meta: { title: 'Conversation', requiresVillain: true, section: 'DashboardConversations' },
+          meta: {
+            title: 'titles.conversation',
+            requiresVillain: true,
+            section: 'DashboardConversations',
+          },
         },
         {
           path: 'reviews',
           name: 'DashboardReviews',
           component: () => import('@/views/dashboard/DashboardReviews.vue'),
-          meta: { title: 'Reviews', requiresVillain: true },
+          meta: { title: 'titles.reviews', requiresVillain: true },
         },
         {
           path: 'statistics',
           name: 'DashboardStatistics',
           component: () => import('@/views/dashboard/DashboardStatistics.vue'),
-          meta: { title: 'Statistics', requiresVillain: true },
+          meta: { title: 'titles.statistics', requiresVillain: true },
         },
         {
           path: 'sponsorships',
           name: 'DashboardSponsorships',
           component: () => import('@/views/dashboard/DashboardSponsorships.vue'),
-          meta: { title: 'Sponsorships', requiresVillain: true },
+          meta: { title: 'titles.sponsorships', requiresVillain: true },
         },
       ],
     },
@@ -171,25 +177,25 @@ const router = createRouter({
           path: 'villains',
           name: 'AdminVillains',
           component: () => import('@/views/admin/AdminVillains.vue'),
-          meta: { title: 'Villains · Admin' },
+          meta: { title: 'titles.adminVillains' },
         },
         {
           path: 'reviews',
           name: 'AdminReviews',
           component: () => import('@/views/admin/AdminReviews.vue'),
-          meta: { title: 'Reviews · Admin' },
+          meta: { title: 'titles.adminReviews' },
         },
         {
           path: 'sponsorships',
           name: 'AdminSponsorships',
           component: () => import('@/views/admin/AdminSponsorships.vue'),
-          meta: { title: 'Sponsorships · Admin' },
+          meta: { title: 'titles.adminSponsorships' },
         },
         {
           path: 'accounts',
           name: 'AdminAccounts',
           component: () => import('@/views/admin/AdminAccounts.vue'),
-          meta: { title: 'Administrators · Admin' },
+          meta: { title: 'titles.adminAccounts' },
         },
       ],
     },
@@ -199,7 +205,7 @@ const router = createRouter({
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
       component: () => import('@/views/NotFound.vue'),
-      meta: { title: 'Page not found' },
+      meta: { title: 'titles.notFound' },
     },
   ],
 });
@@ -231,9 +237,13 @@ router.beforeEach(async (to) => {
   return true;
 });
 
+// A page's meta.title is the key of its title in the texts
 const siteTitle = document.title;
-router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} · Villfind` : siteTitle;
-});
+const showTitle = (route) => {
+  document.title = route.meta.title ? `${i18n.global.t(route.meta.title)} · Villfind` : siteTitle;
+};
+router.afterEach(showTitle);
+// The tab follows a change of language too
+watch(i18n.global.locale, () => showTitle(router.currentRoute.value));
 
 export default router;

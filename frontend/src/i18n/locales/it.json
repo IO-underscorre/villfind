@@ -166,5 +166,30 @@
     "placeholder": "Di cosa hai bisogno?",
     "hint": "Il villain risponde nelle tue conversazioni, e ricevi un’email.",
     "send": "Invia il messaggio"
+  },
+  "titles": {
+    "myAccount": "Il mio account",
+    "accountSettings": "Impostazioni account",
+    "conversations": "Conversazioni",
+    "conversation": "Conversazione",
+    "signIn": "Accedi",
+    "createAccount": "Crea un account",
+    "becomeVillain": "Diventa un villain",
+    "forgotPassword": "Password dimenticata?",
+    "choosePassword": "Scegli una nuova password",
+    "emailConfirmation": "Conferma email",
+    "newEmail": "Nuovo indirizzo email",
+    "dashboard": "Dashboard",
+    "myVillain": "Il mio villain",
+    "messages": "Messaggi",
+    "message": "Messaggio",
+    "reviews": "Recensioni",
+    "statistics": "Statistiche",
+    "sponsorships": "Sponsorizzazioni",
+    "adminVillains": "Villain · Admin",
+    "adminReviews": "Recensioni · Admin",
+    "adminSponsorships": "Sponsorizzazioni · Admin",
+    "adminAccounts": "Amministratori · Admin",
+    "notFound": "Pagina non trovata"
   }
 }

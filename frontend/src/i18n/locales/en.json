@@ -166,5 +166,30 @@
     "placeholder": "What do you need?",
     "hint": "The villain answers in your conversations, and you get an email.",
     "send": "Send Message"
+  },
+  "titles": {
+    "myAccount": "My account",
+    "accountSettings": "Account settings",
+    "conversations": "Conversations",
+    "conversation": "Conversation",
+    "signIn": "Sign in",
+    "createAccount": "Create an account",
+    "becomeVillain": "Become a villain",
+    "forgotPassword": "Forgot your password?",
+    "choosePassword": "Choose a new password",
+    "emailConfirmation": "Email confirmation",
+    "newEmail": "New email address",
+    "dashboard": "Dashboard",
+    "myVillain": "My villain",
+    "messages": "Messages",
+    "message": "Message",
+    "reviews": "Reviews",
+    "statistics": "Statistics",
+    "sponsorships": "Sponsorships",
+    "adminVillains": "Villains · Admin",
+    "adminReviews": "Reviews · Admin",
+    "adminSponsorships": "Sponsorships · Admin",
+    "adminAccounts": "Administrators · Admin",
+    "notFound": "Page not found"
   }
 }
