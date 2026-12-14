@@ -1,3 +1,4 @@
+// The reset and the base styles of the page, with the theme and the buttons
 @use './theme';
 @use './partrials/button' as *;
 @use './variables' as *;
@@ -7,25 +8,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
-  // scrollbar-width: thin;
-  // scrollbar-color: var(--clr-brand-primary) var(--clr-bg);
-
-  // &::-webkit-scrollbar {
-  //     width: 5px;
-  //     background-color: transparent;
-  // }
-
-  // &::-webkit-scrollbar-thumb {
-  //     background-color: var(--clr-brand-primary);
-  //     border-radius: 40px;
-  //     transition: background-color 0.6s ease, opacity 0.6s ease;
-  // }
-
-  // &::-webkit-scrollbar-track {
-  //     background-color: var(--clr-bg);
-  //     border-radius: 40px;
-  // }
 }
 
 :root {
@@ -34,6 +16,7 @@
   background-color: var(--clr-bg);
   color: var(--clr-text);
 
+  // The page's scrollbar in the brand's colour, on the page's background
   scrollbar-color: var(--clr-brand-primary) var(--clr-bg);
 }
 
@@ -57,10 +40,12 @@ a {
   text-decoration: inherit;
 }
 
+// The stars of a rating
 .rating {
   color: var(--clr-rating-stars);
 }
 
+// A loader in the middle of a whole screen
 .loader {
   height: 100vh;
   width: 100%;
@@ -69,6 +54,7 @@ a {
   align-items: center;
 }
 
+// The grid of villain cards on the home page and the advanced research
 .villains-flex {
   display: flex;
   flex-wrap: wrap;

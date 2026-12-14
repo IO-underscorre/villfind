@@ -1,22 +1,29 @@
+// Mixins and functions, which vite.config.js makes available to every
+// component's styles
 @use './variables' as *;
 
+// A transition of one property
 @mixin transition($property, $duration: 0.3s, $easing: ease) {
   transition: $property $duration $easing;
 }
 
-/** A colour, given as a custom property, made see-through: rgba() needs the colour's channels. */
+// A colour, given as a custom property, made see-through: rgba() needs the colour's channels
 @function translucent($color, $opacity) {
   @return color-mix(in srgb, #{$color} #{$opacity * 100%}, transparent);
 }
 
+// A ring of the colour around the element, as a focus outline
 @mixin box-shadow($color, $size: 0 0 0 0.25rem) {
   box-shadow: $size translucent($color, 0.25);
 }
 
+// Rounded corners
 @mixin border-radius($radius: $border-radius) {
   border-radius: $radius;
 }
 
+// A flex box, with justify-content and align-items named in short (start,
+// end, center, around, between, evenly; start, end, center, stretch)
 @mixin display-flex($justify: 'start', $align: 'stretch') {
   display: flex;
 
@@ -45,6 +52,7 @@
   }
 }
 
+// Text filled with a gradient, the brand's by default
 @mixin text-clipping($gradiant: var(--grd-brand-lt)) {
   display: inline-block;
   background: $gradiant;
@@ -52,6 +60,7 @@
   color: transparent;
 }
 
+// Text filled with the gold gradient
 @mixin text-clipping-gold($gradiant: var(--grd-brand-gold)) {
   display: inline-block;
   background: $gradiant;
@@ -59,6 +68,7 @@
   color: transparent;
 }
 
+// A gradient background, gold by default
 @mixin gradient-background($gradient: var(--grd-brand-gold)) {
   background: $gradient;
 }

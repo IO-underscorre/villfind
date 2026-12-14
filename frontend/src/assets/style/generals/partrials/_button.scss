@@ -1,3 +1,5 @@
+// The buttons: .btn with a variant (.btn-primary, .btn-secondary, .btn-gold,
+// .btn-danger, .btn-ghost), and .btn-disabled or .btn-small when needed
 @use '../variables' as *;
 @use '../mixins' as *;
 
@@ -65,7 +67,7 @@
   }
 }
 
-// Button Gold
+// Gold Button: the action that stands out on a page
 .btn-gold {
   @include gradient-background;
   color: #000;
@@ -75,7 +77,6 @@
   border-radius: 5px;
   cursor: pointer;
   text-align: center;
-  // transition: background 0.3s ease;
 
   &:before {
     content: '';
