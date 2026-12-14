@@ -1,4 +1,15 @@
-<!-- The footer of every page: the mission, useful links and contacts. -->
+<script setup>
+import { useAuthStore } from '@/stores/auth';
+
+/**
+ * The footer of every page: the mission, the main pages of the site and the
+ * copyright of the current year. Only guests are offered to become a villain:
+ * the registration is for new accounts.
+ */
+const auth = useAuthStore();
+const year = new Date().getFullYear();
+</script>
+
 <template>
   <footer class="footer">
     <section class="connections">
@@ -13,51 +24,34 @@
         <h5 class="footer-title">{{ $t('footer.usefulLinks') }}</h5>
         <menu class="link-list">
           <li>
-            <a href="#" class="link">{{ $t('footer.aboutUs') }}</a>
+            <RouterLink :to="{ name: 'Home' }" class="link">{{ $t('nav.home') }}</RouterLink>
           </li>
 
           <li>
-            <a href="#" class="link">{{ $t('footer.services') }}</a>
+            <RouterLink :to="{ name: 'AdvancedResearch' }" class="link">{{
+              $t('nav.advancedResearch')
+            }}</RouterLink>
+          </li>
+
+          <li v-if="!auth.isAuthenticated">
+            <RouterLink :to="{ name: 'AccountRegisterVillain' }" class="link">{{
+              $t('nav.becomeVillain')
+            }}</RouterLink>
           </li>
 
           <li>
-            <a href="#" class="link">{{ $t('footer.contact') }}</a>
-          </li>
-
-          <li>
-            <a href="#" class="link">{{ $t('footer.faq') }}</a>
+            <RouterLink :to="{ name: 'AccountHome' }" class="link">{{
+              $t('nav.myAccount')
+            }}</RouterLink>
           </li>
         </menu>
       </nav>
-
-      <div class="socials">
-        <h5 class="footer-title">{{ $t('footer.followUs') }}</h5>
-        <menu class="link-list">
-          <li>
-            <a href="#" class="link">
-              <i class="fa-brands fa-facebook fa-lg"></i>
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="link">
-              <i class="fa-brands fa-twitter fa-lg"></i>
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="link">
-              <i class="fa-brands fa-instagram fa-lg"></i>
-            </a>
-          </li>
-        </menu>
-      </div>
     </section>
 
     <hr class="divider" />
 
     <section class="copyright">
-      <p>&copy; 2024 Villfind. {{ $t('footer.rights') }}</p>
+      <p>&copy; {{ year }} Villfind. {{ $t('footer.rights') }}</p>
     </section>
   </footer>
 </template>
@@ -111,37 +105,6 @@ footer {
 
         .link-list {
           flex-direction: column;
-
-          .link {
-            transition: color 0.3s;
-
-            &:hover {
-              color: var(--clr-accent);
-            }
-          }
-        }
-      }
-
-      .socials {
-        text-align: right;
-        flex: 0 0 calc(25% - 1rem);
-
-        @media (max-width: 990px) {
-          flex-basis: calc(50% - 1rem);
-        }
-
-        @media (max-width: 420px) {
-          flex-basis: 100%;
-          text-align: left;
-        }
-
-        .link-list {
-          color: var(--clr-on-brand);
-          justify-content: flex-end;
-
-          @media (max-width: 420px) {
-            justify-content: flex-start;
-          }
 
           .link {
             transition: color 0.3s;
