@@ -19,12 +19,15 @@ use Illuminate\Support\Facades\Route;
 | API Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
+| Every route of the backend, under /api, in the "api" middleware group
+| (see RouteServiceProvider and App\Http\Kernel). First the public API of
+| the showcase, open to anyone; then Stripe's webhook; then the SPA's
+| session API: sign-in, the account, reviews, conversations, the admin area
+| and the dashboard.
 |
 */
 
+// The showcase: villains, search, profile pages and the lists of the filters
 Route::get('/villains', [PageController::class, 'index']);
 
 Route::get('/skills', [PageController::class, 'allSkills']);
@@ -49,6 +52,8 @@ Route::post('/stripe/webhook', StripeWebhookController::class)
 // Every route that needs a logged-in user belongs in this group: outside it
 // there is no session, so auth:sanctum would always answer 401.
 Route::middleware('spa')->name('api.')->group(function () {
+    // Signing in, registering and resetting a forgotten password, for guests
+    // only (see RedirectIfAuthenticated)
     Route::middleware('guest')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login');
         Route::middleware('throttle:register')->group(function () {
@@ -72,7 +77,7 @@ Route::middleware('spa')->name('api.')->group(function () {
         ->middleware(['signed:relative', 'throttle:6,1'])
         ->name('email.change.confirm');
 
-    // Routes for verified accounts only (the future admin API) also take the
+    // Signed-in accounts. Routes for verified accounts only also take the
     // "verified" middleware
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/user', [AuthController::class, 'user'])->name('user');
