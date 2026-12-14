@@ -28,19 +28,36 @@ class ConfirmNewEmailAddress extends Notification implements ShouldBeEncrypted, 
 {
     use Queueable;
 
-    // A provider that is down for a moment does not lose the email
+    /**
+     * Attempts before the job fails: a mail provider down for a moment does
+     * not lose the email.
+     */
     public $tries = 3;
 
+    /**
+     * Seconds to wait before the second and the third attempt.
+     *
+     * @var array<int, int>
+     */
     public $backoff = [10, 60];
 
+    /**
+     * The account to move: its id only, so the queued job does not carry the
+     * whole model.
+     */
     public int $userId;
 
+    /**
+     * @param  string  $email  the new address, which the email goes to
+     */
     public function __construct(User $user, public string $email)
     {
         $this->userId = $user->getKey();
     }
 
     /**
+     * Sent by email only.
+     *
      * @return array<int, string>
      */
     public function via(object $notifiable): array
@@ -48,6 +65,9 @@ class ConfirmNewEmailAddress extends Notification implements ShouldBeEncrypted, 
         return ['mail'];
     }
 
+    /**
+     * Written in the language of the account that asked for the change.
+     */
     public function toMail(object $notifiable): MailMessage
     {
         $minutes = Config::get('auth.verification.expire', 60);
@@ -62,6 +82,10 @@ class ConfirmNewEmailAddress extends Notification implements ShouldBeEncrypted, 
             ->salutation(__('The Villfind crew'));
     }
 
+    /**
+     * The front end's confirmation page, with the API route's signature in
+     * its query. The hash of the new address binds the link to it.
+     */
     private function confirmationUrl(int $minutes): string
     {
         $hash = sha1($this->email);

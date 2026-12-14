@@ -8,10 +8,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
+/**
+ * The route files and the rate limiters their routes name.
+ */
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * Define your route model bindings, pattern filters, and other route configuration.
+     * Loads routes/api.php under /api with the "api" middleware group, and
+     * routes/web.php with the "web" group.
      */
     public function boot(): void
     {
@@ -28,7 +32,15 @@ class RouteServiceProvider extends ServiceProvider
     }
 
     /**
-     * Configure the rate limiters for the application.
+     * The limiters, used as "throttle:<name>" in the routes:
+     * - api: 60 requests a minute per account, or per IP for guests;
+     * - register: a few tries a minute leave room for validation errors, the
+     *   daily cap stops mass sign-ups (per IP);
+     * - messages: conversation messages per account, a lively chat but not a
+     *   mail flood, since each message emails the other side;
+     * - payments: calls to Stripe (opening and checking checkouts) per
+     *   account, enough to change plan or retry a few times, not to open
+     *   sessions in a loop. Stripe limits the card attempts inside a checkout.
      */
     protected function configureRateLimiting(): void
     {
@@ -36,8 +48,6 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
-        // Registration: a few tries a minute
-        // leave room for validation errors, the daily cap stops mass sign-ups
         RateLimiter::for('register', function (Request $request) {
             return [
                 Limit::perMinute(5)->by('minute:'.$request->ip()),
@@ -45,8 +55,6 @@ class RouteServiceProvider extends ServiceProvider
             ];
         });
 
-        // Conversation messages, per account: a lively chat, not a mail flood
-        // (each message emails the other side)
         RateLimiter::for('messages', function (Request $request) {
             return [
                 Limit::perMinute(10)->by('minute:'.$request->user()?->id),
@@ -54,9 +62,6 @@ class RouteServiceProvider extends ServiceProvider
             ];
         });
 
-        // Calls to Stripe (opening and checking checkouts), per user: enough to
-        // change plan or retry a few times, not to open sessions in a loop. The
-        // card attempts inside the checkout are limited by Stripe itself
         RateLimiter::for('payments', function (Request $request) {
             return [
                 Limit::perMinute(10)->by('minute:'.$request->user()?->id),

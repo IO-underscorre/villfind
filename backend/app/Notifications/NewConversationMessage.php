@@ -24,14 +24,24 @@ class NewConversationMessage extends Notification implements ShouldBeEncrypted, 
 {
     use Queueable;
 
-    // A provider that is down for a moment does not lose the email
+    /**
+     * Attempts before the job fails: a mail provider down for a moment does
+     * not lose the email.
+     */
     public $tries = 3;
 
+    /**
+     * Seconds to wait before the second and the third attempt.
+     *
+     * @var array<int, int>
+     */
     public $backoff = [10, 60];
 
     public function __construct(public ConversationMessage $message) {}
 
     /**
+     * Sent by email only.
+     *
      * @return array<int, string>
      */
     public function via(User $notifiable): array
@@ -39,6 +49,11 @@ class NewConversationMessage extends Notification implements ShouldBeEncrypted, 
         return ['mail'];
     }
 
+    /**
+     * Names the sender and quotes the first 300 characters of the message.
+     * The sender's name may be gone (a deleted account) by the time the
+     * queued job runs: the subject then names nobody.
+     */
     public function toMail(User $notifiable): MailMessage
     {
         $conversation = $this->message->conversation;

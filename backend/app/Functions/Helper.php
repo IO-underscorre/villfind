@@ -5,10 +5,19 @@ namespace App\Functions;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
+/**
+ * Small helpers shared by the actions that save villains.
+ */
 class Helper
 {
-    // Generate a unique slug from a given string: "name", then "name-1", "name-2"...
-    // Soft-deleted rows count too, because they still hold their slug.
+    /**
+     * A slug unique in the model's table: "name", then "name-1", "name-2"…
+     * Soft deleted rows count too, because they still hold their slug. A
+     * string with nothing to keep in a slug gives "item".
+     *
+     * @param  string  $string  the text to make a slug of, usually a name
+     * @param  string  $model  the class of a model with a slug column
+     */
     public static function generateSlug($string, $model)
     {
         $original_slug = Str::slug($string, '-') ?: 'item';
@@ -22,7 +31,10 @@ class Helper
         return $slug;
     }
 
-    // Format phone numbers from already approved international country code string and national phone number string with separators into an interantional phone number string
+    /**
+     * An international phone number, "+39 3331234567": the validated country
+     * code, a space, then the national number's digits without separators.
+     */
     public static function formatInternationalPhone($country_code, $national_number)
     {
         return $country_code.' '.preg_replace('/\D/', '', $national_number);

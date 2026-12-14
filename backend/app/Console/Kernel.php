@@ -5,18 +5,20 @@ namespace App\Console;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
+/**
+ * The Artisan commands of the application.
+ */
 class Kernel extends ConsoleKernel
 {
     /**
-     * Define the application's command schedule.
+     * Nothing runs on a schedule: the queue worker sends the emails, and
+     * Stripe's webhook records the payments.
      */
-    protected function schedule(Schedule $schedule): void
-    {
-        // $schedule->command('inspire')->hourly();
-    }
+    protected function schedule(Schedule $schedule): void {}
 
     /**
-     * Register the commands for the application.
+     * Loads the commands in app/Console/Commands and the closures of
+     * routes/console.php.
      */
     protected function commands(): void
     {

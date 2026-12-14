@@ -12,12 +12,23 @@ use Illuminate\Console\Command;
  */
 class MakeAdministrator extends Command
 {
+    /**
+     * @var string
+     */
     protected $signature = 'villfind:admin
                             {email : The email address of the account}
                             {--revoke : Take the administrator role away instead}';
 
+    /**
+     * @var string
+     */
     protected $description = 'Grant (or revoke) the administrator role of an account';
 
+    /**
+     * Grants or revokes the role of the account with this exact address,
+     * and warns when its address is not verified yet, since the admin area
+     * needs it.
+     */
     public function handle(): int
     {
         $user = User::where('email', $this->argument('email'))->first();

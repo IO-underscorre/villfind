@@ -13,18 +13,24 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * Tells a villain's owner that a client sent a message through the contact
- * form. Addressed to the owner's account, so it is written in their language.
- * Sent in the background, so the form does not wait for the mail server; the
- * queued job is encrypted because it holds the client's name and the owner's
- * address.
+ * Tells a villain's owner that a visitor sent a message through the contact
+ * form, with a link to read it in the dashboard. Addressed to the owner's
+ * account, so it is written in their language. Sent in the background, so the
+ * form does not wait for the mail server; the queued job is encrypted because
+ * it holds the visitor's name and the owner's address.
  */
 class UserContacted extends Mailable implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable, SerializesModels;
 
+    /**
+     * @param  Message  $contact  the message the visitor sent
+     */
     public function __construct(public Message $contact) {}
 
+    /**
+     * The subject names the visitor.
+     */
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -32,6 +38,10 @@ class UserContacted extends Mailable implements ShouldBeEncrypted, ShouldQueue
         );
     }
 
+    /**
+     * The Markdown view resources/views/emails/user_contacted.blade.php, in
+     * the layout of every Villfind email.
+     */
     public function content(): Content
     {
         return new Content(

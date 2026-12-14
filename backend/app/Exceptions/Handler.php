@@ -10,7 +10,7 @@ use Throwable;
 class Handler extends ExceptionHandler
 {
     /**
-     * A list of exception types with their corresponding custom log levels.
+     * Log levels other than the default, by exception type: none.
      *
      * @var array<class-string<Throwable>, LogLevel::*>
      */
@@ -19,7 +19,7 @@ class Handler extends ExceptionHandler
     ];
 
     /**
-     * A list of the exception types that are not reported.
+     * Exception types never logged, besides Laravel's own list: none.
      *
      * @var array<int, class-string<Throwable>>
      */
@@ -28,7 +28,8 @@ class Handler extends ExceptionHandler
     ];
 
     /**
-     * A list of the inputs that are never flashed to the session on validation exceptions.
+     * Inputs never kept in the session when validation fails, nor shown in
+     * an error report.
      *
      * @var array<int, string>
      */
@@ -39,16 +40,14 @@ class Handler extends ExceptionHandler
     ];
 
     /**
-     * Register the exception handling callbacks for the application.
+     * Errors are reported as Laravel does by default. The API always answers
+     * in JSON (422 for validation, 401 when not signed in), even when a client
+     * forgets the Accept header: never a redirect.
      */
     public function register(): void
     {
-        $this->reportable(function (Throwable $e) {
-            //
-        });
+        $this->reportable(function (Throwable $e) {});
 
-        // The API always answers in JSON (422 for validation, 401 when not logged
-        // in), even when a client forgets the Accept header: never a redirect.
         $this->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson()
         );

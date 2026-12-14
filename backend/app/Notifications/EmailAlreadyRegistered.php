@@ -22,12 +22,22 @@ class EmailAlreadyRegistered extends Notification implements ShouldBeEncrypted, 
 {
     use Queueable;
 
-    // A provider that is down for a moment does not lose the email
+    /**
+     * Attempts before the job fails: a mail provider down for a moment does
+     * not lose the email.
+     */
     public $tries = 3;
 
+    /**
+     * Seconds to wait before the second and the third attempt.
+     *
+     * @var array<int, int>
+     */
     public $backoff = [10, 60];
 
     /**
+     * Sent by email only.
+     *
      * @return array<int, string>
      */
     public function via(object $notifiable): array
@@ -35,6 +45,9 @@ class EmailAlreadyRegistered extends Notification implements ShouldBeEncrypted, 
         return ['mail'];
     }
 
+    /**
+     * Written in the language of the account that owns the address.
+     */
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)

@@ -14,7 +14,8 @@ use App\Models\Villain;
 class ConversationPolicy
 {
     /**
-     * Any account may write to a villain, except its own.
+     * Any account may write to a villain, except its owner. The routes
+     * already require a verified address.
      */
     public function create(User $user, Villain $villain): bool
     {

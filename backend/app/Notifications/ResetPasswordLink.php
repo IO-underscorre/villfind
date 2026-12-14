@@ -19,16 +19,31 @@ class ResetPasswordLink extends ResetPassword implements ShouldBeEncrypted, Shou
 {
     use Queueable;
 
-    // A provider that is down for a moment does not lose the email
+    /**
+     * Attempts before the job fails: a mail provider down for a moment does
+     * not lose the email.
+     */
     public $tries = 3;
 
+    /**
+     * Seconds to wait before the second and the third attempt.
+     *
+     * @var array<int, int>
+     */
     public $backoff = [10, 60];
 
+    /**
+     * @param  string  $token  the plain reset token, kept out of stack traces
+     */
     public function __construct(#[\SensitiveParameter] $token)
     {
         parent::__construct($token);
     }
 
+    /**
+     * The email around the link, in the account's language; the expiry comes
+     * from the password broker's settings.
+     */
     protected function buildMailMessage($url): MailMessage
     {
         $expire = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
@@ -43,6 +58,10 @@ class ResetPasswordLink extends ResetPassword implements ShouldBeEncrypted, Shou
             ->salutation(__('The Villfind crew'));
     }
 
+    /**
+     * The front end's reset page, with the token in the path and the address
+     * in the query, which the page sends back with the new password.
+     */
     protected function resetUrl($notifiable): string
     {
         return FrontendUrl::to('account/reset-password/'.$this->token.'?'.http_build_query([

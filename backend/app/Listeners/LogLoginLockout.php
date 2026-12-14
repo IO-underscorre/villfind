@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Log;
  */
 class LogLoginLockout
 {
+    /**
+     * Logs the address tried, the IP, the user agent and the path; never the
+     * password.
+     */
     public function handle(Lockout $event): void
     {
         Log::warning('Login locked out after too many failed attempts.', [

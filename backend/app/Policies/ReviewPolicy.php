@@ -13,7 +13,8 @@ use App\Models\Villain;
 class ReviewPolicy
 {
     /**
-     * Any account may review a villain, except its own.
+     * Any account may review a villain, except its owner. The routes already
+     * require a verified address.
      */
     public function create(User $user, Villain $villain): bool
     {

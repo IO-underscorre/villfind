@@ -28,9 +28,13 @@ class VillainMedia
      */
     public const UPLOAD_MAX_SIDE = 4000;
 
+    /** The WebP quality, from 0 to 100. */
     private const IMAGE_QUALITY = 82;
 
     /**
+     * Stores an image as WebP under villains/images/, publicly readable.
+     *
+     * @param  string  $field  the form field to report an unreadable image on
      * @return string the path on the media disk
      *
      * @throws ValidationException when the file is not an image GD can read
@@ -54,6 +58,9 @@ class VillainMedia
     }
 
     /**
+     * Stores a CV as it is under villains/cvs/, publicly readable. The form
+     * request has already checked that it is a PDF.
+     *
      * @return string the path on the media disk
      */
     public function storeCv(UploadedFile $file): string
@@ -61,9 +68,13 @@ class VillainMedia
         return Villain::mediaDisk()->putFileAs('villains/cvs', $file, Str::uuid().'.pdf', 'public');
     }
 
+    /**
+     * Deletes a file from the media disk. Nothing happens without a path, or
+     * for an address outside the disk (see Villain::mediaUrl()), which is not
+     * ours to delete.
+     */
     public function delete(?string $path): void
     {
-        // An address outside the media disk (see Villain::mediaUrl()) is not ours
         if ($path && ! Str::startsWith($path, ['http://', 'https://'])) {
             Villain::mediaDisk()->delete($path);
         }
