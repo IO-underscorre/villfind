@@ -57,6 +57,12 @@ When something new comes up:
 - The project's language is English: code, comments, test names, interface texts, flash and
   validation messages, commit messages and the Markdown files. Italian text found in touched code
   is translated in the same change.
+- The site speaks English and Italian, and Italian lives only in the translation files. A text
+  the user reads is never written in a component: it gets a key in both
+  `frontend/src/i18n/locales/en.json` and `it.json`, and dates, numbers and prices go through
+  `frontend/src/i18n/format.js`. In the backend, messages and emails go through `__()` with the
+  English sentence as the key, and the Italian one goes in `backend/lang/it.json` (a test fails
+  when one is missing). What villains write stays as written.
 - Formatting is the tools' job, not yours: Pint formats PHP (`backend/pint.json`, Laravel
   preset), Prettier formats JavaScript, Vue, styles and JSON (`.prettierrc.json`). Run
   `npm run format`, or let VS Code format on save with the recommended extensions, and don't

@@ -213,12 +213,19 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    semantic names (`frontend/src/assets/style/generals/_theme.scss`), so the theme changes
    without reloading, and an inline script in `index.html` applies the choice before the first
    paint. The navbar shows the light logo on the dark theme.
-9. **Languages**: the site, the dashboard and the emails in more than one language (English
-   first, Italian next), taken from the browser and changeable from the navbar; an account
-   keeps its choice, so emails arrive in it. Texts move out of the components into
-   translation files (vue-i18n in `frontend/`, Laravel's `lang/` for the API's validation
-   messages and the emails); dates and numbers follow the chosen language. What villains
-   write about themselves stays as they wrote it.
+9. **Languages** ✅ English and Italian (226 backend tests, 90 front-end tests).
+   - The site, the dashboard and the admin area start in the browser's language and switch
+     from the navbar; the choice is kept on the device. The texts are in
+     `frontend/src/i18n/locales/` (vue-i18n), page titles included; dates, numbers and prices
+     follow the language (`frontend/src/i18n/format.js`).
+   - The API answers in the language of the page (`Accept-Language`, read by the `SetLocale`
+     middleware): validation messages from `backend/lang/it/`, its own messages from
+     `backend/lang/it.json`, with the English sentence as the key.
+   - An account keeps its language (`users.locale`, saved from the navbar while signed in), and
+     its emails are written in it, the contact form's and the conversations' included. The
+     Stripe payment form opens in the language of the page.
+   - What villains write about themselves, the skills, services and universes, and the
+     sponsorship plans stay as they are stored.
 
 Known issues (inherited from the original projects):
 
