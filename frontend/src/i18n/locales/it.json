@@ -508,5 +508,75 @@
       "loadingForm": "Caricamento del modulo di pagamento sicuro…",
       "confirming": "Conferma del pagamento…"
     }
+  },
+  "admin": {
+    "label": "Area admin",
+    "sections": {
+      "villains": "Villain",
+      "reviews": "Recensioni",
+      "sponsorships": "Sponsorizzazioni",
+      "accounts": "Amministratori"
+    },
+    "working": "In corso…",
+    "confirm": "Conferma",
+    "since": "Dal {date}",
+    "hidden": "{name} (nascosto)",
+    "actions": "Azioni",
+    "villains": {
+      "description": "Nascondi un villain che viola le regole: lascia la vetrina e il suo proprietario non può più gestirlo.",
+      "search": "Cerca per villain, proprietario o email",
+      "status": "Stato",
+      "all": "Tutti i villain",
+      "visible": "Visibile",
+      "hiddenFilter": "Nascosto",
+      "none": "Nessun villain corrisponde.",
+      "villain": "Villain",
+      "owner": "Proprietario",
+      "hiddenByAdmin": "Nascosto da un amministratore",
+      "accountDeleted": "Account eliminato",
+      "deletedByOwner": "Eliminato dal proprietario",
+      "hide": "Nascondi",
+      "hiding": "Occultamento…",
+      "restore": "Ripristina",
+      "restoring": "Ripristino…",
+      "hiddenNotice": "{name} è nascosto dalla vetrina.",
+      "restoredNotice": "{name} è di nuovo in vetrina."
+    },
+    "reviews": {
+      "description": "Rimuovi una recensione che viola le regole: sparisce per sempre, dalla vetrina e dalla dashboard del villain.",
+      "search": "Cerca per commento, villain o autore",
+      "none": "Nessuna recensione corrisponde.",
+      "on": "su {villain}",
+      "remove": "Rimuovi",
+      "removing": "Rimozione…",
+      "removed": "La recensione di {name} è rimossa."
+    },
+    "sponsorships": {
+      "description": "Tutte le sponsorizzazioni acquistate dai villain. I rimborsi si fanno dalla dashboard di Stripe.",
+      "orders": "Ordini",
+      "earned": "Incassato",
+      "activeNow": "Villain sponsorizzati ora",
+      "none": "Ancora nessuna sponsorizzazione acquistata.",
+      "noPlan": "Nessun piano",
+      "running": "In corso"
+    },
+    "accounts": {
+      "description": "Gli amministratori moderano villain e recensioni e seguono le sponsorizzazioni. Concedi il ruolo solo a persone di fiducia.",
+      "search": "Cerca per nome o email",
+      "adminsOnly": "Solo amministratori",
+      "none": "Nessun account corrisponde.",
+      "account": "Account",
+      "role": "Ruolo",
+      "notConfirmed": " · non confermato",
+      "administrator": "Amministratore",
+      "client": "Cliente",
+      "you": "Tu",
+      "revoke": "Revoca",
+      "revoking": "Revoca…",
+      "grant": "Rendi amministratore",
+      "granting": "Assegnazione…",
+      "granted": "{name} ora è un amministratore.",
+      "revoked": "{name} non è più un amministratore."
+    }
   }
 }

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { adminApi } from '@/api/admin';
 import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
@@ -18,6 +19,7 @@ import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
  * The accounts, administrators first: an administrator grants the role to
  * another account or takes it away. Nobody changes their own role.
  */
+const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
@@ -41,9 +43,9 @@ async function setAdmin(account, admin) {
   try {
     const { data } = await adminApi.setAdmin(account.id, admin);
     accounts.value = accounts.value.map((item) => (item.id === account.id ? data.data : item));
-    notice.value = admin
-      ? `${account.name} is now an administrator.`
-      : `${account.name} is no longer an administrator.`;
+    notice.value = t(admin ? 'admin.accounts.granted' : 'admin.accounts.revoked', {
+      name: account.name,
+    });
   } catch (error) {
     actionFailure.value = errorMessage(error);
   } finally {
@@ -53,17 +55,14 @@ async function setAdmin(account, admin) {
 </script>
 
 <template>
-  <DashboardPage title="Administrators">
-    <template #description>
-      Administrators moderate villains and reviews and follow sponsorships. Grant the role only to
-      people you trust.
-    </template>
+  <DashboardPage :title="t('admin.sections.accounts')">
+    <template #description>{{ t('admin.accounts.description') }}</template>
 
-    <AdminSearch placeholder="Search by name or email">
+    <AdminSearch :placeholder="t('admin.accounts.search')">
       <template #filters>
         <label class="admins-only">
           <input type="checkbox" :checked="Boolean(route.query.admins)" @change="setAdminsOnly" />
-          Administrators only
+          {{ t('admin.accounts.adminsOnly') }}
         </label>
       </template>
     </AdminSearch>
@@ -74,17 +73,19 @@ async function setAdmin(account, admin) {
     <AppLoader v-if="loading && !meta" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
     <DashboardPanel v-else-if="!accounts.length">
-      <p class="empty">No accounts match.</p>
+      <p class="empty">{{ t('admin.accounts.none') }}</p>
     </DashboardPanel>
     <template v-else>
       <DashboardPanel class="table-panel" :class="{ refreshing: loading }">
         <table>
           <thead>
             <tr>
-              <th scope="col">Account</th>
-              <th scope="col">Villain</th>
-              <th scope="col">Role</th>
-              <th scope="col"><span class="visually-hidden">Actions</span></th>
+              <th scope="col">{{ t('admin.accounts.account') }}</th>
+              <th scope="col">{{ t('admin.villains.villain') }}</th>
+              <th scope="col">{{ t('admin.accounts.role') }}</th>
+              <th scope="col">
+                <span class="visually-hidden">{{ t('admin.actions') }}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -93,9 +94,11 @@ async function setAdmin(account, admin) {
                 {{ account.name }}
                 <small>
                   {{ account.email }}
-                  <template v-if="!account.verified"> · not confirmed</template>
+                  <template v-if="!account.verified">{{
+                    t('admin.accounts.notConfirmed')
+                  }}</template>
                 </small>
-                <small>Since {{ formatDate(account.created_at) }}</small>
+                <small>{{ t('admin.since', { date: formatDate(account.created_at) }) }}</small>
               </td>
               <td>
                 <RouterLink
@@ -105,23 +108,25 @@ async function setAdmin(account, admin) {
                 >
               </td>
               <td>
-                <span v-if="account.is_admin" class="role">Administrator</span>
-                <template v-else>Client</template>
+                <span v-if="account.is_admin" class="role">{{
+                  t('admin.accounts.administrator')
+                }}</span>
+                <template v-else>{{ t('admin.accounts.client') }}</template>
               </td>
               <td class="actions">
-                <small v-if="account.id === auth.user.id">You</small>
+                <small v-if="account.id === auth.user.id">{{ t('admin.accounts.you') }}</small>
                 <ConfirmButton
                   v-else-if="account.is_admin"
-                  label="Revoke"
-                  busy-label="Revoking…"
+                  :label="t('admin.accounts.revoke')"
+                  :busy-label="t('admin.accounts.revoking')"
                   danger
                   :busy="working === account.id"
                   @confirm="setAdmin(account, false)"
                 />
                 <ConfirmButton
                   v-else
-                  label="Make administrator"
-                  busy-label="Granting…"
+                  :label="t('admin.accounts.grant')"
+                  :busy-label="t('admin.accounts.granting')"
                   :busy="working === account.id"
                   @confirm="setAdmin(account, true)"
                 />

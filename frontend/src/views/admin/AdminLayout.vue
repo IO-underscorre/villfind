@@ -1,4 +1,6 @@
 <script setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/stores/auth';
 import SidebarLayout from '@/components/layouts/SidebarLayout.vue';
 
@@ -6,30 +8,33 @@ import SidebarLayout from '@/components/layouts/SidebarLayout.vue';
  * The frame of the admin area, for administrators: its sections in the
  * sidebar, the current one beside it.
  */
+const { t } = useI18n();
 const auth = useAuthStore();
 
-const sections = [
-  { name: 'AdminVillains', label: 'Villains', icon: 'fa-solid fa-mask' },
-  { name: 'AdminReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
-  { name: 'AdminSponsorships', label: 'Sponsorships', icon: 'fa-solid fa-crown' },
-  { name: 'AdminAccounts', label: 'Administrators', icon: 'fa-solid fa-user-shield' },
-];
+const sections = computed(() =>
+  [
+    { name: 'AdminVillains', key: 'villains', icon: 'fa-solid fa-mask' },
+    { name: 'AdminReviews', key: 'reviews', icon: 'fa-solid fa-star' },
+    { name: 'AdminSponsorships', key: 'sponsorships', icon: 'fa-solid fa-crown' },
+    { name: 'AdminAccounts', key: 'accounts', icon: 'fa-solid fa-user-shield' },
+  ].map(({ key, ...section }) => ({ ...section, label: t(`admin.sections.${key}`) })),
+);
 
-const back = {
+const back = computed(() => ({
   to: { name: 'AccountHome' },
-  label: 'Account',
+  label: t('dashboard.account'),
   icon: 'fa-solid fa-user-gear',
-};
+}));
 </script>
 
 <template>
   <!-- The user becomes null a moment before the router leaves the page -->
-  <SidebarLayout v-if="auth.user" :sections="sections" label="Admin area" :back="back">
+  <SidebarLayout v-if="auth.user" :sections="sections" :label="t('admin.label')" :back="back">
     <template #identity>
       <div class="identity">
         <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
         <div class="identity-text">
-          <strong>Admin area</strong>
+          <strong>{{ t('admin.label') }}</strong>
           <small>{{ auth.user.name }}</small>
         </div>
       </div>

@@ -508,5 +508,75 @@
       "loadingForm": "Loading the secure payment form…",
       "confirming": "Confirming your payment…"
     }
+  },
+  "admin": {
+    "label": "Admin area",
+    "sections": {
+      "villains": "Villains",
+      "reviews": "Reviews",
+      "sponsorships": "Sponsorships",
+      "accounts": "Administrators"
+    },
+    "working": "Working…",
+    "confirm": "Confirm",
+    "since": "Since {date}",
+    "hidden": "{name} (hidden)",
+    "actions": "Actions",
+    "villains": {
+      "description": "Hide a villain that breaks the rules: it leaves the showcase and its owner cannot run it.",
+      "search": "Search by villain, owner or email",
+      "status": "Status",
+      "all": "All villains",
+      "visible": "Visible",
+      "hiddenFilter": "Hidden",
+      "none": "No villains match.",
+      "villain": "Villain",
+      "owner": "Owner",
+      "hiddenByAdmin": "Hidden by an administrator",
+      "accountDeleted": "Account deleted",
+      "deletedByOwner": "Deleted by its owner",
+      "hide": "Hide",
+      "hiding": "Hiding…",
+      "restore": "Restore",
+      "restoring": "Restoring…",
+      "hiddenNotice": "{name} is hidden from the showcase.",
+      "restoredNotice": "{name} is back on the showcase."
+    },
+    "reviews": {
+      "description": "Remove a review that breaks the rules: it disappears for good, from the showcase and the villain's dashboard.",
+      "search": "Search by comment, villain or author",
+      "none": "No reviews match.",
+      "on": "on {villain}",
+      "remove": "Remove",
+      "removing": "Removing…",
+      "removed": "The review by {name} is removed."
+    },
+    "sponsorships": {
+      "description": "Every sponsorship villains bought. Refunds are made from Stripe's dashboard.",
+      "orders": "Orders",
+      "earned": "Earned",
+      "activeNow": "Villains sponsored now",
+      "none": "No sponsorships bought yet.",
+      "noPlan": "No plan",
+      "running": "Running"
+    },
+    "accounts": {
+      "description": "Administrators moderate villains and reviews and follow sponsorships. Grant the role only to people you trust.",
+      "search": "Search by name or email",
+      "adminsOnly": "Administrators only",
+      "none": "No accounts match.",
+      "account": "Account",
+      "role": "Role",
+      "notConfirmed": " · not confirmed",
+      "administrator": "Administrator",
+      "client": "Client",
+      "you": "You",
+      "revoke": "Revoke",
+      "revoking": "Revoking…",
+      "grant": "Make administrator",
+      "granting": "Granting…",
+      "granted": "{name} is now an administrator.",
+      "revoked": "{name} is no longer an administrator."
+    }
   }
 }

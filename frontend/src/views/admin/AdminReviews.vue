@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { adminApi } from '@/api/admin';
 import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
@@ -17,13 +18,14 @@ import StarRating from '@/components/dashboard/StarRating.vue';
  * Every review, newest first: administrators remove the ones that break
  * the rules, for good.
  */
+const { t } = useI18n();
 const { items: reviews, meta, loading, failure, reload } = useAdminList(adminApi.reviews);
 
 const removing = ref(null);
 const notice = ref('');
 const actionFailure = ref('');
 
-const authorName = (review) => review.author ?? 'Former client';
+const authorName = (review) => review.author ?? t('common.formerClient');
 
 async function remove(review) {
   removing.value = review.id;
@@ -31,7 +33,7 @@ async function remove(review) {
   actionFailure.value = '';
   try {
     await adminApi.removeReview(review.id);
-    notice.value = `The review by ${authorName(review)} is removed.`;
+    notice.value = t('admin.reviews.removed', { name: authorName(review) });
     // The next review moves up into the page
     await reload();
   } catch (error) {
@@ -43,13 +45,10 @@ async function remove(review) {
 </script>
 
 <template>
-  <DashboardPage title="Reviews">
-    <template #description>
-      Remove a review that breaks the rules: it disappears for good, from the showcase and the
-      villain's dashboard.
-    </template>
+  <DashboardPage :title="t('admin.sections.reviews')">
+    <template #description>{{ t('admin.reviews.description') }}</template>
 
-    <AdminSearch placeholder="Search by comment, villain or author" />
+    <AdminSearch :placeholder="t('admin.reviews.search')" />
 
     <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
     <FormAlert v-if="actionFailure" variant="error">{{ actionFailure }}</FormAlert>
@@ -57,32 +56,33 @@ async function remove(review) {
     <AppLoader v-if="loading && !meta" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
     <DashboardPanel v-else-if="!reviews.length">
-      <p class="empty">No reviews match.</p>
+      <p class="empty">{{ t('admin.reviews.none') }}</p>
     </DashboardPanel>
     <template v-else>
       <ul class="review-list" :class="{ refreshing: loading }">
         <li v-for="review in reviews" :key="review.id" class="review">
           <div class="review-head">
             <strong>{{ authorName(review) }}</strong>
-            <span v-if="review.anonymous" class="badge">anonymous</span>
+            <span v-if="review.anonymous" class="badge">{{ t('common.anonymous') }}</span>
             <StarRating :value="review.stars" />
-            <span class="about">
-              on
-              <RouterLink
-                v-if="review.villain && !review.villain.hidden"
-                :to="{ name: 'VillainDetail', params: { slug: review.villain.slug } }"
-                >{{ review.villain.name }}</RouterLink
-              >
-              <template v-else-if="review.villain">{{ review.villain.name }} (hidden)</template>
-            </span>
+            <i18n-t v-if="review.villain" keypath="admin.reviews.on" tag="span" class="about">
+              <template #villain>
+                <RouterLink
+                  v-if="!review.villain.hidden"
+                  :to="{ name: 'VillainDetail', params: { slug: review.villain.slug } }"
+                  >{{ review.villain.name }}</RouterLink
+                >
+                <template v-else>{{ t('admin.hidden', { name: review.villain.name }) }}</template>
+              </template>
+            </i18n-t>
             <time :datetime="review.posted_at">{{ formatDate(review.posted_at) }}</time>
           </div>
           <p v-if="review.content" class="content">{{ review.content }}</p>
-          <p v-else class="content none">No comment, only stars.</p>
+          <p v-else class="content none">{{ t('common.noComment') }}</p>
           <div class="actions">
             <ConfirmButton
-              label="Remove"
-              busy-label="Removing…"
+              :label="t('admin.reviews.remove')"
+              :busy-label="t('admin.reviews.removing')"
               danger
               :busy="removing === review.id"
               @confirm="remove(review)"

@@ -33,7 +33,7 @@ function submit() {
   <form class="admin-search" role="search" @submit.prevent="submit">
     <input v-model="search" type="search" :placeholder="placeholder" :aria-label="placeholder" />
     <slot name="filters" />
-    <button type="submit" class="btn btn-primary btn-small">Search</button>
+    <button type="submit" class="btn btn-primary btn-small">{{ $t('common.search') }}</button>
   </form>
 </template>
 

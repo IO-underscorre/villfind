@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { adminApi } from '@/api/admin';
 import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
@@ -17,6 +18,7 @@ import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
  * Every villain, visible or hidden, with its owner: administrators hide one
  * from the showcase, and bring back one they hid.
  */
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 
@@ -28,10 +30,10 @@ const notice = ref('');
 const actionFailure = ref('');
 
 const statusLabel = (villain) => {
-  if (!villain.hidden_at) return 'Visible';
-  if (villain.hidden_by_admin) return 'Hidden by an administrator';
-  if (villain.owner?.deleted) return 'Account deleted';
-  return 'Deleted by its owner';
+  if (!villain.hidden_at) return t('admin.villains.visible');
+  if (villain.hidden_by_admin) return t('admin.villains.hiddenByAdmin');
+  if (villain.owner?.deleted) return t('admin.villains.accountDeleted');
+  return t('admin.villains.deletedByOwner');
 };
 
 const canRestore = (villain) => villain.hidden_by_admin && !villain.owner?.deleted;
@@ -51,10 +53,10 @@ async function act(villain, action) {
       ? adminApi.hideVillain(villain.id)
       : adminApi.restoreVillain(villain.id));
     villains.value = villains.value.map((item) => (item.id === villain.id ? data.data : item));
-    notice.value =
-      action === 'hide'
-        ? `${villain.name} is hidden from the showcase.`
-        : `${villain.name} is back on the showcase.`;
+    notice.value = t(
+      action === 'hide' ? 'admin.villains.hiddenNotice' : 'admin.villains.restoredNotice',
+      { name: villain.name },
+    );
   } catch (error) {
     actionFailure.value = errorMessage(error);
   } finally {
@@ -64,17 +66,19 @@ async function act(villain, action) {
 </script>
 
 <template>
-  <DashboardPage title="Villains">
-    <template #description>
-      Hide a villain that breaks the rules: it leaves the showcase and its owner cannot run it.
-    </template>
+  <DashboardPage :title="t('admin.sections.villains')">
+    <template #description>{{ t('admin.villains.description') }}</template>
 
-    <AdminSearch placeholder="Search by villain, owner or email">
+    <AdminSearch :placeholder="t('admin.villains.search')">
       <template #filters>
-        <select :value="route.query.status ?? ''" aria-label="Status" @change="setStatus">
-          <option value="">All villains</option>
-          <option value="visible">Visible</option>
-          <option value="hidden">Hidden</option>
+        <select
+          :value="route.query.status ?? ''"
+          :aria-label="t('admin.villains.status')"
+          @change="setStatus"
+        >
+          <option value="">{{ t('admin.villains.all') }}</option>
+          <option value="visible">{{ t('admin.villains.visible') }}</option>
+          <option value="hidden">{{ t('admin.villains.hiddenFilter') }}</option>
         </select>
       </template>
     </AdminSearch>
@@ -85,17 +89,19 @@ async function act(villain, action) {
     <AppLoader v-if="loading && !meta" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
     <DashboardPanel v-else-if="!villains.length">
-      <p class="empty">No villains match.</p>
+      <p class="empty">{{ t('admin.villains.none') }}</p>
     </DashboardPanel>
     <template v-else>
       <DashboardPanel class="table-panel" :class="{ refreshing: loading }">
         <table>
           <thead>
             <tr>
-              <th scope="col">Villain</th>
-              <th scope="col">Owner</th>
-              <th scope="col">Status</th>
-              <th scope="col"><span class="visually-hidden">Actions</span></th>
+              <th scope="col">{{ t('admin.villains.villain') }}</th>
+              <th scope="col">{{ t('admin.villains.owner') }}</th>
+              <th scope="col">{{ t('admin.villains.status') }}</th>
+              <th scope="col">
+                <span class="visually-hidden">{{ t('admin.actions') }}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -107,7 +113,7 @@ async function act(villain, action) {
                   >{{ villain.name }}</RouterLink
                 >
                 <template v-else>{{ villain.name }}</template>
-                <small>Since {{ formatDate(villain.created_at) }}</small>
+                <small>{{ t('admin.since', { date: formatDate(villain.created_at) }) }}</small>
               </td>
               <td>
                 <template v-if="villain.owner">
@@ -124,16 +130,16 @@ async function act(villain, action) {
               <td class="actions">
                 <ConfirmButton
                   v-if="!villain.hidden_at"
-                  label="Hide"
-                  busy-label="Hiding…"
+                  :label="t('admin.villains.hide')"
+                  :busy-label="t('admin.villains.hiding')"
                   danger
                   :busy="working === villain.id"
                   @confirm="act(villain, 'hide')"
                 />
                 <ConfirmButton
                   v-else-if="canRestore(villain)"
-                  label="Restore"
-                  busy-label="Restoring…"
+                  :label="t('admin.villains.restore')"
+                  :busy-label="t('admin.villains.restoring')"
                   :busy="working === villain.id"
                   @confirm="act(villain, 'restore')"
                 />

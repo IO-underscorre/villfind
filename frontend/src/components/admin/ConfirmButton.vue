@@ -7,8 +7,8 @@ import { ref } from 'vue';
  */
 defineProps({
   label: { type: String, required: true },
-  // Shown while the action runs
-  busyLabel: { type: String, default: 'Working…' },
+  // Shown while the action runs; "Working…" without one
+  busyLabel: { type: String, default: null },
   busy: { type: Boolean, default: false },
   danger: { type: Boolean, default: false },
 });
@@ -32,9 +32,11 @@ function confirm() {
         :class="danger ? 'btn-danger' : 'btn-primary'"
         @click="confirm"
       >
-        Confirm
+        {{ $t('admin.confirm') }}
       </button>
-      <button type="button" class="btn btn-small btn-ghost" @click="asking = false">Cancel</button>
+      <button type="button" class="btn btn-small btn-ghost" @click="asking = false">
+        {{ $t('common.cancel') }}
+      </button>
     </template>
     <button
       v-else
@@ -43,7 +45,7 @@ function confirm() {
       :disabled="busy"
       @click="asking = true"
     >
-      {{ busy ? busyLabel : label }}
+      {{ busy ? (busyLabel ?? $t('admin.working')) : label }}
     </button>
   </span>
 </template>
