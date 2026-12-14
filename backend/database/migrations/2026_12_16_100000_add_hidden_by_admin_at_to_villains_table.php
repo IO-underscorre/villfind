@@ -18,6 +18,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Drops the column: hidden villains count as deleted by their owners.
+     */
     public function down(): void
     {
         Schema::table('villains', function (Blueprint $table) {

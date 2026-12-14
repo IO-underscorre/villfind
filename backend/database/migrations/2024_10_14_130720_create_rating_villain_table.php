@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The reviews: the villain, the stars (rating_id), the author's name and
+     * the text. They go with their villain.
      */
     public function up(): void
     {
@@ -22,7 +23,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the reviews.
      */
     public function down(): void
     {

@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The villains on the showcase. image and cv hold paths on the media disk
+     * (they held URLs until 2026_12_13_100000); phone holds the international
+     * prefix and the number, separated by a space.
      */
     public function up(): void
     {
@@ -23,7 +25,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the villains.
      */
     public function down(): void
     {

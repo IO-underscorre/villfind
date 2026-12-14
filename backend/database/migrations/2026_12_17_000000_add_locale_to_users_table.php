@@ -17,6 +17,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Drops the column: emails go back to the default language.
+     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {

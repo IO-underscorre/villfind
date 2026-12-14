@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The queue of the database driver (QUEUE_CONNECTION=database): the
+     * emails waiting for "php artisan queue:work".
      */
     public function up(): void
     {
@@ -23,7 +24,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the queue.
      */
     public function down(): void
     {

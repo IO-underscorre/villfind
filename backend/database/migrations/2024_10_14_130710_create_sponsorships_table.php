@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The sponsorship plans on sale: price in the currency of
+     * STRIPE_CURRENCY, with two decimals, and how many hours a purchase lasts.
      */
     public function up(): void
     {
@@ -22,7 +23,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the plans.
      */
     public function down(): void
     {

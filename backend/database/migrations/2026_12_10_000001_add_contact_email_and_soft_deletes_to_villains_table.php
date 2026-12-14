@@ -26,6 +26,9 @@ return new class extends Migration
             ->update(['deleted_at' => now()]);
     }
 
+    /**
+     * Drops both columns. Hidden villains become visible again.
+     */
     public function down(): void
     {
         Schema::table('villains', function (Blueprint $table) {

@@ -17,6 +17,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Drops the column and its unique index.
+     */
     public function down(): void
     {
         Schema::table('sponsorship_villain', function (Blueprint $table) {

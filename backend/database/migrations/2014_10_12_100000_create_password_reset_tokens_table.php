@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The token of the latest password reset link of each address, hashed;
+     * Laravel's password broker writes and checks it.
      */
     public function up(): void
     {
@@ -19,7 +20,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the reset tokens.
      */
     public function down(): void
     {

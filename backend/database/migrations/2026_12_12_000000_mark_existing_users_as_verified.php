@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\DB;
  */
 return new class extends Migration
 {
+    /**
+     * Marks every unverified account as verified when it was created.
+     */
     public function up(): void
     {
         DB::table('users')

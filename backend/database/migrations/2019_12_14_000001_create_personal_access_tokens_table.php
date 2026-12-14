@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Sanctum's API tokens. Unused: the SPA signs in with the session cookie,
+     * and nothing issues tokens.
      */
     public function up(): void
     {
@@ -24,7 +25,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the tokens.
      */
     public function down(): void
     {

@@ -37,6 +37,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Drops both tables, messages first.
+     */
     public function down(): void
     {
         Schema::dropIfExists('conversation_messages');

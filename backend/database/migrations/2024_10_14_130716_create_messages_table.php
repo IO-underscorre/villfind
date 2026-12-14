@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The messages visitors send from a villain's contact form, with the
+     * sender's name and contacts. They go with their villain.
      */
     public function up(): void
     {
@@ -23,7 +24,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the messages.
      */
     public function down(): void
     {

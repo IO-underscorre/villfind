@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Queued jobs (the emails) that used up their tries, for
+     * "php artisan queue:retry".
      */
     public function up(): void
     {
@@ -23,7 +24,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the failed jobs.
      */
     public function down(): void
     {

@@ -18,6 +18,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Drops the column: nobody is an administrator any more.
+     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {

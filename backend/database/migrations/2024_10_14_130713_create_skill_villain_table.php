@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Which skills each villain has. A row goes with its villain or skill.
      */
     public function up(): void
     {
@@ -18,7 +18,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the pairs.
      */
     public function down(): void
     {

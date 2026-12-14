@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Which services each villain offers. A row goes with its villain or
+     * service.
      */
     public function up(): void
     {
@@ -18,7 +19,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the pairs.
      */
     public function down(): void
     {

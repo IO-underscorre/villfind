@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Each villain's owner and universe; the villain goes with either.
      */
     public function up(): void
     {
@@ -18,7 +18,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the owner and universe keys and columns.
      */
     public function down(): void
     {

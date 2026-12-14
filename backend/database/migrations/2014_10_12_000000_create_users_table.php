@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The accounts. Soft deleted: a deleted account keeps its email taken,
+     * and its reviews and conversations stay without a name.
      */
     public function up(): void
     {
@@ -23,7 +24,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the accounts.
      */
     public function down(): void
     {

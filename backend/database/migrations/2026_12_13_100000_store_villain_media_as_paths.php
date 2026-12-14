@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\DB;
  */
 return new class extends Migration
 {
+    /**
+     * Keeps only the path after "storage/".
+     */
     public function up(): void
     {
         $this->convert(function (string $value) {
@@ -18,6 +21,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Turns the paths back into full URLs of the public disk.
+     */
     public function down(): void
     {
         $this->convert(function (string $value) {

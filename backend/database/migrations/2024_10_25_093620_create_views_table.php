@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The views of the villains' pages: PageController::villainBySlug() writes
+     * one per visitor IP, villain and day. after() and cascadeOnDelete() do
+     * nothing on these columns: views go with their villain through the key.
      */
     public function up(): void
     {
@@ -20,7 +22,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the views.
      */
     public function down(): void
     {

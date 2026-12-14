@@ -7,7 +7,12 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * The purchases of sponsorships, one row per payment, with the price paid
+     * and when it ends.
+     *
+     * onCascade() is not a method of Laravel's foreign keys, so it does
+     * nothing: both keys have no ON DELETE rule, and a villain or plan with
+     * orders cannot be deleted for good. Villains are only soft deleted.
      */
     public function up(): void
     {
@@ -22,7 +27,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the purchases.
      */
     public function down(): void
     {
