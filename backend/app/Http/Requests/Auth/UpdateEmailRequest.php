@@ -40,7 +40,7 @@ class UpdateEmailRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.not_in' => 'This is already your email address.',
+            'email.not_in' => __('This is already your email address.'),
         ];
     }
 }

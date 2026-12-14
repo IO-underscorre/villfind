@@ -79,6 +79,13 @@ test('the api writes its own messages in italian', function () {
         ->withHeader('Accept-Language', 'it')
         ->getJson('/api/dashboard/messages')
         ->assertJsonPath('message', 'Non hai ancora un villain: crealo prima.');
+
+    // A message of a form request of its own, besides Laravel's
+    $user = User::factory()->create();
+    $this->actingAs($user)
+        ->withHeader('Accept-Language', 'it')
+        ->putJson('/api/user/email', ['email' => $user->email, 'current_password' => 'password'])
+        ->assertJsonValidationErrors(['email' => 'Questo è già il tuo indirizzo email.']);
 });
 
 test('every message the api and its emails translate has its italian line', function () {
