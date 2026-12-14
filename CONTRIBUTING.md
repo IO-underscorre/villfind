@@ -53,8 +53,8 @@ When something new comes up:
   `npm run check` runs them all at once, `npm run check -- eslint vitest` only the ones named:
   - `npm run lint` and `npm run format:check`;
   - `npm run test:api` (`php artisan test`) when the change touches the backend. It needs
-    MySQL running and the `villfind_testing` database (see
-    [`docs/SETUP.md`](docs/SETUP.md#create-the-databases));
+    MySQL running (`npm run dev -- db`), and creates its `villfind_testing` database at the
+    first run (see [`docs/SETUP.md`](docs/SETUP.md#the-databases));
   - `npm run test:web` and `npm run build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.

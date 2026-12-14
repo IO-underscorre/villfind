@@ -135,7 +135,8 @@ Scoop keeps `my.ini` across updates, so this is a one-time step.
 ### Start the server
 
 `npm run dev` starts it together with the rest of the project (see [First run](#6-first-run)).
-To run it alone, as now to create the database, use a dedicated terminal (Ctrl+C to stop it):
+To run it alone, for the first run or for the backend tests, use a dedicated terminal (Ctrl+C
+to stop it):
 
 ```powershell
 npm run dev -- db     # from the project root: only MySQL, of the services of npm run dev
@@ -143,17 +144,14 @@ npm run dev -- db     # from the project root: only MySQL, of the services of np
 
 The server is up when its row gets a green dot and the heading says `ready`.
 
-### Create the databases
+### The databases
 
-With the server running, from another terminal:
-
-```powershell
-mysql -u root -e "CREATE DATABASE villfind CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-mysql -u root -e "CREATE DATABASE villfind_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
-
-`villfind` holds the site's data. `villfind_testing` is for the backend tests, which rebuild it
-at every run (see `backend/phpunit.xml`), so they never touch the other one.
+There is nothing to create by hand. `villfind` holds the site's data: at the
+[first run](#6-first-run) `php artisan migrate` finds it missing and asks to create it, and
+`yes` is the answer. `villfind_testing` is for the backend tests, which create it at their
+first run and rebuild it at every run (see `backend/phpunit.xml`), so they never touch the
+other one. Every table gets the `utf8mb4_unicode_ci` collation of `config/database.php`,
+whatever the default of its database.
 
 Optional GUI: `scoop install extras/heidisql` (MySQL, host `127.0.0.1`, user `root`,
 empty password), or DBeaver: `scoop install extras/dbeaver`.
@@ -183,7 +181,7 @@ composer install
 copy .env.example .env
 php artisan key:generate
 php artisan storage:link        # exposes uploaded files (images, CVs)
-php artisan migrate --seed      # creates the tables and the sample data (MySQL must be running)
+php artisan migrate --seed      # with MySQL running: the database (answer yes), tables, sample data
 cd ..
 
 copy frontend\.env.example frontend\.env.local   # optional, only to change the backend URL

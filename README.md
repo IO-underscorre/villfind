@@ -130,8 +130,7 @@ configuration and sample data, is [`docs/SETUP.md`](docs/SETUP.md).
 npm install
 cd backend; composer install; copy .env.example .env; php artisan key:generate; php artisan storage:link; cd ..
 npm run dev        # site, API, queue worker and MySQL, with a status row each
-# the first time, from another terminal:
-mysql -u root -e "CREATE DATABASE villfind"
+# the first time, from another terminal (it asks to create the database: answer yes):
 php backend/artisan migrate --seed
 ```
 
