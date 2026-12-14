@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Models\Sponsorship;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
@@ -37,6 +38,7 @@ class SponsorshipOrderResource extends JsonResource
             'plan' => $this->resource->plan,
             // What was paid, which stays when the plan's price changes
             'price' => number_format((float) $this->resource->purchase_price, 2, '.', ''),
+            'currency' => Sponsorship::currency(),
             'transaction_id' => $this->resource->transaction_id,
             'purchased_at' => Carbon::parse($this->resource->created_at)->toIso8601String(),
             'expires_at' => $expiresAt->toIso8601String(),

@@ -25,6 +25,7 @@ class SponsorshipPlanResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'price' => number_format((float) $this->price, 2, '.', ''),
+            'currency' => Sponsorship::currency(),
             'hours' => $this->hours,
             'description' => $this->description,
         ];

@@ -160,7 +160,7 @@ async function returnFromCheckout(sessionId) {
           :class="{ chosen: chosenPlan?.id === plan.id }"
         >
           <h2>{{ plan.name }}</h2>
-          <p class="price">{{ formatPrice(plan.price) }}</p>
+          <p class="price">{{ formatPrice(plan.price, plan.currency) }}</p>
           <p class="length">{{ formatHours(plan.hours) }}</p>
           <p class="description">{{ plan.description }}</p>
           <button
@@ -210,7 +210,7 @@ async function returnFromCheckout(sessionId) {
                 <th scope="row">{{ order.plan }}</th>
                 <td>{{ formatDate(order.purchased_at, true) }}</td>
                 <td>{{ formatDate(order.expires_at, true) }}</td>
-                <td class="number">{{ formatPrice(order.price) }}</td>
+                <td class="number">{{ formatPrice(order.price, order.currency) }}</td>
                 <td class="transaction">{{ order.transaction_id ?? '—' }}</td>
               </tr>
             </tbody>

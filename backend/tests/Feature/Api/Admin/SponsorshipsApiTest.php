@@ -34,7 +34,8 @@ test('administrators follow every sponsorship order with a summary', function ()
         ->assertJsonPath('data.1.villain.hidden', true)
         ->assertJsonPath('data.1.price', '4.99')
         ->assertJsonPath('data.1.active', false)
-        ->assertJsonPath('summary', ['orders' => 2, 'revenue' => '10.98', 'active' => 1]);
+        ->assertJsonPath('data.0.currency', 'EUR')
+        ->assertJsonPath('summary', ['orders' => 2, 'revenue' => '10.98', 'currency' => 'EUR', 'active' => 1]);
 });
 
 test('an order outlives its villain and its plan', function () {

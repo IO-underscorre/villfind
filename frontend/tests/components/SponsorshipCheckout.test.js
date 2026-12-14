@@ -13,7 +13,14 @@ vi.mock('@/api/dashboard', async (importOriginal) => ({
 }));
 vi.mock('@stripe/stripe-js', () => ({ loadStripe: vi.fn() }));
 
-const gold = { id: 3, name: 'Gold', price: '5.99', hours: 72, description: 'Three days' };
+const gold = {
+  id: 3,
+  name: 'Gold',
+  price: '5.99',
+  currency: 'EUR',
+  hours: 72,
+  description: 'Three days',
+};
 
 /**
  * A fake Stripe.js whose embedded checkout remembers the options it was given,

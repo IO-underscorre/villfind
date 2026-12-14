@@ -27,6 +27,7 @@ class SponsorshipOrderResource extends JsonResource
             'id' => $this->pivot->id,
             'plan' => $this->name,
             'price' => number_format((float) $this->pivot->purchase_price, 2, '.', ''),
+            'currency' => Sponsorship::currency(),
             'transaction_id' => $this->pivot->transaction_id,
             'purchased_at' => Carbon::parse($this->pivot->created_at)->toIso8601String(),
             'expires_at' => Carbon::parse($this->pivot->expiration_date)->toIso8601String(),

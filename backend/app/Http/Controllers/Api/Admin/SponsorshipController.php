@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\SponsorshipOrderResource;
+use App\Models\Sponsorship;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +45,7 @@ class SponsorshipController extends Controller
             'summary' => [
                 'orders' => DB::table('sponsorship_villain')->count(),
                 'revenue' => number_format((float) DB::table('sponsorship_villain')->sum('purchase_price'), 2, '.', ''),
+                'currency' => Sponsorship::currency(),
                 'active' => DB::table('sponsorship_villain')
                     ->where('expiration_date', '>', now())
                     ->distinct()

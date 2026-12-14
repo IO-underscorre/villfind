@@ -110,10 +110,20 @@ test('users see the plans cheapest first and when their sponsorship ends', funct
             'id' => $this->gold->id,
             'name' => 'Gold',
             'price' => '5.99',
+            'currency' => 'EUR',
             'hours' => 72,
             'description' => 'Three days',
         ])
         ->assertJsonPath('data.active_until', now()->setDateTime(2026, 12, 15, 10, 0)->toIso8601String());
+});
+
+test('prices come in the currency payments are taken in', function () {
+    config(['services.stripe.currency' => 'usd']);
+    [, $villain] = $this->signInWithVillain();
+    recordOrder($villain, 'txn-usd', '2026-12-01 10:00:00', '2026-12-04 10:00:00');
+
+    $this->getJson('/api/dashboard/sponsorships')->assertJsonPath('data.plans.0.currency', 'USD');
+    $this->getJson('/api/dashboard/sponsorships/orders')->assertJsonPath('data.0.currency', 'USD');
 });
 
 test('an expired sponsorship is not active', function () {
@@ -135,6 +145,7 @@ test('users see their orders newest first', function () {
         ->assertJsonPath('data.0.transaction_id', 'txn-new')
         ->assertJsonPath('data.0.plan', 'Gold')
         ->assertJsonPath('data.0.price', '4.50')
+        ->assertJsonPath('data.0.currency', 'EUR')
         ->assertJsonPath('data.1.transaction_id', 'txn-old')
         ->assertJsonStructure(['data' => [['id', 'plan', 'price', 'transaction_id', 'purchased_at', 'expires_at']], 'meta']);
 });

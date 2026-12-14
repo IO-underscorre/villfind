@@ -33,6 +33,7 @@ describe('AdminSponsorships', () => {
             villain: { id: 4, name: 'Joker', slug: 'joker', hidden: false },
             plan: 'Gold',
             price: '5.99',
+            currency: 'EUR',
             transaction_id: 'pi_123',
             purchased_at: '2026-12-10T10:00:00Z',
             expires_at: '2026-12-13T10:00:00Z',
@@ -40,7 +41,7 @@ describe('AdminSponsorships', () => {
           },
         ],
         meta: { current_page: 1, last_page: 1, total: 1 },
-        summary: { orders: 1, revenue: '5.99', active: 1 },
+        summary: { orders: 1, revenue: '5.99', currency: 'EUR', active: 1 },
       },
     });
 
@@ -64,6 +65,7 @@ describe('AdminSponsorships', () => {
             villain: null,
             plan: null,
             price: '2.99',
+            currency: 'EUR',
             transaction_id: 'pi_456',
             purchased_at: '2026-12-01T10:00:00Z',
             expires_at: '2026-12-02T10:00:00Z',
@@ -71,7 +73,7 @@ describe('AdminSponsorships', () => {
           },
         ],
         meta: { current_page: 1, last_page: 1, total: 1 },
-        summary: { orders: 1, revenue: '2.99', active: 0 },
+        summary: { orders: 1, revenue: '2.99', currency: 'EUR', active: 0 },
       },
     });
 

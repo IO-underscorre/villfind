@@ -86,7 +86,7 @@ async function complete(sessionId) {
 </script>
 
 <template>
-  <DashboardPanel :title="`${plan.name}: ${formatPrice(plan.price)}`">
+  <DashboardPanel :title="`${plan.name}: ${formatPrice(plan.price, plan.currency)}`">
     <template #description>
       {{ $t('dashboard.sponsorships.checkoutDescription', { duration: formatHours(plan.hours) }) }}
     </template>

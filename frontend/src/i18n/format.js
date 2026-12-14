@@ -49,9 +49,8 @@ export const formatHours = (hours) =>
     : i18n.global.t('common.hours', hours);
 
 /**
- * A price of the API ("2.99", euros): "€2.99" in English, "2,99 €" in Italian.
+ * A price of the API ("2.99") in the currency it names next to it ("EUR"):
+ * "€2.99" in English, "2,99 €" in Italian.
  */
-export const formatPrice = (amount) =>
-  new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: 'EUR' }).format(
-    Number(amount),
-  );
+export const formatPrice = (amount, currency) =>
+  new Intl.NumberFormat(intlLocale(), { style: 'currency', currency }).format(Number(amount));

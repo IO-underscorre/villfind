@@ -39,7 +39,7 @@ const summary = computed(() => answer.value?.summary);
           </div>
           <div>
             <dt>{{ $t('admin.sponsorships.earned') }}</dt>
-            <dd>{{ formatPrice(summary.revenue) }}</dd>
+            <dd>{{ formatPrice(summary.revenue, summary.currency) }}</dd>
           </div>
           <div>
             <dt>{{ $t('admin.sponsorships.activeNow') }}</dt>
@@ -87,7 +87,7 @@ const summary = computed(() => answer.value?.summary);
                   <small :title="order.transaction_id">{{ order.transaction_id }}</small>
                 </td>
                 <td>{{ formatDate(order.expires_at, true) }}</td>
-                <td class="number">{{ formatPrice(order.price) }}</td>
+                <td class="number">{{ formatPrice(order.price, order.currency) }}</td>
               </tr>
             </tbody>
           </table>
