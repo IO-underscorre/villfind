@@ -17,6 +17,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => user.value !== null);
   const isVerified = computed(() => Boolean(user.value?.email_verified_at));
   const villain = computed(() => user.value?.villain ?? null);
+  const isAdmin = computed(() => Boolean(user.value?.is_admin));
 
   // A 401 on any request means the session is over
   onUnauthenticated(() => {
@@ -171,6 +172,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     isVerified,
     villain,
+    isAdmin,
     fetchUser,
     ensureLoaded,
     login,

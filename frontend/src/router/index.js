@@ -160,6 +160,22 @@ const router = createRouter({
       ],
     },
 
+    // The admin area: verified administrators only (requiresAdmin)
+    {
+      path: '/admin',
+      component: () => import('@/views/admin/AdminLayout.vue'),
+      meta: { requiresAuth: true, requiresVerified: true, requiresAdmin: true },
+      children: [
+        { path: '', name: 'Admin', redirect: { name: 'AdminVillains' } },
+        {
+          path: 'villains',
+          name: 'AdminVillains',
+          component: () => import('@/views/admin/AdminVillains.vue'),
+          meta: { title: 'Villains · Admin' },
+        },
+      ],
+    },
+
     // Any other address
     {
       path: '/:pathMatch(.*)*',
@@ -185,6 +201,9 @@ router.beforeEach(async (to) => {
   }
   // The account page says how to confirm the address
   if (to.meta.requiresVerified && !auth.isVerified) {
+    return { name: 'AccountHome' };
+  }
+  if (to.meta.requiresAdmin && !auth.isAdmin) {
     return { name: 'AccountHome' };
   }
   if (to.meta.requiresVillain && !auth.villain) {

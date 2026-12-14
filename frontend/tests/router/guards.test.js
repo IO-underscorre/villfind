@@ -67,6 +67,19 @@ describe('route guards', () => {
     expect(await landOn('/dashboard/statistics')).toMatchObject({ name: 'DashboardStatistics' });
   });
 
+  it('keeps the admin area for verified administrators', async () => {
+    expect(await landOn('/admin/villains')).toMatchObject({ name: 'AccountLogin' });
+
+    signIn({ id: 1, email_verified_at: verified, is_admin: false, villain: null });
+    expect(await landOn('/admin/villains')).toMatchObject({ name: 'AccountHome' });
+
+    signIn({ id: 1, email_verified_at: null, is_admin: true, villain: null });
+    expect(await landOn('/admin/villains')).toMatchObject({ name: 'AccountHome' });
+
+    signIn({ id: 1, email_verified_at: verified, is_admin: true, villain: null });
+    expect(await landOn('/admin')).toMatchObject({ name: 'AdminVillains' });
+  });
+
   it('shows the not found page for an unknown address, with its title', async () => {
     expect(await landOn('/no/such/page')).toMatchObject({ name: 'NotFound' });
     expect(document.title).toBe('Page not found · Villfind');

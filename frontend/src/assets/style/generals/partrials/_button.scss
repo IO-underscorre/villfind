@@ -136,3 +136,9 @@
   cursor: not-allowed;
   pointer-events: none;
 }
+
+// Small Button: actions in the rows of a table or a list
+.btn-small {
+  padding: 0.35em 0.8em;
+  font-size: $font-size-s;
+}

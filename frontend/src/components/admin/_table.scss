@@ -1,0 +1,74 @@
+@use '@/assets/style/generals/variables' as *;
+
+// The tables of the admin lists, used inside a page's scoped styles
+// (@use '@/components/admin/table'), so they stay scoped to that page.
+
+.table-panel {
+  padding: 0;
+  overflow-x: auto;
+  transition: opacity 0.2s;
+
+  // While the next page loads, the current one stays, dimmed
+  &.refreshing {
+    opacity: 0.5;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.8em 1em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+th {
+  color: var(--clr-text-muted);
+  font-size: $font-size-s;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td {
+  small {
+    display: block;
+    color: var(--clr-text-muted);
+    font-size: $font-size-s;
+  }
+
+  a {
+    color: var(--clr-accent);
+    font-weight: 700;
+  }
+
+  &.actions {
+    text-align: right;
+  }
+
+  &.number {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.empty {
+  color: var(--clr-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

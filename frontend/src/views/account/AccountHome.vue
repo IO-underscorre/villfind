@@ -121,6 +121,9 @@ async function logout() {
         <RouterLink class="btn btn-secondary" :to="{ name: 'AccountConversations' }">
           Conversations
         </RouterLink>
+        <RouterLink v-if="auth.isAdmin" class="btn btn-secondary" :to="{ name: 'Admin' }">
+          Admin area
+        </RouterLink>
       </template>
       <span
         v-else-if="!auth.user.villain_hidden"
