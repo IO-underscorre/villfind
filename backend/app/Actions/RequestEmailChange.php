@@ -19,18 +19,22 @@ use Illuminate\Support\Facades\Notification;
  */
 class RequestEmailChange
 {
+    /**
+     * Keeps the address as pending and emails it: a confirmation link, or a
+     * notice when the address already has an account (deleted ones included,
+     * as the unique index counts them). The user sees the same answer either
+     * way, so who is registered stays private.
+     *
+     * Each email is written in the language of whoever reads it: the account
+     * that owns the address, or the user who asked for the change.
+     */
     public function handle(User $user, string $email): void
     {
         $user->forceFill(['pending_email' => $email])->save();
 
-        // An address that already has an account (deleted ones included, as
-        // the unique index counts them) gets a notice instead of a link, and
-        // the user sees the same answer: who is registered stays private
-        // The locale column is never null, so a value means the address is taken
+        // locale is never null, so a value means the address is taken
         $ownerLocale = User::withTrashed()->where('email', $email)->value('locale');
 
-        // Written in the language of whoever reads it: the account that owns
-        // the address, or the user who asked for the link
         $notification = $ownerLocale !== null
             ? (new EmailAlreadyRegistered)->locale($ownerLocale)
             : (new ConfirmNewEmailAddress($user, $email))->locale($user->preferredLocale());

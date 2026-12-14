@@ -23,6 +23,9 @@ class SaveVillain
     public function __construct(private VillainMedia $media) {}
 
     /**
+     * Stores the new files, then saves the villain with its skills and
+     * services in one transaction, then deletes the files that were replaced.
+     *
      * @param  Villain  $villain  a new villain, with user_id set, or an existing one
      * @param  array<string, mixed>  $data  validated: name, universe_id, phone, country_code,
      *                                      contact_email, skills, services, image, cv

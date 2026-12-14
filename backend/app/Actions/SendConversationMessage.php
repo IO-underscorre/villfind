@@ -12,6 +12,13 @@ use App\Notifications\NewConversationMessage;
  */
 class SendConversationMessage
 {
+    /**
+     * Adds the message, then emails the other side if it is still there: a
+     * closed conversation takes no reply, so the controllers do not get here
+     * for one.
+     *
+     * @param  bool  $fromVillain  whether the villain's side wrote it
+     */
     public function handle(Conversation $conversation, bool $fromVillain, string $body): ConversationMessage
     {
         $message = $conversation->addMessage($fromVillain, $body);

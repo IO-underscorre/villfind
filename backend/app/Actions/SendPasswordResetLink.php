@@ -12,12 +12,20 @@ use Illuminate\Support\Facades\Password;
  */
 class SendPasswordResetLink
 {
+    /**
+     * The only answer, in English; it is translated when returned.
+     */
     public const MESSAGE = 'If an account exists for this address, we have emailed a link to reset its password.';
 
+    /**
+     * Sends the link if the address has an account. Unknown addresses and
+     * links asked again too soon (auth.passwords.users.throttle) are not
+     * reported: either would tell an account exists.
+     *
+     * @return string the message to show, in the request's language
+     */
     public function handle(string $email): string
     {
-        // Unknown addresses and links asked again too soon (auth.passwords.users.throttle)
-        // are not reported: either would tell an account exists
         Password::sendResetLink(['email' => $email]);
 
         return __(self::MESSAGE);

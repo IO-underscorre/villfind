@@ -16,6 +16,10 @@ use Stripe\Checkout\Session;
 class FulfilSponsorshipCheckout
 {
     /**
+     * Records the sponsorship of a paid session, at the price the customer
+     * paid. A session that is not paid yet, or whose villain or plan is gone,
+     * records nothing; the latter is logged as critical, to refund by hand.
+     *
      * @return bool whether the session is paid and its sponsorship on record
      */
     public function handle(Session $session): bool

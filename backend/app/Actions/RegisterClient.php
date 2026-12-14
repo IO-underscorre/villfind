@@ -7,13 +7,17 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Registers a client account, with no villain: it can contact and review the
- * villains, and create its own villain later from the dashboard.
+ * Registers a client account, with no villain: once verified, it writes to
+ * villains and reviews them, and it can create its own villain later from the
+ * dashboard.
  */
 class RegisterClient
 {
     /**
-     * @param  array{name: string, email: string, password: string}  $data
+     * Creates the account and fires Registered, which sends the verification
+     * link.
+     *
+     * @param  array{name: string, email: string, password: string}  $data  validated by RegisterRequest
      */
     public function handle(array $data): User
     {

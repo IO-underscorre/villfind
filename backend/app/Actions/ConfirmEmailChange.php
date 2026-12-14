@@ -16,6 +16,10 @@ use Illuminate\Validation\ValidationException;
 class ConfirmEmailChange
 {
     /**
+     * Makes the pending address the account's own, already verified, and
+     * tells the old address. The check and the change run under a lock, so
+     * two accounts cannot end up with the same address.
+     *
      * @throws ValidationException when another account took the address after
      *                             the request; the pending address is dropped
      */

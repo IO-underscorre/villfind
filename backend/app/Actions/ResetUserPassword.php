@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
 /**
- * Sets a new password from a reset token.
+ * Sets a new password from the token of a reset link. The token works once,
+ * and only for the address it was sent to.
  */
 class ResetUserPassword
 {

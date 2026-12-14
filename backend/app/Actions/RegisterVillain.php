@@ -16,11 +16,13 @@ use Illuminate\Support\Facades\Hash;
 class RegisterVillain
 {
     /**
+     * Creates the account and its villain together, or neither, then fires
+     * Registered, which sends the verification link.
+     *
      * @param  array{name: string, email: string, password: string, universe_id: int|string, skills: array<int|string>}  $data
      */
     public function handle(array $data): User
     {
-        // User and villain are created together, or not at all
         $user = DB::transaction(function () use ($data) {
             $user = User::create([
                 'name' => $data['name'],

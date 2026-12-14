@@ -17,11 +17,20 @@ use Stripe\Service\Checkout\SessionService;
  */
 class StartSponsorshipCheckout
 {
-    // Stripe's minimum: a session left open longer holds the plan's old price
+    /**
+     * Stripe's minimum. A session left open longer would hold the plan's old
+     * price.
+     */
     private const EXPIRES_AFTER_MINUTES = 30;
 
     public function __construct(private SessionService $sessions) {}
 
+    /**
+     * Opens the session for the user's villain, at the plan's price in the
+     * database, in the language of the request.
+     *
+     * @return Session its client_secret mounts the embedded form in the browser
+     */
     public function handle(User $user, Sponsorship $sponsorship): Session
     {
         // Stripe reads metadata back as strings

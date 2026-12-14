@@ -16,6 +16,9 @@ use Illuminate\Support\Str;
  */
 class UpdateUserPassword
 {
+    /**
+     * Saves the new password and emails the owner about it.
+     */
     public function handle(User $user, #[\SensitiveParameter] string $password): void
     {
         $user->forceFill([
