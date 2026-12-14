@@ -12,7 +12,8 @@ import VillainForm from '@/components/dashboard/VillainForm.vue';
 
 /**
  * The villain's profile: the form that creates it, when the account has none,
- * or edits it, and the way to delete it.
+ * or edits it, and the way to delete it. A villain an administrator hid can
+ * be neither edited nor replaced: the page says so instead.
  */
 const auth = useAuthStore();
 
@@ -53,7 +54,13 @@ async function deleted() {
 </script>
 
 <template>
-  <DashboardPage :title="villain ? villain.name : 'Create your villain'">
+  <DashboardPage v-if="auth.user.villain_hidden" title="Your villain is hidden">
+    <FormAlert variant="info">
+      An administrator hid your villain from Villfind, so it is off the showcase and its dashboard
+      is closed. Your account still works: you can hire other villains and keep your conversations.
+    </FormAlert>
+  </DashboardPage>
+  <DashboardPage v-else :title="villain ? villain.name : 'Create your villain'">
     <template #description>
       <template v-if="villain">What clients see on your public profile.</template>
       <template v-else>Clients find you by universe, skills and services.</template>

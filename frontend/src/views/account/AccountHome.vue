@@ -92,6 +92,10 @@ async function logout() {
         </RouterLink>
       </div>
     </article>
+    <FormAlert v-else-if="auth.user.villain_hidden" variant="info">
+      An administrator hid your villain from Villfind: it is off the showcase and you cannot run it
+      any more.
+    </FormAlert>
     <article v-else class="villain become">
       <div class="villain-image placeholder" aria-hidden="true">
         <i class="fa-solid fa-mask"></i>
@@ -107,16 +111,23 @@ async function logout() {
         <RouterLink v-if="auth.villain" class="btn btn-primary" :to="{ name: 'Dashboard' }">
           Open the dashboard
         </RouterLink>
-        <RouterLink v-else class="btn btn-primary" :to="{ name: 'DashboardVillain' }">
+        <RouterLink
+          v-else-if="!auth.user.villain_hidden"
+          class="btn btn-primary"
+          :to="{ name: 'DashboardVillain' }"
+        >
           Create your villain
         </RouterLink>
         <RouterLink class="btn btn-secondary" :to="{ name: 'AccountConversations' }">
           Conversations
         </RouterLink>
       </template>
-      <span v-else class="btn btn-disabled" title="Confirm your email address first">{{
-        auth.villain ? 'Open the dashboard' : 'Create your villain'
-      }}</span>
+      <span
+        v-else-if="!auth.user.villain_hidden"
+        class="btn btn-disabled"
+        title="Confirm your email address first"
+        >{{ auth.villain ? 'Open the dashboard' : 'Create your villain' }}</span
+      >
 
       <RouterLink class="btn btn-secondary" :to="{ name: 'AccountSettings' }">
         Account settings
