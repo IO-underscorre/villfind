@@ -17,7 +17,7 @@ villfind/
 ├── backend/        Laravel 13 (PHP 8.5): the API (public, session, dashboard, payments) and emails
 ├── frontend/       Vue 3 + Vite: showcase, account pages and dashboard, on the API
 ├── docs/           guides: development setup, development tools, deployment
-├── scripts/        npm run dev (docs/DEV-TOOLS.md)
+├── scripts/        npm run dev and npm run check (docs/DEV-TOOLS.md)
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces + scripts to run everything together
 ```
@@ -41,6 +41,8 @@ npm run dev        # MySQL too, unless it is already running
 | --- | --- |
 | `npm run dev` | showcase Vite (:5174) + Laravel (:8000) + queue worker + MySQL (+ Stripe CLI, Mailpit), with a status row for each ([DEV-TOOLS.md](docs/DEV-TOOLS.md)) |
 | `npm run dev:api` / `dev:web` / `dev:queue` | each of the three processes on its own, with all its output |
+| `npm run check` | every check CI runs, at once, with a status row for each; `npm run check -- pint pest` runs only those named ([DEV-TOOLS.md](docs/DEV-TOOLS.md#npm-run-check)) |
+| `npm run test:web` / `test:api` | the front-end tests (Vitest) or the backend tests (Pest) |
 | `npm run build` | production build of the frontend |
 | `npm run db:start` | runs MySQL in the foreground |
 | `npm run db:fresh` | recreates the database and seeds it again |

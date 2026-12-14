@@ -1,7 +1,10 @@
-# Development tools: `npm run dev`
+# Development tools: `npm run dev` and `npm run check`
 
-`npm run dev` starts everything the site needs locally, keeps it running and shows it on a
-board at the bottom of the terminal.
+Two commands run several processes at once and show them on the same board, at the bottom of
+the terminal:
+
+- `npm run dev` starts everything the site needs locally and keeps it running;
+- `npm run check` runs every check CI runs and ends with their result.
 
 How to install the tools they start is in [SETUP.md](SETUP.md); the list of all the scripts is
 in [README.md](../README.md#quick-start).
@@ -28,10 +31,10 @@ The symbol at the start of a row:
 
 | Symbol | Meaning |
 | --- | --- |
-| spinner (cyan) | the process is at work: starting |
-| ● green | it runs and reported nothing |
+| spinner (cyan) | the process is at work: starting, or running a check |
+| ● green | it runs (or passed) and reported nothing |
 | ● yellow | it runs, and reported a warning |
-| ● red | it reported an error, or crashed |
+| ● red | it reported an error, crashed, or failed |
 | ○ empty | there is no process: not started yet, or stopped |
 
 Without a terminal (output piped to a file, CI) there is no board: each change is written as a
@@ -116,25 +119,71 @@ takes a few seconds to write its data to disk (the last line says so): it receiv
 Ctrl+C and stops cleanly. If it is still up after 30 seconds it is killed, and it recovers its
 tables at the next start.
 
+## `npm run check`
+
+```text
+── villfind check ──────────────────── passed in 19.1 s ──
+ ● eslint    npm run lint              1.9 s
+ ● prettier  npm run format:js:check   2.4 s
+ ● pint      npm run format:php:check  0.8 s
+ ● vitest    npm run test:web          2.7 s · 91 passed
+ ● build     npm run build             2.2 s
+ ● pest      npm run test:api          19.0 s · 231 passed
+ All checks passed
+```
+
+It runs at once the checks that [CONTRIBUTING.md](../CONTRIBUTING.md#commits) asks for before
+a commit, which CI runs on every push. Each one is a script of `package.json`, shown after its name
+on the board.
+
+| Check | Tool | What it checks |
+| --- | --- | --- |
+| `eslint` | ESLint | JavaScript and Vue correctness |
+| `prettier` | Prettier | formatting of JavaScript, Vue, styles and JSON |
+| `pint` | Pint | formatting of PHP |
+| `vitest` | Vitest | the front-end tests |
+| `build` | Vite | the production build of the front end |
+| `pest` | Pest | the backend tests, on the `villfind_testing` database |
+
+A check that fails turns red with a short result (`3 problems`, `2 files to format`,
+`1 failed, 230 passed`), and its whole output is written above the board, in its colours.
+
+To run only some checks, name them:
+
+```powershell
+npm run check -- eslint vitest
+```
+
+`pest` needs MySQL running: when nothing answers on the port of `backend/.env` it fails at once
+with `MySQL is not running`, without waiting for the tests to time out. Start it with
+`npm run db:start` or `npm run dev`.
+
+The exit code is 0 when everything passed, 1 when a check failed, 2 for a check name that does
+not exist, 130 when stopped with Ctrl+C.
+
 ## Changing them
 
 | File | What |
 | --- | --- |
 | [`scripts/dev.mjs`](../scripts/dev.mjs) | the services of `npm run dev` and how each is started, checked and stopped |
+| [`scripts/check.mjs`](../scripts/check.mjs) | the checks of `npm run check` and how their result is read |
 | [`scripts/lib/board.mjs`](../scripts/lib/board.mjs) | the board: rows, symbols, the lines above |
 | [`scripts/lib/processes.mjs`](../scripts/lib/processes.mjs) | starting a process, reading its output, killing it with its children |
 
-They use Node only, with no packages. The fields of a service are described in the comment
-above their list.
+They use Node only, with no packages. The fields of a service and of a check are described in
+the comment above their list.
 
 - **A new service** for `npm run dev`: an entry in the list of services at the top of
   `dev.mjs`, with its command (the same as its `dev:*` script, if it has one) and how to tell
   it is ready: a `port` that answers, or a `readyLine` in its output.
+- **A new check** for `npm run check`: a script in `package.json`, then an entry naming it
+  in the list of checks at the top of `check.mjs`, with a `result` that reads the short
+  result from its output.
 
 Two choices to keep:
 
 - **No keyboard shortcuts.** Reading single keys turns off, on Windows, the Ctrl+C that the
   console sends to every process, and MySQL needs it to stop cleanly.
 - **A process is killed with its children** (`taskkill /T` on Windows): `artisan serve` and
-  `queue:listen` run PHP in children of their own, and Scoop starts each program through a
-  shim.
+  `queue:listen` run PHP in children of their own, npm runs scripts in a shell, and Scoop
+  starts each program through a shim.

@@ -12,7 +12,7 @@ Each kind of text has one home. Everywhere else, link to it instead of repeating
 |---|---|
 | What the project is; how to run and test it; the modernization roadmap and known issues | [`README.md`](README.md) |
 | How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node) | [`docs/SETUP.md`](docs/SETUP.md) |
-| What `npm run dev` shows, and how to add a service to it | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
+| What `npm run dev` and `npm run check` show, and how to add a service or a check to them | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
 | How to deploy: same domain or subdomains, environment, queue worker, mail | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 | Rules for changing the code: commits, checks, conventions | this file |
 | What AI agents must do on top of these rules | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md` |
@@ -45,10 +45,11 @@ When something new comes up:
 - One logical change per commit; unrelated changes go in separate commits. A change and the
   documentation it makes true go in the same commit. Upgrades (Laravel, PHP, a major package) go
   in small commits of their own.
-- Before committing, these must pass (CI runs the same ones on every push and pull request):
+- Before committing, these must pass (CI runs the same ones on every push and pull request);
+  `npm run check` runs them all at once, `npm run check -- eslint vitest` only the ones named:
   - `npm run lint` and `npm run format:check`;
-  - `php artisan test` from `backend/` when the change touches the backend. It needs the
-    `villfind_testing` database (see "Quick start" in `README.md`);
+  - `npm run test:api` (`php artisan test`) when the change touches the backend. It needs
+    MySQL running and the `villfind_testing` database (see "Quick start" in `README.md`);
   - `npm run test:web` and `npm run build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.

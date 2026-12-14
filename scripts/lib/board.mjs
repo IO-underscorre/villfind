@@ -1,5 +1,5 @@
 /**
- * The status board of `npm run dev`: a heading and one row per process, kept
+ * The status board of `npm run dev` and `npm run check`: a heading and one row per process, kept
  * at the bottom of the terminal and drawn again after every line written above them. Without a
  * terminal (output piped, CI) there are no rows: only the lines are written.
  */
