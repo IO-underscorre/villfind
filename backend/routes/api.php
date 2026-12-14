@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\EmailChangeController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\PasswordResetController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
@@ -89,6 +90,15 @@ Route::middleware('spa')->name('api.')->group(function () {
             Route::put('/user/email', [AccountController::class, 'updateEmail'])->name('user.email.update');
             Route::put('/user/password', [AccountController::class, 'updatePassword'])->name('user.password.update');
             Route::delete('/user', [AccountController::class, 'destroy'])->name('user.destroy');
+        });
+
+        // The account's review of a villain, written by verified accounts only
+        Route::middleware('verified')->controller(ReviewController::class)->prefix('villains/{villain}/review')->name('review.')->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::middleware('throttle:10,1')->group(function () {
+                Route::put('/', 'save')->name('save');
+                Route::delete('/', 'destroy')->name('destroy');
+            });
         });
 
         // The dashboard: a verified account managing its villain. Pages about

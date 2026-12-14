@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\Dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Dashboard\ReviewResource;
+use App\Http\Resources\ReviewResource;
 use App\Models\Villain;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -26,7 +26,7 @@ class ReviewController extends Controller
         $villain = $request->user()->villain;
 
         $reviews = $villain->reviews()
-            ->with('rating')
+            ->with('rating', 'user')
             ->latest()
             ->latest('id')
             ->paginate(self::PER_PAGE);
@@ -38,7 +38,7 @@ class ReviewController extends Controller
 
     public function show(Request $request, int $review): ReviewResource
     {
-        return new ReviewResource($request->user()->villain->reviews()->with('rating')->findOrFail($review));
+        return new ReviewResource($request->user()->villain->reviews()->with('rating', 'user')->findOrFail($review));
     }
 
     /**

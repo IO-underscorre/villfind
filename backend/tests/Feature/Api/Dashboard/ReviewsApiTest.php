@@ -31,14 +31,15 @@ test('users see their villains reviews newest first with a summary', function ()
     $this->getJson('/api/dashboard/reviews')
         ->assertOk()
         ->assertJsonCount(3, 'data')
-        ->assertJsonPath('data.2.full_name', 'Older Client')
+        ->assertJsonPath('data.2.author', 'Older Client')
+        ->assertJsonPath('data.2.anonymous', true)
         ->assertJsonPath('data.2.stars', 5)
         ->assertJsonPath('summary', [
             'count' => 3,
             'average' => 4.33,
             'stars' => ['1' => 0, '2' => 0, '3' => 0, '4' => 2, '5' => 1],
         ])
-        ->assertJsonStructure(['data' => [['id', 'full_name', 'stars', 'content', 'posted_at']]]);
+        ->assertJsonStructure(['data' => [['id', 'author', 'anonymous', 'stars', 'content', 'posted_at', 'edited_at']]]);
 });
 
 test('a villain without reviews has an empty summary', function () {

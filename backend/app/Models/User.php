@@ -56,6 +56,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * The reviews the account wrote, one per villain at most.
+     */
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
      * Send the verification link, leading to the front end.
      */
     public function sendEmailVerificationNotification(): void

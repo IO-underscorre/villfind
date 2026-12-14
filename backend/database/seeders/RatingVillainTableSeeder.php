@@ -21,11 +21,13 @@ class RatingVillainTableSeeder extends Seeder
                 $rating_id = Rating::where('value', '=', $row_data[2])->first()->id;
                 $villain = Villain::where('name', '=', $row_data[0])->first();
 
+                $postedAt = Carbon::now()->subDays(rand(0, 365));
+
                 $villain->ratings()->attach($rating_id, [
                     'full_name' => $row_data[1],
                     'content' => $row_data[3] ?? '',
-                    'created_at' => Carbon::now()->subDays(rand(0, 365)),
-                    'updated_at' => Carbon::now(),
+                    'created_at' => $postedAt,
+                    'updated_at' => $postedAt,
                 ]);
             }
         }
@@ -52,11 +54,13 @@ class RatingVillainTableSeeder extends Seeder
             $ratingValue = $ratingValues[array_rand($ratingValues)];
             $rating = Rating::firstOrCreate(['value' => $ratingValue]);
 
+            $postedAt = Carbon::now()->subDays(rand(0, 365));
+
             $villainFrieza->ratings()->attach($rating->id, [
                 'full_name' => $names[array_rand($names)],
                 'content' => $reviewTexts[array_rand($reviewTexts)],
-                'created_at' => Carbon::now()->subDays(rand(0, 365)),
-                'updated_at' => Carbon::now(),
+                'created_at' => $postedAt,
+                'updated_at' => $postedAt,
             ]);
         }
     }

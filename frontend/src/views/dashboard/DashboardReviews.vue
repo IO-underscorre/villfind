@@ -73,7 +73,13 @@ watch(
       <ul class="review-list" :class="{ refreshing: loading }">
         <li v-for="review in reviews" :key="review.id" class="review">
           <div class="review-head">
-            <strong>{{ review.full_name }}</strong>
+            <strong>{{ review.author ?? 'Former client' }}</strong>
+            <span
+              v-if="review.anonymous"
+              class="badge"
+              title="Written without an account, before reviews needed one"
+              >anonymous</span
+            >
             <StarRating :value="review.stars" />
             <time :datetime="review.posted_at">{{ formatDate(review.posted_at) }}</time>
           </div>
@@ -151,6 +157,14 @@ watch(
 
   strong {
     color: var(--clr-heading);
+  }
+
+  .badge {
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--clr-border);
+    border-radius: 1em;
+    color: var(--clr-text-muted);
+    font-size: $font-size-s;
   }
 
   time {

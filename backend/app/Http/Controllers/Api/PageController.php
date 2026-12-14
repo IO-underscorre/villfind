@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MessageRequest;
+use App\Http\Resources\ReviewResource;
 use App\Mail\UserContacted;
 use App\Models\Message;
 use App\Models\Rating;
@@ -177,8 +178,9 @@ class PageController extends Controller
     }
 
     /**
-     * A villain's public page, with its reviews from the newest. Counts one view
-     * per visitor and day. An unknown or hidden villain is a 404.
+     * A villain's public page, with its reviews from the newest under
+     * "reviews". Counts one view per visitor and day. An unknown or hidden
+     * villain is a 404.
      */
     public function villainBySlug(string $slug, Request $request)
     {
@@ -204,9 +206,13 @@ class PageController extends Controller
             $view->save();
         }
 
+        $reviews = ReviewResource::collection(
+            $villain->reviews()->with('rating', 'user')->latest()->latest('id')->get()
+        );
+
         $success = true;
 
-        return response()->json(compact('success', 'villain'));
+        return response()->json(compact('success', 'villain', 'reviews'));
     }
 
     // Get and store a message for a villain
