@@ -51,11 +51,11 @@ When something new comes up:
   in small commits of their own.
 - Before committing, these must pass (CI runs the same ones on every push and pull request);
   `npm run check` runs them all at once, `npm run check -- eslint vitest` only the ones named:
-  - `npm run lint` and `npm run format:check`;
-  - `npm run test:api` (`php artisan test`) when the change touches the backend. It needs
-    MySQL running (`npm run dev -- db`), and creates its `villfind_testing` database at the
-    first run (see [`docs/SETUP.md`](docs/SETUP.md#the-databases));
-  - `npm run test:web` and `npm run build` when the change touches the frontend.
+  - `eslint`, `prettier` and `pint`, always;
+  - `pest` (`php artisan test`) when the change touches the backend. It needs MySQL running
+    (`npm run dev -- db`), and creates its `villfind_testing` database at the first run (see
+    [`docs/SETUP.md`](docs/SETUP.md#the-databases));
+  - `vitest` and `build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.
 
@@ -71,10 +71,11 @@ When something new comes up:
   English sentence as the key, and the Italian one goes in `backend/lang/it.json` (a test fails
   when one is missing). What villains write stays as written.
 - Formatting is the tools' job, not yours: Pint formats PHP (`backend/pint.json`, Laravel
-  preset), Prettier formats JavaScript, Vue, styles and JSON (`.prettierrc.json`). Run
-  `npm run format`, or let VS Code format on save with the recommended extensions, and don't
-  hand-format against them. Indentation comes from [`.editorconfig`](.editorconfig): four spaces
-  in the backend, two in the frontend and in JSON; line endings are LF (also enforced by
+  preset), Prettier formats JavaScript, Vue, styles, JSON, YAML and HTML (`.prettierrc.json`;
+  `.prettierignore` lists what it skips). Run `npm run format`, or let VS Code format on save
+  with the recommended extensions, and don't hand-format against them. Indentation comes from
+  [`.editorconfig`](.editorconfig): four spaces in the backend, two in the frontend, in JSON and
+  in YAML; line endings are LF (also enforced by
   `.gitattributes`). Blade views and Markdown have no formatter: follow the style of the file
   you are changing.
 - ESLint (`eslint.config.mjs`) checks correctness only (JavaScript recommended, Vue essential).

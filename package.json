@@ -17,9 +17,8 @@
     "check": "node scripts/check.mjs",
     "lint": "eslint .",
     "format": "npm run format:js && npm run format:php",
-    "format:check": "npm run format:js:check && npm run format:php:check",
-    "format:js": "prettier --write \"**/*.{js,mjs,vue,css,scss,json}\"",
-    "format:js:check": "prettier --check \"**/*.{js,mjs,vue,css,scss,json}\"",
+    "format:js": "prettier --write .",
+    "format:js:check": "prettier --check .",
     "format:php": "cd backend && php vendor/bin/pint",
     "format:php:check": "cd backend && php vendor/bin/pint --test"
   },

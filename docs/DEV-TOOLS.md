@@ -11,7 +11,7 @@ start is in [SETUP.md](SETUP.md).
 | `npm run db:fresh` | drops every table and seeds the database again: it wipes the data |
 | `npm run check` | runs every check CI runs, on the board; `npm run check -- eslint pest` only those named |
 | `npm run lint` | ESLint on the JavaScript and Vue files |
-| `npm run format` / `format:check` | formats (or checks) PHP with Pint and the rest with Prettier; `format:js` and `format:php` do one of them |
+| `npm run format` | formats PHP with Pint and the rest with Prettier; `format:js` and `format:php` do one of them. To check without changing anything: `npm run check -- prettier pint` |
 | `npm run test:api` | the backend tests (Pest), on the `villfind_testing` database |
 | `npm run test:web` | the front-end tests (Vitest); `npm run test:watch -w frontend` runs them again on every change |
 | `npm run build` | the production build of the front end, in `frontend/dist/` |
@@ -164,7 +164,7 @@ on the board.
 | Check | Tool | What it checks |
 | --- | --- | --- |
 | `eslint` | ESLint | JavaScript and Vue correctness |
-| `prettier` | Prettier | formatting of JavaScript, Vue, styles and JSON |
+| `prettier` | Prettier | formatting of JavaScript, Vue, styles, JSON, YAML and HTML |
 | `pint` | Pint | formatting of PHP |
 | `vitest` | Vitest | the front-end tests |
 | `build` | Vite | the production build of the front end |

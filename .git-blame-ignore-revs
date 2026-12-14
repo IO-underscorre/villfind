@@ -3,3 +3,6 @@
 
 # style: format the code with Pint and Prettier
 4979d9c29d7efbecd474da5b57ff8931b488fe9c
+
+# style(frontend): format index.html with prettier
+aed3d0548962fa18c6a6fb9bfa3129eb351b269d
