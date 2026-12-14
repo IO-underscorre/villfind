@@ -60,14 +60,23 @@ test('villain lists do not expose purchase prices', function () {
     }
 });
 
-test('public forms are rate limited', function () {
+test('the contact form is rate limited', function () {
+    Mail::fake();
     [, $villain] = $this->createMismatchedVillains();
-    $rating = Rating::create(['value' => 5]);
-    $review = ['villain_id' => $villain->id, 'rating_id' => $rating->id, 'full_name' => 'Fan'];
 
     foreach (range(1, 5) as $attempt) {
-        $this->postJson('/api/sent-rating', $review)->assertCreated();
+        $this->postJson('/api/sent-message', contactMessage($villain->id))->assertCreated();
     }
 
-    $this->postJson('/api/sent-rating', $review)->assertTooManyRequests();
+    $this->postJson('/api/sent-message', contactMessage($villain->id))->assertTooManyRequests();
+});
+
+test('visitors cannot review without an account', function () {
+    [, $villain] = $this->createMismatchedVillains();
+    $rating = Rating::create(['value' => 5]);
+
+    $this->postJson('/api/sent-rating', ['villain_id' => $villain->id, 'rating_id' => $rating->id, 'full_name' => 'Fan'])
+        ->assertNotFound();
+
+    $this->assertDatabaseCount('rating_villain', 0);
 });

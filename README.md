@@ -174,7 +174,7 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
    - visitors, not registered: browse the showcase and contact the villains through the
      anonymous form;
    - every account is a client: it hires villains, keeps its conversations with them and leaves
-     reviews tied to the account (see the known issue on reviews);
+     reviews tied to the account;
    - an account that owns a villain also runs it from its dashboard, and can still hire others;
    - administrators moderate villains and reviews and follow sponsorships. The first one is
      made on the server (`php artisan villfind:admin <email>`), the others by an administrator
@@ -186,8 +186,11 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      a client account, `/account/register/villain` an account with its villain (named after
      it); a client creates its villain later from the dashboard. Existing accounts took their
      villain's name.
-   - Reviews tied to accounts: one per account and villain, changed or deleted by its author,
-     never on one's own villain. Anonymous reviews already written stay, marked as such.
+   - ✅ Reviews tied to accounts (166 backend tests, 60 front-end tests): a verified account
+     reviews a villain once, under its current name, and changes or deletes the review from the
+     villain's page; nobody reviews their own villain. Visitors can no longer review. Anonymous
+     reviews already written stay, marked as such, and a deleted account's reviews stay without
+     its name.
    - Conversations between a client and a villain, with replies on both sides and an email for
      each new message; the anonymous form stays for visitors.
    - Admin area (`/admin`): hide and restore villains, remove reviews, list sponsorships,
@@ -208,8 +211,8 @@ Known issues (inherited from the original projects):
 
 - Hidden villains and deleted accounts are kept indefinitely. A retention rule (for
   example, purge personal data after N months while keeping orders) is still to define.
-- Reviews are anonymous and unverified: the rate limit slows down spam but does not stop
-  fake reviews.
+- Reviews need a verified account, but one person can still open several accounts to review
+  the same villain. The anonymous reviews written before accounts cannot be checked.
 - The seeded passwords (`test1`, …) do not follow the password policy. They still work,
   since the policy applies only when a password is chosen.
 - The account and dashboard pages have no component tests yet, apart from the sponsorship

@@ -1,7 +1,6 @@
 <?php
 
 use App\Functions\Helper;
-use App\Models\Rating;
 use App\Models\Sponsorship;
 use App\Models\User;
 use App\Models\Villain;
@@ -32,22 +31,15 @@ test('restoring the account brings the villain back', function () {
     $this->assertNotSoftDeleted($villain);
 });
 
-test('hidden villains cannot receive messages or reviews', function () {
+test('hidden villains cannot receive messages', function () {
     $villain = $this->createVillain();
     $villain->delete();
-    $rating = Rating::create(['value' => 5]);
 
     $this->postJson('/api/sent-message', [
         'villain_id' => $villain->id,
         'full_name' => 'A Fan',
         'email' => 'fan@example.com',
         'content' => 'A message long enough to be valid.',
-    ])->assertUnprocessable()->assertJsonValidationErrors('villain_id');
-
-    $this->postJson('/api/sent-rating', [
-        'villain_id' => $villain->id,
-        'rating_id' => $rating->id,
-        'full_name' => 'A Fan',
     ])->assertUnprocessable()->assertJsonValidationErrors('villain_id');
 });
 

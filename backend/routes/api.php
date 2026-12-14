@@ -30,11 +30,9 @@ Route::get('/services', [PageController::class, 'allServices']);
 Route::get('/universes', [PageController::class, 'allUniverses']);
 Route::get('/max-reviews', [PageController::class, 'maxPossibleReviews']);
 Route::get('/max-rating', [PageController::class, 'maxRatingValue']);
-// Public forms: a few submissions per minute and per IP stop spam and mail floods
-Route::middleware('throttle:5,1')->group(function () {
-    Route::post('/sent-message', [PageController::class, 'storeMessage']);
-    Route::post('/sent-rating', [PageController::class, 'storeRating']);
-});
+// The contact form: a few messages per minute and per IP stop spam and mail
+// floods. Reviews need an account (see ReviewController).
+Route::post('/sent-message', [PageController::class, 'storeMessage'])->middleware('throttle:5,1');
 Route::get('/villain/{slug}', [PageController::class, 'villainBySlug']);
 Route::get('/list-by-filters', [PageController::class, 'listByFilters']);
 Route::get('/active-sponsorship', [PageController::class, 'villainsSponsored']);

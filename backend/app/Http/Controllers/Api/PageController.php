@@ -17,7 +17,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\Rule;
 
 class PageController extends Controller
 {
@@ -184,14 +183,7 @@ class PageController extends Controller
      */
     public function villainBySlug(string $slug, Request $request)
     {
-        $villain = Villain::where('slug', $slug)->with([
-            'skills',
-            'universe',
-            'services',
-            'ratings' => function ($query) {
-                $query->orderBy('rating_villain.created_at', 'desc');
-            },
-        ])->first();
+        $villain = Villain::where('slug', $slug)->with('skills', 'universe', 'services')->first();
 
         abort_unless($villain, 404, 'Villain not found.');
 
@@ -231,24 +223,5 @@ class PageController extends Controller
         Mail::to($data->villainEmail)->send(new UserContacted($data));
 
         return response()->json(['message' => 'Message saved successfully!', 'data' => $new_mess], 201);
-    }
-
-    public function storeRating(Request $request)
-    {
-        $validated = $request->validate([
-            'villain_id' => ['required', Rule::exists('villains', 'id')->whereNull('deleted_at')],
-            'rating_id' => 'required|exists:ratings,id',
-            'full_name' => 'required|string|min:1|max:255',
-            'content' => 'nullable|string|max:1000',
-        ]);
-
-        $villain = Villain::find($validated['villain_id']);
-
-        $villain->ratings()->attach($validated['rating_id'], [
-            'full_name' => $validated['full_name'],
-            'content' => $validated['content'] ?? null,
-        ]);
-
-        return response()->json(['message' => 'Rating saved successfully!'], 201);
     }
 }
