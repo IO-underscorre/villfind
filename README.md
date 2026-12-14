@@ -191,8 +191,12 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      villain's page; nobody reviews their own villain. Visitors can no longer review. Anonymous
      reviews already written stay, marked as such, and a deleted account's reviews stay without
      its name.
-   - Conversations between a client and a villain, with replies on both sides and an email for
-     each new message; the anonymous form stays for visitors.
+   - ✅ Conversations (187 backend tests, 67 front-end tests): a verified account writes to a
+     villain from its page and follows the replies in `/account/conversations`; the villain
+     answers from the dashboard. One conversation per client and villain, new messages counted
+     on both sides, and an email to the other side for each message (10 a minute per account).
+     Visitors keep the one-off contact form. A conversation stays readable when either side is
+     gone, without a reply box.
    - Admin area (`/admin`): hide and restore villains, remove reviews, list sponsorships,
      grant and revoke the administrator role.
 8. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
