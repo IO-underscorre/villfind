@@ -140,6 +140,7 @@ test('a checkout charges the plan at its price in the database', function () {
     $this->sessions->shouldReceive('create')->once()
         ->with(Mockery::on(fn (array $params) => $params['ui_mode'] === 'embedded_page'
             && $params['mode'] === 'payment'
+            && $params['locale'] === 'en'
             && $params['line_items'][0]['quantity'] === 1
             && $params['line_items'][0]['price_data']['unit_amount'] === 599
             && $params['line_items'][0]['price_data']['currency'] === 'eur'
@@ -162,6 +163,19 @@ test('a checkout charges the plan at its price in the database', function () {
 
     // Nothing is recorded until Stripe says it is paid
     $this->assertDatabaseCount('sponsorship_villain', 0);
+});
+
+test('a checkout opens in the language of the page', function () {
+    $this->signInWithVillain();
+
+    $this->sessions->shouldReceive('create')->once()
+        ->with(Mockery::on(fn (array $params) => $params['locale'] === 'it'
+            && $params['line_items'][0]['price_data']['product_data']['name'] === 'Sponsorizzazione Gold'))
+        ->andReturn(Session::constructFrom(['id' => 'cs_test_1', 'client_secret' => 'cs_test_1_secret_abc']));
+
+    $this->withHeader('Accept-Language', 'it')
+        ->postJson("/api/dashboard/sponsorships/{$this->gold->id}/checkout")
+        ->assertCreated();
 });
 
 test('a checkout needs the stripe keys', function () {

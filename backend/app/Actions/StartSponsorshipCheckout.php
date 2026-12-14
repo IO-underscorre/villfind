@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Sponsorship;
 use App\Models\User;
 use App\Support\FrontendUrl;
+use Illuminate\Support\Facades\App;
 use Stripe\Checkout\Session;
 use Stripe\Service\Checkout\SessionService;
 
@@ -32,6 +33,8 @@ class StartSponsorshipCheckout
         return $this->sessions->create([
             'ui_mode' => 'embedded_page',
             'mode' => 'payment',
+            // The payment form speaks the language of the page that opened it
+            'locale' => App::getLocale(),
             'line_items' => [[
                 'quantity' => 1,
                 'price_data' => [
@@ -39,7 +42,7 @@ class StartSponsorshipCheckout
                     // The price always comes from the database, never from the request
                     'unit_amount' => (int) round((float) $sponsorship->price * 100),
                     'product_data' => [
-                        'name' => "{$sponsorship->name} sponsorship",
+                        'name' => __(':plan sponsorship', ['plan' => $sponsorship->name]),
                         'description' => $sponsorship->description,
                     ],
                 ],
