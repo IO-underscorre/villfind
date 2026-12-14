@@ -110,6 +110,9 @@ async function logout() {
         <RouterLink v-else class="btn btn-primary" :to="{ name: 'DashboardVillain' }">
           Create your villain
         </RouterLink>
+        <RouterLink class="btn btn-secondary" :to="{ name: 'AccountConversations' }">
+          Conversations
+        </RouterLink>
       </template>
       <span v-else class="btn btn-disabled" title="Confirm your email address first">{{
         auth.villain ? 'Open the dashboard' : 'Create your villain'

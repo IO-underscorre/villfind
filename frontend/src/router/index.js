@@ -40,6 +40,18 @@ const router = createRouter({
       meta: { requiresAuth: true, title: 'Account settings' },
     },
     {
+      path: '/account/conversations',
+      name: 'AccountConversations',
+      component: () => import('@/views/account/AccountConversations.vue'),
+      meta: { requiresAuth: true, requiresVerified: true, title: 'Conversations' },
+    },
+    {
+      path: '/account/conversations/:id(\\d+)',
+      name: 'AccountConversation',
+      component: () => import('@/views/account/AccountConversation.vue'),
+      meta: { requiresAuth: true, requiresVerified: true, title: 'Conversation' },
+    },
+    {
       path: '/account/login',
       name: 'AccountLogin',
       component: () => import('@/views/account/AccountLogin.vue'),

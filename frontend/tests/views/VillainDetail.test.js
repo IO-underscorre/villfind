@@ -120,6 +120,44 @@ describe('VillainDetail', () => {
     expect(wrapper.find('#review-villain form').exists()).toBe(false);
   });
 
+  it('gives visitors the contact form', async () => {
+    showcaseApi.villain.mockResolvedValue(answer(joker));
+
+    const { wrapper } = await openPage('joker');
+
+    expect(wrapper.find('#contact-villain h2').text()).toBe('Contact: Joker');
+    expect(wrapper.find('#contact-villain input[type="email"]').exists()).toBe(true);
+  });
+
+  it('lets verified accounts write in a conversation', async () => {
+    useAuthStore().user = {
+      id: 7,
+      name: 'Jane',
+      email_verified_at: '2026-12-01T10:00:00Z',
+      villain: null,
+    };
+    showcaseApi.villain.mockResolvedValue(answer(joker));
+
+    const { wrapper } = await openPage('joker');
+
+    expect(wrapper.find('#contact-villain h2').text()).toBe('Write to Joker');
+    expect(wrapper.find('#contact-villain input[type="email"]').exists()).toBe(false);
+  });
+
+  it('gives owners no form to write to their own villain', async () => {
+    useAuthStore().user = {
+      id: 7,
+      name: 'Joker',
+      email_verified_at: '2026-12-01T10:00:00Z',
+      villain: { id: 4, name: 'Joker', slug: 'joker' },
+    };
+    showcaseApi.villain.mockResolvedValue(answer(joker));
+
+    const { wrapper } = await openPage('joker');
+
+    expect(wrapper.find('#contact-villain').exists()).toBe(false);
+  });
+
   it('says the villain is not found when the API answers 404', async () => {
     showcaseApi.villain.mockRejectedValue(
       new HttpError('not found', { status: 404, data: { message: 'Villain not found.' } }),

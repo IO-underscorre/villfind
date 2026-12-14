@@ -3,12 +3,17 @@ import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { showcaseApi } from '@/api/showcase';
 import ContactForm from '@/components/ContactForm.vue';
+import ConversationStarter from '@/components/ConversationStarter.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
+import { useAuthStore } from '@/stores/auth';
 import NotFound from '@/views/NotFound.vue';
 import { villainImage } from '@/villainMedia';
 
 const route = useRoute();
+const auth = useAuthStore();
+// The page is public: ask who is signed in, for the forms at the bottom
+auth.ensureLoaded();
 
 const villain = ref(null);
 // Newest first, as the API sends them
@@ -18,6 +23,9 @@ const state = ref('loading');
 const showCv = ref(false);
 
 const cvUrl = computed(() => villain.value?.cv_url ?? '');
+const isOwnVillain = computed(() => auth.villain?.id === villain.value?.id);
+// Verified accounts keep a conversation; visitors use the one-off contact form
+const canConverse = computed(() => auth.isVerified && !isOwnVillain.value);
 
 async function loadVillain(slug) {
   state.value = 'loading';
@@ -200,7 +208,10 @@ function downloadCv() {
         </div>
       </div>
     </div>
-    <ContactForm :villainData="villain" id="contact-villain" />
+    <template v-if="auth.loaded && !isOwnVillain">
+      <ConversationStarter v-if="canConverse" :villainData="villain" id="contact-villain" />
+      <ContactForm v-else :villainData="villain" id="contact-villain" />
+    </template>
     <ReviewForm :villainData="villain" @changed="refreshReviews" id="review-villain" />
   </div>
 </template>

@@ -1,10 +1,13 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import { showcaseApi } from '@/api/showcase';
+import { useAuthStore } from '@/stores/auth';
 import AppLoader from './common/AppLoader.vue';
 
 /**
- * The form that sends a message to a villain: the backend emails its owner.
+ * The form that sends a one-off message to a villain, for visitors without an
+ * account: the backend emails its owner. Signed-in accounts write through a
+ * conversation instead (ConversationStarter), with replies.
  */
 const props = defineProps({
   villainData: {
@@ -12,6 +15,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const auth = useAuthStore();
 
 const form = reactive({
   full_name: '',
@@ -47,6 +52,16 @@ async function sendMessage() {
   </div>
   <div class="contact-form" v-else>
     <h2>Contact: {{ villainData.name }}</h2>
+    <p v-if="auth.isAuthenticated" class="hint">
+      <RouterLink :to="{ name: 'AccountHome' }">Confirm your email address</RouterLink>
+      to keep a conversation with {{ villainData.name }} and read the replies on Villfind.
+    </p>
+    <p v-else class="hint">
+      <RouterLink :to="{ name: 'AccountLogin', query: { redirect: $route.path } }"
+        >Sign in</RouterLink
+      >
+      to keep a conversation with {{ villainData.name }} and read the replies on Villfind.
+    </p>
 
     <form @submit.prevent="sendMessage" method="POST">
       <!-- Name -->
@@ -125,6 +140,16 @@ async function sendMessage() {
 
   h2 {
     color: var(--clr-heading);
+  }
+
+  .hint {
+    margin-top: 0.4em;
+    color: var(--clr-text-muted);
+
+    a {
+      color: var(--clr-accent);
+      font-weight: 700;
+    }
   }
 
   .form-group {
