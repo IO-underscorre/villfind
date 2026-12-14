@@ -27,7 +27,7 @@ class EmailChangeController extends Controller
         // The hash binds the link to the pending address: a link of an older
         // or cancelled request, or of a change already made, is not valid
         if (! $user?->pending_email || ! hash_equals(sha1($user->pending_email), $hash)) {
-            return response()->json(['message' => 'This confirmation link is not valid.'], Response::HTTP_FORBIDDEN);
+            return response()->json(['message' => __('This confirmation link is not valid.')], Response::HTTP_FORBIDDEN);
         }
 
         $confirmEmailChange->handle($user);

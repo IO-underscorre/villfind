@@ -74,7 +74,7 @@ class ConversationController extends Controller
     public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->conversations()->with('villain', 'user')->findOrFail($conversation);
-        abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, 'This villain is no longer on Villfind.');
+        abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, __('This villain is no longer on Villfind.'));
 
         $message = $send->handle($conversation, fromVillain: false, body: $this->validateBody($request));
 

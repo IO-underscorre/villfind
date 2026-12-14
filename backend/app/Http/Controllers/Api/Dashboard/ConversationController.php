@@ -51,7 +51,7 @@ class ConversationController extends Controller
     public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->villain->conversations()->with('villain', 'user')->findOrFail($conversation);
-        abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, 'This client deleted their account.');
+        abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, __('This client deleted their account.'));
 
         $validated = $request->validate([
             'body' => 'required|string|max:2000',

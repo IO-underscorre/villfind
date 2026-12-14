@@ -62,7 +62,7 @@ class SponsorshipController extends Controller
     {
         if (blank(config('services.stripe.key')) || blank(config('services.stripe.secret'))) {
             return response()->json([
-                'message' => 'Payments are not set up on this server.',
+                'message' => __('Payments are not set up on this server.'),
                 'reason' => 'payments-not-configured',
             ], Response::HTTP_SERVICE_UNAVAILABLE);
         }
@@ -122,7 +122,7 @@ class SponsorshipController extends Controller
     private function paymentServiceUnavailable(): JsonResponse
     {
         return response()->json([
-            'message' => 'The payment service is not available right now. Please try again in a moment.',
+            'message' => __('The payment service is not available right now. Please try again in a moment.'),
             'reason' => 'payment-service',
         ], Response::HTTP_BAD_GATEWAY);
     }

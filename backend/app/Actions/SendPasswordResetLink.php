@@ -20,6 +20,6 @@ class SendPasswordResetLink
         // are not reported: either would tell an account exists
         Password::sendResetLink(['email' => $email]);
 
-        return self::MESSAGE;
+        return __(self::MESSAGE);
     }
 }

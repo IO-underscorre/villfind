@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\File;
 
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
@@ -60,4 +61,33 @@ test('an account changes its language', function () {
     $this->putJson('/api/user/locale', ['locale' => 'fr'])
         ->assertUnprocessable()
         ->assertJsonValidationErrors('locale');
+});
+
+test('the api writes its own messages in italian', function () {
+    $this->withHeader('Accept-Language', 'it')
+        ->getJson('/api/villain/nobody')
+        ->assertNotFound()
+        ->assertJsonPath('message', 'Villain non trovato.');
+
+    $this->actingAs(User::factory()->create())
+        ->withHeader('Accept-Language', 'it')
+        ->getJson('/api/dashboard/messages')
+        ->assertJsonPath('message', 'Non hai ancora un villain: crealo prima.');
+});
+
+test('every message the api translates has its italian line', function () {
+    $italian = json_decode(file_get_contents(lang_path('it.json')), true);
+    $sources = collect(File::allFiles(app_path()))
+        ->map(fn ($file) => $file->getContents())
+        ->implode("\n");
+
+    preg_match_all("/__\\('((?:[^'\\\\]|\\\\.)+)'\\)/", $sources, $matches);
+
+    $missing = collect($matches[1])
+        ->map(fn (string $key) => stripslashes($key))
+        ->reject(fn (string $key) => array_key_exists($key, $italian))
+        ->values()
+        ->all();
+
+    expect($missing)->toBe([]);
 });

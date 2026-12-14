@@ -22,14 +22,14 @@ class EnsureUserHasVillain
     {
         if ($request->user()?->villainHiddenByAdmin()) {
             return response()->json([
-                'message' => 'An administrator hid your villain from Villfind.',
+                'message' => __('An administrator hid your villain from Villfind.'),
                 'reason' => 'villain-hidden',
             ], Response::HTTP_FORBIDDEN);
         }
 
         if (! $request->user()?->villain) {
             return response()->json([
-                'message' => 'You have no villain yet: create it first.',
+                'message' => __('You have no villain yet: create it first.'),
                 'reason' => 'no-villain',
             ], Response::HTTP_NOT_FOUND);
         }

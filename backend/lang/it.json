@@ -1,0 +1,22 @@
+{
+  "Already authenticated.": "Hai già effettuato l'accesso.",
+  "An administrator hid your villain from Villfind.": "Un amministratore ha nascosto il tuo villain da Villfind.",
+  "If an account exists for this address, we have emailed a link to reset its password.": "Se esiste un account con questo indirizzo, ti abbiamo inviato via email un link per reimpostarne la password.",
+  "Its owner deleted their account.": "Il proprietario ha eliminato il suo account.",
+  "Its owner deleted this villain.": "Il proprietario ha eliminato questo villain.",
+  "Message saved successfully!": "Messaggio inviato!",
+  "Payments are not set up on this server.": "I pagamenti non sono configurati su questo server.",
+  "The payment service is not available right now. Please try again in a moment.": "Il servizio di pagamento non è disponibile in questo momento. Riprova tra poco.",
+  "This address now belongs to another account. Choose another one.": "Questo indirizzo ora appartiene a un altro account. Scegline un altro.",
+  "This client deleted their account.": "Questo cliente ha eliminato il suo account.",
+  "This confirmation link is not valid.": "Questo link di conferma non è valido.",
+  "This endpoint only accepts requests from the Villfind front end.": "Questo indirizzo accetta solo richieste dal sito di Villfind.",
+  "This image could not be read. Try another file.": "Non riusciamo a leggere questa immagine. Prova con un altro file.",
+  "This verification link is not valid.": "Questo link di verifica non è valido.",
+  "This villain is no longer on Villfind.": "Questo villain non è più su Villfind.",
+  "Villain not found.": "Villain non trovato.",
+  "You already have a villain.": "Hai già un villain.",
+  "You cannot change your own role.": "Non puoi cambiare il tuo ruolo.",
+  "You have no villain yet: create it first.": "Non hai ancora un villain: crealo prima.",
+  "You have not reviewed this villain.": "Non hai recensito questo villain."
+}

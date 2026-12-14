@@ -22,7 +22,7 @@ class RequireFrontendSession
     {
         if (! $request->hasSession()) {
             return response()->json([
-                'message' => 'This endpoint only accepts requests from the Villfind front end.',
+                'message' => __('This endpoint only accepts requests from the Villfind front end.'),
             ], Response::HTTP_FORBIDDEN);
         }
 

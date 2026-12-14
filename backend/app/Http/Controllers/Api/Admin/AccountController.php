@@ -55,7 +55,7 @@ class AccountController extends Controller
         ]);
 
         $account = User::with('villain')->findOrFail($account);
-        abort_if($account->is($request->user()), Response::HTTP_CONFLICT, 'You cannot change your own role.');
+        abort_if($account->is($request->user()), Response::HTTP_CONFLICT, __('You cannot change your own role.'));
 
         $account->forceFill(['is_admin' => $validated['admin']])->save();
 

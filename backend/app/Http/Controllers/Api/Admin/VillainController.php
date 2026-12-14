@@ -78,8 +78,8 @@ class VillainController extends Controller
     {
         $villain = Villain::onlyTrashed()->with(['user' => fn ($query) => $query->withTrashed()])->findOrFail($villain);
 
-        abort_unless($villain->hidden_by_admin_at, Response::HTTP_CONFLICT, 'Its owner deleted this villain.');
-        abort_if($villain->user?->trashed(), Response::HTTP_CONFLICT, 'Its owner deleted their account.');
+        abort_unless($villain->hidden_by_admin_at, Response::HTTP_CONFLICT, __('Its owner deleted this villain.'));
+        abort_if($villain->user?->trashed(), Response::HTTP_CONFLICT, __('Its owner deleted their account.'));
 
         $villain->forceFill(['hidden_by_admin_at' => null]);
         $villain->restore();

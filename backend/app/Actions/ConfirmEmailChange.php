@@ -43,7 +43,7 @@ class ConfirmEmailChange
 
         if ($taken) {
             throw ValidationException::withMessages([
-                'email' => 'This address now belongs to another account. Choose another one.',
+                'email' => __('This address now belongs to another account. Choose another one.'),
             ]);
         }
 

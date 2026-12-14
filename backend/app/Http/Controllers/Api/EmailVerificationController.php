@@ -28,7 +28,7 @@ class EmailVerificationController extends Controller
         // The hash binds the link to the address: a link sent before an email
         // change cannot verify the new address
         if (! $user || ! hash_equals(sha1($user->getEmailForVerification()), $hash)) {
-            return response()->json(['message' => 'This verification link is not valid.'], Response::HTTP_FORBIDDEN);
+            return response()->json(['message' => __('This verification link is not valid.')], Response::HTTP_FORBIDDEN);
         }
 
         if ($user->hasVerifiedEmail()) {

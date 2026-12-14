@@ -57,7 +57,7 @@ class ReviewController extends Controller
     public function destroy(Request $request, Villain $villain): Response
     {
         $review = $this->ownReview($request, $villain);
-        abort_unless($review, Response::HTTP_NOT_FOUND, 'You have not reviewed this villain.');
+        abort_unless($review, Response::HTTP_NOT_FOUND, __('You have not reviewed this villain.'));
 
         $review->delete();
 

@@ -44,7 +44,7 @@ class VillainMedia
                 ->scaleDown(self::IMAGE_MAX_SIDE, self::IMAGE_MAX_SIDE)
                 ->toWebp(quality: self::IMAGE_QUALITY);
         } catch (ImageException) {
-            throw ValidationException::withMessages([$field => 'This image could not be read. Try another file.']);
+            throw ValidationException::withMessages([$field => __('This image could not be read. Try another file.')]);
         }
 
         $path = 'villains/images/'.Str::uuid().'.webp';

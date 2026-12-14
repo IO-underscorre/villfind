@@ -21,7 +21,7 @@ class RedirectIfAuthenticated
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
                 // The front end gets a status it can act on, not a redirect
-                return response()->json(['message' => 'Already authenticated.'], Response::HTTP_CONFLICT);
+                return response()->json(['message' => __('Already authenticated.')], Response::HTTP_CONFLICT);
             }
         }
 

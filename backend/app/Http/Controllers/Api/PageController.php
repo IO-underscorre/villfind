@@ -185,7 +185,7 @@ class PageController extends Controller
     {
         $villain = Villain::where('slug', $slug)->with('skills', 'universe', 'services')->first();
 
-        abort_unless($villain, 404, 'Villain not found.');
+        abort_unless($villain, 404, __('Villain not found.'));
 
         $visitor_ip = $request->ip();
         $exists = View::where('visitor_ip', $visitor_ip)->where('villain_id', $villain->id)
@@ -222,6 +222,6 @@ class PageController extends Controller
 
         Mail::to($data->villainEmail)->send(new UserContacted($data));
 
-        return response()->json(['message' => 'Message saved successfully!', 'data' => $new_mess], 201);
+        return response()->json(['message' => __('Message saved successfully!'), 'data' => $new_mess], 201);
     }
 }

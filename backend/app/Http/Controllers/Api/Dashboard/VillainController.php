@@ -27,7 +27,7 @@ class VillainController extends Controller
     {
         if ($request->user()->villain) {
             return response()->json([
-                'message' => 'You already have a villain.',
+                'message' => __('You already have a villain.'),
                 'reason' => 'villain-exists',
             ], Response::HTTP_CONFLICT);
         }
@@ -35,7 +35,7 @@ class VillainController extends Controller
         // A hidden villain is not replaced by a new one (see EnsureUserHasVillain)
         if ($request->user()->villainHiddenByAdmin()) {
             return response()->json([
-                'message' => 'An administrator hid your villain from Villfind.',
+                'message' => __('An administrator hid your villain from Villfind.'),
                 'reason' => 'villain-hidden',
             ], Response::HTTP_FORBIDDEN);
         }
