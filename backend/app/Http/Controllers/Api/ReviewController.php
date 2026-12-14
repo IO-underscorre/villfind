@@ -54,6 +54,10 @@ class ReviewController extends Controller
             ->setStatusCode($review->wasRecentlyCreated ? Response::HTTP_CREATED : Response::HTTP_OK);
     }
 
+    /**
+     * Delete the account's review of the villain, or answer 404 if there is
+     * none.
+     */
     public function destroy(Request $request, Villain $villain): Response
     {
         $review = $this->ownReview($request, $villain);
@@ -64,6 +68,9 @@ class ReviewController extends Controller
         return response()->noContent();
     }
 
+    /**
+     * The account's review of the villain, with what ReviewResource shows.
+     */
     private function ownReview(Request $request, Villain $villain): ?Review
     {
         return $request->user()->reviews()

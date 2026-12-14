@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Log;
  */
 class AccountController extends Controller
 {
+    /** Accounts per page of the list. */
     private const PER_PAGE = 20;
 
     /**

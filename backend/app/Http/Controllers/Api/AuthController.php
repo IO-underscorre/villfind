@@ -51,6 +51,10 @@ class AuthController extends Controller
         return $this->logInNewUser($request, $registerVillain->handle($request->validated()));
     }
 
+    /**
+     * Starts the new account's session, with a fresh id, and answers 201 with
+     * the account.
+     */
     private function logInNewUser(Request $request, User $user): JsonResponse
     {
         Auth::login($user);

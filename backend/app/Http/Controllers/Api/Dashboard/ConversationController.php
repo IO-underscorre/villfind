@@ -19,6 +19,7 @@ use Illuminate\Http\Response;
  */
 class ConversationController extends Controller
 {
+    /** Conversations per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -48,6 +49,10 @@ class ConversationController extends Controller
         return new ConversationResource($conversation->load('villain', 'user', 'messages'));
     }
 
+    /**
+     * Add the villain's message, up to 2000 characters. A conversation whose
+     * client deleted their account is closed: the reply answers 409.
+     */
     public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->villain->conversations()->with('villain', 'user')->findOrFail($conversation);

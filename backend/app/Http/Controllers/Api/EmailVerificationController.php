@@ -10,7 +10,9 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Email verification for the SPA.
+ * Email verification for the SPA: the link of the verification email, and
+ * a new link on request. Reviews, conversations, the dashboard and the admin
+ * area need a verified address.
  */
 class EmailVerificationController extends Controller
 {

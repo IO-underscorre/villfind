@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
  */
 class VillainController extends Controller
 {
+    /** Villains per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -87,6 +88,9 @@ class VillainController extends Controller
         return $this->resource($villain);
     }
 
+    /**
+     * The villain with its owner, also when the account is deleted.
+     */
     private function resource(Villain $villain): VillainResource
     {
         return new VillainResource($villain->load(['user' => fn ($query) => $query->withTrashed()]));

@@ -24,6 +24,10 @@ use Symfony\Component\HttpFoundation\Response as HttpStatus;
  */
 class StripeWebhookController extends Controller
 {
+    /**
+     * The events that record a sponsorship. FulfilSponsorshipCheckout records
+     * it only once the session is paid, and only once per payment.
+     */
     private const FULFILLING_EVENTS = [
         // Paid at once (cards), or completed with the money still on its way
         'checkout.session.completed',
@@ -31,6 +35,10 @@ class StripeWebhookController extends Controller
         'checkout.session.async_payment_succeeded',
     ];
 
+    /**
+     * Answers 503 while the secret is missing (Stripe retries), 400 to a
+     * forged or malformed event, and 200 to every genuine one.
+     */
     public function __invoke(Request $request, FulfilSponsorshipCheckout $fulfil): Response
     {
         $secret = config('services.stripe.webhook_secret');
@@ -59,6 +67,9 @@ class StripeWebhookController extends Controller
         return response()->noContent(HttpStatus::HTTP_OK);
     }
 
+    /**
+     * Whether the event is one of FULFILLING_EVENTS about a Checkout session.
+     */
     private function fulfils(Event $event): bool
     {
         return in_array($event->type, self::FULFILLING_EVENTS, true)

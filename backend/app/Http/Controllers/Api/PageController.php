@@ -18,21 +18,32 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
+/**
+ * The public API of the showcase, open to anyone without an account: the
+ * villains, the lists the search filters by, the profile pages and the contact
+ * form. Hidden villains are left out everywhere by Villain's soft deletes.
+ *
+ * Most answers carry a "success" flag next to the data, which the front end
+ * does not need: it reads the HTTP status.
+ */
 class PageController extends Controller
 {
+    /**
+     * The villains by name, twelve a page, with their skills, universe,
+     * services and ratings.
+     */
     public function index()
     {
-        // if (isset($_GET['search'])) {
-        //     $villains = Villain::where('name', 'LIKE', '%' . $_GET['search'] . '%')->orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
-        // } else {
         $villains = Villain::orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
-        // }
 
         $success = true;
 
         return response()->json(compact('success', 'villains'));
     }
 
+    /**
+     * Every skill by name, for the filters and the villain form.
+     */
     public function allSkills()
     {
         $skills = Skill::orderBy('name')->get();
@@ -46,6 +57,9 @@ class PageController extends Controller
         return response()->json(compact('success', 'skills'));
     }
 
+    /**
+     * Every service by name, for the filters and the villain form.
+     */
     public function allServices()
     {
         $services = Service::orderBy('name')->get();
@@ -59,6 +73,9 @@ class PageController extends Controller
         return response()->json(compact('success', 'services'));
     }
 
+    /**
+     * Every universe by name, for the filters and the villain form.
+     */
     public function allUniverses()
     {
         $universes = Universe::orderBy('name')->get();
@@ -72,6 +89,10 @@ class PageController extends Controller
         return response()->json(compact('success', 'universes'));
     }
 
+    /**
+     * The most reviews any villain on the showcase has, the top of the
+     * search's "minimum reviews" filter. Null when there are none.
+     */
     public function maxPossibleReviews()
     {
         $max_possible_reviews = DB::table('rating_villain')
@@ -86,6 +107,9 @@ class PageController extends Controller
         return response()->json(compact('max_possible_reviews'));
     }
 
+    /**
+     * The highest star value, the top of the search's rating filter.
+     */
     public function maxRatingValue()
     {
         $max_rating_value = Rating::max('value');
@@ -93,7 +117,10 @@ class PageController extends Controller
         return response()->json(compact('max_rating_value'));
     }
 
-    // Send only sponsored villains
+    /**
+     * The villains with a sponsorship still running, for the home page, with
+     * their ratings and services. "success" is false when there are none.
+     */
     public function villainsSponsored()
     {
 
@@ -111,7 +138,11 @@ class PageController extends Controller
         return response()->json(compact('success', 'villains'));
     }
 
-    // Send villains filtered based by request filters
+    /**
+     * The search: villains by universe, skill, service, minimum average stars
+     * ("rating") and minimum number of reviews, each filter optional. Those
+     * with a sponsorship still running come first, then by name.
+     */
     public function listByFilters(Request $request)
     {
         $query = Villain::with('ratings', 'universe', 'skills', 'services')
@@ -207,7 +238,10 @@ class PageController extends Controller
         return response()->json(compact('success', 'villain', 'reviews'));
     }
 
-    // Get and store a message for a villain
+    /**
+     * Store a visitor's message from the contact form and email it to the
+     * villain's owner.
+     */
     public function storeMessage(MessageRequest $request)
     {
         $new_mess = Message::create($request->validated());

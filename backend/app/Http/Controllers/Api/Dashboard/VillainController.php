@@ -18,11 +18,19 @@ use Illuminate\Http\Response;
  */
 class VillainController extends Controller
 {
+    /**
+     * The villain with what its form needs.
+     */
     public function show(Request $request): VillainResource
     {
         return $this->resource($request->user()->villain);
     }
 
+    /**
+     * Create the account's villain, for an account that registered as a client
+     * or deleted its villain. An account has at most one: a second answers
+     * 409.
+     */
     public function store(VillainRequest $request, SaveVillain $save): JsonResponse
     {
         if ($request->user()->villain) {
@@ -71,6 +79,9 @@ class VillainController extends Controller
         return response()->noContent();
     }
 
+    /**
+     * The villain with its universe, skills and services.
+     */
     private function resource(Villain $villain): VillainResource
     {
         return new VillainResource($villain->load('universe', 'skills', 'services'));

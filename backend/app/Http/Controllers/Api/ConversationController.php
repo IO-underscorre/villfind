@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Gate;
  */
 class ConversationController extends Controller
 {
+    /** Conversations per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -71,6 +72,10 @@ class ConversationController extends Controller
         return new ConversationResource($conversation->load('villain', 'user', 'messages'));
     }
 
+    /**
+     * Add the client's message. A conversation whose villain left the
+     * showcase is closed: the reply answers 409.
+     */
     public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->conversations()->with('villain', 'user')->findOrFail($conversation);
@@ -83,6 +88,9 @@ class ConversationController extends Controller
             ->setStatusCode(Response::HTTP_CREATED);
     }
 
+    /**
+     * The text of a message: required, up to 2000 characters.
+     */
     private function validateBody(Request $request): string
     {
         return $request->validate([

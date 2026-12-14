@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
  */
 class SponsorshipController extends Controller
 {
+    /** Orders per page of the list. */
     private const PER_PAGE = 20;
 
     /**

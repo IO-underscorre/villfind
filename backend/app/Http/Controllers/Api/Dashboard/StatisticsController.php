@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
  */
 class StatisticsController extends Controller
 {
+    /** How many months the statistics cover, the current one included. */
     private const MONTHS = 12;
 
     /**
@@ -41,6 +42,9 @@ class StatisticsController extends Controller
     }
 
     /**
+     * How many of the records were created in each of the months, grouped by
+     * the database.
+     *
      * @param  array<int, string>  $months
      * @return array<int, int>
      */

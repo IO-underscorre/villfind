@@ -24,6 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SponsorshipController extends Controller
 {
+    /** Orders per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -119,6 +120,10 @@ class SponsorshipController extends Controller
         ]);
     }
 
+    /**
+     * The 502 answered when Stripe fails or cannot be reached; the error is
+     * reported first, by the caller.
+     */
     private function paymentServiceUnavailable(): JsonResponse
     {
         return response()->json([
@@ -127,6 +132,9 @@ class SponsorshipController extends Controller
         ], Response::HTTP_BAD_GATEWAY);
     }
 
+    /**
+     * When the villain's sponsorships end, null when none is running.
+     */
     private function activeUntil(Villain $villain): ?string
     {
         return $villain->sponsoredUntil()?->toIso8601String();

@@ -16,6 +16,7 @@ use Illuminate\Http\Response;
  */
 class ReviewController extends Controller
 {
+    /** Reviews per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -41,6 +42,9 @@ class ReviewController extends Controller
         return ReviewResource::collection($reviews);
     }
 
+    /**
+     * Delete the review for good: reviews have no soft delete.
+     */
     public function destroy(int $review): Response
     {
         Review::findOrFail($review)->delete();

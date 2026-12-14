@@ -15,6 +15,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 class ReviewController extends Controller
 {
+    /** Reviews per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -36,6 +37,9 @@ class ReviewController extends Controller
         ]);
     }
 
+    /**
+     * One review of the villain.
+     */
     public function show(Request $request, int $review): ReviewResource
     {
         return new ReviewResource($request->user()->villain->reviews()->with('rating', 'user')->findOrFail($review));

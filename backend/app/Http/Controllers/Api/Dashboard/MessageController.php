@@ -14,6 +14,7 @@ use Illuminate\Http\Response;
  */
 class MessageController extends Controller
 {
+    /** Messages per page of the list. */
     private const PER_PAGE = 20;
 
     /**
@@ -29,11 +30,18 @@ class MessageController extends Controller
         return MessageResource::collection($messages);
     }
 
+    /**
+     * One message of the villain's.
+     */
     public function show(Request $request, int $message): MessageResource
     {
         return new MessageResource($request->user()->villain->messages()->findOrFail($message));
     }
 
+    /**
+     * Delete one message of the villain's for good: messages have no soft
+     * delete.
+     */
     public function destroy(Request $request, int $message): Response
     {
         $request->user()->villain->messages()->findOrFail($message)->delete();
