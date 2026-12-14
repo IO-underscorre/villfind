@@ -24,7 +24,8 @@ test('the verification email has the villfind look', function () {
     $html = (string) $mail->render();
 
     expect($mail->subject)->toBe('Confirm your email address');
-    expect($html)->toContain(asset('images/mail/logo.png'));
+    // Absolute, or mail clients cannot load it
+    expect($html)->toContain('src="'.config('app.url').'/images/mail/logo.png"');
     expect($html)->toContain('#35005f');
     expect($html)->toContain(e($mail->actionUrl));
     expect($html)->not->toContain('laravel.com');

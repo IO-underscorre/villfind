@@ -87,9 +87,10 @@ return [
     // Empty when browsers reach Laravel directly (docs/DEPLOYMENT.md).
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
-    // The root of asset() URLs, such as the logo of the emails. "/" makes them
-    // relative to the host
-    'asset_url' => env('ASSET_URL', '/'),
+    // The root of asset() URLs, such as the logo of the emails: APP_URL unless
+    // set. Never a bare "/": an email needs absolute URLs, as its reader's mail
+    // client knows no host to resolve a path against
+    'asset_url' => env('ASSET_URL'),
 
     /*
     |--------------------------------------------------------------------------
