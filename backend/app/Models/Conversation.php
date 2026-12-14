@@ -10,20 +10,25 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 /**
- * A conversation between a client account and a villain: one per pair, with
- * messages from both sides. The contact form for visitors still sends the
- * one-off messages of Message.
+ * A conversation between a client account and a villain: one per pair (a
+ * unique index), with messages from both sides. Visitors without an account
+ * use the contact form instead, whose one-off messages are Message.
  *
- * villain_id and user_id are set explicitly, never from request data.
+ * Nothing is mass assignable: villain_id and user_id are set explicitly,
+ * never from a request. last_message_at orders the lists, newest first.
  */
 class Conversation extends Model
 {
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'last_message_at' => 'datetime',
     ];
 
     /**
-     * The villain; null once it is hidden (deleted, or its account deleted).
+     * The villain; null once it is gone (deleted by its owner or hidden by an
+     * administrator, or its account deleted), as soft deleted models are.
      */
     public function villain(): BelongsTo
     {
@@ -39,20 +44,25 @@ class Conversation extends Model
     }
 
     /**
-     * Oldest first, as a conversation reads.
+     * The messages oldest first, as a conversation reads; the id breaks ties
+     * between messages of the same second.
      */
     public function messages(): HasMany
     {
         return $this->hasMany(ConversationMessage::class)->oldest()->oldest('id');
     }
 
+    /**
+     * The newest message, for the excerpt in the lists.
+     */
     public function latestMessage(): HasOne
     {
         return $this->hasOne(ConversationMessage::class)->latestOfMany();
     }
 
     /**
-     * Both sides are still there to read a reply.
+     * Whether both sides are still there to read a reply. A closed
+     * conversation stays readable, without a reply box.
      */
     public function isOpen(): bool
     {
@@ -60,8 +70,8 @@ class Conversation extends Model
     }
 
     /**
-     * Add a message from one side and move the conversation to the top of
-     * the lists.
+     * Adds a message from one side and moves the conversation to the top of
+     * the lists, both or neither.
      */
     public function addMessage(bool $fromVillain, string $body): ConversationMessage
     {
@@ -78,7 +88,10 @@ class Conversation extends Model
     }
 
     /**
-     * Mark as read what the other side wrote, when one side opens it.
+     * Marks as read what the other side wrote, when one side opens the
+     * conversation.
+     *
+     * @param  bool  $villainSide  whether the villain's side is reading
      */
     public function markReadBy(bool $villainSide): void
     {
@@ -89,7 +102,10 @@ class Conversation extends Model
     }
 
     /**
-     * Count, as unread_count, the messages one side has not read yet.
+     * Adds unread_count: the messages from the other side that one side has
+     * not opened yet.
+     *
+     * @param  bool  $villainSide  whether to count for the villain's side
      */
     public function scopeWithUnreadFor(Builder $query, bool $villainSide): void
     {
