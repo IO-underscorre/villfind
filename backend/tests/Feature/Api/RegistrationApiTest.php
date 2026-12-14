@@ -2,6 +2,11 @@
 
 use App\Models\User;
 
+/*
+ * Registering a client account, or an account with its villain: validation,
+ * the password policy, and the rate limit.
+ */
+
 beforeEach(function () {
     $this->withHeader('Referer', config('app.frontend_url').'/');
 });

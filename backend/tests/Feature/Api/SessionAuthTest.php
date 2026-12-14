@@ -2,6 +2,11 @@
 
 use App\Models\User;
 
+/*
+ * Signing in and out with Sanctum's session: the CSRF cookie, the login and
+ * its limit, the current user, and what only the SPA may call.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

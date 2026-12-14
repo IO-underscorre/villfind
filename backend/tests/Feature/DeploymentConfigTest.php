@@ -8,6 +8,11 @@ use Illuminate\Testing\TestResponse;
  * The settings that switch between the two deployments (docs/DEPLOYMENT.md).
  */
 
+/*
+ * The settings of the two deployments: CORS with and without credentials,
+ * and the visitor's IP behind a trusted proxy.
+ */
+
 beforeEach(function () {
     // The variables corsWith() sets, removed after the test
     $this->env = [];

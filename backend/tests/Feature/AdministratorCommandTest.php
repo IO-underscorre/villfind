@@ -3,6 +3,11 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
+/*
+ * The villfind:admin command, which grants and revokes the administrator
+ * role, and the flag the SPA reads to show the admin area.
+ */
+
 test('the command makes an account an administrator', function () {
     $user = User::factory()->create(['email' => 'boss@example.com']);
 

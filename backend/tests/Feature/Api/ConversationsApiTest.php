@@ -3,6 +3,11 @@
 use App\Models\Conversation;
 use App\Models\User;
 
+/*
+ * Conversations from the client's side: writing to a villain, the list with
+ * unread counts, reading and replying, and who may do what.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

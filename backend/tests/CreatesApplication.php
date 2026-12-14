@@ -5,10 +5,14 @@ namespace Tests;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 
+/**
+ * Boots the application for a test, as bootstrap/app.php builds it.
+ */
 trait CreatesApplication
 {
     /**
-     * Creates the application.
+     * A new application with its console kernel bootstrapped, so config,
+     * providers and facades are ready.
      */
     public function createApplication(): Application
     {

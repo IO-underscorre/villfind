@@ -10,6 +10,12 @@ use Stripe\Exception\ApiConnectionException;
 use Stripe\Exception\InvalidRequestException;
 use Stripe\Service\Checkout\SessionService;
 
+/*
+ * Sponsorships in the dashboard: the plans, the orders, the Stripe checkout
+ * and its webhook. Stripe is never called: its Checkout Sessions API is a
+ * mock, and the webhook's events are signed here with a test secret.
+ */
+
 const WEBHOOK_SECRET = 'whsec_test_secret';
 
 beforeEach(function () {

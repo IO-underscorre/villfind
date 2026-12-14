@@ -5,6 +5,11 @@ use App\Models\Review;
 use App\Models\User;
 use App\Models\Villain;
 
+/*
+ * Reviews from the author's side: one per account and villain, written,
+ * changed and deleted by its author, and shown on the villain's page.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

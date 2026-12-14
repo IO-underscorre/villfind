@@ -7,8 +7,16 @@ use App\Models\User;
 use App\Models\Villain;
 use Illuminate\Support\Str;
 
+/**
+ * Creates villains for the feature tests, which tests/Pest.php binds to all
+ * of them.
+ */
 trait CreatesVillains
 {
+    /**
+     * A villain of the "Test Universe", with a unique slug, owned by the given
+     * account or by a new one. The id is forced when given.
+     */
     protected function createVillain(?User $user = null, string $name = 'Test Villain', ?int $id = null): Villain
     {
         $user ??= User::factory()->create();

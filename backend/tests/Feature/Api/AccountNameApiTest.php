@@ -2,6 +2,10 @@
 
 use App\Models\User;
 
+/*
+ * Changing the name an account shows on its reviews and conversations.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

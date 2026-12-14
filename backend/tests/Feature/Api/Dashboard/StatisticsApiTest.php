@@ -6,6 +6,14 @@ use App\Models\Review;
 use App\Models\View;
 use App\Models\Villain;
 
+/*
+ * The dashboard's statistics: views, reviews and messages for each of the
+ * last twelve months.
+ */
+
+/**
+ * A view of the villain's page at the given time.
+ */
 function viewOf(Villain $villain, string $at): void
 {
     $view = new View;
@@ -15,6 +23,9 @@ function viewOf(Villain $villain, string $at): void
     $view->save();
 }
 
+/**
+ * A five-star review of the villain at the given time.
+ */
 function reviewOf(Villain $villain, string $at): void
 {
     Review::create([
@@ -24,6 +35,9 @@ function reviewOf(Villain $villain, string $at): void
     ])->forceFill(['created_at' => $at])->save();
 }
 
+/**
+ * A contact form message to the villain at the given time.
+ */
 function messageTo(Villain $villain, string $at): void
 {
     Message::create([

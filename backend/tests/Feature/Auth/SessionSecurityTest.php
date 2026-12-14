@@ -5,6 +5,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
+/*
+ * What protects a session: a password change signs out the other sessions,
+ * and login lockouts are logged.
+ */
+
 /**
  * What a session stores to remember the password it logged in with.
  */

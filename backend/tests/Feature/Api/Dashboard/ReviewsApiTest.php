@@ -5,6 +5,15 @@ use App\Models\Review;
 use App\Models\Villain;
 use Illuminate\Support\Carbon;
 
+/*
+ * The reviews in the dashboard: the list and its summary of stars, reading
+ * one, and no way to delete them.
+ */
+
+/**
+ * An anonymous review of the villain with the given stars, posted at the given
+ * time or now.
+ */
 function reviewFor(Villain $villain, int $stars, string $name = 'Jane Client', ?Carbon $postedAt = null): Review
 {
     $review = Review::create([

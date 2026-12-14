@@ -5,6 +5,11 @@ use App\Models\Rating;
 use App\Models\Sponsorship;
 use Illuminate\Support\Facades\Mail;
 
+/*
+ * The public API of the showcase: the contact form, the profile pages, and
+ * what they never expose.
+ */
+
 test('a message is mailed to the owner of the villain', function () {
     Mail::fake();
     [$user, $villain, $otherUser] = $this->createMismatchedVillains();

@@ -7,6 +7,11 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
 
+/*
+ * Changing the password from the settings page, and the notice to the
+ * owner.
+ */
+
 const NEW_PASSWORD = 'New-Villain#2026';
 
 beforeEach(function () {

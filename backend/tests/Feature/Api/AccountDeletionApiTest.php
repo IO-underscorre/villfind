@@ -4,6 +4,11 @@ use App\Models\User;
 use App\Models\Villain;
 use Illuminate\Support\Facades\Auth;
 
+/*
+ * Deleting one's own account from the settings page: the password it needs,
+ * the rate limit, and the account that cannot sign in afterwards.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

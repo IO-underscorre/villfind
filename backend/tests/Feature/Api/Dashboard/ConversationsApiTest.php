@@ -2,6 +2,11 @@
 
 use App\Models\User;
 
+/*
+ * Conversations from the villain's side, in the dashboard: the list,
+ * reading, replying, and clients who deleted their account.
+ */
+
 test('villains list their conversations latest first with unread counts', function () {
     [, $villain] = $this->signInWithVillain();
     $older = conversationBetween(User::factory()->create(['name' => 'Older Client']), $villain);

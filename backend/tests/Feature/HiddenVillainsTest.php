@@ -5,6 +5,11 @@ use App\Models\Sponsorship;
 use App\Models\User;
 use App\Models\Villain;
 
+/*
+ * Hidden villains: a deleted account hides its villain, which keeps its
+ * orders, receives nothing new, and keeps its slug.
+ */
+
 test('deleting the account hides the villain', function () {
     $user = User::factory()->create();
     $villain = $this->createVillain($user);

@@ -8,10 +8,19 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 
+/*
+ * Resetting a forgotten password: the link by email, which never tells
+ * whether an address has an account, and the new password.
+ */
+
 beforeEach(function () {
+    // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');
 });
 
+/**
+ * The token of the reset link emailed to the account.
+ */
 function tokenSentTo(User $user): string
 {
     $token = null;

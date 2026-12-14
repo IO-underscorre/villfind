@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 
+/*
+ * The account emails: their look, their queueing, and what a queued job
+ * must not expose.
+ */
+
 test('the verification email has the villfind look', function () {
     $user = User::factory()->unverified()->create();
     $mail = (new VerifyEmailAddress)->toMail($user);

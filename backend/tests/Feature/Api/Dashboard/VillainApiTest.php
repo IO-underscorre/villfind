@@ -8,7 +8,15 @@ use App\Models\Villain;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
+/*
+ * The villain's own form in the dashboard: reading, creating, updating with
+ * files, and deleting it.
+ */
+
 /**
+ * The fields of the villain form: a universe, skill and service that exist,
+ * a phone and a public address, and any extra fields.
+ *
  * @return array<string, mixed>
  */
 function villainForm(string $name = 'The Baron', array $extra = []): array

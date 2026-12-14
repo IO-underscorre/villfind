@@ -7,7 +7,13 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 
+/*
+ * Verifying the address: the link of the email, opened with or without a
+ * session, and asking for a new one.
+ */
+
 beforeEach(function () {
+    // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');
 });
 
@@ -37,6 +43,10 @@ function apiPathFor(string $spaLink): string
     return '/api/email/verify/'.substr($spaLink, strlen($prefix));
 }
 
+/**
+ * A signed verification path for the account, valid for the given minutes,
+ * for its current address unless another hash is given.
+ */
 function signedApiPath(User $user, ?string $hash = null, int $minutes = 60): string
 {
     return URL::temporarySignedRoute(

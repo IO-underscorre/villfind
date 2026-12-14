@@ -3,6 +3,12 @@
 use App\Models\User;
 use Illuminate\Support\Facades\File;
 
+/*
+ * Languages: the API's answers in the language the site asks for, the
+ * account's language for its emails, and an Italian line for every English
+ * one.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

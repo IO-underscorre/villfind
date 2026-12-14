@@ -3,6 +3,11 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
+/*
+ * The admin area's accounts: the list, its search, and granting and revoking
+ * the administrator role, never one's own.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

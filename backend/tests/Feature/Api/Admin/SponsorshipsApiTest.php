@@ -3,6 +3,11 @@
 use App\Models\Sponsorship;
 use App\Models\User;
 
+/*
+ * The admin area's sponsorships: every order, and the summary of all of
+ * them.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

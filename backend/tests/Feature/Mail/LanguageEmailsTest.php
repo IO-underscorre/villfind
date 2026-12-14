@@ -6,6 +6,11 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Mime\Email;
 
+/*
+ * The language of the emails: the account's own, never the one of the
+ * request that sends them.
+ */
+
 /**
  * The last email the array mailer delivered. Tests queue synchronously, so
  * this is the email exactly as its reader gets it.

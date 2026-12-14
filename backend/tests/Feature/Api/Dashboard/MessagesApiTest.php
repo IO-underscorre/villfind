@@ -4,6 +4,14 @@ use App\Models\Message;
 use App\Models\Villain;
 use Illuminate\Support\Carbon;
 
+/*
+ * The contact form messages in the dashboard: the list, reading and
+ * deleting one, only for the villain they were sent to.
+ */
+
+/**
+ * A contact form message to the villain, sent at the given time or now.
+ */
 function messageFor(Villain $villain, string $name = 'Jane Client', ?Carbon $sentAt = null): Message
 {
     $message = Message::create([

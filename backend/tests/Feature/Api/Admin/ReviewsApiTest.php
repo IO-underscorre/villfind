@@ -5,11 +5,20 @@ use App\Models\Review;
 use App\Models\User;
 use App\Models\Villain;
 
+/*
+ * The admin area's reviews: the list of every review, its search, and
+ * removing one.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');
 });
 
+/**
+ * A review of the villain: by the author's account, or anonymous, as written
+ * before reviews needed one, when there is no author.
+ */
 function adminReview(Villain $villain, ?User $author, string $content, int $stars = 3): Review
 {
     $review = new Review([

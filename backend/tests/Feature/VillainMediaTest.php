@@ -10,6 +10,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 
+/*
+ * The villains' images and CVs: paths on the media disk, URLs built by the
+ * model, the re-encoding of uploaded images, and the clean-up of replaced
+ * files.
+ */
+
 test('villains build their media urls from paths on the media disk', function () {
     config(['filesystems.media' => 'public']);
     $villain = $this->createVillain();

@@ -4,6 +4,10 @@ use App\Models\User;
 use App\Notifications\NewConversationMessage;
 use Illuminate\Support\Facades\Notification;
 
+/*
+ * The emails of conversations: each message tells the other side.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

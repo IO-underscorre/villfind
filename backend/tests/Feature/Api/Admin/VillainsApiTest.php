@@ -3,6 +3,12 @@
 use App\Models\User;
 use App\Models\Villain;
 
+/*
+ * The admin area's villains: the list and its filters, hiding a villain
+ * from the showcase and bringing it back, and what its owner can do
+ * meanwhile.
+ */
+
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');

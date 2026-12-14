@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Testing\TestResponse;
 
+/*
+ * Moving an account to a new address: the request, the link sent to the new
+ * inbox, the notices, and every way a link stops working.
+ */
+
 const NEW_EMAIL = 'new-lair@example.com';
 
 beforeEach(function () {
