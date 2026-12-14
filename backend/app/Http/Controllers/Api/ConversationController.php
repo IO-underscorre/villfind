@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\SendConversationMessage;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ConversationMessageResource;
 use App\Http\Resources\ConversationResource;
@@ -42,7 +43,7 @@ class ConversationController extends Controller
      * conversation, a later one continues it. {villain} resolves only to a
      * villain on the showcase.
      */
-    public function start(Request $request, Villain $villain): JsonResponse
+    public function start(Request $request, Villain $villain, SendConversationMessage $send): JsonResponse
     {
         Gate::authorize('create', [Conversation::class, $villain]);
 
@@ -51,7 +52,7 @@ class ConversationController extends Controller
         $conversations = $request->user()->conversations();
         $conversation = $conversations->clone()->where('villain_id', $villain->id)->first()
             ?? $conversations->forceCreate(['villain_id' => $villain->id]);
-        $conversation->addMessage(fromVillain: false, body: $body);
+        $send->handle($conversation, fromVillain: false, body: $body);
 
         return (new ConversationResource($conversation->load('villain', 'user', 'latestMessage')))
             ->response()
@@ -70,12 +71,12 @@ class ConversationController extends Controller
         return new ConversationResource($conversation->load('villain', 'user', 'messages'));
     }
 
-    public function reply(Request $request, int $conversation): JsonResponse
+    public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->conversations()->with('villain', 'user')->findOrFail($conversation);
         abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, 'This villain is no longer on Villfind.');
 
-        $message = $conversation->addMessage(fromVillain: false, body: $this->validateBody($request));
+        $message = $send->handle($conversation, fromVillain: false, body: $this->validateBody($request));
 
         return (new ConversationMessageResource($message))
             ->response()

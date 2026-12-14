@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Dashboard;
 
+use App\Actions\SendConversationMessage;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ConversationMessageResource;
 use App\Http\Resources\ConversationResource;
@@ -47,7 +48,7 @@ class ConversationController extends Controller
         return new ConversationResource($conversation->load('villain', 'user', 'messages'));
     }
 
-    public function reply(Request $request, int $conversation): JsonResponse
+    public function reply(Request $request, int $conversation, SendConversationMessage $send): JsonResponse
     {
         $conversation = $request->user()->villain->conversations()->with('villain', 'user')->findOrFail($conversation);
         abort_unless($conversation->isOpen(), Response::HTTP_CONFLICT, 'This client deleted their account.');
@@ -56,7 +57,7 @@ class ConversationController extends Controller
             'body' => 'required|string|max:2000',
         ]);
 
-        $message = $conversation->addMessage(fromVillain: true, body: $validated['body']);
+        $message = $send->handle($conversation, fromVillain: true, body: $validated['body']);
 
         return (new ConversationMessageResource($message))
             ->response()
