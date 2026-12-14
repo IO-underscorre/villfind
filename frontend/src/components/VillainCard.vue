@@ -42,7 +42,9 @@ const average = computed(() => {
             }"
           ></i>
         </span>
-        <span class="review-count">Reviews: {{ villain.ratings.length }}</span>
+        <span class="review-count">{{
+          $t('villainCard.reviews', { count: villain.ratings.length })
+        }}</span>
       </div>
       <div class="villain-reviews" v-else>
         <span v-for="star in 5" :key="star" class="star">
@@ -53,7 +55,9 @@ const average = computed(() => {
     <div>
       <router-link
         :to="{ name: 'VillainDetail', params: { slug: villain.slug }, hash: '#contact-villain' }"
-        ><button class="btn btn-primary-highlight btn-primary">Contact Now</button></router-link
+        ><button class="btn btn-primary-highlight btn-primary">
+          {{ $t('villainCard.contact') }}
+        </button></router-link
       >
     </div>
   </router-link>

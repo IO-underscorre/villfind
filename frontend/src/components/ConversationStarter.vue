@@ -44,35 +44,37 @@ async function send() {
 
 <template>
   <div class="contact-form">
-    <h2>Write to {{ villainData.name }}</h2>
+    <h2>{{ $t('conversationStarter.title', { name: villainData.name }) }}</h2>
 
     <FormAlert v-if="conversation" variant="success">
-      Your message is on its way.
-      <RouterLink :to="{ name: 'AccountConversation', params: { id: conversation.id } }"
-        >Open the conversation</RouterLink
-      >
-      to follow the replies.
+      <i18n-t keypath="conversationStarter.sent">
+        <template #link>
+          <RouterLink :to="{ name: 'AccountConversation', params: { id: conversation.id } }">{{
+            $t('conversationStarter.open')
+          }}</RouterLink>
+        </template>
+      </i18n-t>
     </FormAlert>
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
     <form novalidate @submit.prevent="send">
       <div class="form-group">
-        <label for="conversation-body">Message: *</label>
+        <label for="conversation-body">{{ $t('conversationStarter.message') }}</label>
         <textarea
           id="conversation-body"
           v-model="body"
           rows="6"
           maxlength="2000"
-          placeholder="What do you need?"
+          :placeholder="$t('conversationStarter.placeholder')"
           :aria-invalid="Boolean(errors.body)"
         ></textarea>
         <small v-if="errors.body" class="error-message">{{ errors.body[0] }}</small>
       </div>
 
       <div class="actions">
-        <span class="hint">The villain answers in your conversations, and you get an email.</span>
+        <span class="hint">{{ $t('conversationStarter.hint') }}</span>
         <button class="btn btn-primary" type="submit" :disabled="sending || !body.trim()">
-          {{ sending ? 'Sending…' : 'Send Message' }}
+          {{ $t(sending ? 'common.sending' : 'conversationStarter.send') }}
         </button>
       </div>
     </form>

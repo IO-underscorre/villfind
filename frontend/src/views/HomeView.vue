@@ -1,39 +1,22 @@
 <script setup>
 import { onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { showcaseApi } from '@/api/showcase';
 import VillainCard from '@/components/VillainCard.vue';
 import HomeJumbotron from '@/components/HomeJumbotron.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 
+const { t } = useI18n();
 const villains = ref([]);
 const isLoading = ref(true);
 
+// Each step's icon; its title and text are under home.steps.<key>
 const howToHireSteps = [
-  {
-    icon: 'fa-solid fa-explosion',
-    title: 'Explore our selection:',
-    info: 'Browse the villain profiles and read their descriptions, skills, and reviews to find the one that best fits your needs.',
-  },
-  {
-    icon: 'fa-brands fa-searchengin',
-    title: 'Use the search filter:',
-    info: "Refine your search based on the specific skills you're looking for, such as sabotage, henchman recruitment, or world domination planning.",
-  },
-  {
-    icon: 'fa-solid fa-file-signature',
-    title: 'Contact the chosen villain: ',
-    info: "Once you've found your ideal antagonist, click the contact button and fill out the request form, specifying the details of your mission or adventure.",
-  },
-  {
-    icon: 'fa-solid fa-coins',
-    title: 'Negotiate the terms: ',
-    info: 'After sending your request, the villain will respond with a quote or proposal. You can discuss terms, services, and costs, making sure everything is perfectly planned.',
-  },
-  {
-    icon: 'fa-solid fa-play',
-    title: 'Begin the adventure: ',
-    info: 'Once the agreement is reached, your villain will get to work. Get ready for an adventure full of chaos and plot twists!',
-  },
+  { key: 'explore', icon: 'fa-solid fa-explosion' },
+  { key: 'filter', icon: 'fa-brands fa-searchengin' },
+  { key: 'contact', icon: 'fa-solid fa-file-signature' },
+  { key: 'negotiate', icon: 'fa-solid fa-coins' },
+  { key: 'begin', icon: 'fa-solid fa-play' },
 ];
 
 // The sponsored villains; without them the section stays empty
@@ -53,12 +36,8 @@ onMounted(async () => {
   <main>
     <div class="content">
       <div class="text-container">
-        <h2 class="title">Discover Premium Villains</h2>
-        <p class="presentation">
-          Welcome to our exclusive selection of sponsored villains! Our antagonists are fearsome and
-          iconic, part of a chosen group offering unique services and top-rated reviews. You can't
-          go wrong with our premium villains!
-        </p>
+        <h2 class="title">{{ t('home.title') }}</h2>
+        <p class="presentation">{{ t('home.intro') }}</p>
       </div>
       <div class="loader" v-if="isLoading">
         <AppLoader />
@@ -76,18 +55,16 @@ onMounted(async () => {
       <!-- Info How to hire a villain -->
       <div class="text-container hire" id="how-to">
         <div>
-          <h2 v-if="!isLoading" class="title">HOW TO HIRE A VILLAIN</h2>
+          <h2 v-if="!isLoading" class="title">{{ t('home.howTo') }}</h2>
           <h3 class="presentation">
-            <strong>
-              Hiring a villain from our roster is easy and straightforward. Follow these steps:
-            </strong>
+            <strong>{{ t('home.howToIntro') }}</strong>
           </h3>
         </div>
         <ul>
-          <li v-for="(instruction, index) in howToHireSteps" :key="index">
-            <i :class="instruction.icon"></i>
-            <strong>{{ instruction.title }}</strong>
-            <p>{{ instruction.info }}</p>
+          <li v-for="step in howToHireSteps" :key="step.key">
+            <i :class="step.icon"></i>
+            <strong>{{ t(`home.steps.${step.key}.title`) }}</strong>
+            <p>{{ t(`home.steps.${step.key}.info`) }}</p>
           </li>
         </ul>
       </div>

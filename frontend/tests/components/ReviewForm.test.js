@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { HttpError } from '@/api/http';
+import { i18n } from '@/i18n';
 import { reviewsApi } from '@/api/reviews';
 import { useAuthStore } from '@/stores/auth';
 import ReviewForm from '@/components/ReviewForm.vue';
@@ -63,6 +64,7 @@ const stars = (wrapper) => wrapper.findAll('.interactive-stars button');
 
 beforeEach(() => {
   setActivePinia(createPinia());
+  i18n.global.locale.value = 'en';
 });
 
 describe('ReviewForm', () => {
@@ -73,6 +75,20 @@ describe('ReviewForm', () => {
 
     expect(wrapper.text()).toContain('Sign in');
     expect(wrapper.find('form').exists()).toBe(false);
+  });
+
+  it('speaks the language of the page, links included', async () => {
+    i18n.global.locale.value = 'it';
+    signIn(null);
+
+    const wrapper = await mountForm();
+
+    expect(wrapper.find('h2').text()).toBe('Scrivi una recensione');
+    expect(wrapper.find('.prompt').text()).toBe('Accedi o crea un account per recensire Joker.');
+    expect(wrapper.findAll('.prompt a').map((link) => link.text())).toEqual([
+      'Accedi',
+      'crea un account',
+    ]);
   });
 
   it('does not let owners review their own villain', async () => {

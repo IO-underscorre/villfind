@@ -3,25 +3,25 @@ import AccountCard from '@/components/account/AccountCard.vue';
 
 /**
  * The page of an address that leads nowhere: an unknown URL, or a villain
- * that does not exist or is no longer on the showcase.
+ * that does not exist or is no longer on the showcase. Without a title and a
+ * message, it says the page was not found.
  */
 defineProps({
-  title: { type: String, default: 'Page not found' },
-  message: {
-    type: String,
-    default: 'There is nothing at this address. It may have moved, or the link may be mistyped.',
-  },
+  title: { type: String, default: null },
+  message: { type: String, default: null },
 });
 </script>
 
 <template>
-  <AccountCard :title="title">
-    <p class="message">{{ message }}</p>
+  <AccountCard :title="title ?? $t('notFound.title')">
+    <p class="message">{{ message ?? $t('notFound.message') }}</p>
 
     <div class="actions">
-      <RouterLink class="btn btn-primary" :to="{ name: 'Home' }">Go to the home page</RouterLink>
+      <RouterLink class="btn btn-primary" :to="{ name: 'Home' }">
+        {{ $t('notFound.home') }}
+      </RouterLink>
       <RouterLink class="btn btn-secondary" :to="{ name: 'AdvancedResearch' }">
-        Search the villains
+        {{ $t('notFound.search') }}
       </RouterLink>
     </div>
   </AccountCard>

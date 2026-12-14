@@ -49,27 +49,23 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
 <template>
   <section class="jumbo">
     <div class="cont-jumbo">
-      <h1 class="main-title">FIND YOUR VILLAIN</h1>
+      <h1 class="main-title">{{ $t('jumbotron.title') }}</h1>
     </div>
 
     <div class="info-container">
       <div class="instructions">
-        <a class="btn btn-primary" href="#how-to"> HOW TO HIRE A VILLAIN </a>
+        <a class="btn btn-primary" href="#how-to">{{ $t('home.howTo') }}</a>
       </div>
 
       <div class="presentation">
-        <p>
-          At Villfind, we connect clients with the ideal villain for their bold ambitions. Our
-          mission is to provide discreet and expertly matched villains, ensuring satisfaction and
-          success in every engagement.
-        </p>
+        <p>{{ $t('jumbotron.presentation') }}</p>
       </div>
 
       <div class="search">
         <div ref="selector" class="skill-selector">
           <input
             type="text"
-            placeholder="Search"
+            :placeholder="$t('common.search')"
             v-model="search"
             @focus="isSkillsMenuOpen = true"
           />
@@ -88,8 +84,13 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
           </div>
         </div>
 
-        <a class="confirm-button" @click="validateLinkQuery()">
-          <i class="fa-solid fa-magnifying-glass"></i>
+        <a
+          class="confirm-button"
+          :title="$t('jumbotron.searchSkill')"
+          :aria-label="$t('jumbotron.searchSkill')"
+          @click="validateLinkQuery()"
+        >
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </a>
       </div>
     </div>

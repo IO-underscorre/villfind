@@ -86,13 +86,13 @@ function downloadCv() {
   </div>
   <NotFound
     v-else-if="state === 'missing'"
-    title="Villain not found"
-    message="This villain does not exist or is no longer on Villfind."
+    :title="$t('villain.notFoundTitle')"
+    :message="$t('villain.notFoundMessage')"
   />
   <NotFound
     v-else-if="state === 'failed'"
-    title="Something went wrong"
-    message="The villain could not be loaded. Try again in a few moments."
+    :title="$t('villain.failedTitle')"
+    :message="$t('villain.failedMessage')"
   />
   <div v-else>
     <div class="cont-detail">
@@ -103,7 +103,9 @@ function downloadCv() {
         </div>
 
         <div class="cont-reviews">
-          <h4 class="mb-20"><strong>Contact:</strong></h4>
+          <h4 class="mb-20">
+            <strong>{{ $t('villain.contact') }}</strong>
+          </h4>
           <h4 class="mb-10" v-if="villain.contact_email">
             <i class="fa-solid fa-envelope"></i>
             <a :href="`mailto:${villain.contact_email}`">{{ villain.contact_email }}</a>
@@ -113,12 +115,12 @@ function downloadCv() {
           </h4>
           <h4 class="mb-10">
             <i class="fa-solid fa-earth-americas"></i>
-            {{ villain.universe ? villain.universe.name : 'Loading universe...' }}
+            {{ villain.universe ? villain.universe.name : $t('villain.loadingUniverse') }}
           </h4>
         </div>
         <div class="call-to-action">
-          <a href="#contact-villain" class="btn btn-primary">Message</a>
-          <a href="#review-villain" class="btn btn-gold">Review</a>
+          <a href="#contact-villain" class="btn btn-primary">{{ $t('villain.message') }}</a>
+          <a href="#review-villain" class="btn btn-gold">{{ $t('villain.review') }}</a>
         </div>
       </div>
 
@@ -126,7 +128,7 @@ function downloadCv() {
         <h2 class="mb-20">{{ villain.name }}</h2>
         <div class="wrapper-text">
           <div class="mb-30">
-            <h3>Skills:</h3>
+            <h3>{{ $t('villain.skills') }}</h3>
             <ul class="mt-15">
               <li v-for="skill in villain.skills" :key="skill.id">
                 <i class="fa-solid fa-hand-sparkles mb-10 m-icon"></i>{{ skill.name }}
@@ -134,7 +136,7 @@ function downloadCv() {
             </ul>
           </div>
           <div class="mb-30">
-            <h3>Services:</h3>
+            <h3>{{ $t('villain.services') }}</h3>
             <ul class="mt-15">
               <li v-for="service in villain.services" :key="service.id">
                 <i class="fa-solid fa-bell-concierge mb-10 m-icon"></i>{{ service.name }}
@@ -145,21 +147,29 @@ function downloadCv() {
 
         <!-- villain cv -->
         <div class="mb-30">
-          <h3 class="mb-20"><strong>CV:</strong></h3>
+          <h3 class="mb-20">
+            <strong>{{ $t('villain.cv') }}</strong>
+          </h3>
 
           <h5 v-if="cvUrl" class="mb-50">
-            <button @click="showCv = true" class="btn btn-secondary">View CV</button>
+            <button @click="showCv = true" class="btn btn-secondary">
+              {{ $t('villain.viewCv') }}
+            </button>
           </h5>
 
-          <span v-else>CV not available for this villain.</span>
+          <span v-else>{{ $t('villain.noCv') }}</span>
 
           <!-- Modal CV -->
           <div v-if="showCv" class="modal-overlay" @click.self="showCv = false">
             <div class="modal-content">
               <iframe :src="cvUrl" width="100%" height="100%" frameborder="0"></iframe>
               <div class="modal-actions">
-                <button @click="downloadCv" class="btn download-btn">Download CV</button>
-                <button @click="showCv = false" class="btn close-btn">Close</button>
+                <button @click="downloadCv" class="btn download-btn">
+                  {{ $t('villain.downloadCv') }}
+                </button>
+                <button @click="showCv = false" class="btn close-btn">
+                  {{ $t('common.close') }}
+                </button>
               </div>
             </div>
           </div>
@@ -167,25 +177,21 @@ function downloadCv() {
 
         <hr class="mb-20" />
         <h4 class="mb-20">
-          <strong>{{ villain.name }}'s Reviews</strong>
+          <strong>{{ $t('villain.reviews', { name: villain.name }) }}</strong>
         </h4>
         <hr class="mb-20" />
         <div class="cont-reviews">
-          <p v-if="!reviews.length" class="no-reviews">No reviews yet.</p>
+          <p v-if="!reviews.length" class="no-reviews">{{ $t('villain.noReviews') }}</p>
           <div class="review" v-for="review in reviews" :key="review.id">
             <div>
-              <strong>{{ review.author ?? 'Former client' }}</strong>
-              <small
-                v-if="review.anonymous"
-                class="anonymous"
-                title="Written without an account, before reviews needed one"
-              >
-                anonymous</small
+              <strong>{{ review.author ?? $t('common.formerClient') }}</strong>
+              <small v-if="review.anonymous" class="anonymous" :title="$t('common.anonymousTitle')">
+                {{ $t('common.anonymous') }}</small
               >
             </div>
             <div>
               <em>{{ formatDate(review.posted_at, true) }}</em>
-              <em v-if="review.edited_at"> · edited</em>
+              <em v-if="review.edited_at"> · {{ $t('villain.edited') }}</em>
             </div>
             <div class="villain-reviews mb-10">
               <span v-for="star in 5" :key="star" class="star">

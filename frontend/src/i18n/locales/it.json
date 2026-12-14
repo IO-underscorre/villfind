@@ -7,7 +7,11 @@
     "myAccount": "Il mio account",
     "logo": "Villfind, pagina iniziale",
     "theme": "Tema: {name}. Cambia tema",
-    "themes": { "auto": "automatico", "light": "chiaro", "dark": "scuro" },
+    "themes": {
+      "auto": "automatico",
+      "light": "chiaro",
+      "dark": "scuro"
+    },
     "language": "Lingua: {name}. Cambia lingua"
   },
   "footer": {
@@ -19,5 +23,148 @@
     "faq": "FAQ",
     "followUs": "Seguici",
     "rights": "Tutti i diritti riservati."
+  },
+  "common": {
+    "signIn": "Accedi",
+    "search": "Cerca",
+    "sending": "Invio…",
+    "saving": "Salvataggio…",
+    "close": "Chiudi",
+    "formerClient": "Ex cliente",
+    "anonymous": "anonima",
+    "anonymousTitle": "Scritta senza account, prima che le recensioni ne richiedessero uno"
+  },
+  "errors": {
+    "unreachable": "Il server non è raggiungibile. Controlla la connessione e riprova.",
+    "tooManyAttempts": "Troppi tentativi. Aspetta un minuto e riprova.",
+    "server": "Qualcosa è andato storto da parte nostra. Riprova tra poco.",
+    "failed": "La richiesta non è andata a buon fine."
+  },
+  "home": {
+    "title": "Scopri i villain premium",
+    "intro": "Benvenuto nella nostra selezione esclusiva di villain sponsorizzati! I nostri antagonisti sono temibili e iconici, parte di un gruppo scelto che offre servizi unici e recensioni eccellenti. Con i nostri villain premium non puoi sbagliare!",
+    "howTo": "COME INGAGGIARE UN VILLAIN",
+    "howToIntro": "Ingaggiare un villain del nostro catalogo è facile e immediato. Segui questi passi:",
+    "steps": {
+      "explore": {
+        "title": "Esplora la nostra selezione:",
+        "info": "Sfoglia i profili dei villain e leggi descrizioni, abilità e recensioni per trovare quello più adatto alle tue esigenze."
+      },
+      "filter": {
+        "title": "Usa i filtri di ricerca:",
+        "info": "Affina la ricerca in base alle abilità che cerchi, come sabotaggio, reclutamento di scagnozzi o piani di dominio del mondo."
+      },
+      "contact": {
+        "title": "Contatta il villain scelto:",
+        "info": "Trovato il tuo antagonista ideale, premi il pulsante di contatto e compila il modulo, indicando i dettagli della tua missione o avventura."
+      },
+      "negotiate": {
+        "title": "Negozia le condizioni:",
+        "info": "Dopo la tua richiesta, il villain risponderà con un preventivo o una proposta. Potrete discutere condizioni, servizi e costi, perché tutto sia pianificato alla perfezione."
+      },
+      "begin": {
+        "title": "Inizia l'avventura:",
+        "info": "Raggiunto l'accordo, il tuo villain si metterà al lavoro. Preparati a un'avventura piena di caos e colpi di scena!"
+      }
+    }
+  },
+  "jumbotron": {
+    "title": "TROVA IL TUO VILLAIN",
+    "presentation": "Su Villfind mettiamo in contatto i clienti con il villain ideale per le loro ambizioni più audaci. La nostra missione è offrire villain discreti e scelti con cura, per garantire soddisfazione e successo in ogni incarico.",
+    "searchSkill": "Cerca i villain con questa abilità"
+  },
+  "villainCard": {
+    "reviews": "Recensioni: {count}",
+    "contact": "Contatta ora"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "message": "Non c'è nulla a questo indirizzo. Potrebbe essere stato spostato, o il link potrebbe contenere un errore.",
+    "home": "Vai alla home",
+    "search": "Cerca i villain"
+  },
+  "research": {
+    "filters": "Filtri",
+    "rating": "Valutazione:",
+    "minReviews": "Recensioni minime:",
+    "services": "Servizi:",
+    "universes": "Universi:",
+    "skills": "Abilità:",
+    "clear": "Azzera i filtri",
+    "villains": "Villain",
+    "results": "nessun risultato | {n} risultato | {n} risultati",
+    "none": "NESSUN VILLAIN TROVATO",
+    "setFilter": "Scegli un filtro"
+  },
+  "villain": {
+    "notFoundTitle": "Villain non trovato",
+    "notFoundMessage": "Questo villain non esiste o non è più su Villfind.",
+    "failedTitle": "Qualcosa è andato storto",
+    "failedMessage": "Non è stato possibile caricare il villain. Riprova tra qualche istante.",
+    "contact": "Contatti:",
+    "loadingUniverse": "Caricamento universo...",
+    "message": "Scrivi",
+    "review": "Recensisci",
+    "skills": "Abilità:",
+    "services": "Servizi:",
+    "cv": "CV:",
+    "viewCv": "Vedi il CV",
+    "noCv": "CV non disponibile per questo villain.",
+    "downloadCv": "Scarica il CV",
+    "reviews": "Recensioni di {name}",
+    "noReviews": "Ancora nessuna recensione.",
+    "edited": "modificata"
+  },
+  "contact": {
+    "sent": "Grazie! Il tuo messaggio è stato inviato",
+    "failed": "Errore: messaggio non inviato!",
+    "title": "Contatta: {name}",
+    "hint": "{link} per tenere una conversazione con {name} e leggere le risposte su Villfind.",
+    "confirmEmail": "Conferma il tuo indirizzo email",
+    "fullName": "Nome e cognome: *",
+    "fullNameTitle": "Il nome deve avere almeno 3 caratteri",
+    "fullNamePlaceholder": "Scrivi il tuo nome e cognome",
+    "email": "Email: *",
+    "emailTitle": "Inserisci un indirizzo email valido, in minuscolo.",
+    "emailPlaceholder": "Scrivi la tua email",
+    "phone": "Telefono: *",
+    "phoneTitle": "Il telefono deve contenere solo numeri, al massimo 15",
+    "phonePlaceholder": "Scrivi il tuo numero di telefono",
+    "message": "Messaggio: *",
+    "messageTitle": "Il messaggio deve avere almeno 8 caratteri",
+    "messagePlaceholder": "Scrivi il tuo messaggio",
+    "send": "Invia il messaggio"
+  },
+  "review": {
+    "yours": "La tua recensione",
+    "make": "Scrivi una recensione",
+    "guest": "{signIn} o {register} per recensire {name}.",
+    "register": "crea un account",
+    "owner": "Questo è il tuo villain: i clienti lo recensiscono qui, e tu leggi le loro recensioni nella {dashboard}.",
+    "dashboard": "dashboard",
+    "unverified": "Conferma il tuo indirizzo email per scrivere recensioni: ti abbiamo inviato un link.",
+    "sendAgain": "Invialo di nuovo",
+    "signedAs": "Hai effettuato l’accesso come {name}: il tuo nome compare con la recensione.",
+    "stars": "Stelle: *",
+    "starCount": "{n} stella | {n} stelle",
+    "chooseStars": "Scegli da 1 a 5 stelle.",
+    "comment": "Commento:",
+    "placeholder": "La tua recensione",
+    "published": "La tua recensione è pubblicata.",
+    "updated": "La tua recensione è aggiornata.",
+    "deleted": "La tua recensione è eliminata.",
+    "deleting": "Eliminazione…",
+    "delete": "Elimina la recensione",
+    "saveChanges": "Salva le modifiche",
+    "publish": "Pubblica la recensione"
+  },
+  "conversationStarter": {
+    "title": "Scrivi a {name}",
+    "sent": "Il tuo messaggio è partito. {link} per seguire le risposte.",
+    "open": "Apri la conversazione",
+    "message": "Messaggio: *",
+    "placeholder": "Di cosa hai bisogno?",
+    "hint": "Il villain risponde nelle tue conversazioni, e ricevi un’email.",
+    "send": "Invia il messaggio"
   }
 }

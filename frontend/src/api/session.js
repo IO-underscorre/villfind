@@ -1,5 +1,6 @@
 import { createHttpClient } from '@/api/http';
 import { apiOrigin } from '@/config';
+import { i18n } from '@/i18n';
 
 // Cookies and the XSRF token go with every request, also to the API subdomain
 const client = createHttpClient({ baseUrl: apiOrigin, withSession: true });
@@ -62,9 +63,12 @@ export const validationErrors = (error) =>
 export const errorMessage = (error) => {
   const status = error.response?.status;
 
-  if (!error.response) return 'The server cannot be reached. Check your connection and try again.';
-  if (status === 429) return 'Too many attempts. Wait a minute and try again.';
-  if (status >= 500) return 'Something went wrong on our side. Try again in a moment.';
+  const { t } = i18n.global;
 
-  return error.response.data?.message ?? 'The request failed.';
+  if (!error.response) return t('errors.unreachable');
+  if (status === 429) return t('errors.tooManyAttempts');
+  if (status >= 500) return t('errors.server');
+
+  // The API's own messages already come in the page's language (Accept-Language)
+  return error.response.data?.message ?? t('errors.failed');
 };

@@ -149,11 +149,11 @@ onMounted(async () => {
   </div>
   <main v-else>
     <aside class="left">
-      <h2>Filters</h2>
+      <h2>{{ $t('research.filters') }}</h2>
       <ul class="filters">
         <!-- AVERAGE RATING FILTER -->
         <li class="filter-section">
-          <h3>Rating:</h3>
+          <h3>{{ $t('research.rating') }}</h3>
 
           <div class="interactive-stars">
             <i
@@ -174,7 +174,7 @@ onMounted(async () => {
 
         <!-- MINIMUN NUMBER OF REVIEWS FILTER -->
         <li class="filter-section">
-          <h3>Minimum Reviews:</h3>
+          <h3>{{ $t('research.minReviews') }}</h3>
 
           <div class="progress-container">
             <span>0</span>
@@ -194,7 +194,7 @@ onMounted(async () => {
 
         <!-- SERVICE FILTER -->
         <li class="filter-section">
-          <h3>Services:</h3>
+          <h3>{{ $t('research.services') }}</h3>
 
           <FilterSelector
             ref="serviceFilter"
@@ -205,7 +205,7 @@ onMounted(async () => {
 
         <!-- UNIVERSE FILTER -->
         <li class="filter-section">
-          <h3>Universes:</h3>
+          <h3>{{ $t('research.universes') }}</h3>
 
           <FilterSelector
             ref="universeFilter"
@@ -216,7 +216,7 @@ onMounted(async () => {
 
         <!-- SKILL FILTER -->
         <li class="filter-section">
-          <h3>Skills:</h3>
+          <h3>{{ $t('research.skills') }}</h3>
 
           <FilterSelector
             ref="skillFilter"
@@ -227,7 +227,9 @@ onMounted(async () => {
 
         <!-- CLEAR FILTERS -->
         <li class="filter-section">
-          <button class="btn btn-primary" @click="resetFilter">Clear Filters</button>
+          <button class="btn btn-primary" @click="resetFilter">
+            {{ $t('research.clear') }}
+          </button>
         </li>
       </ul>
     </aside>
@@ -239,9 +241,9 @@ onMounted(async () => {
       <!-- if="villains.length" -->
       <div v-else>
         <div class="total-villain">
-          <h2>Villains</h2>
+          <h2>{{ $t('research.villains') }}</h2>
           <strong class="villains-count" v-if="villains.length">
-            {{ villains.length }} results
+            {{ $t('research.results', villains.length) }}
           </strong>
         </div>
 
@@ -255,7 +257,7 @@ onMounted(async () => {
         </div>
 
         <div v-else class="no-villains">
-          <strong>NO VILLAIN FOUND</strong>
+          <strong>{{ $t('research.none') }}</strong>
         </div>
       </div>
     </div>

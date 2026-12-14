@@ -1,6 +1,7 @@
 <script setup>
 import { computed, reactive, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { reviewsApi } from '@/api/reviews';
 import { errorMessage, validationErrors } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
@@ -25,6 +26,7 @@ const props = defineProps({
 
 const emit = defineEmits(['changed']);
 
+const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
 
@@ -87,7 +89,7 @@ function setStars(star) {
 
 async function save() {
   if (!form.stars) {
-    errors.value = { stars: ['Choose from 1 to 5 stars.'] };
+    errors.value = { stars: [t('review.chooseStars')] };
     return;
   }
 
@@ -99,7 +101,7 @@ async function save() {
 
   try {
     fill((await reviewsApi.save(props.villainData.id, { ...form })).data.data);
-    notice.value = isNew ? 'Your review is published.' : 'Your review is updated.';
+    notice.value = t(isNew ? 'review.published' : 'review.updated');
     emit('changed');
   } catch (error) {
     errors.value = validationErrors(error);
@@ -117,7 +119,7 @@ async function remove() {
   try {
     await reviewsApi.remove(props.villainData.id);
     fill(null);
-    notice.value = 'Your review is deleted.';
+    notice.value = t('review.deleted');
     emit('changed');
   } catch (error) {
     failure.value = errorMessage(error);
@@ -129,24 +131,29 @@ async function remove() {
 
 <template>
   <div class="reviews-container">
-    <h2>{{ saved ? 'Your review' : 'Make a review' }}</h2>
+    <h2>{{ t(saved ? 'review.yours' : 'review.make') }}</h2>
 
     <div v-if="!auth.loaded" class="loader"><AppLoader /></div>
 
-    <p v-else-if="!auth.isAuthenticated" class="prompt">
-      <RouterLink :to="loginLink">Sign in</RouterLink> or
-      <RouterLink :to="{ name: 'AccountRegister' }">create an account</RouterLink>
-      to review {{ villainData.name }}.
-    </p>
+    <i18n-t v-else-if="!auth.isAuthenticated" keypath="review.guest" tag="p" class="prompt">
+      <template #signIn>
+        <RouterLink :to="loginLink">{{ t('common.signIn') }}</RouterLink>
+      </template>
+      <template #register>
+        <RouterLink :to="{ name: 'AccountRegister' }">{{ t('review.register') }}</RouterLink>
+      </template>
+      <template #name>{{ villainData.name }}</template>
+    </i18n-t>
 
-    <p v-else-if="isOwnVillain" class="prompt">
-      This is your villain: clients review it here, and you read their reviews in the
-      <RouterLink :to="{ name: 'DashboardReviews' }">dashboard</RouterLink>.
-    </p>
+    <i18n-t v-else-if="isOwnVillain" keypath="review.owner" tag="p" class="prompt">
+      <template #dashboard>
+        <RouterLink :to="{ name: 'DashboardReviews' }">{{ t('review.dashboard') }}</RouterLink>
+      </template>
+    </i18n-t>
 
     <p v-else-if="!auth.isVerified" class="prompt">
-      Confirm your email address to write reviews: we sent you a link.
-      <RouterLink :to="{ name: 'AccountHome' }">Send it again</RouterLink>
+      {{ t('review.unverified') }}
+      <RouterLink :to="{ name: 'AccountHome' }">{{ t('review.sendAgain') }}</RouterLink>
     </p>
 
     <div v-else-if="status === 'loading'" class="loader"><AppLoader /></div>
@@ -155,12 +162,14 @@ async function remove() {
       <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
       <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
-      <p class="author">
-        Signed as <strong>{{ auth.user.name }}</strong>: your name is shown with your review.
-      </p>
+      <i18n-t keypath="review.signedAs" tag="p" class="author">
+        <template #name>
+          <strong>{{ auth.user.name }}</strong>
+        </template>
+      </i18n-t>
 
       <div class="form-group">
-        <label id="review-stars-label">Stars: *</label>
+        <label id="review-stars-label">{{ t('review.stars') }}</label>
         <div class="interactive-stars" role="radiogroup" aria-labelledby="review-stars-label">
           <button
             v-for="star in 5"
@@ -169,7 +178,7 @@ async function remove() {
             class="star"
             role="radio"
             :aria-checked="form.stars === star"
-            :aria-label="`${star} ${star === 1 ? 'star' : 'stars'}`"
+            :aria-label="t('review.starCount', star)"
             @mouseover="hoverStars = star"
             @mouseleave="hoverStars = form.stars"
             @click="setStars(star)"
@@ -181,13 +190,13 @@ async function remove() {
       </div>
 
       <div class="form-group">
-        <label for="review-content">Comment:</label>
+        <label for="review-content">{{ t('review.comment') }}</label>
         <textarea
           id="review-content"
           rows="6"
           maxlength="1000"
           v-model="form.content"
-          placeholder="Your review"
+          :placeholder="t('review.placeholder')"
         ></textarea>
         <small v-if="errors.content" class="error-message">{{ errors.content[0] }}</small>
       </div>
@@ -200,11 +209,18 @@ async function remove() {
           :disabled="busy"
           @click="remove"
         >
-          {{ status === 'deleting' ? 'Deleting…' : 'Delete review' }}
+          {{ t(status === 'deleting' ? 'review.deleting' : 'review.delete') }}
         </button>
         <button type="submit" class="btn btn-gold" :disabled="busy">
-          <template v-if="status === 'saving'">Saving…</template>
-          <template v-else>{{ saved ? 'Save changes' : 'Publish review' }}</template>
+          {{
+            t(
+              status === 'saving'
+                ? 'common.saving'
+                : saved
+                  ? 'review.saveChanges'
+                  : 'review.publish',
+            )
+          }}
         </button>
       </div>
     </form>

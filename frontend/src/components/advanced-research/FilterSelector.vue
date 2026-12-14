@@ -69,7 +69,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
 <template>
   <div ref="root" class="filter-selector">
     <button @focus="handleClickOnButton()" :class="{ set: selectedFilter }">
-      {{ selectedFilter ? selectedFilter : 'Set a filter' }}
+      {{ selectedFilter || $t('research.setFilter') }}
     </button>
 
     <div v-show="isMenuOpen" class="drop-down">
@@ -77,7 +77,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
         <input
           type="text"
           class=""
-          placeholder="Search"
+          :placeholder="$t('common.search')"
           v-model="searchInFilter"
           ref="searchInput"
         />

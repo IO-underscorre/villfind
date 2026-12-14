@@ -42,86 +42,87 @@ async function sendMessage() {
 
 <template>
   <div class="message_sent" v-if="status === 'sent'">
-    <h1>Thank you! Your message has been successfully sent</h1>
+    <h1>{{ $t('contact.sent') }}</h1>
   </div>
   <div class="loader" v-else-if="status === 'sending'">
     <AppLoader />
   </div>
   <div v-else-if="status === 'failed'">
-    <h1>Error Message not sent!</h1>
+    <h1>{{ $t('contact.failed') }}</h1>
   </div>
   <div class="contact-form" v-else>
-    <h2>Contact: {{ villainData.name }}</h2>
-    <p v-if="auth.isAuthenticated" class="hint">
-      <RouterLink :to="{ name: 'AccountHome' }">Confirm your email address</RouterLink>
-      to keep a conversation with {{ villainData.name }} and read the replies on Villfind.
-    </p>
-    <p v-else class="hint">
-      <RouterLink :to="{ name: 'AccountLogin', query: { redirect: $route.path } }"
-        >Sign in</RouterLink
-      >
-      to keep a conversation with {{ villainData.name }} and read the replies on Villfind.
-    </p>
+    <h2>{{ $t('contact.title', { name: villainData.name }) }}</h2>
+    <i18n-t keypath="contact.hint" tag="p" class="hint">
+      <template #link>
+        <RouterLink v-if="auth.isAuthenticated" :to="{ name: 'AccountHome' }">{{
+          $t('contact.confirmEmail')
+        }}</RouterLink>
+        <RouterLink v-else :to="{ name: 'AccountLogin', query: { redirect: $route.path } }">{{
+          $t('common.signIn')
+        }}</RouterLink>
+      </template>
+      <template #name>{{ villainData.name }}</template>
+    </i18n-t>
 
     <form @submit.prevent="sendMessage" method="POST">
       <!-- Name -->
       <div class="form-group">
-        <label for="full_name">Full Name: *</label>
+        <label for="full_name">{{ $t('contact.fullName') }}</label>
         <input
           type="text"
           name="full_name"
           id="full_name"
           pattern=".{3,}"
           required
-          title="The name must be at least 3 characters long"
+          :title="$t('contact.fullNameTitle')"
           v-model="form.full_name"
-          placeholder="Enter your full name"
+          :placeholder="$t('contact.fullNamePlaceholder')"
         />
       </div>
       <!-- Email -->
       <div class="form-group">
-        <label for="email">Email: *</label>
+        <label for="email">{{ $t('contact.email') }}</label>
         <input
           type="email"
           name="email"
           id="email"
           pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-          title="Please enter a valid lowercase email address."
+          :title="$t('contact.emailTitle')"
           required
           v-model="form.email"
-          placeholder="Enter your email"
+          :placeholder="$t('contact.emailPlaceholder')"
         />
       </div>
       <!-- Phone -->
       <div class="form-group">
-        <label for="phone">Phone: *</label>
+        <label for="phone">{{ $t('contact.phone') }}</label>
         <input
           type="text"
           name="phone"
           id="phone"
           pattern="^\+?[0-9\s]{10,15}$"
           maxlength="15"
-          title="The phone must be numbers and max 15"
+          :title="$t('contact.phoneTitle')"
           required
           v-model="form.phone"
-          placeholder="Enter your phone number"
+          :placeholder="$t('contact.phonePlaceholder')"
         />
       </div>
       <!-- Content -->
       <div class="form-group">
-        <label for="content">Message: *</label>
+        <label for="content">{{ $t('contact.message') }}</label>
         <textarea
           id="content"
           rows="8"
           pattern=".{8,}"
-          title="The message must be at least 8 characters long"
+          :title="$t('contact.messageTitle')"
           required
           v-model="form.content"
-          placeholder="Enter your message"
+          :placeholder="$t('contact.messagePlaceholder')"
         ></textarea>
       </div>
 
-      <button class="btn btn-primary" type="submit">Send Message</button>
+      <button class="btn btn-primary" type="submit">{{ $t('contact.send') }}</button>
     </form>
   </div>
 </template>
