@@ -178,7 +178,7 @@ async function remove() {
             class="star"
             role="radio"
             :aria-checked="form.stars === star"
-            :aria-label="t('review.starCount', star)"
+            :aria-label="t('common.starCount', star)"
             @mouseover="hoverStars = star"
             @mouseleave="hoverStars = form.stars"
             @click="setStars(star)"

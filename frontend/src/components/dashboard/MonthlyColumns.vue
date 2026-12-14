@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { formatMonth, formatNumber } from '@/i18n/format';
 
 /**
@@ -13,13 +14,14 @@ const props = defineProps({
   // "2026-01" … "2026-12", oldest first
   months: { type: Array, required: true },
   values: { type: Array, required: true },
-  // What one unit is called, singular and plural: ["view", "views"]
-  unit: { type: Array, required: true },
+  // The key of a count's text, singular and plural: "{n} view | {n} views"
+  unit: { type: String, required: true },
 });
 
 const monthName = (key, length) =>
   formatMonth(key, { month: length, ...(length === 'long' ? { year: 'numeric' } : {}) });
-const countLabel = (value) => `${formatNumber(value)} ${props.unit[value === 1 ? 0 : 1]}`;
+const { t } = useI18n();
+const countLabel = (value) => t(props.unit, { n: formatNumber(value) }, value);
 
 /**
  * Round ticks (1, 2 or 5 times a power of ten), at most four steps above zero.
@@ -59,7 +61,9 @@ const active = ref(null);
   <figure class="monthly-columns">
     <figcaption>
       <span class="title">{{ title }}</span>
-      <span class="total">{{ countLabel(total) }} in twelve months</span>
+      <span class="total">{{
+        t('dashboard.statistics.inTwelveMonths', { count: countLabel(total) })
+      }}</span>
     </figcaption>
 
     <div class="plot">
@@ -111,7 +115,7 @@ const active = ref(null);
           </div>
         </div>
 
-        <p v-if="isEmpty" class="empty">Nothing yet</p>
+        <p v-if="isEmpty" class="empty">{{ t('dashboard.statistics.nothingYet') }}</p>
       </div>
     </div>
 

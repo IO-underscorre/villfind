@@ -34,8 +34,11 @@ export const formatMonth = (key, options = { month: 'long' }) =>
   // Noon, so no time zone moves it to the month before
   new Date(`${key}-01T12:00:00`).toLocaleString(intlLocale(), options);
 
-/** A count: "1,234" in English, "1.234" in Italian. */
-export const formatNumber = (value) => Number(value).toLocaleString(intlLocale());
+/**
+ * A number: "1,234" in English, "12.345" in Italian (which groups from five
+ * digits on), with toLocaleString options such as the decimals to show.
+ */
+export const formatNumber = (value, options) => Number(value).toLocaleString(intlLocale(), options);
 
 /**
  * A price of the API ("2.99", euros): "€2.99" in English, "2,99 €" in Italian.

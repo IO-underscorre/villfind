@@ -35,7 +35,16 @@
     "anonymousTitle": "Scritta senza account, prima che le recensioni ne richiedessero uno",
     "loading": "Caricamento…",
     "or": "o",
-    "backToSignIn": "Torna all'accesso"
+    "backToSignIn": "Torna all'accesso",
+    "pages": "Pagine",
+    "newer": "Più recenti",
+    "older": "Meno recenti",
+    "pageOf": "Pagina {page} di {pages}",
+    "starsOutOf": "{value} stelle su 5",
+    "starCount": "{n} stella | {n} stelle",
+    "reviewCount": "{n} recensione | {n} recensioni",
+    "noReviews": "Ancora nessuna recensione",
+    "versus": "rispetto a {period}"
   },
   "errors": {
     "unreachable": "Il server non è raggiungibile. Controlla la connessione e riprova.",
@@ -149,7 +158,6 @@
     "sendAgain": "Invialo di nuovo",
     "signedAs": "Hai effettuato l’accesso come {name}: il tuo nome compare con la recensione.",
     "stars": "Stelle: *",
-    "starCount": "{n} stella | {n} stelle",
     "chooseStars": "Scegli da 1 a 5 stelle.",
     "comment": "Commento:",
     "placeholder": "La tua recensione",
@@ -354,5 +362,60 @@
     "dashboardDescription": "I clienti con un account ti scrivono qui, e leggono le tue risposte.",
     "dashboardEmpty": "Ancora nessuna conversazione. I clienti le iniziano dal tuo profilo pubblico.",
     "doesNotExist": "Questa conversazione non esiste."
+  },
+  "dashboard": {
+    "label": "Dashboard",
+    "sections": {
+      "overview": "Panoramica",
+      "villain": "Il mio villain",
+      "conversations": "Conversazioni",
+      "messages": "Messaggi",
+      "reviews": "Recensioni",
+      "statistics": "Statistiche",
+      "sponsorships": "Sponsorizzazioni"
+    },
+    "createVillainFirst": "Prima crea il tuo villain",
+    "account": "Account",
+    "noVillain": "Ancora nessun villain",
+    "reviewsByStars": "Recensioni per stelle",
+    "reviewShare": "{reviews}, {share}%",
+    "overview": {
+      "title": "Bentornato, {name}",
+      "description": "Come va il tuo villain.",
+      "publicProfile": "Vedi il profilo pubblico",
+      "atAGlance": "In breve",
+      "viewsThisMonth": "Visite al profilo questo mese",
+      "messagesReceived": "Messaggi ricevuti",
+      "averageRating": "Valutazione media",
+      "sponsorship": "Sponsorizzazione",
+      "active": "Attiva",
+      "until": "fino al {date}",
+      "notSponsored": "Non sponsorizzato",
+      "getToTheTop": "Arriva in cima alla vetrina",
+      "latestMessages": "Ultimi messaggi",
+      "noMessages": "Ancora nessun messaggio. I clienti ti scrivono dal tuo profilo pubblico.",
+      "allMessages": "Tutti i {count} messaggi"
+    },
+    "statistics": {
+      "description": "Come ti hanno trovato i clienti negli ultimi dodici mesi. Una visita al profilo conta una volta al giorno per visitatore.",
+      "thisMonth": "Questo mese",
+      "measureThisMonth": "{measure} questo mese",
+      "measures": {
+        "views": "Visite al profilo",
+        "messages": "Messaggi",
+        "reviews": "Recensioni"
+      },
+      "units": {
+        "views": "{n} visita | {n} visite",
+        "messages": "{n} messaggio | {n} messaggi",
+        "reviews": "{n} recensione | {n} recensioni"
+      },
+      "showCharts": "Mostra i grafici",
+      "showTable": "Mostra come tabella",
+      "caption": "Attività mensile, dal mese più vecchio",
+      "month": "Mese",
+      "inTwelveMonths": "{count} in dodici mesi",
+      "nothingYet": "Ancora nulla"
+    }
   }
 }

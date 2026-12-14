@@ -25,13 +25,18 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <ul class="star-distribution" aria-label="Reviews by stars">
+  <ul class="star-distribution" :aria-label="$t('dashboard.reviewsByStars')">
     <li v-for="row in rows" :key="row.value" class="row">
-      <span class="name">{{ row.value }} {{ row.value === 1 ? 'star' : 'stars' }}</span>
+      <span class="name">{{ $t('common.starCount', row.value) }}</span>
       <span
         class="track"
         role="img"
-        :aria-label="`${row.count} ${row.count === 1 ? 'review' : 'reviews'}, ${Math.round(row.share * 100)}%`"
+        :aria-label="
+          $t('dashboard.reviewShare', {
+            reviews: $t('common.reviewCount', row.count),
+            share: Math.round(row.share * 100),
+          })
+        "
       >
         <span v-if="row.count" class="fill" :style="{ width: `${row.share * 100}%` }"></span>
       </span>

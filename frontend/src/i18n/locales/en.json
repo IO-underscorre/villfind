@@ -35,7 +35,16 @@
     "anonymousTitle": "Written without an account, before reviews needed one",
     "loading": "Loading…",
     "or": "or",
-    "backToSignIn": "Back to sign in"
+    "backToSignIn": "Back to sign in",
+    "pages": "Pages",
+    "newer": "Newer",
+    "older": "Older",
+    "pageOf": "Page {page} of {pages}",
+    "starsOutOf": "{value} out of 5 stars",
+    "starCount": "{n} star | {n} stars",
+    "reviewCount": "{n} review | {n} reviews",
+    "noReviews": "No reviews yet",
+    "versus": "vs {period}"
   },
   "errors": {
     "unreachable": "The server cannot be reached. Check your connection and try again.",
@@ -149,7 +158,6 @@
     "sendAgain": "Send it again",
     "signedAs": "Signed as {name}: your name is shown with your review.",
     "stars": "Stars: *",
-    "starCount": "{n} star | {n} stars",
     "chooseStars": "Choose from 1 to 5 stars.",
     "comment": "Comment:",
     "placeholder": "Your review",
@@ -354,5 +362,60 @@
     "dashboardDescription": "Clients with an account write to you here, and read your replies.",
     "dashboardEmpty": "No conversations yet. Clients start them from your public profile.",
     "doesNotExist": "This conversation does not exist."
+  },
+  "dashboard": {
+    "label": "Dashboard",
+    "sections": {
+      "overview": "Overview",
+      "villain": "My villain",
+      "conversations": "Conversations",
+      "messages": "Messages",
+      "reviews": "Reviews",
+      "statistics": "Statistics",
+      "sponsorships": "Sponsorships"
+    },
+    "createVillainFirst": "Create your villain first",
+    "account": "Account",
+    "noVillain": "No villain yet",
+    "reviewsByStars": "Reviews by stars",
+    "reviewShare": "{reviews}, {share}%",
+    "overview": {
+      "title": "Welcome back, {name}",
+      "description": "How your villain is doing.",
+      "publicProfile": "See the public profile",
+      "atAGlance": "At a glance",
+      "viewsThisMonth": "Profile views this month",
+      "messagesReceived": "Messages received",
+      "averageRating": "Average rating",
+      "sponsorship": "Sponsorship",
+      "active": "Active",
+      "until": "until {date}",
+      "notSponsored": "Not sponsored",
+      "getToTheTop": "Get to the top of the showcase",
+      "latestMessages": "Latest messages",
+      "noMessages": "No messages yet. Clients write to you from your public profile.",
+      "allMessages": "All {count} messages"
+    },
+    "statistics": {
+      "description": "How clients found you over the last twelve months. A profile view counts once a day per visitor.",
+      "thisMonth": "This month",
+      "measureThisMonth": "{measure} this month",
+      "measures": {
+        "views": "Profile views",
+        "messages": "Messages",
+        "reviews": "Reviews"
+      },
+      "units": {
+        "views": "{n} view | {n} views",
+        "messages": "{n} message | {n} messages",
+        "reviews": "{n} review | {n} reviews"
+      },
+      "showCharts": "Show the charts",
+      "showTable": "Show as a table",
+      "caption": "Monthly activity, oldest month first",
+      "month": "Month",
+      "inTwelveMonths": "{count} in twelve months",
+      "nothingYet": "Nothing yet"
+    }
   }
 }

@@ -16,23 +16,25 @@ const hasPages = computed(() => props.meta.last_page > 1);
 </script>
 
 <template>
-  <nav v-if="hasPages" class="pagination" aria-label="Pages">
+  <nav v-if="hasPages" class="pagination" :aria-label="$t('common.pages')">
     <RouterLink
       v-if="meta.current_page > 1"
       :to="pageLink(meta.current_page - 1)"
       class="btn btn-ghost"
       rel="prev"
     >
-      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Newer
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ $t('common.newer') }}
     </RouterLink>
-    <span class="position">Page {{ meta.current_page }} of {{ meta.last_page }}</span>
+    <span class="position">{{
+      $t('common.pageOf', { page: meta.current_page, pages: meta.last_page })
+    }}</span>
     <RouterLink
       v-if="meta.current_page < meta.last_page"
       :to="pageLink(meta.current_page + 1)"
       class="btn btn-ghost"
       rel="next"
     >
-      Older <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      {{ $t('common.older') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </RouterLink>
   </nav>
 </template>

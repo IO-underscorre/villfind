@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { dashboardApi } from '@/api/dashboard';
-import { formatDate, formatMonth } from '@/i18n/format';
+import { formatDate, formatMonth, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -47,66 +47,76 @@ const previousMonth = computed(() =>
 </script>
 
 <template>
-  <DashboardPage :title="`Welcome back, ${auth.villain.name}`">
-    <template #description>How your villain is doing.</template>
+  <DashboardPage :title="$t('dashboard.overview.title', { name: auth.villain.name })">
+    <template #description>{{ $t('dashboard.overview.description') }}</template>
     <template #actions>
       <RouterLink
         class="btn btn-secondary"
         :to="{ name: 'VillainDetail', params: { slug: auth.villain.slug } }"
       >
-        See the public profile
+        {{ $t('dashboard.overview.publicProfile') }}
       </RouterLink>
     </template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
     <AppLoader v-else-if="!data" />
     <template v-else>
-      <section class="tiles" aria-label="At a glance">
+      <section class="tiles" :aria-label="$t('dashboard.overview.atAGlance')">
         <RouterLink :to="{ name: 'DashboardStatistics' }" class="tile-link">
           <StatTile
-            label="Profile views this month"
+            :label="$t('dashboard.overview.viewsThisMonth')"
             :value="views.at(-1)"
             :previous="views.at(-2)"
-            :previous-label="`vs ${previousMonth}`"
+            :previous-label="$t('common.versus', { period: previousMonth })"
           />
         </RouterLink>
 
         <RouterLink :to="{ name: 'DashboardMessages' }" class="tile-link">
-          <StatTile label="Messages received" :value="data.messageCount" />
+          <StatTile :label="$t('dashboard.overview.messagesReceived')" :value="data.messageCount" />
         </RouterLink>
 
         <RouterLink :to="{ name: 'DashboardReviews' }" class="tile-link">
           <div class="tile">
-            <span class="label">Average rating</span>
+            <span class="label">{{ $t('dashboard.overview.averageRating') }}</span>
             <template v-if="data.reviews.count">
-              <span class="value">{{ data.reviews.average.toFixed(1) }}</span>
+              <span class="value">{{
+                formatNumber(data.reviews.average, {
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                })
+              }}</span>
               <span class="detail">
                 <StarRating :value="Math.round(data.reviews.average * 2) / 2" />
-                {{ data.reviews.count }} {{ data.reviews.count === 1 ? 'review' : 'reviews' }}
+                {{ $t('common.reviewCount', data.reviews.count) }}
               </span>
             </template>
-            <span v-else class="value none">No reviews yet</span>
+            <span v-else class="value none">{{ $t('common.noReviews') }}</span>
           </div>
         </RouterLink>
 
         <RouterLink :to="{ name: 'DashboardSponsorships' }" class="tile-link">
           <div class="tile" :class="{ sponsored: data.activeUntil }">
-            <span class="label">Sponsorship</span>
+            <span class="label">{{ $t('dashboard.overview.sponsorship') }}</span>
             <template v-if="data.activeUntil">
-              <span class="value"><i class="fa-solid fa-crown" aria-hidden="true"></i> Active</span>
-              <span class="detail">until {{ formatDate(data.activeUntil, true) }}</span>
+              <span class="value"
+                ><i class="fa-solid fa-crown" aria-hidden="true"></i>
+                {{ $t('dashboard.overview.active') }}</span
+              >
+              <span class="detail">{{
+                $t('dashboard.overview.until', { date: formatDate(data.activeUntil, true) })
+              }}</span>
             </template>
             <template v-else>
-              <span class="value none">Not sponsored</span>
-              <span class="detail">Get to the top of the showcase</span>
+              <span class="value none">{{ $t('dashboard.overview.notSponsored') }}</span>
+              <span class="detail">{{ $t('dashboard.overview.getToTheTop') }}</span>
             </template>
           </div>
         </RouterLink>
       </section>
 
-      <DashboardPanel title="Latest messages">
+      <DashboardPanel :title="$t('dashboard.overview.latestMessages')">
         <p v-if="!data.messages.length" class="empty">
-          No messages yet. Clients write to you from your public profile.
+          {{ $t('dashboard.overview.noMessages') }}
         </p>
         <ul v-else class="latest">
           <li v-for="message in data.messages" :key="message.id">
@@ -122,7 +132,7 @@ const previousMonth = computed(() =>
           :to="{ name: 'DashboardMessages' }"
           class="more"
         >
-          All {{ data.messageCount }} messages
+          {{ $t('dashboard.overview.allMessages', { count: formatNumber(data.messageCount) }) }}
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </RouterLink>
       </DashboardPanel>

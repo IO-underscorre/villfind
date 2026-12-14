@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { formatNumber } from '@/i18n/format';
 
 /**
  * Five stars, filled up to `value` (halves included). Screen readers hear the
@@ -21,7 +22,11 @@ const stars = computed(() =>
 </script>
 
 <template>
-  <span class="star-rating" role="img" :aria-label="`${value} out of 5 stars`">
+  <span
+    class="star-rating"
+    role="img"
+    :aria-label="$t('common.starsOutOf', { value: formatNumber(value) })"
+  >
     <i v-for="(icon, index) in stars" :key="index" :class="icon" aria-hidden="true"></i>
   </span>
 </template>

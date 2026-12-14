@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/stores/auth';
 import SidebarLayout from '@/components/layouts/SidebarLayout.vue';
 import { villainImage } from '@/villainMedia';
@@ -9,34 +10,38 @@ import { villainImage } from '@/villainMedia';
  * the current section beside it. Sections about the villain stay disabled
  * until it exists (the router sends there the villain page instead).
  */
+const { t } = useI18n();
 const auth = useAuthStore();
 
 const sections = computed(() =>
   [
-    { name: 'Dashboard', label: 'Overview', icon: 'fa-solid fa-gauge' },
-    { name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' },
-    { name: 'DashboardConversations', label: 'Conversations', icon: 'fa-solid fa-comments' },
-    { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
-    { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
-    { name: 'DashboardStatistics', label: 'Statistics', icon: 'fa-solid fa-chart-column' },
-    { name: 'DashboardSponsorships', label: 'Sponsorships', icon: 'fa-solid fa-crown' },
-  ].map((section) => ({
+    { name: 'Dashboard', key: 'overview', icon: 'fa-solid fa-gauge' },
+    { name: 'DashboardVillain', key: 'villain', icon: 'fa-solid fa-mask' },
+    { name: 'DashboardConversations', key: 'conversations', icon: 'fa-solid fa-comments' },
+    { name: 'DashboardMessages', key: 'messages', icon: 'fa-solid fa-envelope' },
+    { name: 'DashboardReviews', key: 'reviews', icon: 'fa-solid fa-star' },
+    { name: 'DashboardStatistics', key: 'statistics', icon: 'fa-solid fa-chart-column' },
+    { name: 'DashboardSponsorships', key: 'sponsorships', icon: 'fa-solid fa-crown' },
+  ].map(({ key, ...section }) => ({
     ...section,
+    label: t(`dashboard.sections.${key}`),
     disabled:
-      section.name !== 'DashboardVillain' && !auth.villain ? 'Create your villain first' : false,
+      section.name !== 'DashboardVillain' && !auth.villain
+        ? t('dashboard.createVillainFirst')
+        : false,
   })),
 );
 
-const back = {
+const back = computed(() => ({
   to: { name: 'AccountHome' },
-  label: 'Account',
+  label: t('dashboard.account'),
   icon: 'fa-solid fa-user-gear',
-};
+}));
 </script>
 
 <template>
   <!-- The user becomes null a moment before the router leaves the page -->
-  <SidebarLayout v-if="auth.user" :sections="sections" label="Dashboard" :back="back">
+  <SidebarLayout v-if="auth.user" :sections="sections" :label="t('dashboard.label')" :back="back">
     <template #identity>
       <div class="identity">
         <img
@@ -49,7 +54,7 @@ const back = {
         />
         <div v-else class="avatar empty" aria-hidden="true"><i class="fa-solid fa-mask"></i></div>
         <div class="identity-text">
-          <strong>{{ auth.villain?.name ?? 'No villain yet' }}</strong>
+          <strong>{{ auth.villain?.name ?? t('dashboard.noVillain') }}</strong>
           <small>{{ auth.user.email }}</small>
         </div>
       </div>

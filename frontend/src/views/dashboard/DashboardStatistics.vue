@@ -19,11 +19,7 @@ const statistics = ref(null);
 const failure = ref('');
 const showTable = ref(false);
 
-const measures = [
-  { key: 'views', title: 'Profile views', unit: ['view', 'views'] },
-  { key: 'messages', title: 'Messages', unit: ['message', 'messages'] },
-  { key: 'reviews', title: 'Reviews', unit: ['review', 'reviews'] },
-];
+const measures = [{ key: 'views' }, { key: 'messages' }, { key: 'reviews' }];
 
 (async () => {
   try {
@@ -39,23 +35,24 @@ const previousMonth = computed(() =>
 </script>
 
 <template>
-  <DashboardPage title="Statistics">
-    <template #description>
-      How clients found you over the last twelve months. A profile view counts once a day per
-      visitor.
-    </template>
+  <DashboardPage :title="$t('titles.statistics')">
+    <template #description>{{ $t('dashboard.statistics.description') }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
     <AppLoader v-else-if="!statistics" />
     <template v-else>
-      <section class="tiles" aria-label="This month">
+      <section class="tiles" :aria-label="$t('dashboard.statistics.thisMonth')">
         <StatTile
           v-for="measure in measures"
           :key="measure.key"
-          :label="`${measure.title} this month`"
+          :label="
+            $t('dashboard.statistics.measureThisMonth', {
+              measure: $t(`dashboard.statistics.measures.${measure.key}`),
+            })
+          "
           :value="statistics[measure.key].at(-1)"
           :previous="statistics[measure.key].at(-2)"
-          :previous-label="`vs ${previousMonth}`"
+          :previous-label="$t('common.versus', { period: previousMonth })"
         />
       </section>
 
@@ -70,7 +67,7 @@ const previousMonth = computed(() =>
             :class="showTable ? 'fa-solid fa-chart-column' : 'fa-solid fa-table'"
             aria-hidden="true"
           ></i>
-          {{ showTable ? 'Show the charts' : 'Show as a table' }}
+          {{ $t(showTable ? 'dashboard.statistics.showCharts' : 'dashboard.statistics.showTable') }}
         </button>
       </div>
 
@@ -78,13 +75,15 @@ const previousMonth = computed(() =>
         <div class="table-wrapper">
           <table>
             <caption>
-              Monthly activity, oldest month first
+              {{
+                $t('dashboard.statistics.caption')
+              }}
             </caption>
             <thead>
               <tr>
-                <th scope="col">Month</th>
+                <th scope="col">{{ $t('dashboard.statistics.month') }}</th>
                 <th v-for="measure in measures" :key="measure.key" scope="col">
-                  {{ measure.title }}
+                  {{ $t(`dashboard.statistics.measures.${measure.key}`) }}
                 </th>
               </tr>
             </thead>
@@ -103,10 +102,10 @@ const previousMonth = computed(() =>
       <template v-else>
         <DashboardPanel v-for="measure in measures" :key="measure.key">
           <MonthlyColumns
-            :title="measure.title"
+            :title="$t(`dashboard.statistics.measures.${measure.key}`)"
             :months="statistics.months"
             :values="statistics[measure.key]"
-            :unit="measure.unit"
+            :unit="`dashboard.statistics.units.${measure.key}`"
           />
         </DashboardPanel>
       </template>
