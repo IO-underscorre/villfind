@@ -123,6 +123,11 @@ Route::middleware('spa')->name('api.')->group(function () {
             Route::apiResource('reviews', Admin\ReviewController::class)->only(['index', 'destroy'])->whereNumber('review');
 
             Route::get('sponsorships', [Admin\SponsorshipController::class, 'index'])->name('sponsorships.index');
+
+            Route::get('accounts', [Admin\AccountController::class, 'index'])->name('accounts.index');
+            Route::put('accounts/{account}/role', [Admin\AccountController::class, 'updateRole'])
+                ->whereNumber('account')
+                ->name('accounts.role');
         });
 
         // The dashboard: a verified account managing its villain. Pages about
