@@ -17,11 +17,6 @@
   box-shadow: $size translucent($color, 0.25);
 }
 
-// Rounded corners
-@mixin border-radius($radius: $border-radius) {
-  border-radius: $radius;
-}
-
 // A flex box, with justify-content and align-items named in short (start,
 // end, center, around, between, evenly; start, end, center, stretch)
 @mixin display-flex($justify: 'start', $align: 'stretch') {
