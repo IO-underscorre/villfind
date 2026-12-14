@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { dashboardApi } from '@/api/dashboard';
 import { formatDate } from '@/i18n/format';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
@@ -22,7 +23,7 @@ const confirming = ref(false);
 
 const replyLink = computed(() =>
   message.value
-    ? `mailto:${message.value.email}?subject=${encodeURIComponent('Re: your message on Villfind')}`
+    ? `mailto:${message.value.email}?subject=${encodeURIComponent(i18n.global.t('dashboard.messages.replySubject'))}`
     : '',
 );
 
@@ -31,7 +32,9 @@ const replyLink = computed(() =>
     message.value = (await dashboardApi.message(route.params.id)).data.data;
   } catch (error) {
     failure.value =
-      error.response?.status === 404 ? 'This message does not exist.' : errorMessage(error);
+      error.response?.status === 404
+        ? i18n.global.t('dashboard.messages.doesNotExist')
+        : errorMessage(error);
   }
 })();
 
@@ -49,13 +52,22 @@ async function remove() {
 </script>
 
 <template>
-  <DashboardPage :title="message ? `From ${message.full_name}` : 'Message'">
+  <DashboardPage
+    :title="
+      message ? $t('dashboard.messages.from', { name: message.full_name }) : $t('titles.message')
+    "
+  >
     <template v-if="message" #description>
-      Sent on <time :datetime="message.sent_at">{{ formatDate(message.sent_at, true) }}</time>
+      <i18n-t keypath="dashboard.messages.sentOn">
+        <template #date>
+          <time :datetime="message.sent_at">{{ formatDate(message.sent_at, true) }}</time>
+        </template>
+      </i18n-t>
     </template>
     <template #actions>
       <RouterLink :to="{ name: 'DashboardMessages' }" class="btn btn-ghost">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All messages
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        {{ $t('dashboard.messages.all') }}
       </RouterLink>
     </template>
 
@@ -66,13 +78,13 @@ async function remove() {
       <DashboardPanel>
         <dl class="contacts">
           <div>
-            <dt>Email</dt>
+            <dt>{{ $t('common.email') }}</dt>
             <dd>
               <a :href="`mailto:${message.email}`">{{ message.email }}</a>
             </dd>
           </div>
           <div v-if="message.phone">
-            <dt>Phone</dt>
+            <dt>{{ $t('common.phone') }}</dt>
             <dd>
               <a :href="`tel:${message.phone.replace(/[^\d+]/g, '')}`">{{ message.phone }}</a>
             </dd>
@@ -81,13 +93,13 @@ async function remove() {
         <p class="content">{{ message.content }}</p>
 
         <div class="actions">
-          <a :href="replyLink" class="btn btn-primary">Reply by email</a>
+          <a :href="replyLink" class="btn btn-primary">{{ $t('dashboard.messages.reply') }}</a>
           <button v-if="!confirming" type="button" class="btn btn-ghost" @click="confirming = true">
-            Delete
+            {{ $t('dashboard.messages.delete') }}
           </button>
           <template v-else>
             <button type="button" class="btn btn-danger" :disabled="deleting" @click="remove">
-              {{ deleting ? 'Deleting…' : 'Delete for good' }}
+              {{ $t(deleting ? 'common.deleting' : 'dashboard.messages.deleteForGood') }}
             </button>
             <button
               type="button"
@@ -95,7 +107,7 @@ async function remove() {
               :disabled="deleting"
               @click="confirming = false"
             >
-              Keep it
+              {{ $t('common.keepIt') }}
             </button>
           </template>
         </div>

@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { dashboardApi } from '@/api/dashboard';
-import { formatDate } from '@/i18n/format';
+import { formatDate, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
@@ -41,10 +41,12 @@ watch(
 </script>
 
 <template>
-  <DashboardPage title="Messages">
+  <DashboardPage :title="$t('titles.messages')">
     <template #description>
-      What visitors without an account sent you from your public profile.
-      <template v-if="meta?.total">{{ meta.total }} in all.</template>
+      {{ $t('dashboard.messages.description') }}
+      <template v-if="meta?.total">{{
+        $t('dashboard.messages.total', { count: formatNumber(meta.total) })
+      }}</template>
     </template>
 
     <AppLoader v-if="loading && !meta" />
@@ -52,7 +54,7 @@ watch(
     <DashboardPanel v-else-if="!messages.length">
       <p class="empty">
         <i class="fa-regular fa-envelope-open" aria-hidden="true"></i>
-        No messages yet. Clients write to you from your public profile.
+        {{ $t('dashboard.messages.empty') }}
       </p>
     </DashboardPanel>
     <template v-else>

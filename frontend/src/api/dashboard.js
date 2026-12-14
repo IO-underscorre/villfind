@@ -54,9 +54,3 @@ export const dashboardApi = {
   checkoutStatus: (sessionId) =>
     sessionApi.get(`/api/dashboard/sponsorships/checkout/${encodeURIComponent(sessionId)}`),
 };
-
-/**
- * A plan's length in words: "24 hours", "3 days".
- */
-export const formatHours = (hours) =>
-  hours % 24 === 0 && hours >= 48 ? `${hours / 24} days` : `${hours} hours`;

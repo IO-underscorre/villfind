@@ -1,7 +1,8 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { dashboardApi, formatHours } from '@/api/dashboard';
-import { formatPrice } from '@/i18n/format';
+import { dashboardApi } from '@/api/dashboard';
+import { formatHours, formatPrice } from '@/i18n/format';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import DashboardPanel from './DashboardPanel.vue';
@@ -62,7 +63,7 @@ onBeforeUnmount(() => {
 });
 
 function loadFailure(error) {
-  if (!error.response) return 'The payment form could not load. Try again in a moment.';
+  if (!error.response) return i18n.global.t('dashboard.sponsorships.formFailed');
 
   // The API explains these itself: payments not set up, Stripe unreachable
   return error.response.data?.reason ? error.response.data.message : errorMessage(error);
@@ -85,18 +86,21 @@ async function complete(sessionId) {
 <template>
   <DashboardPanel :title="`${plan.name}: ${formatPrice(plan.price)}`">
     <template #description>
-      {{ formatHours(plan.hours) }} at the top of the showcase. Your card is charged once; nothing
-      renews by itself. The payment form is Stripe's: your card details never reach Villfind.
+      {{ $t('dashboard.sponsorships.checkoutDescription', { duration: formatHours(plan.hours) }) }}
     </template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
     <div ref="container" class="checkout"></div>
-    <p v-if="!ready && !failure" class="loading">Loading the secure payment form…</p>
-    <p v-if="completing" class="loading">Confirming your payment…</p>
+    <p v-if="!ready && !failure" class="loading">
+      {{ $t('dashboard.sponsorships.loadingForm') }}
+    </p>
+    <p v-if="completing" class="loading">{{ $t('dashboard.sponsorships.confirming') }}</p>
 
     <div v-if="!completing" class="actions">
-      <button class="btn btn-ghost" type="button" @click="emit('cancel')">Cancel</button>
+      <button class="btn btn-ghost" type="button" @click="emit('cancel')">
+        {{ $t('common.cancel') }}
+      </button>
     </div>
   </DashboardPanel>
 </template>

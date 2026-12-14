@@ -47,7 +47,13 @@
     "versus": "rispetto a {period}",
     "keepIt": "Tienilo",
     "deleting": "Eliminazione…",
-    "saveChanges": "Salva le modifiche"
+    "saveChanges": "Salva le modifiche",
+    "hours": "{n} ora | {n} ore",
+    "days": "{n} giorno | {n} giorni",
+    "cancel": "Annulla",
+    "email": "Email",
+    "phone": "Telefono",
+    "noComment": "Nessun commento, solo stelle."
   },
   "errors": {
     "unreachable": "Il server non è raggiungibile. Controlla la connessione e riprova.",
@@ -458,6 +464,49 @@
         "typeToConfirm": "Scrivi {name} per confermare",
         "submit": "Elimina il villain"
       }
+    },
+    "messages": {
+      "description": "Ciò che i visitatori senza account ti hanno inviato dal tuo profilo pubblico.",
+      "total": "{count} in tutto.",
+      "empty": "Ancora nessun messaggio. I clienti ti scrivono dal tuo profilo pubblico.",
+      "from": "Da {name}",
+      "sentOn": "Inviato il {date}",
+      "all": "Tutti i messaggi",
+      "replySubject": "Re: il tuo messaggio su Villfind",
+      "reply": "Rispondi via email",
+      "delete": "Elimina",
+      "deleteForGood": "Elimina per sempre",
+      "doesNotExist": "Questo messaggio non esiste."
+    },
+    "reviews": {
+      "description": "Cosa dicono di te i clienti. Le recensioni non si possono eliminare.",
+      "empty": "Ancora nessuna recensione. I clienti le lasciano sul tuo profilo pubblico.",
+      "fromCount": "su {reviews}"
+    },
+    "sponsorships": {
+      "description": "I villain sponsorizzati compaiono nella home e per primi in ogni ricerca.",
+      "sponsoredUntil": "{sponsored} fino al {date}",
+      "sponsored": "Sponsorizzato",
+      "notSponsored": "{notSponsored} al momento.",
+      "notSponsoredStrong": "Non sponsorizzato",
+      "extends": "Un nuovo piano parte quando finisce quello attuale, quindi acquistare di nuovo prolunga la sponsorizzazione.",
+      "plans": "Piani",
+      "chosen": "Scelto",
+      "choose": "Scegli",
+      "purchases": "I tuoi acquisti",
+      "noPurchases": "Ancora nessun acquisto.",
+      "plan": "Piano",
+      "bought": "Acquistato",
+      "ends": "Scade",
+      "paid": "Pagato",
+      "transaction": "Transazione",
+      "thankYou": "Grazie! Sei sponsorizzato fino al {date}.",
+      "pending": "Grazie! Il pagamento è andato a buon fine: la sponsorizzazione parte appena Stripe lo conferma.",
+      "notCompleted": "Il pagamento non è stato completato e non è stato addebitato nulla. Puoi riprovare.",
+      "checkoutDescription": "In cima alla vetrina per {duration}. La carta viene addebitata una volta sola; nulla si rinnova da solo. Il modulo di pagamento è di Stripe: i dati della tua carta non arrivano mai a Villfind.",
+      "formFailed": "Non è stato possibile caricare il modulo di pagamento. Riprova tra poco.",
+      "loadingForm": "Caricamento del modulo di pagamento sicuro…",
+      "confirming": "Conferma del pagamento…"
     }
   }
 }

@@ -1,8 +1,9 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { dashboardApi, formatHours } from '@/api/dashboard';
-import { formatDate, formatPrice } from '@/i18n/format';
+import { dashboardApi } from '@/api/dashboard';
+import { formatDate, formatHours, formatPrice } from '@/i18n/format';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
@@ -68,13 +69,13 @@ async function choose(plan) {
 }
 
 async function paid(until) {
-  notice.value = `Thank you! You are sponsored until ${formatDate(until, true)}.`;
+  notice.value = thankYou(until);
   await afterPayment();
   activeUntil.value = until;
 }
 
 async function pending() {
-  notice.value = PENDING_NOTICE;
+  notice.value = i18n.global.t('dashboard.sponsorships.pending');
   await afterPayment();
 }
 
@@ -84,18 +85,18 @@ async function afterPayment() {
   await loadOrders(1).catch(() => {});
 }
 
-const PENDING_NOTICE =
-  'Thank you! Your payment went through: the sponsorship starts as soon as Stripe confirms it.';
+const thankYou = (until) =>
+  i18n.global.t('dashboard.sponsorships.thankYou', { date: formatDate(until, true) });
 
 async function returnFromCheckout(sessionId) {
   try {
     const { data } = await dashboardApi.checkoutStatus(sessionId);
     if (data.data.paid) {
-      notice.value = `Thank you! You are sponsored until ${formatDate(data.data.active_until, true)}.`;
+      notice.value = thankYou(data.data.active_until);
     } else if (data.data.status === 'complete') {
-      notice.value = PENDING_NOTICE;
+      notice.value = i18n.global.t('dashboard.sponsorships.pending');
     } else {
-      failure.value = 'The payment was not completed, and nothing was charged. You can try again.';
+      failure.value = i18n.global.t('dashboard.sponsorships.notCompleted');
     }
   } catch (error) {
     failure.value = errorMessage(error);
@@ -109,10 +110,8 @@ async function returnFromCheckout(sessionId) {
 </script>
 
 <template>
-  <DashboardPage title="Sponsorships">
-    <template #description>
-      Sponsored villains appear on the home page and first in every search.
-    </template>
+  <DashboardPage :title="$t('titles.sponsorships')">
+    <template #description>{{ $t('dashboard.sponsorships.description') }}</template>
 
     <AppLoader v-if="loading" />
     <FormAlert v-else-if="failure && !plans.length" variant="error">{{ failure }}</FormAlert>
@@ -126,18 +125,26 @@ async function returnFromCheckout(sessionId) {
             :class="isActive ? 'fa-solid fa-crown' : 'fa-regular fa-circle'"
             aria-hidden="true"
           ></i>
-          <span v-if="isActive">
-            <strong>Sponsored</strong> until
-            <time :datetime="activeUntil">{{ formatDate(activeUntil, true) }}</time>
-          </span>
-          <span v-else><strong>Not sponsored</strong> right now.</span>
+          <i18n-t v-if="isActive" keypath="dashboard.sponsorships.sponsoredUntil" tag="span">
+            <template #sponsored>
+              <strong>{{ $t('dashboard.sponsorships.sponsored') }}</strong>
+            </template>
+            <template #date>
+              <time :datetime="activeUntil">{{ formatDate(activeUntil, true) }}</time>
+            </template>
+          </i18n-t>
+          <i18n-t v-else keypath="dashboard.sponsorships.notSponsored" tag="span">
+            <template #notSponsored>
+              <strong>{{ $t('dashboard.sponsorships.notSponsoredStrong') }}</strong>
+            </template>
+          </i18n-t>
         </p>
         <p class="hint">
-          A new plan starts when the current one ends, so buying again extends your sponsorship.
+          {{ $t('dashboard.sponsorships.extends') }}
         </p>
       </DashboardPanel>
 
-      <section class="plans" aria-label="Plans">
+      <section class="plans" :aria-label="$t('dashboard.sponsorships.plans')">
         <article
           v-for="plan in plans"
           :key="plan.id"
@@ -155,7 +162,13 @@ async function returnFromCheckout(sessionId) {
             :disabled="chosenPlan?.id === plan.id"
             @click="choose(plan)"
           >
-            {{ chosenPlan?.id === plan.id ? 'Chosen' : 'Choose' }}
+            {{
+              $t(
+                chosenPlan?.id === plan.id
+                  ? 'dashboard.sponsorships.chosen'
+                  : 'dashboard.sponsorships.choose',
+              )
+            }}
           </button>
         </article>
       </section>
@@ -171,17 +184,17 @@ async function returnFromCheckout(sessionId) {
         />
       </div>
 
-      <DashboardPanel title="Your purchases">
-        <p v-if="!orders.length" class="hint">No purchases yet.</p>
+      <DashboardPanel :title="$t('dashboard.sponsorships.purchases')">
+        <p v-if="!orders.length" class="hint">{{ $t('dashboard.sponsorships.noPurchases') }}</p>
         <div v-else class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th scope="col">Plan</th>
-                <th scope="col">Bought</th>
-                <th scope="col">Ends</th>
-                <th scope="col" class="number">Paid</th>
-                <th scope="col">Transaction</th>
+                <th scope="col">{{ $t('dashboard.sponsorships.plan') }}</th>
+                <th scope="col">{{ $t('dashboard.sponsorships.bought') }}</th>
+                <th scope="col">{{ $t('dashboard.sponsorships.ends') }}</th>
+                <th scope="col" class="number">{{ $t('dashboard.sponsorships.paid') }}</th>
+                <th scope="col">{{ $t('dashboard.sponsorships.transaction') }}</th>
               </tr>
             </thead>
             <tbody>

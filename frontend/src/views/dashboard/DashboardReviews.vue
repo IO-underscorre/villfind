@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { dashboardApi } from '@/api/dashboard';
-import { formatDate } from '@/i18n/format';
+import { formatDate, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
@@ -45,27 +45,31 @@ watch(
 </script>
 
 <template>
-  <DashboardPage title="Reviews">
-    <template #description>What clients say about you. Reviews cannot be deleted.</template>
+  <DashboardPage :title="$t('titles.reviews')">
+    <template #description>{{ $t('dashboard.reviews.description') }}</template>
 
     <AppLoader v-if="loading && !summary" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
     <DashboardPanel v-else-if="!summary.count">
       <p class="empty">
         <i class="fa-regular fa-star" aria-hidden="true"></i>
-        No reviews yet. Clients leave them on your public profile.
+        {{ $t('dashboard.reviews.empty') }}
       </p>
     </DashboardPanel>
     <template v-else>
       <DashboardPanel>
         <div class="summary">
           <div class="average">
-            <span class="label">Average rating</span>
-            <span class="value">{{ summary.average.toFixed(1) }}</span>
+            <span class="label">{{ $t('dashboard.overview.averageRating') }}</span>
+            <span class="value">{{
+              formatNumber(summary.average, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+            }}</span>
             <StarRating :value="Math.round(summary.average * 2) / 2" />
-            <span class="count"
-              >from {{ summary.count }} {{ summary.count === 1 ? 'review' : 'reviews' }}</span
-            >
+            <span class="count">{{
+              $t('dashboard.reviews.fromCount', {
+                reviews: $t('common.reviewCount', summary.count),
+              })
+            }}</span>
           </div>
           <StarDistribution :stars="summary.stars" class="distribution" />
         </div>
@@ -74,18 +78,15 @@ watch(
       <ul class="review-list" :class="{ refreshing: loading }">
         <li v-for="review in reviews" :key="review.id" class="review">
           <div class="review-head">
-            <strong>{{ review.author ?? 'Former client' }}</strong>
-            <span
-              v-if="review.anonymous"
-              class="badge"
-              title="Written without an account, before reviews needed one"
-              >anonymous</span
-            >
+            <strong>{{ review.author ?? $t('common.formerClient') }}</strong>
+            <span v-if="review.anonymous" class="badge" :title="$t('common.anonymousTitle')">{{
+              $t('common.anonymous')
+            }}</span>
             <StarRating :value="review.stars" />
             <time :datetime="review.posted_at">{{ formatDate(review.posted_at) }}</time>
           </div>
           <p v-if="review.content" class="content">{{ review.content }}</p>
-          <p v-else class="content none">No comment, only stars.</p>
+          <p v-else class="content none">{{ $t('common.noComment') }}</p>
         </li>
       </ul>
       <DashboardPagination :meta="meta" />

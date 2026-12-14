@@ -41,6 +41,14 @@ export const formatMonth = (key, options = { month: 'long' }) =>
 export const formatNumber = (value, options) => Number(value).toLocaleString(intlLocale(), options);
 
 /**
+ * A sponsorship plan's length in words: "24 hours", "3 days".
+ */
+export const formatHours = (hours) =>
+  hours % 24 === 0 && hours >= 48
+    ? i18n.global.t('common.days', hours / 24)
+    : i18n.global.t('common.hours', hours);
+
+/**
  * A price of the API ("2.99", euros): "€2.99" in English, "2,99 €" in Italian.
  */
 export const formatPrice = (amount) =>

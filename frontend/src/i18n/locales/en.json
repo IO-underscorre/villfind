@@ -47,7 +47,13 @@
     "versus": "vs {period}",
     "keepIt": "Keep it",
     "deleting": "Deleting…",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "hours": "{n} hour | {n} hours",
+    "days": "{n} day | {n} days",
+    "cancel": "Cancel",
+    "email": "Email",
+    "phone": "Phone",
+    "noComment": "No comment, only stars."
   },
   "errors": {
     "unreachable": "The server cannot be reached. Check your connection and try again.",
@@ -458,6 +464,49 @@
         "typeToConfirm": "Type {name} to confirm",
         "submit": "Delete the villain"
       }
+    },
+    "messages": {
+      "description": "What visitors without an account sent you from your public profile.",
+      "total": "{count} in all.",
+      "empty": "No messages yet. Clients write to you from your public profile.",
+      "from": "From {name}",
+      "sentOn": "Sent on {date}",
+      "all": "All messages",
+      "replySubject": "Re: your message on Villfind",
+      "reply": "Reply by email",
+      "delete": "Delete",
+      "deleteForGood": "Delete for good",
+      "doesNotExist": "This message does not exist."
+    },
+    "reviews": {
+      "description": "What clients say about you. Reviews cannot be deleted.",
+      "empty": "No reviews yet. Clients leave them on your public profile.",
+      "fromCount": "from {reviews}"
+    },
+    "sponsorships": {
+      "description": "Sponsored villains appear on the home page and first in every search.",
+      "sponsoredUntil": "{sponsored} until {date}",
+      "sponsored": "Sponsored",
+      "notSponsored": "{notSponsored} right now.",
+      "notSponsoredStrong": "Not sponsored",
+      "extends": "A new plan starts when the current one ends, so buying again extends your sponsorship.",
+      "plans": "Plans",
+      "chosen": "Chosen",
+      "choose": "Choose",
+      "purchases": "Your purchases",
+      "noPurchases": "No purchases yet.",
+      "plan": "Plan",
+      "bought": "Bought",
+      "ends": "Ends",
+      "paid": "Paid",
+      "transaction": "Transaction",
+      "thankYou": "Thank you! You are sponsored until {date}.",
+      "pending": "Thank you! Your payment went through: the sponsorship starts as soon as Stripe confirms it.",
+      "notCompleted": "The payment was not completed, and nothing was charged. You can try again.",
+      "checkoutDescription": "{duration} at the top of the showcase. Your card is charged once; nothing renews by itself. The payment form is Stripe's: your card details never reach Villfind.",
+      "formFailed": "The payment form could not load. Try again in a moment.",
+      "loadingForm": "Loading the secure payment form…",
+      "confirming": "Confirming your payment…"
     }
   }
 }
