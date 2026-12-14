@@ -17,13 +17,11 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void {}
 
     /**
-     * Loads the commands in app/Console/Commands and the closures of
-     * routes/console.php.
+     * Loads the commands in app/Console/Commands. There are no closure
+     * commands, so no routes/console.php.
      */
     protected function commands(): void
     {
         $this->load(__DIR__.'/Commands');
-
-        require base_path('routes/console.php');
     }
 }
