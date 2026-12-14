@@ -45,6 +45,15 @@ class RouteServiceProvider extends ServiceProvider
             ];
         });
 
+        // Conversation messages, per account: a lively chat, not a mail flood
+        // (each message emails the other side)
+        RateLimiter::for('messages', function (Request $request) {
+            return [
+                Limit::perMinute(10)->by('minute:'.$request->user()?->id),
+                Limit::perDay(200)->by('day:'.$request->user()?->id),
+            ];
+        });
+
         // Calls to Stripe (opening and checking checkouts), per user: enough to
         // change plan or retry a few times, not to open sessions in a loop. The
         // card attempts inside the checkout are limited by Stripe itself

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ConversationController;
 use App\Http\Controllers\Api\Dashboard;
 use App\Http\Controllers\Api\EmailChangeController;
 use App\Http\Controllers\Api\EmailVerificationController;
@@ -96,6 +97,17 @@ Route::middleware('spa')->name('api.')->group(function () {
             Route::middleware('throttle:10,1')->group(function () {
                 Route::put('/', 'save')->name('save');
                 Route::delete('/', 'destroy')->name('destroy');
+            });
+        });
+
+        // The account's conversations with villains, as their client. Sending is
+        // limited: every message emails the other side
+        Route::middleware('verified')->controller(ConversationController::class)->group(function () {
+            Route::get('conversations', 'index')->name('conversations.index');
+            Route::get('conversations/{conversation}', 'show')->whereNumber('conversation')->name('conversations.show');
+            Route::middleware('throttle:messages')->group(function () {
+                Route::post('villains/{villain}/conversation', 'start')->name('conversations.start');
+                Route::post('conversations/{conversation}/messages', 'reply')->whereNumber('conversation')->name('conversations.reply');
             });
         });
 

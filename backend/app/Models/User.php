@@ -64,6 +64,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * The account's conversations as a client, one per villain.
+     */
+    public function conversations()
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    /**
      * Send the verification link, leading to the front end.
      */
     public function sendEmailVerificationNotification(): void

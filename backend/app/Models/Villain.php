@@ -114,6 +114,14 @@ class Villain extends Model
         return $this->hasMany(Message::class);
     }
 
+    /**
+     * The conversations clients started with the villain.
+     */
+    public function conversations()
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
     public function views()
     {
         return $this->hasMany(View::class);
