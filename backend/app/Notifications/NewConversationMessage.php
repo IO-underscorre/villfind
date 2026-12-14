@@ -51,8 +51,8 @@ class NewConversationMessage extends Notification implements ShouldBeEncrypted, 
 
     /**
      * Names the sender and quotes the first 300 characters of the message.
-     * The sender's name may be gone (a deleted account) by the time the
-     * queued job runs: the subject then names nobody.
+     * The sender may be gone by the time the queued job runs (a deleted
+     * account, a hidden villain): the email then names nobody.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -63,8 +63,8 @@ class NewConversationMessage extends Notification implements ShouldBeEncrypted, 
             : [$conversation->user?->name, "dashboard/conversations/{$conversation->id}"];
 
         return (new MailMessage)
-            ->subject(__('New message from :name', ['name' => $sender]))
-            ->greeting(__(':name wrote to you', ['name' => $sender]))
+            ->subject($sender === null ? __('New message on Villfind') : __('New message from :name', ['name' => $sender]))
+            ->greeting($sender === null ? __('You have a new message') : __(':name wrote to you', ['name' => $sender]))
             ->line(Str::limit($this->message->body, 300))
             ->action(__('Read and reply'), FrontendUrl::to($link))
             ->salutation(__('The Villfind crew'));

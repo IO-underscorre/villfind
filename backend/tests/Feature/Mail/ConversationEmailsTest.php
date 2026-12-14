@@ -32,6 +32,19 @@ test('a client message emails the villain owner', function () {
     Notification::assertNotSentTo([$client, $otherOwner], NewConversationMessage::class);
 });
 
+test('the email names nobody when the sender left before it went out', function () {
+    $client = User::factory()->create(['name' => 'Jane Client']);
+    $owner = User::factory()->create();
+    $conversation = conversationBetween($client, $this->createVillain($owner, 'Joker'));
+    $message = $conversation->messages()->first();
+
+    $client->delete();
+    $mail = (new NewConversationMessage($message))->toMail($owner);
+
+    expect($mail->subject)->toBe('New message on Villfind');
+    expect($mail->greeting)->toBe('You have a new message');
+});
+
 test('a villain reply emails the client', function () {
     $client = User::factory()->create();
     $owner = User::factory()->create();
