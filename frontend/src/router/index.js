@@ -173,6 +173,12 @@ const router = createRouter({
           component: () => import('@/views/admin/AdminVillains.vue'),
           meta: { title: 'Villains · Admin' },
         },
+        {
+          path: 'reviews',
+          name: 'AdminReviews',
+          component: () => import('@/views/admin/AdminReviews.vue'),
+          meta: { title: 'Reviews · Admin' },
+        },
       ],
     },
 

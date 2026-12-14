@@ -8,7 +8,10 @@ import SidebarLayout from '@/components/layouts/SidebarLayout.vue';
  */
 const auth = useAuthStore();
 
-const sections = [{ name: 'AdminVillains', label: 'Villains', icon: 'fa-solid fa-mask' }];
+const sections = [
+  { name: 'AdminVillains', label: 'Villains', icon: 'fa-solid fa-mask' },
+  { name: 'AdminReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
+];
 
 const back = {
   to: { name: 'AccountHome' },
