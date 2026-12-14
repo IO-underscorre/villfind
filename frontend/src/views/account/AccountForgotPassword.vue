@@ -6,6 +6,9 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 import FormField from '@/components/account/FormField.vue';
 
+/**
+ * Asking for a link to reset a forgotten password.
+ */
 const auth = useAuthStore();
 
 const email = ref('');
@@ -15,6 +18,7 @@ const failure = ref('');
 const sent = ref('');
 const busy = ref(false);
 
+/** Asks for a reset link; the answer is the same for any address. */
 async function submit() {
   busy.value = true;
   errors.value = {};

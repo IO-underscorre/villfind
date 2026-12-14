@@ -21,6 +21,7 @@ const props = defineProps({
 const revealed = ref(false);
 const isPassword = computed(() => props.type === 'password');
 const inputType = computed(() => (isPassword.value && revealed.value ? 'text' : props.type));
+// The errors describe the input when there are any, the hint otherwise
 const describedBy = computed(() =>
   props.errors.length ? `${props.id}-errors` : props.hint ? `${props.id}-hint` : undefined,
 );

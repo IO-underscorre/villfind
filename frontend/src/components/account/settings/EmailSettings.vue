@@ -20,6 +20,7 @@ const sent = ref(false);
 const busy = ref(false);
 const cancelling = ref(false);
 
+/** Asks to move the account to the new address, which gets a link. */
 async function submit() {
   busy.value = true;
   errors.value = {};
@@ -39,6 +40,7 @@ async function submit() {
   }
 }
 
+/** Drops the pending address. */
 async function cancel() {
   cancelling.value = true;
   failure.value = '';

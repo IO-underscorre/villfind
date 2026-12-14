@@ -30,12 +30,14 @@ const confirmed = computed(
   () => typed.value.trim().toLowerCase() === confirmationWord.value.toLowerCase(),
 );
 
+/** Opens the confirmation and moves the focus to it. */
 async function start() {
   open.value = true;
   await nextTick();
   document.getElementById('delete_confirmation')?.focus();
 }
 
+/** Closes the confirmation and forgets what was typed. */
 function stop() {
   open.value = false;
   typed.value = '';
@@ -44,6 +46,7 @@ function stop() {
   failure.value = '';
 }
 
+/** Deletes the account and leads to the login, which says it is gone. */
 async function submit() {
   if (!confirmed.value) return;
 

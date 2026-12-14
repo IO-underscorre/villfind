@@ -42,6 +42,7 @@ watch(
   { immediate: true },
 );
 
+/** Sends the client's reply, for the thread. */
 const send = (body) => conversationsApi.reply(conversation.value.id, body);
 </script>
 

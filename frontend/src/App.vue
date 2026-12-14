@@ -3,12 +3,16 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import AppNavbar from './components/layouts/AppNavbar.vue';
 import AppFooter from './components/layouts/AppFooter.vue';
 
-// The navbar sticks to the top: it hides while scrolling down, shows again
-// while scrolling up, and returns to its place at the top of the page
+/**
+ * The frame of every page: the navbar, the page of the route, the footer.
+ * The navbar sticks to the top: it hides while scrolling down, shows again
+ * while scrolling up, and returns to its place at the top of the page.
+ */
 const isSticky = ref(false);
 const isVisible = ref(true);
 let lastScrollPosition = 0;
 
+/** Decides from the scroll's direction whether the navbar shows. */
 function handleScroll() {
   const currentScroll = window.scrollY;
 

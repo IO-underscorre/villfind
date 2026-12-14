@@ -7,6 +7,11 @@ import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 
+/**
+ * The account's page: a welcome, how to confirm the address until it is,
+ * and the way to the conversations, the settings, the dashboard and, for
+ * administrators, the admin area.
+ */
 const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
@@ -24,6 +29,7 @@ const resending = ref(false);
 const loggingOut = ref(false);
 const failure = ref('');
 
+/** Sends a new verification link, or says the address is already confirmed. */
 async function resend() {
   resending.value = true;
   try {
@@ -39,6 +45,7 @@ async function resend() {
   }
 }
 
+/** Signs out and goes to the home page. */
 async function logout() {
   loggingOut.value = true;
   failure.value = '';

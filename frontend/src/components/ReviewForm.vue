@@ -47,6 +47,7 @@ const busy = computed(() => status.value === 'saving' || status.value === 'delet
 // Back to this page after signing in
 const loginLink = computed(() => ({ name: 'AccountLogin', query: { redirect: route.path } }));
 
+/** Shows the review in the form, or an empty form for null. */
 function fill(review) {
   saved.value = review;
   form.stars = review?.stars ?? 0;
@@ -54,6 +55,7 @@ function fill(review) {
   hoverStars.value = form.stars;
 }
 
+/** Loads the account's review of the villain, if it wrote one. */
 async function loadReview() {
   status.value = 'loading';
   failure.value = '';
@@ -81,12 +83,14 @@ watch(
   { immediate: true },
 );
 
+/** Chooses the stars, clearing the error that asked for them. */
 function setStars(star) {
   form.stars = star;
   hoverStars.value = star;
   errors.value = { ...errors.value, stars: undefined };
 }
 
+/** Publishes the review, or saves the changes to the one there is. */
 async function save() {
   if (!form.stars) {
     errors.value = { stars: [t('review.chooseStars')] };
@@ -111,6 +115,7 @@ async function save() {
   }
 }
 
+/** Deletes the account's review. */
 async function remove() {
   status.value = 'deleting';
   failure.value = '';

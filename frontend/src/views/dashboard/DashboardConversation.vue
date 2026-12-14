@@ -41,6 +41,7 @@ watch(
   { immediate: true },
 );
 
+/** Sends the villain's reply, for the thread. */
 const send = (body) => dashboardApi.replyToConversation(conversation.value.id, body);
 </script>
 

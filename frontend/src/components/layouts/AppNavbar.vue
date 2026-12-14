@@ -11,6 +11,11 @@ import logoDkHorizontal from '@/assets/images/logo/logo-dk/logo-dk-horizontal.pn
 import logoLtMark from '@/assets/images/logo/logo-lt/logo-lt-mark.png';
 import logoLtHorizontal from '@/assets/images/logo/logo-lt/logo-lt-horizontal.png';
 
+/**
+ * The navbar of every page: the logo, the links to the showcase, the theme and
+ * language buttons, and the account (by its villain's name when it has one),
+ * or the sign-in and the registration of a villain for guests.
+ */
 const { t } = useI18n();
 const auth = useAuthStore();
 const theme = useThemeStore();
@@ -25,6 +30,7 @@ const logo = computed(() =>
     : { mark: logoDkMark, horizontal: logoDkHorizontal },
 );
 
+// Each theme choice's icon, and the buttons' labels, which name the current choice
 const themeIcons = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' };
 const themeLabel = computed(() => t('nav.theme', { name: t(`nav.themes.${theme.choice}`) }));
 const localeLabel = computed(() => t('nav.language', { name: LOCALE_NAMES[locale.current] }));

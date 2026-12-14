@@ -9,6 +9,10 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 import FormField from '@/components/account/FormField.vue';
 
+/**
+ * Signing in, with a notice when another page sent the user here (password
+ * reset, session ended, account deleted).
+ */
 const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
@@ -27,6 +31,7 @@ const notices = {
 };
 const notice = computed(() => (notices[route.query.status] ? t(notices[route.query.status]) : ''));
 
+/** Signs in, then goes back to the page asked for, if it is on this site. */
 async function submit() {
   busy.value = true;
   errors.value = {};

@@ -11,6 +11,11 @@ import { useAuthStore } from '@/stores/auth';
 import NotFound from '@/views/NotFound.vue';
 import { villainImage } from '@/villainMedia';
 
+/**
+ * A villain's public page: its profile and CV, its reviews and the review
+ * form, and a way to write to it, a conversation for verified accounts or
+ * the contact form for everyone else.
+ */
 const route = useRoute();
 const auth = useAuthStore();
 // The page is public: ask who is signed in, for the forms at the bottom
@@ -28,6 +33,7 @@ const isOwnVillain = computed(() => auth.villain?.id === villain.value?.id);
 // Verified accounts keep a conversation; visitors use the one-off contact form
 const canConverse = computed(() => auth.isVerified && !isOwnVillain.value);
 
+/** Loads the villain and its reviews; "missing" for an unknown or hidden one. */
 async function loadVillain(slug) {
   state.value = 'loading';
   showCv.value = false;
@@ -70,6 +76,7 @@ watch(
   { immediate: true },
 );
 
+/** Downloads the CV, named after the villain. */
 function downloadCv() {
   if (!cvUrl.value) return;
 

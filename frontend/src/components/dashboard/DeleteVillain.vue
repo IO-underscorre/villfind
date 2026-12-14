@@ -22,18 +22,21 @@ const busy = ref(false);
 
 const confirmed = computed(() => typed.value.trim().toLowerCase() === props.name.toLowerCase());
 
+/** Opens the confirmation and moves the focus to it. */
 async function start() {
   open.value = true;
   await nextTick();
   document.getElementById('delete-villain-confirmation')?.focus();
 }
 
+/** Closes the confirmation and forgets what was typed. */
 function stop() {
   open.value = false;
   typed.value = '';
   failure.value = '';
 }
 
+/** Takes the villain off the showcase and emits "deleted". */
 async function submit() {
   if (!confirmed.value) return;
 

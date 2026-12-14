@@ -18,6 +18,7 @@ const failure = ref('');
 const changed = ref(false);
 const busy = ref(false);
 
+/** Saves the new name. */
 async function submit() {
   busy.value = true;
   errors.value = {};

@@ -2,6 +2,11 @@
 import { computed } from 'vue';
 import { villainImage } from '@/villainMedia';
 
+/**
+ * A villain in the lists of the home page and the advanced research: image,
+ * name, services, and its stars with the number of reviews, linking to its
+ * page.
+ */
 const props = defineProps({
   villain: {
     type: Object,

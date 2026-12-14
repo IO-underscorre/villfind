@@ -31,12 +31,14 @@ const chosenPlan = ref(null);
 
 const isActive = computed(() => Boolean(activeUntil.value));
 
+/** Loads the plans and when the current sponsorship ends. */
 async function loadPlans() {
   const { data } = await dashboardApi.sponsorships();
   plans.value = data.data.plans;
   activeUntil.value = data.data.active_until;
 }
 
+/** Loads a page of the purchases. */
 async function loadOrders(page) {
   const { data } = await dashboardApi.sponsorshipOrders(Number(page) || 1);
   orders.value = data.data;
@@ -60,6 +62,7 @@ watch(
   (page) => loadOrders(page).catch((error) => (failure.value = errorMessage(error))),
 );
 
+/** Opens the payment form for the plan and scrolls to it. */
 async function choose(plan) {
   notice.value = '';
   failure.value = '';
@@ -68,26 +71,31 @@ async function choose(plan) {
   document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' });
 }
 
+/** After a payment that is recorded: thanks, with the new end date. */
 async function paid(until) {
   notice.value = thankYou(until);
   await afterPayment();
   activeUntil.value = until;
 }
 
+/** After a payment whose money is still on its way. */
 async function pending() {
   notice.value = i18n.global.t('dashboard.sponsorships.pending');
   await afterPayment();
 }
 
+/** Closes the payment form and shows the purchases again. */
 async function afterPayment() {
   chosenPlan.value = null;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   await loadOrders(1).catch(() => {});
 }
 
+/** The thanks for a payment, with the end of the sponsorship. */
 const thankYou = (until) =>
   i18n.global.t('dashboard.sponsorships.thankYou', { date: formatDate(until, true) });
 
+/** Says how a checkout went when the customer comes back from their bank. */
 async function returnFromCheckout(sessionId) {
   try {
     const { data } = await dashboardApi.checkoutStatus(sessionId);

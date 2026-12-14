@@ -1,3 +1,4 @@
+<!-- An animated infinity sign, shown while a form waits for the API. -->
 <template>
   <div>
     <svg

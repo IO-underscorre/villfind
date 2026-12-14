@@ -38,6 +38,7 @@ const replyLink = computed(() =>
   }
 })();
 
+/** Deletes the message and goes back to the list. */
 async function remove() {
   deleting.value = true;
   failure.value = '';

@@ -6,6 +6,10 @@ import VillainCard from '@/components/VillainCard.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FilterSelector from '@/components/advanced-research/FilterSelector.vue';
 
+/**
+ * The advanced research: villains filtered by skill, service, universe,
+ * minimum stars and minimum reviews, the sponsored ones first.
+ */
 const route = useRoute();
 const router = useRouter();
 
@@ -74,6 +78,7 @@ const queryToApi = {
   universe: 'universe_id',
 };
 
+/** Searches with the filters of the URL; an error shows no villains. */
 async function searchVillains() {
   const params = {};
   for (const [queryField, apiField] of Object.entries(queryToApi)) {
@@ -92,6 +97,7 @@ async function searchVillains() {
   }
 }
 
+/** Puts a filter in the URL, which runs the search again. */
 function updateRouteQuery(paramField, paramValue) {
   router.push({
     name: route.name,
@@ -109,6 +115,7 @@ function selectFilterFromSelect(filter, selectedId) {
   updateRouteQuery(filter.queryField, filter.temporalSelection);
 }
 
+/** Clears every filter, in the URL and in the menus. */
 async function resetFilter() {
   Object.values(filters).forEach((filter) => {
     filter.temporalSelection = 0;

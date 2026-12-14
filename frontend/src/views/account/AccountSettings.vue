@@ -6,6 +6,9 @@ import NameSettings from '@/components/account/settings/NameSettings.vue';
 import EmailSettings from '@/components/account/settings/EmailSettings.vue';
 import PasswordSettings from '@/components/account/settings/PasswordSettings.vue';
 
+/**
+ * The account's settings: its name, address and password, and deleting it.
+ */
 const auth = useAuthStore();
 </script>
 

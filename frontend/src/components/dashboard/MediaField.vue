@@ -39,6 +39,7 @@ onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value));
 const shownImage = computed(() => preview.value ?? (remove.value ? null : props.currentUrl));
 const allErrors = computed(() => (tooLarge.value ? [tooLarge.value] : props.errors));
 
+/** Takes the chosen file, or refuses it here when it is over the size limit. */
 function choose(event) {
   const chosen = event.target.files[0] ?? null;
   tooLarge.value = '';
@@ -53,6 +54,7 @@ function choose(event) {
   if (chosen) remove.value = false;
 }
 
+/** Forgets the chosen file: the stored one stays. */
 function clearChoice() {
   file.value = null;
   input.value.value = '';

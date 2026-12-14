@@ -22,6 +22,7 @@ watch(
   },
 );
 
+/** Puts the search in the URL, back on the first page; an empty one is removed. */
 function submit() {
   router.push({
     query: { ...route.query, search: search.value.trim() || undefined, page: undefined },

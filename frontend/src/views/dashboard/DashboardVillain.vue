@@ -37,6 +37,7 @@ onMounted(async () => {
   loading.value = false;
 });
 
+/** After a save: the notice, a fresh form, and the session's villain updated. */
 async function saved(data) {
   notice.value = villain.value
     ? t('dashboard.villain.saved')
@@ -48,6 +49,7 @@ async function saved(data) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/** After the deletion: the notice and an empty form to create a villain again. */
 async function deleted() {
   notice.value = t('dashboard.villain.deleted');
   villain.value = null;

@@ -19,6 +19,7 @@ const props = defineProps({
 
 const query = ref('');
 
+// The options whose name contains the search, whatever its case
 const filtered = computed(() => {
   const text = query.value.trim().toLowerCase();
   return text
@@ -27,6 +28,7 @@ const filtered = computed(() => {
 });
 const chosen = computed(() => props.options.filter((option) => model.value.includes(option.id)));
 
+/** Chooses the item, or removes it when it was chosen. */
 const toggle = (id) => {
   model.value = model.value.includes(id)
     ? model.value.filter((chosenId) => chosenId !== id)

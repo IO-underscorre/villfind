@@ -3,6 +3,11 @@ import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import { useRouter } from 'vue-router';
 import { showcaseApi } from '@/api/showcase';
 
+/**
+ * The home page's opening: the title, the presentation and a search by skill,
+ * which suggests the skills as the visitor types and leads to the advanced
+ * research filtered by the one named.
+ */
 const router = useRouter();
 
 const skills = ref([]);
@@ -10,18 +15,23 @@ const search = ref('');
 const isSkillsMenuOpen = ref(false);
 const selector = useTemplateRef('selector');
 
+/** Closes the skills menu on a click elsewhere on the page. */
 function handleClickOutside(event) {
   if (selector.value && !selector.value.contains(event.target)) {
     isSkillsMenuOpen.value = false;
   }
 }
 
+/** Puts the skill in the search, or empties it when it was already there. */
 function selectSkill(skill) {
   search.value = search.value === skill.name ? '' : skill.name;
   isSkillsMenuOpen.value = false;
 }
 
-// The search leads to the advanced research when it names a skill
+/**
+ * Leads to the advanced research when the search names a skill, whatever its
+ * case; three characters at least.
+ */
 function validateLinkQuery() {
   if (search.value.length <= 2) return;
 

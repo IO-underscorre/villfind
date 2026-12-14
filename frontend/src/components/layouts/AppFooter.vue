@@ -1,3 +1,4 @@
+<!-- The footer of every page: the mission, useful links and contacts. -->
 <template>
   <footer class="footer">
     <section class="connections">

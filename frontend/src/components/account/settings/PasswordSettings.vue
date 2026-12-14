@@ -12,6 +12,7 @@ import SettingsSection from './SettingsSection.vue';
  */
 const auth = useAuthStore();
 
+/** The form with nothing typed. */
 const emptyForm = () => ({ current_password: '', password: '', password_confirmation: '' });
 const form = reactive(emptyForm());
 const errors = ref({});
@@ -19,6 +20,7 @@ const failure = ref('');
 const changed = ref(false);
 const busy = ref(false);
 
+/** Changes the password and empties the form. */
 async function submit() {
   busy.value = true;
   errors.value = {};

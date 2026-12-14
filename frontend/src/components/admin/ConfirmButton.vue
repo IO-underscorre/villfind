@@ -17,6 +17,7 @@ const emit = defineEmits(['confirm']);
 
 const asking = ref(false);
 
+/** The second click: emits "confirm". */
 function confirm() {
   asking.value = false;
   emit('confirm');

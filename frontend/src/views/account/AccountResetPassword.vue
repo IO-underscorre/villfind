@@ -7,6 +7,9 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 import FormField from '@/components/account/FormField.vue';
 
+/**
+ * Choosing a new password from the link of a reset email.
+ */
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
@@ -22,6 +25,7 @@ const errors = ref({});
 const failure = ref('');
 const busy = ref(false);
 
+/** Sets the new password, then leads to the login, which says it changed. */
 async function submit() {
   busy.value = true;
   errors.value = {};

@@ -62,6 +62,7 @@ onBeforeUnmount(() => {
   checkout?.destroy();
 });
 
+/** What to say when the payment form cannot open. */
 function loadFailure(error) {
   if (!error.response) return i18n.global.t('dashboard.sponsorships.formFailed');
 
@@ -69,6 +70,7 @@ function loadFailure(error) {
   return error.response.data?.reason ? error.response.data.message : errorMessage(error);
 }
 
+/** Asks where the completed checkout stands, and emits "paid" or "pending". */
 async function complete(sessionId) {
   completing.value = true;
 

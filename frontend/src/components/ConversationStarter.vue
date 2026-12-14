@@ -23,6 +23,7 @@ const errors = ref({});
 // The conversation the message went to, once sent
 const conversation = ref(null);
 
+/** Sends the message, unless it is blank, and keeps the conversation it went to. */
 async function send() {
   if (!body.value.trim()) return;
 

@@ -30,12 +30,14 @@ const working = ref(null);
 const notice = ref('');
 const actionFailure = ref('');
 
+/** Shows only administrators, or everyone, back on the first page. */
 function setAdminsOnly(event) {
   router.push({
     query: { ...route.query, admins: event.target.checked ? 1 : undefined, page: undefined },
   });
 }
 
+/** Grants or revokes the role, and shows the account as it is now. */
 async function setAdmin(account, admin) {
   working.value = account.id;
   notice.value = '';

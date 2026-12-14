@@ -27,6 +27,7 @@ const form = reactive({
 // idle, sending, sent or failed
 const status = ref('idle');
 
+/** Sends the form to the API; the status tells the template what to show. */
 async function sendMessage() {
   status.value = 'sending';
 

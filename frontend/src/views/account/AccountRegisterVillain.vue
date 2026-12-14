@@ -10,6 +10,10 @@ import ChipPicker from '@/components/account/ChipPicker.vue';
 import FormField from '@/components/account/FormField.vue';
 import SelectField from '@/components/account/SelectField.vue';
 
+/**
+ * Registering an account together with its villain: the villain's name,
+ * universe and skills, then the address and password.
+ */
 const auth = useAuthStore();
 const router = useRouter();
 
@@ -52,6 +56,7 @@ const skillErrors = computed(() =>
     .flatMap(([, messages]) => messages),
 );
 
+/** Creates the account with its villain, signed in, and welcomes it on the account page. */
 async function submit() {
   busy.value = true;
   errors.value = {};

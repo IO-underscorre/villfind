@@ -18,9 +18,11 @@ const props = defineProps({
   unit: { type: String, required: true },
 });
 
+/** A month's name, with the year when written in full. */
 const monthName = (key, length) =>
   formatMonth(key, { month: length, ...(length === 'long' ? { year: 'numeric' } : {}) });
 const { t } = useI18n();
+/** A count in words, with the unit's plural: "3 views". */
 const countLabel = (value) => t(props.unit, { n: formatNumber(value) }, value);
 
 /**

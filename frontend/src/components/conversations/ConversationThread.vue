@@ -33,11 +33,13 @@ watch(
   },
 );
 
+/** Brings the latest message into view, once it is on the page. */
 async function scrollToLatest() {
   await nextTick();
   list.value?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
 }
 
+/** Sends the reply, unless it is blank, and adds it to the thread. */
 async function reply() {
   if (!body.value.trim()) return;
 

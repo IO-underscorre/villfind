@@ -8,6 +8,10 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 
+/**
+ * The page of the verification email's link: it confirms the address, or
+ * says why the link no longer works and offers a new one.
+ */
 const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
@@ -33,6 +37,7 @@ onMounted(async () => {
   }
 });
 
+/** Sends a new verification link, or says the address is already confirmed. */
 async function resend() {
   resending.value = true;
   try {

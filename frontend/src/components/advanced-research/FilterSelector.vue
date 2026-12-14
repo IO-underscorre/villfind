@@ -21,6 +21,7 @@ const selectedFilter = ref('');
 const root = useTemplateRef('root');
 const searchInput = useTemplateRef('searchInput');
 
+/** Chooses the item, or clears the filter when it was chosen, and emits it. */
 function selectAndUpdateFilter(selectedId, selectedName) {
   isMenuOpen.value = false;
   searchInFilter.value = '';
@@ -36,12 +37,14 @@ function reset() {
 
 defineExpose({ reset });
 
+/** Opens the menu with the focus in its search. */
 async function handleClickOnButton() {
   isMenuOpen.value = true;
   await nextTick();
   searchInput.value.focus();
 }
 
+/** Closes the menu on a click elsewhere on the page. */
 function handleClickOutside(event) {
   if (!root.value.contains(event.target)) {
     isMenuOpen.value = false;

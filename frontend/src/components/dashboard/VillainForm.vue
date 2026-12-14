@@ -69,6 +69,7 @@ const listErrors = (field) =>
 const skillErrors = computed(() => listErrors('skills'));
 const serviceErrors = computed(() => listErrors('services'));
 
+/** Creates or updates the villain, with its files, and emits "saved". */
 async function submit() {
   busy.value = true;
   errors.value = {};

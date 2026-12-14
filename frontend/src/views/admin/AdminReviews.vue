@@ -25,8 +25,10 @@ const removing = ref(null);
 const notice = ref('');
 const actionFailure = ref('');
 
+/** The author's name, or "former client" once the account is gone. */
 const authorName = (review) => review.author ?? t('common.formerClient');
 
+/** Deletes the review and loads the page again. */
 async function remove(review) {
   removing.value = review.id;
   notice.value = '';

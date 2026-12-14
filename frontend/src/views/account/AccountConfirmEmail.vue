@@ -7,6 +7,10 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 
+/**
+ * The page of the link sent to a new address: it moves the account there,
+ * or says why the link no longer works.
+ */
 const auth = useAuthStore();
 const route = useRoute();
 

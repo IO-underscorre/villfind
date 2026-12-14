@@ -6,6 +6,10 @@ import VillainCard from '@/components/VillainCard.vue';
 import HomeJumbotron from '@/components/HomeJumbotron.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 
+/**
+ * The home page: the opening search, the sponsored villains, and how hiring a
+ * villain works.
+ */
 const { t } = useI18n();
 const villains = ref([]);
 const isLoading = ref(true);

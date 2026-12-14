@@ -25,6 +25,7 @@ const errors = ref({});
 const failure = ref('');
 const busy = ref(false);
 
+/** Creates the client account, signed in, and welcomes it on the account page. */
 async function submit() {
   busy.value = true;
   errors.value = {};

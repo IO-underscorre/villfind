@@ -11,6 +11,7 @@ const props = defineProps({
 });
 
 const route = useRoute();
+/** The current URL on another page; the first has no "page" in the query. */
 const pageLink = (page) => ({ query: { ...route.query, page: page > 1 ? page : undefined } });
 const hasPages = computed(() => props.meta.last_page > 1);
 </script>

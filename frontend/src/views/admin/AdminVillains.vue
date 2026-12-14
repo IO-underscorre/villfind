@@ -29,6 +29,7 @@ const working = ref(null);
 const notice = ref('');
 const actionFailure = ref('');
 
+/** Whether the villain is visible, and if not who hid it. */
 const statusLabel = (villain) => {
   if (!villain.hidden_at) return t('admin.villains.visible');
   if (villain.hidden_by_admin) return t('admin.villains.hiddenByAdmin');
@@ -36,14 +37,17 @@ const statusLabel = (villain) => {
   return t('admin.villains.deletedByOwner');
 };
 
+/** Only what an administrator hid comes back, and not once the account is deleted. */
 const canRestore = (villain) => villain.hidden_by_admin && !villain.owner?.deleted;
 
+/** Filters by status, back on the first page. */
 function setStatus(event) {
   router.push({
     query: { ...route.query, status: event.target.value || undefined, page: undefined },
   });
 }
 
+/** Hides or brings back the villain, and shows it as it is now. */
 async function act(villain, action) {
   working.value = villain.id;
   notice.value = '';
