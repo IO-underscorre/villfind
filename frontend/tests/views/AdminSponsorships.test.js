@@ -8,6 +8,7 @@ import AdminSponsorships from '@/views/admin/AdminSponsorships.vue';
 // Vitest 5 reports the rejections the page handles as failures of the test.
 vi.mock('@/api/admin', () => ({ adminApi: { sponsorships: vi.fn() } }));
 
+/** Opens the page at the address, as the router would, once its list loaded. */
 async function openPage(path = '/admin/sponsorships') {
   const router = createRouter({
     history: createMemoryHistory(),

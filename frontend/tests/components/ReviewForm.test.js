@@ -39,6 +39,7 @@ function signIn(user) {
   auth.loaded = true;
 }
 
+/** The form of the villain's page, with the routes its links lead to. */
 async function mountForm() {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -60,6 +61,7 @@ async function mountForm() {
   return wrapper;
 }
 
+/** The five star buttons of the form. */
 const stars = (wrapper) => wrapper.findAll('.interactive-stars button');
 
 beforeEach(() => {

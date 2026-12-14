@@ -17,6 +17,7 @@ function systemScheme(dark) {
   };
 }
 
+/** The theme set on <html>, or null when the system decides. */
 const themeAttribute = () => document.documentElement.getAttribute('data-theme');
 
 beforeEach(() => {

@@ -9,6 +9,7 @@ afterEach(() => {
   onUnauthenticated(() => {});
 });
 
+/** The error of a request answered with the status, or never answered when it is null. */
 const failure = (status, data = {}) => new HttpError('failed', status ? { status, data } : null);
 
 describe('sessionApi', () => {

@@ -31,6 +31,7 @@ function fakeStripe() {
   return checkout;
 }
 
+/** The API opens a checkout for the plan. */
 function checkoutOpens() {
   dashboardApi.startCheckout.mockResolvedValue({
     data: {
@@ -39,6 +40,7 @@ function checkoutOpens() {
   });
 }
 
+/** The checkout of the Gold plan, once its payment form loaded. */
 async function openCheckout() {
   const wrapper = mount(SponsorshipCheckout, { props: { plan: gold } });
   await flushPromises();

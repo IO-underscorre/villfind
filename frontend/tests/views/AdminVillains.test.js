@@ -11,6 +11,7 @@ vi.mock('@/api/admin', () => ({
 }));
 
 const owner = { name: 'Jane Owner', email: 'jane@example.com', deleted: false };
+/** A villain as the admin API lists it, with the given fields changed. */
 const villain = (fields) => ({
   id: 1,
   name: 'Joker',
@@ -22,10 +23,12 @@ const villain = (fields) => ({
   hidden_by_admin: false,
   ...fields,
 });
+/** A list answer of the admin API holding one page. */
 const page = (villains) => ({
   data: { data: villains, meta: { current_page: 1, last_page: 1, total: villains.length } },
 });
 
+/** Opens the page at the address, as the router would, once its list loaded. */
 async function openPage(path = '/admin/villains') {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -40,7 +43,9 @@ async function openPage(path = '/admin/villains') {
   return { wrapper, router };
 }
 
+/** The rows of the table. */
 const rows = (wrapper) => wrapper.findAll('tbody tr');
+/** The button of the row with this text. */
 const button = (row, text) => row.findAll('button').find((item) => item.text() === text);
 
 describe('AdminVillains', () => {

@@ -10,6 +10,7 @@ import AdminAccounts from '@/views/admin/AdminAccounts.vue';
 // Vitest 5 reports the rejections the page handles as failures of the test.
 vi.mock('@/api/admin', () => ({ adminApi: { accounts: vi.fn(), setAdmin: vi.fn() } }));
 
+/** A account as the admin API lists it, with the given fields changed. */
 const account = (fields) => ({
   id: 2,
   name: 'Alice',
@@ -20,10 +21,12 @@ const account = (fields) => ({
   created_at: '2026-01-10T10:00:00Z',
   ...fields,
 });
+/** A list answer of the admin API holding one page. */
 const page = (accounts) => ({
   data: { data: accounts, meta: { current_page: 1, last_page: 1, total: accounts.length } },
 });
 
+/** Opens the page at the address, as the router would, once its list loaded. */
 async function openPage(path = '/admin/accounts') {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -38,7 +41,9 @@ async function openPage(path = '/admin/accounts') {
   return { wrapper, router };
 }
 
+/** The rows of the table. */
 const rows = (wrapper) => wrapper.findAll('tbody tr');
+/** The button of the row with this text. */
 const button = (row, text) => row.findAll('button').find((item) => item.text() === text);
 
 beforeEach(() => {

@@ -5,6 +5,7 @@ import MonthlyColumns from '@/components/dashboard/MonthlyColumns.vue';
 
 const months = ['2026-10', '2026-11', '2026-12'];
 
+/** A chart of profile views for the months, with the values given. */
 const mountChart = (values) =>
   mount(MonthlyColumns, {
     props: { title: 'Profile views', months, values, unit: 'dashboard.statistics.units.views' },

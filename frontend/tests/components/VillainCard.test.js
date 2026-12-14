@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mount, RouterLinkStub } from '@vue/test-utils';
 import VillainCard from '@/components/VillainCard.vue';
 
+/** A card of the Joker, with the given fields changed. */
 const mountCard = (villain) =>
   mount(VillainCard, {
     props: { villain: { slug: 'joker', name: 'Joker', services: [], ...villain } },

@@ -14,6 +14,7 @@ const conversation = {
   ],
 };
 
+/** The thread of the client's side, with a send function that does nothing. */
 const mountThread = (props) =>
   mount(ConversationThread, { props: { conversation, side: 'client', send: vi.fn(), ...props } });
 

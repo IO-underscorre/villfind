@@ -50,6 +50,7 @@ const reviews = [
   },
 ];
 
+/** The public API's answer for the villain's page. */
 const answer = (villain, villainReviews = []) => ({
   status: 200,
   data: { villain, reviews: villainReviews },
@@ -63,6 +64,7 @@ beforeEach(() => {
   auth.loaded = true;
 });
 
+/** Opens the villain's page, once it loaded. */
 async function openPage(slug) {
   const router = createRouter({
     history: createMemoryHistory(),

@@ -8,6 +8,7 @@ import AdminReviews from '@/views/admin/AdminReviews.vue';
 // Vitest 5 reports the rejections the page handles as failures of the test.
 vi.mock('@/api/admin', () => ({ adminApi: { reviews: vi.fn(), removeReview: vi.fn() } }));
 
+/** A review as the admin API lists it, with the given fields changed. */
 const review = (fields) => ({
   id: 1,
   author: 'Jane Client',
@@ -19,10 +20,12 @@ const review = (fields) => ({
   villain: { id: 4, name: 'Joker', slug: 'joker', hidden: false },
   ...fields,
 });
+/** A list answer of the admin API holding one page. */
 const page = (reviews) => ({
   data: { data: reviews, meta: { current_page: 1, last_page: 1, total: reviews.length } },
 });
 
+/** Opens the page at the address, as the router would, once its list loaded. */
 async function openPage() {
   const router = createRouter({
     history: createMemoryHistory(),

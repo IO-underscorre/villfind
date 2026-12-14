@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useLocaleStore } from '@/stores/locale';
 import { jsonResponse, mockFetch } from '../fetch';
 
+/** A signed-in account that keeps the language. */
 const account = (locale) => ({ id: 1, name: 'Jane', locale, villain: null });
 
 /** The browser's languages, as navigator.languages reports them. */
