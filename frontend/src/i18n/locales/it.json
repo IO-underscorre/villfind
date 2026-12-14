@@ -44,7 +44,10 @@
     "starCount": "{n} stella | {n} stelle",
     "reviewCount": "{n} recensione | {n} recensioni",
     "noReviews": "Ancora nessuna recensione",
-    "versus": "rispetto a {period}"
+    "versus": "rispetto a {period}",
+    "keepIt": "Tienilo",
+    "deleting": "Eliminazione…",
+    "saveChanges": "Salva le modifiche"
   },
   "errors": {
     "unreachable": "Il server non è raggiungibile. Controlla la connessione e riprova.",
@@ -164,9 +167,7 @@
     "published": "La tua recensione è pubblicata.",
     "updated": "La tua recensione è aggiornata.",
     "deleted": "La tua recensione è eliminata.",
-    "deleting": "Eliminazione…",
     "delete": "Elimina la recensione",
-    "saveChanges": "Salva le modifiche",
     "publish": "Pubblica la recensione"
   },
   "conversationStarter": {
@@ -416,6 +417,47 @@
       "month": "Mese",
       "inTwelveMonths": "{count} in dodici mesi",
       "nothingYet": "Ancora nulla"
+    },
+    "villain": {
+      "hiddenTitle": "Il tuo villain è nascosto",
+      "hidden": "Un amministratore ha nascosto il tuo villain da Villfind: non è più in vetrina e la sua dashboard è chiusa. Il tuo account funziona ancora: puoi ingaggiare altri villain e tenere le tue conversazioni.",
+      "create": "Crea il tuo villain",
+      "editDescription": "Ciò che i clienti vedono sul tuo profilo pubblico.",
+      "createDescription": "I clienti ti trovano per universo, abilità e servizi.",
+      "saved": "Le modifiche sono salvate.",
+      "created": "{name} è in vetrina.",
+      "deleted": "Il tuo villain è eliminato. Puoi crearne uno nuovo quando vuoi.",
+      "form": {
+        "nameHint": "Come ti vedono i clienti, da 3 a 250 caratteri. Cambiarlo cambia il tuo indirizzo pubblico.",
+        "services": "Servizi (facoltativi)",
+        "servicesPlaceholder": "Cerca un servizio: vendetta, colpo grosso…",
+        "image": "Immagine (facoltativa)",
+        "imageHint": "JPEG, PNG o WebP, fino a 4 MB e 4000 pixel per lato.",
+        "cv": "CV (facoltativo)",
+        "cvHint": "Un PDF fino a 2 MB.",
+        "contacts": "Contatti pubblici (facoltativi)",
+        "countryCode": "Prefisso internazionale",
+        "phone": "Telefono",
+        "phoneHint": "Da 8 a 15 cifre.",
+        "contactEmail": "Email di contatto",
+        "contactEmailHint": "Compare sul tuo profilo pubblico: può essere diversa da quella con cui accedi.",
+        "needsAttention": "Alcuni campi richiedono la tua attenzione."
+      },
+      "media": {
+        "tooLarge": "Questo file è troppo grande: al massimo {size} MB.",
+        "chosen": "Scelto: {name}",
+        "keepCurrent": "Tieni quello attuale",
+        "openCv": "Apri il CV attuale",
+        "removeImage": "Rimuovi l'immagine attuale",
+        "removeCv": "Rimuovi il CV attuale"
+      },
+      "delete": {
+        "title": "Elimina il villain",
+        "description": "{name} sparisce dalla vetrina e perdi i suoi messaggi, recensioni, statistiche e sponsorizzazione: non si può annullare. Il tuo account resta, e puoi creare un nuovo villain.",
+        "start": "Elimina {name}",
+        "typeToConfirm": "Scrivi {name} per confermare",
+        "submit": "Elimina il villain"
+      }
     }
   }
 }

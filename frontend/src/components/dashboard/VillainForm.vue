@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { showcaseApi } from '@/api/showcase';
 import { dashboardApi } from '@/api/dashboard';
 import { errorMessage, validationErrors } from '@/api/session';
@@ -18,6 +19,7 @@ const props = defineProps({
   villain: { type: Object, default: null },
 });
 const emit = defineEmits(['submitting', 'saved']);
+const { t } = useI18n();
 
 const form = reactive({
   name: props.villain?.name ?? '',
@@ -84,7 +86,7 @@ async function submit() {
   } catch (error) {
     errors.value = validationErrors(error);
     failure.value = Object.keys(errors.value).length
-      ? 'Some fields need your attention.'
+      ? t('dashboard.villain.form.needsAttention')
       : errorMessage(error);
   } finally {
     busy.value = false;
@@ -100,22 +102,22 @@ async function submit() {
       <FormField
         id="villain-name"
         v-model="form.name"
-        label="Villain name"
+        :label="t('auth.villainName')"
         autocomplete="off"
         required
-        hint="How clients see you, 3 to 250 characters. Changing it changes your public address."
+        :hint="t('dashboard.villain.form.nameHint')"
         :errors="errors.name"
       />
       <SelectField
         id="villain-universe"
         v-model="form.universe_id"
-        label="Universe"
+        :label="t('auth.universe')"
         required
         :disabled="loadingOptions"
         :errors="errors.universe_id"
       >
         <option value="" disabled>
-          {{ loadingOptions ? 'Loading universes…' : 'Choose your universe' }}
+          {{ t(loadingOptions ? 'auth.loadingUniverses' : 'auth.chooseUniverse') }}
         </option>
         <option v-for="universe in universes" :key="universe.id" :value="universe.id">
           {{ universe.name }}
@@ -126,19 +128,19 @@ async function submit() {
     <ChipPicker
       id="villain-skills"
       v-model="form.skills"
-      legend="Skills"
+      :legend="t('auth.skills')"
       :options="skills"
       :loading="loadingOptions"
-      placeholder="Search a skill: teleportation, mind control…"
+      :placeholder="t('auth.skillsPlaceholder')"
       :errors="skillErrors"
     />
     <ChipPicker
       id="villain-services"
       v-model="form.services"
-      legend="Services (optional)"
+      :legend="t('dashboard.villain.form.services')"
       :options="services"
       :loading="loadingOptions"
-      placeholder="Search a service: revenge, heist…"
+      :placeholder="t('dashboard.villain.form.servicesPlaceholder')"
       :errors="serviceErrors"
     />
 
@@ -147,35 +149,35 @@ async function submit() {
         id="villain-image"
         v-model:file="form.image"
         v-model:remove="form.image_delete"
-        label="Image (optional)"
+        :label="t('dashboard.villain.form.image')"
         kind="image"
         accept="image/jpeg,image/png,image/webp"
         :max-kb="4096"
         :current-url="villain?.image_url"
-        hint="JPEG, PNG or WebP, up to 4 MB and 4000 pixels per side."
+        :hint="t('dashboard.villain.form.imageHint')"
         :errors="errors.image"
       />
       <MediaField
         id="villain-cv"
         v-model:file="form.cv"
         v-model:remove="form.cv_delete"
-        label="CV (optional)"
+        :label="t('dashboard.villain.form.cv')"
         kind="pdf"
         accept="application/pdf"
         :max-kb="2048"
         :current-url="villain?.cv_url"
-        hint="A PDF up to 2 MB."
+        :hint="t('dashboard.villain.form.cvHint')"
         :errors="errors.cv"
       />
     </div>
 
     <fieldset class="contact">
-      <legend>Public contacts (optional)</legend>
+      <legend>{{ t('dashboard.villain.form.contacts') }}</legend>
       <div class="phone">
         <FormField
           id="villain-country-code"
           v-model="form.country_code"
-          label="Country code"
+          :label="t('dashboard.villain.form.countryCode')"
           placeholder="+39"
           inputmode="tel"
           autocomplete="tel-country-code"
@@ -184,26 +186,26 @@ async function submit() {
         <FormField
           id="villain-phone"
           v-model="form.phone"
-          label="Phone"
+          :label="t('dashboard.villain.form.phone')"
           inputmode="tel"
           autocomplete="tel-national"
-          hint="8 to 15 digits."
+          :hint="t('dashboard.villain.form.phoneHint')"
           :errors="errors.phone"
         />
       </div>
       <FormField
         id="villain-contact-email"
         v-model="form.contact_email"
-        label="Contact email"
+        :label="t('dashboard.villain.form.contactEmail')"
         type="email"
         autocomplete="off"
-        hint="Shown on your public profile: it can differ from the one you sign in with."
+        :hint="t('dashboard.villain.form.contactEmailHint')"
         :errors="errors.contact_email"
       />
     </fieldset>
 
     <button class="btn btn-primary" type="submit" :disabled="busy || loadingOptions">
-      {{ busy ? 'Saving…' : villain ? 'Save changes' : 'Create my villain' }}
+      {{ t(busy ? 'common.saving' : villain ? 'common.saveChanges' : 'auth.createMyVillain') }}
     </button>
   </form>
 </template>

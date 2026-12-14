@@ -50,14 +50,11 @@ async function submit() {
 </script>
 
 <template>
-  <DashboardPanel title="Delete the villain" danger>
-    <template #description>
-      {{ name }} disappears from the showcase and you lose its messages, reviews, statistics and
-      sponsorship: this cannot be undone. Your account stays, and you can create a new villain.
-    </template>
+  <DashboardPanel :title="$t('dashboard.villain.delete.title')" danger>
+    <template #description>{{ $t('dashboard.villain.delete.description', { name }) }}</template>
 
     <button v-if="!open" class="btn btn-danger" type="button" @click="start">
-      Delete {{ name }}
+      {{ $t('dashboard.villain.delete.start', { name }) }}
     </button>
 
     <form v-else novalidate @submit.prevent="submit">
@@ -65,16 +62,18 @@ async function submit() {
       <FormField
         id="delete-villain-confirmation"
         v-model="typed"
-        :label="`Type ${name} to confirm`"
+        :label="$t('dashboard.villain.delete.typeToConfirm', { name })"
         autocomplete="off"
         spellcheck="false"
         required
       />
       <div class="actions">
         <button class="btn btn-danger" type="submit" :disabled="!confirmed || busy">
-          {{ busy ? 'Deleting…' : 'Delete the villain' }}
+          {{ $t(busy ? 'common.deleting' : 'dashboard.villain.delete.submit') }}
         </button>
-        <button class="btn btn-ghost" type="button" :disabled="busy" @click="stop">Keep it</button>
+        <button class="btn btn-ghost" type="button" :disabled="busy" @click="stop">
+          {{ $t('common.keepIt') }}
+        </button>
       </div>
     </form>
   </DashboardPanel>

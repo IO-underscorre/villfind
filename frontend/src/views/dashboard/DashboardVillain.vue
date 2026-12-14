@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { dashboardApi } from '@/api/dashboard';
 import { errorMessage } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
@@ -15,6 +16,7 @@ import VillainForm from '@/components/dashboard/VillainForm.vue';
  * or edits it, and the way to delete it. A villain an administrator hid can
  * be neither edited nor replaced: the page says so instead.
  */
+const { t } = useI18n();
 const auth = useAuthStore();
 
 const villain = ref(null);
@@ -36,7 +38,9 @@ onMounted(async () => {
 });
 
 async function saved(data) {
-  notice.value = villain.value ? 'Your changes are saved.' : `${data.name} is on the showcase.`;
+  notice.value = villain.value
+    ? t('dashboard.villain.saved')
+    : t('dashboard.villain.created', { name: data.name });
   villain.value = data;
   formKey.value++;
   // The sidebar and the account page show the villain from the session
@@ -45,7 +49,7 @@ async function saved(data) {
 }
 
 async function deleted() {
-  notice.value = 'Your villain is deleted. You can create a new one whenever you like.';
+  notice.value = t('dashboard.villain.deleted');
   villain.value = null;
   formKey.value++;
   await auth.fetchUser();
@@ -54,23 +58,19 @@ async function deleted() {
 </script>
 
 <template>
-  <DashboardPage v-if="auth.user.villain_hidden" title="Your villain is hidden">
-    <FormAlert variant="info">
-      An administrator hid your villain from Villfind, so it is off the showcase and its dashboard
-      is closed. Your account still works: you can hire other villains and keep your conversations.
-    </FormAlert>
+  <DashboardPage v-if="auth.user.villain_hidden" :title="t('dashboard.villain.hiddenTitle')">
+    <FormAlert variant="info">{{ t('dashboard.villain.hidden') }}</FormAlert>
   </DashboardPage>
-  <DashboardPage v-else :title="villain ? villain.name : 'Create your villain'">
+  <DashboardPage v-else :title="villain ? villain.name : t('dashboard.villain.create')">
     <template #description>
-      <template v-if="villain">What clients see on your public profile.</template>
-      <template v-else>Clients find you by universe, skills and services.</template>
+      {{ t(villain ? 'dashboard.villain.editDescription' : 'dashboard.villain.createDescription') }}
     </template>
     <template v-if="villain" #actions>
       <RouterLink
         class="btn btn-secondary"
         :to="{ name: 'VillainDetail', params: { slug: villain.slug } }"
       >
-        See the public profile
+        {{ t('dashboard.overview.publicProfile') }}
       </RouterLink>
     </template>
 

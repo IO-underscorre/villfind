@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 /**
  * A file input for the villain's image or CV. It shows the current file (a
@@ -22,6 +23,7 @@ const props = defineProps({
   hint: { type: String, default: '' },
   errors: { type: Array, default: () => [] },
 });
+const { t } = useI18n();
 
 const input = ref(null);
 const tooLarge = ref('');
@@ -42,7 +44,7 @@ function choose(event) {
   tooLarge.value = '';
 
   if (chosen && chosen.size > props.maxKb * 1024) {
-    tooLarge.value = `This file is too large: at most ${props.maxKb / 1024} MB.`;
+    tooLarge.value = t('dashboard.villain.media.tooLarge', { size: props.maxKb / 1024 });
     event.target.value = '';
     return;
   }
@@ -80,18 +82,27 @@ function clearChoice() {
         />
 
         <p v-if="file" class="current">
-          Chosen: {{ file.name }}
-          <button type="button" class="link" @click="clearChoice">Keep the current one</button>
+          {{ t('dashboard.villain.media.chosen', { name: file.name }) }}
+          <button type="button" class="link" @click="clearChoice">
+            {{ t('dashboard.villain.media.keepCurrent') }}
+          </button>
         </p>
         <template v-else-if="currentUrl">
           <p v-if="kind === 'pdf' && !remove" class="current">
             <a :href="currentUrl" target="_blank" rel="noopener">
-              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Open the current CV
+              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              {{ t('dashboard.villain.media.openCv') }}
             </a>
           </p>
           <label class="remove">
             <input v-model="remove" type="checkbox" />
-            Remove the current {{ kind === 'image' ? 'image' : 'CV' }}
+            {{
+              t(
+                kind === 'image'
+                  ? 'dashboard.villain.media.removeImage'
+                  : 'dashboard.villain.media.removeCv',
+              )
+            }}
           </label>
         </template>
       </div>

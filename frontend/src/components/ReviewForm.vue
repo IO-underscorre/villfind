@@ -209,7 +209,7 @@ async function remove() {
           :disabled="busy"
           @click="remove"
         >
-          {{ t(status === 'deleting' ? 'review.deleting' : 'review.delete') }}
+          {{ t(status === 'deleting' ? 'common.deleting' : 'review.delete') }}
         </button>
         <button type="submit" class="btn btn-gold" :disabled="busy">
           {{
@@ -217,7 +217,7 @@ async function remove() {
               status === 'saving'
                 ? 'common.saving'
                 : saved
-                  ? 'review.saveChanges'
+                  ? 'common.saveChanges'
                   : 'review.publish',
             )
           }}

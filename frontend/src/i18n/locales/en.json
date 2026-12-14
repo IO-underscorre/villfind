@@ -44,7 +44,10 @@
     "starCount": "{n} star | {n} stars",
     "reviewCount": "{n} review | {n} reviews",
     "noReviews": "No reviews yet",
-    "versus": "vs {period}"
+    "versus": "vs {period}",
+    "keepIt": "Keep it",
+    "deleting": "Deleting…",
+    "saveChanges": "Save changes"
   },
   "errors": {
     "unreachable": "The server cannot be reached. Check your connection and try again.",
@@ -164,9 +167,7 @@
     "published": "Your review is published.",
     "updated": "Your review is updated.",
     "deleted": "Your review is deleted.",
-    "deleting": "Deleting…",
     "delete": "Delete review",
-    "saveChanges": "Save changes",
     "publish": "Publish review"
   },
   "conversationStarter": {
@@ -416,6 +417,47 @@
       "month": "Month",
       "inTwelveMonths": "{count} in twelve months",
       "nothingYet": "Nothing yet"
+    },
+    "villain": {
+      "hiddenTitle": "Your villain is hidden",
+      "hidden": "An administrator hid your villain from Villfind, so it is off the showcase and its dashboard is closed. Your account still works: you can hire other villains and keep your conversations.",
+      "create": "Create your villain",
+      "editDescription": "What clients see on your public profile.",
+      "createDescription": "Clients find you by universe, skills and services.",
+      "saved": "Your changes are saved.",
+      "created": "{name} is on the showcase.",
+      "deleted": "Your villain is deleted. You can create a new one whenever you like.",
+      "form": {
+        "nameHint": "How clients see you, 3 to 250 characters. Changing it changes your public address.",
+        "services": "Services (optional)",
+        "servicesPlaceholder": "Search a service: revenge, heist…",
+        "image": "Image (optional)",
+        "imageHint": "JPEG, PNG or WebP, up to 4 MB and 4000 pixels per side.",
+        "cv": "CV (optional)",
+        "cvHint": "A PDF up to 2 MB.",
+        "contacts": "Public contacts (optional)",
+        "countryCode": "Country code",
+        "phone": "Phone",
+        "phoneHint": "8 to 15 digits.",
+        "contactEmail": "Contact email",
+        "contactEmailHint": "Shown on your public profile: it can differ from the one you sign in with.",
+        "needsAttention": "Some fields need your attention."
+      },
+      "media": {
+        "tooLarge": "This file is too large: at most {size} MB.",
+        "chosen": "Chosen: {name}",
+        "keepCurrent": "Keep the current one",
+        "openCv": "Open the current CV",
+        "removeImage": "Remove the current image",
+        "removeCv": "Remove the current CV"
+      },
+      "delete": {
+        "title": "Delete the villain",
+        "description": "{name} disappears from the showcase and you lose its messages, reviews, statistics and sponsorship: this cannot be undone. Your account stays, and you can create a new villain.",
+        "start": "Delete {name}",
+        "typeToConfirm": "Type {name} to confirm",
+        "submit": "Delete the villain"
+      }
     }
   }
 }
