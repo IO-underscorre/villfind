@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { dashboardApi, formatHours, formatPrice } from '@/api/dashboard';
+import { dashboardApi, formatHours } from '@/api/dashboard';
+import { formatPrice } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import DashboardPanel from './DashboardPanel.vue';

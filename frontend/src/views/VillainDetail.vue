@@ -6,6 +6,7 @@ import ContactForm from '@/components/ContactForm.vue';
 import ConversationStarter from '@/components/ConversationStarter.vue';
 import ReviewForm from '@/components/ReviewForm.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
+import { formatDate } from '@/i18n/format';
 import { useAuthStore } from '@/stores/auth';
 import NotFound from '@/views/NotFound.vue';
 import { villainImage } from '@/villainMedia';
@@ -68,15 +69,6 @@ watch(
   },
   { immediate: true },
 );
-
-const formatDate = (dateString) =>
-  new Date(dateString).toLocaleDateString('it-IT', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
 
 function downloadCv() {
   if (!cvUrl.value) return;
@@ -192,7 +184,7 @@ function downloadCv() {
               >
             </div>
             <div>
-              <em>{{ formatDate(review.posted_at) }}</em>
+              <em>{{ formatDate(review.posted_at, true) }}</em>
               <em v-if="review.edited_at"> · edited</em>
             </div>
             <div class="villain-reviews mb-10">

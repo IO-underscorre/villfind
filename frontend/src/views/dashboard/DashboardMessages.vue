@@ -1,7 +1,8 @@
 <script setup>
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { dashboardApi, formatDate } from '@/api/dashboard';
+import { dashboardApi } from '@/api/dashboard';
+import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';

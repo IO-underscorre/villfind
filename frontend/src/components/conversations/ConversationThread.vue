@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue';
 import { counterpartName, isMine } from '@/api/conversations';
-import { formatDate } from '@/api/dashboard';
+import { formatDate } from '@/i18n/format';
 import { errorMessage, validationErrors } from '@/api/session';
 import FormAlert from '@/components/account/FormAlert.vue';
 

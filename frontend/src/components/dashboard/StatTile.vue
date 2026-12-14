@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { formatNumber } from '@/i18n/format';
 
 /**
  * A headline number: its label, the value, and how it moved since the
@@ -23,7 +24,7 @@ const delta = computed(() => {
   return {
     kind: difference > 0 ? 'up' : 'down',
     icon: difference > 0 ? 'fa-solid fa-arrow-up' : 'fa-solid fa-arrow-down',
-    text: `${difference > 0 ? '+' : '−'}${Math.abs(difference).toLocaleString('en-GB')}`,
+    text: `${difference > 0 ? '+' : '−'}${formatNumber(Math.abs(difference))}`,
   };
 });
 </script>
@@ -31,7 +32,7 @@ const delta = computed(() => {
 <template>
   <div class="stat-tile">
     <span class="label">{{ label }}</span>
-    <span class="value">{{ value.toLocaleString('en-GB') }}</span>
+    <span class="value">{{ formatNumber(value) }}</span>
     <span v-if="delta" class="delta" :class="delta.kind">
       <i :class="delta.icon" aria-hidden="true"></i>
       {{ delta.text }} <span class="period">{{ previousLabel }}</span>

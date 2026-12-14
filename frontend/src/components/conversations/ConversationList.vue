@@ -1,6 +1,6 @@
 <script setup>
 import { counterpartName, isMine } from '@/api/conversations';
-import { formatDate } from '@/api/dashboard';
+import { formatDate } from '@/i18n/format';
 
 /**
  * A list of conversations, latest first, each linking to its page: who is on

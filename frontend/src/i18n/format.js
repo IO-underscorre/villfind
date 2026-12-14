@@ -1,0 +1,46 @@
+import { i18n } from '@/i18n';
+
+/**
+ * Dates, numbers and prices written as the language of the page writes them.
+ * Each helper reads the current language, so a template that calls it is
+ * written again when the language changes.
+ */
+
+// The regional tag of each language for Intl: British English writes
+// "13 Dec 2026" and "€2.99", Italian "13 dic 2026" and "2,99 €"
+const INTL_TAGS = { en: 'en-GB', it: 'it-IT' };
+
+/** The Intl tag of the current language. */
+export const intlLocale = () => INTL_TAGS[i18n.global.locale.value] ?? INTL_TAGS.en;
+
+/**
+ * A date of the API: "13 Dec 2026", or with the time.
+ */
+export const formatDate = (iso, withTime = false) =>
+  iso
+    ? new Date(iso).toLocaleString(intlLocale(), {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+      })
+    : '';
+
+/**
+ * A month of the statistics ("2026-12"), by name: "December", or as other
+ * toLocaleString options ask.
+ */
+export const formatMonth = (key, options = { month: 'long' }) =>
+  // Noon, so no time zone moves it to the month before
+  new Date(`${key}-01T12:00:00`).toLocaleString(intlLocale(), options);
+
+/** A count: "1,234" in English, "1.234" in Italian. */
+export const formatNumber = (value) => Number(value).toLocaleString(intlLocale());
+
+/**
+ * A price of the API ("2.99", euros): "€2.99" in English, "2,99 €" in Italian.
+ */
+export const formatPrice = (amount) =>
+  new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: 'EUR' }).format(
+    Number(amount),
+  );

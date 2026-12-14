@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { dashboardApi, formatDate } from '@/api/dashboard';
+import { dashboardApi } from '@/api/dashboard';
+import { formatDate, formatMonth } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -41,11 +42,7 @@ const failure = ref('');
 
 const views = computed(() => data.value?.statistics.views ?? []);
 const previousMonth = computed(() =>
-  data.value
-    ? new Date(`${data.value.statistics.months.at(-2)}-01T12:00:00`).toLocaleString('en-GB', {
-        month: 'long',
-      })
-    : '',
+  data.value ? formatMonth(data.value.statistics.months.at(-2)) : '',
 );
 </script>
 

@@ -56,25 +56,6 @@ export const dashboardApi = {
 };
 
 /**
- * Dates as the dashboard shows them: "13 Dec 2026", or with the time.
- */
-export const formatDate = (iso, withTime = false) =>
-  iso
-    ? new Date(iso).toLocaleString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
-      })
-    : '';
-
-/**
- * A price of the API ("2.99", euros) as the dashboard shows it: "€2.99".
- */
-export const formatPrice = (amount) =>
-  new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR' }).format(Number(amount));
-
-/**
  * A plan's length in words: "24 hours", "3 days".
  */
 export const formatHours = (hours) =>

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { formatMonth, formatNumber } from '@/i18n/format';
 
 /**
  * One measure over twelve months, as columns: a single series, so one hue and
@@ -17,11 +18,8 @@ const props = defineProps({
 });
 
 const monthName = (key, length) =>
-  new Date(`${key}-01T12:00:00`).toLocaleString('en-GB', {
-    month: length,
-    ...(length === 'long' ? { year: 'numeric' } : {}),
-  });
-const countLabel = (value) => `${value.toLocaleString('en-GB')} ${props.unit[value === 1 ? 0 : 1]}`;
+  formatMonth(key, { month: length, ...(length === 'long' ? { year: 'numeric' } : {}) });
+const countLabel = (value) => `${formatNumber(value)} ${props.unit[value === 1 ? 0 : 1]}`;
 
 /**
  * Round ticks (1, 2 or 5 times a power of ten), at most four steps above zero.
@@ -67,7 +65,7 @@ const active = ref(null);
     <div class="plot">
       <div class="y-axis" aria-hidden="true">
         <span v-for="tick in ticks" :key="tick" :style="{ bottom: `${(tick / top) * 100}%` }">{{
-          tick.toLocaleString('en-GB')
+          formatNumber(tick)
         }}</span>
       </div>
 
@@ -100,7 +98,7 @@ const active = ref(null);
             class="cap-label"
             :style="{ bottom: column.height }"
             aria-hidden="true"
-            >{{ column.value.toLocaleString('en-GB') }}</span
+            >{{ formatNumber(column.value) }}</span
           >
           <div
             v-if="active === index"

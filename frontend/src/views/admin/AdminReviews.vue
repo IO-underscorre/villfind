@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { adminApi } from '@/api/admin';
-import { formatDate } from '@/api/dashboard';
+import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/api/session';
 import AdminSearch from '@/components/admin/AdminSearch.vue';
 import ConfirmButton from '@/components/admin/ConfirmButton.vue';

@@ -8,6 +8,7 @@ import DashboardPage from '@/components/dashboard/DashboardPage.vue';
 import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
 import MonthlyColumns from '@/components/dashboard/MonthlyColumns.vue';
 import StatTile from '@/components/dashboard/StatTile.vue';
+import { formatMonth, formatNumber } from '@/i18n/format';
 
 /**
  * Twelve months of the villain's activity: this month against the last one,
@@ -32,9 +33,8 @@ const measures = [
   }
 })();
 
-const monthName = (key, options) => new Date(`${key}-01T12:00:00`).toLocaleString('en-GB', options);
 const previousMonth = computed(() =>
-  statistics.value ? monthName(statistics.value.months.at(-2), { month: 'long' }) : '',
+  statistics.value ? formatMonth(statistics.value.months.at(-2)) : '',
 );
 </script>
 
@@ -90,9 +90,9 @@ const previousMonth = computed(() =>
             </thead>
             <tbody>
               <tr v-for="(month, index) in statistics.months" :key="month">
-                <th scope="row">{{ monthName(month, { month: 'long', year: 'numeric' }) }}</th>
+                <th scope="row">{{ formatMonth(month, { month: 'long', year: 'numeric' }) }}</th>
                 <td v-for="measure in measures" :key="measure.key">
-                  {{ statistics[measure.key][index].toLocaleString('en-GB') }}
+                  {{ formatNumber(statistics[measure.key][index]) }}
                 </td>
               </tr>
             </tbody>

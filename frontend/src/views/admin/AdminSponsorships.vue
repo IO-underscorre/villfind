@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { adminApi } from '@/api/admin';
-import { formatDate, formatPrice } from '@/api/dashboard';
+import { formatDate, formatPrice } from '@/i18n/format';
 import { useAdminList } from '@/components/admin/useAdminList';
 import FormAlert from '@/components/account/FormAlert.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
