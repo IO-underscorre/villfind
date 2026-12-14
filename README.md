@@ -28,10 +28,10 @@ clients found them.
 
 The team:
 
+- Enxhi Hoxhaj, [@EnxhiHoxhaj](https://github.com/EnxhiHoxhaj)
+- Francesco Sommella, [@Francescosommellaa](https://github.com/Francescosommellaa)
 - Jacopo Scorretti, [@IO-underscorre](https://github.com/IO-underscorre)
 - Riccardo Macchi, [@RiccardoMacchi](https://github.com/RiccardoMacchi)
-- Francesco Sommella, [@Francescosommellaa](https://github.com/Francescosommellaa)
-- Enxhi Hoxhaj, [@EnxhiHoxhaj](https://github.com/EnxhiHoxhaj)
 - Simona Martinucci, [@SimonaMartinucci](https://github.com/SimonaMartinucci)
 
 In December 2026 Jacopo brought the two repositories together and started reworking the
