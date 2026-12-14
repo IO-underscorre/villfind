@@ -279,10 +279,13 @@ function report(s, level, text, source = s.name) {
 function setState(s, state, note) {
     s.state = state;
     s.note = note;
-    // Without a terminal there are no rows: the changes are written as lines
+    // Without a terminal there are no rows: the changes are written as lines, "ready: 1.3 s · …",
+    // "failed: crashed (exit code 1) · …", "stopped · …". Only a failure is an error: a process
+    // that ends with exit code 0 stopped as it should.
     if (!tty && ['ready', 'failed', 'stopped'].includes(state)) {
-        const level = state === 'ready' ? 'info' : 'error';
-        board.print(s.name, level, `${state}: ${statusText(s)} · ${s.label}`);
+        const status = statusText(s);
+        const text = status === state ? state : `${state}: ${status}`;
+        board.print(s.name, state === 'failed' ? 'error' : 'info', `${text} · ${s.label}`);
     } else {
         board.refresh();
     }
