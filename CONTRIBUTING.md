@@ -1,8 +1,8 @@
 # Contributing
 
 The rules for anyone who changes this repository, people and AI agents alike. What the project
-is, how to run and test it, and where it is going are in [`README.md`](README.md); AI agents also
-follow [`AGENTS.md`](AGENTS.md).
+is and where it comes from are in [`README.md`](README.md), which also maps the rest of the
+documentation; AI agents also follow [`AGENTS.md`](AGENTS.md).
 
 ## Where things are written
 
@@ -10,9 +10,11 @@ Each kind of text has one home. Everywhere else, link to it instead of repeating
 
 | What | Where |
 |---|---|
-| What the project is; how to run and test it; the modernization roadmap and known issues | [`README.md`](README.md) |
-| How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node) | [`docs/SETUP.md`](docs/SETUP.md) |
-| What `npm run dev` and `npm run check` show, and how to add a service or a check to them | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
+| What Villfind is and where it comes from; what changed in the rework; what it does; a quick start; the known issues | [`README.md`](README.md) |
+| How the backend is organized: its API, accounts, data, payments, files, emails and tests | [`backend/README.md`](backend/README.md) |
+| How the front end is organized: its pages, API clients, languages, themes and tests | [`frontend/README.md`](frontend/README.md) |
+| How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node), configure the project and run it the first time, with its sample data | [`docs/SETUP.md`](docs/SETUP.md) |
+| The npm scripts; what `npm run dev` and `npm run check` show, and how to add a service or a check to them | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
 | How to deploy: same domain or subdomains, environment, queue worker, mail | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 | Rules for changing the code: commits, checks, conventions | this file |
 | What AI agents must do on top of these rules | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md` |
@@ -24,8 +26,10 @@ When something new comes up:
 - **A new rule** goes in this file, in the section of its topic or in a new one, never in a file of
   its own.
 - **Something only agents must do** goes in `AGENTS.md`.
-- **A step of the roadmap or a known issue** goes in `README.md`, and is updated in the commit that
-  completes or fixes it.
+- **A known issue** goes in the "Known issues" of `README.md`, and leaves it in the commit that
+  fixes it. **A new feature** updates "What it does" there, in the commit that completes it.
+- **A new area, folder or flow of a workspace** (an API area, a page area, a store, a way of
+  storing files…) is described in the README of its workspace, in the same commit.
 - **A guide to the environment** goes in `docs/`. An audit or a report belongs in the commit,
   pull request or issue it is about; what stays true from it moves to the homes above.
 - A change that makes one of these texts wrong updates it in the same commit.
@@ -49,7 +53,8 @@ When something new comes up:
   `npm run check` runs them all at once, `npm run check -- eslint vitest` only the ones named:
   - `npm run lint` and `npm run format:check`;
   - `npm run test:api` (`php artisan test`) when the change touches the backend. It needs
-    MySQL running and the `villfind_testing` database (see "Quick start" in `README.md`);
+    MySQL running and the `villfind_testing` database (see
+    [`docs/SETUP.md`](docs/SETUP.md#create-the-databases));
   - `npm run test:web` and `npm run build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.

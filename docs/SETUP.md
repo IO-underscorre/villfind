@@ -1,7 +1,8 @@
 # Development environment setup (Windows)
 
-How to install everything Villfind needs on Windows 11. Everything installs
-**without administrator rights**, inside the user folder.
+How to install everything Villfind needs on Windows 11, configure it and run it the first
+time. Everything installs **without administrator rights**, inside the user folder. Once it
+runs, the commands of every day are in [DEV-TOOLS.md](DEV-TOOLS.md).
 
 | Tool | Version | How | Notes |
 | --- | --- | --- | --- |
@@ -142,13 +143,17 @@ npm run db:start      # from the project root, same as: mysqld --console
 
 The server is up when `ready for connections` appears.
 
-### Create the project database
+### Create the databases
 
 With the server running, from another terminal:
 
 ```powershell
 mysql -u root -e "CREATE DATABASE villfind CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -e "CREATE DATABASE villfind_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
+
+`villfind` holds the site's data. `villfind_testing` is for the backend tests, which rebuild it
+at every run (see `backend/phpunit.xml`), so they never touch the other one.
 
 Optional GUI: `scoop install extras/heidisql` (MySQL, host `127.0.0.1`, user `root`,
 empty password), or DBeaver: `scoop install extras/dbeaver`.
@@ -168,8 +173,9 @@ nvm use 26
 
 ## 6. First run
 
+From the root of the repository:
+
 ```powershell
-cd d:\Projects\villfind
 npm install                     # installs the JS dependencies of the frontend and the root tools
 
 cd backend
@@ -200,6 +206,35 @@ again.
 With `QUEUE_CONNECTION=database` (the default in `.env.example`) emails wait in the `jobs`
 table until the `queue` process sends them. Jobs that fail three times end up in `failed_jobs`:
 `php artisan queue:failed` lists them, `php artisan queue:retry all` sends them again.
+
+### Sample data
+
+The seeders fill the database from `backend/database/data/`: 15 universes, the skills and
+services, the sponsorship plans, and 49 villains with their images, reviews, messages, page
+views and sponsorships. Each villain has a verified account that owns it: `test1@test` with the
+password `test1`, `test2@test` / `test2`, and so on up to `test49`. Sign in from
+<http://localhost:5174/account/login>.
+
+To open the admin area, make one of them an administrator:
+
+```powershell
+php backend/artisan villfind:admin test1@test
+```
+
+`npm run db:fresh` drops every table and seeds them again: it wipes whatever was added since.
+
+### Configuration
+
+The defaults of the two `.env.example` files work for development as they are.
+
+- `backend/.env`: the URLs of the API (`APP_URL`) and of the site (`FRONTEND_URL`, where the
+  backend's home page redirects), the database, the disk of the uploads (`MEDIA_DISK`), the
+  queue, the mail and the Stripe keys. The session and CORS settings matter only when
+  deploying ([DEPLOYMENT.md](DEPLOYMENT.md)).
+- `frontend/.env.local`, optional, copied from `frontend/.env.example`: the backend's URL
+  (`VITE_BACKEND_URL`) and `VITE_API_ORIGIN`, needed only when the API runs on a subdomain.
+
+Emails and payments need a little more, in the next two sections.
 
 ### See the emails (optional)
 

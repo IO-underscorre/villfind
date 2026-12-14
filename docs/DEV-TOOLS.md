@@ -1,13 +1,25 @@
-# Development tools: `npm run dev` and `npm run check`
+# Development tools: the scripts, `npm run dev` and `npm run check`
 
-Two commands run several processes at once and show them on the same board, at the bottom of
-the terminal:
+The commands of every day, run from the root of the repository. How to install the tools they
+start is in [SETUP.md](SETUP.md).
 
-- `npm run dev` starts everything the site needs locally and keeps it running;
-- `npm run check` runs every check CI runs and ends with their result.
+## The scripts
 
-How to install the tools they start is in [SETUP.md](SETUP.md); the list of all the scripts is
-in [README.md](../README.md#quick-start).
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | starts the whole stack and keeps it running, on [the board](#the-board) |
+| `npm run dev:api` / `dev:web` / `dev:queue` | one process of it alone, with all its output: Laravel on :8000, Vite on :5174, the queue worker |
+| `npm run db:start` | MySQL in the foreground |
+| `npm run db:fresh` | drops every table and seeds the database again: it wipes the data |
+| `npm run check` | runs every check CI runs, on the board; `npm run check -- eslint pest` only those named |
+| `npm run lint` | ESLint on the JavaScript and Vue files |
+| `npm run format` / `format:check` | formats (or checks) PHP with Pint and the rest with Prettier; `format:js` and `format:php` do one of them |
+| `npm run test:api` | the backend tests (Pest), on the `villfind_testing` database |
+| `npm run test:web` | the front-end tests (Vitest); `npm run test:watch -w frontend` runs them again on every change |
+| `npm run build` | the production build of the front end, in `frontend/dist/` |
+
+`npm run dev` and `npm run check` run several processes at once and show them on the same
+board, at the bottom of the terminal: the rest of this guide is about them.
 
 ## The board
 
