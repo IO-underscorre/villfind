@@ -39,21 +39,19 @@ async function submit() {
 </script>
 
 <template>
-  <SettingsSection id="password" title="Password">
-    <template #description>
-      Changing it signs you out on every other device. We will email you about it.
-    </template>
+  <SettingsSection id="password" :title="$t('settings.password.title')">
+    <template #description>{{ $t('settings.password.description') }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
     <FormAlert v-if="changed" variant="success">
-      Your password has been changed. Other devices have been signed out.
+      {{ $t('settings.password.changed') }}
     </FormAlert>
 
     <form novalidate @submit.prevent="submit">
       <FormField
         id="current_password"
         v-model="form.current_password"
-        label="Current password"
+        :label="$t('form.currentPassword')"
         type="password"
         autocomplete="current-password"
         required
@@ -62,24 +60,24 @@ async function submit() {
       <FormField
         id="password"
         v-model="form.password"
-        label="New password"
+        :label="$t('auth.newPassword')"
         type="password"
         autocomplete="new-password"
         required
-        hint="8 to 32 characters, with upper and lower case letters, a number and a symbol."
+        :hint="$t('form.passwordHint')"
         :errors="errors.password"
       />
       <FormField
         id="password_confirmation"
         v-model="form.password_confirmation"
-        label="Confirm the new password"
+        :label="$t('auth.confirmNewPassword')"
         type="password"
         autocomplete="new-password"
         required
       />
 
       <button class="btn btn-secondary" type="submit" :disabled="busy">
-        {{ busy ? 'Saving…' : 'Change password' }}
+        {{ $t(busy ? 'common.saving' : 'settings.password.submit') }}
       </button>
     </form>
   </SettingsSection>

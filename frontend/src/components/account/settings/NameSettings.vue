@@ -37,27 +37,27 @@ async function submit() {
 </script>
 
 <template>
-  <SettingsSection id="name" title="Name">
+  <SettingsSection id="name" :title="$t('settings.name.title')">
     <template #description>
-      Shown on your reviews and to the villains you contact.
-      <template v-if="auth.villain">Your villain keeps its own name.</template>
+      {{ $t('settings.name.description') }}
+      <template v-if="auth.villain">{{ $t('settings.name.villainKeepsName') }}</template>
     </template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
-    <FormAlert v-if="changed" variant="success">Your name has been changed.</FormAlert>
+    <FormAlert v-if="changed" variant="success">{{ $t('settings.name.changed') }}</FormAlert>
 
     <form novalidate @submit.prevent="submit">
       <FormField
         id="name"
         v-model="name"
-        label="Your name"
+        :label="$t('auth.yourName')"
         autocomplete="name"
         required
         :errors="errors.name"
       />
 
       <button class="btn btn-secondary" type="submit" :disabled="busy">
-        {{ busy ? 'Saving…' : 'Change name' }}
+        {{ $t(busy ? 'common.saving' : 'settings.name.submit') }}
       </button>
     </form>
   </SettingsSection>

@@ -205,7 +205,8 @@
     "chosen": "Chosen: {legend}",
     "remove": "Remove {name}",
     "searchIn": "Search: {legend}",
-    "nothingMatches": "Nothing matches “{query}”."
+    "nothingMatches": "Nothing matches “{query}”.",
+    "currentPassword": "Current password"
   },
   "auth": {
     "signInSubtitle": "Welcome back. Your next scheme is waiting.",
@@ -267,5 +268,67 @@
     "accountUses": "Your account uses {email}.",
     "tryAgainFromSettings": "Try again from my settings",
     "signInToRetry": "{signIn} with your current address to try again."
+  },
+  "account": {
+    "welcome": "Welcome, {name}",
+    "welcomeBack": "Welcome back, {name}",
+    "pendingEmail": "Your new address {email} is waiting for confirmation: open the link we sent there.",
+    "manageIt": "Manage it",
+    "confirmEmail": "Confirm your email address.",
+    "linkSentTo": "We sent a link to {email}: open it to unlock your account.",
+    "nothingArrived": "Nothing arrived?",
+    "sendAgain": "Send it again",
+    "newLinkSentTo": "A new link is on its way to {email}.",
+    "publicProfile": "See your public profile",
+    "villainHidden": "An administrator hid your villain from Villfind: it is off the showcase and you cannot run it any more.",
+    "villainYourself": "A villain yourself?",
+    "becomeVillain": "Create your villain profile and clients will find you by universe and skills.",
+    "openDashboard": "Open the dashboard",
+    "createVillain": "Create your villain",
+    "conversations": "Conversations",
+    "adminArea": "Admin area",
+    "confirmFirst": "Confirm your email address first",
+    "settings": "Account settings",
+    "signingOut": "Signing out…",
+    "signOut": "Sign out",
+    "dashboardNote": "The dashboard is where you edit your villain, read messages and buy sponsorships."
+  },
+  "settings": {
+    "subtitle": "Who you are on Villfind, and how you sign in.",
+    "backToAccount": "Back to my account",
+    "name": {
+      "title": "Name",
+      "description": "Shown on your reviews and to the villains you contact.",
+      "villainKeepsName": "Your villain keeps its own name.",
+      "changed": "Your name has been changed.",
+      "submit": "Change name"
+    },
+    "email": {
+      "title": "Email address",
+      "description": "You sign in with {email}. A new address starts working once you open the link we send to it.",
+      "sentTo": "We sent a link to {email}.",
+      "waitingFor": "Waiting for confirmation: {email}.",
+      "pendingHelp": "Open it within 60 minutes to make the change; until then, nothing changes. No email? Ask again below, or {cancel}.",
+      "cancelling": "cancelling…",
+      "cancel": "cancel the change",
+      "newAddress": "New email address",
+      "submit": "Send confirmation link"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Changing it signs you out on every other device. We will email you about it.",
+      "changed": "Your password has been changed. Other devices have been signed out.",
+      "submit": "Change password"
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Your villain disappears from the showcase and you can no longer sign in with this account.",
+      "start": "Delete my account",
+      "word": "DELETE",
+      "typeToConfirm": "Type {word} to confirm",
+      "deleting": "Deleting…",
+      "submit": "Delete my account for good",
+      "keep": "Keep it"
+    }
   }
 }

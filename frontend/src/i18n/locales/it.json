@@ -205,7 +205,8 @@
     "chosen": "Scelte: {legend}",
     "remove": "Rimuovi {name}",
     "searchIn": "Cerca: {legend}",
-    "nothingMatches": "Nessun risultato per “{query}”."
+    "nothingMatches": "Nessun risultato per “{query}”.",
+    "currentPassword": "Password attuale"
   },
   "auth": {
     "signInSubtitle": "Bentornato. Il tuo prossimo piano ti aspetta.",
@@ -267,5 +268,67 @@
     "accountUses": "Il tuo account usa {email}.",
     "tryAgainFromSettings": "Riprova dalle mie impostazioni",
     "signInToRetry": "{signIn} con il tuo indirizzo attuale per riprovare."
+  },
+  "account": {
+    "welcome": "Benvenuto, {name}",
+    "welcomeBack": "Bentornato, {name}",
+    "pendingEmail": "Il tuo nuovo indirizzo {email} aspetta la conferma: apri il link che ti abbiamo inviato lì.",
+    "manageIt": "Gestiscilo",
+    "confirmEmail": "Conferma il tuo indirizzo email.",
+    "linkSentTo": "Abbiamo inviato un link a {email}: aprilo per sbloccare il tuo account.",
+    "nothingArrived": "Non è arrivato nulla?",
+    "sendAgain": "Invialo di nuovo",
+    "newLinkSentTo": "Un nuovo link è in arrivo a {email}.",
+    "publicProfile": "Vedi il tuo profilo pubblico",
+    "villainHidden": "Un amministratore ha nascosto il tuo villain da Villfind: non è più in vetrina e non puoi più gestirlo.",
+    "villainYourself": "Sei tu un villain?",
+    "becomeVillain": "Crea il profilo del tuo villain e i clienti ti troveranno per universo e abilità.",
+    "openDashboard": "Apri la dashboard",
+    "createVillain": "Crea il tuo villain",
+    "conversations": "Conversazioni",
+    "adminArea": "Area admin",
+    "confirmFirst": "Prima conferma il tuo indirizzo email",
+    "settings": "Impostazioni dell'account",
+    "signingOut": "Uscita…",
+    "signOut": "Esci",
+    "dashboardNote": "Nella dashboard modifichi il tuo villain, leggi i messaggi e acquisti le sponsorizzazioni."
+  },
+  "settings": {
+    "subtitle": "Chi sei su Villfind, e come accedi.",
+    "backToAccount": "Torna al mio account",
+    "name": {
+      "title": "Nome",
+      "description": "Compare sulle tue recensioni e ai villain che contatti.",
+      "villainKeepsName": "Il tuo villain mantiene il suo nome.",
+      "changed": "Il tuo nome è stato cambiato.",
+      "submit": "Cambia nome"
+    },
+    "email": {
+      "title": "Indirizzo email",
+      "description": "Accedi con {email}. Un nuovo indirizzo funziona appena apri il link che ti inviamo lì.",
+      "sentTo": "Abbiamo inviato un link a {email}.",
+      "waitingFor": "In attesa di conferma: {email}.",
+      "pendingHelp": "Aprilo entro 60 minuti per completare il cambio; fino ad allora non cambia nulla. Nessuna email? Chiedila di nuovo qui sotto, oppure {cancel}.",
+      "cancelling": "annullamento…",
+      "cancel": "annulla il cambio",
+      "newAddress": "Nuovo indirizzo email",
+      "submit": "Invia il link di conferma"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Cambiandola esci da tutti gli altri dispositivi. Ti invieremo una email.",
+      "changed": "La tua password è stata cambiata. Gli altri dispositivi sono stati disconnessi.",
+      "submit": "Cambia password"
+    },
+    "delete": {
+      "title": "Elimina l'account",
+      "description": "Il tuo villain sparisce dalla vetrina e non potrai più accedere con questo account.",
+      "start": "Elimina il mio account",
+      "word": "ELIMINA",
+      "typeToConfirm": "Scrivi {word} per confermare",
+      "deleting": "Eliminazione…",
+      "submit": "Elimina il mio account per sempre",
+      "keep": "Tienilo"
+    }
   }
 }

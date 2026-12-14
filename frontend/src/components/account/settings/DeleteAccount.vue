@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { errorMessage, validationErrors } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
 import FormAlert from '@/components/account/FormAlert.vue';
@@ -11,11 +12,12 @@ import SettingsSection from './SettingsSection.vue';
  * Deleting the account. The form opens only on request, and asks to type the
  * villain's name as well as the password, so it is never done by mistake.
  */
+const { t } = useI18n();
 const auth = useAuthStore();
 const router = useRouter();
 
 // Accounts without a villain type a fixed word instead
-const confirmationWord = computed(() => auth.villain?.name ?? 'DELETE');
+const confirmationWord = computed(() => auth.villain?.name ?? t('settings.delete.word'));
 
 const open = ref(false);
 const typed = ref('');
@@ -61,13 +63,11 @@ async function submit() {
 </script>
 
 <template>
-  <SettingsSection id="delete-account" title="Delete account" danger>
-    <template #description>
-      Your villain disappears from the showcase and you can no longer sign in with this account.
-    </template>
+  <SettingsSection id="delete-account" :title="t('settings.delete.title')" danger>
+    <template #description>{{ t('settings.delete.description') }}</template>
 
     <button v-if="!open" class="btn btn-danger" type="button" @click="start">
-      Delete my account
+      {{ t('settings.delete.start') }}
     </button>
 
     <form v-else novalidate @submit.prevent="submit">
@@ -76,7 +76,7 @@ async function submit() {
       <FormField
         id="delete_confirmation"
         v-model="typed"
-        :label="`Type ${confirmationWord} to confirm`"
+        :label="t('settings.delete.typeToConfirm', { word: confirmationWord })"
         autocomplete="off"
         spellcheck="false"
         required
@@ -84,7 +84,7 @@ async function submit() {
       <FormField
         id="delete_password"
         v-model="password"
-        label="Password"
+        :label="t('form.password')"
         type="password"
         autocomplete="current-password"
         required
@@ -93,9 +93,11 @@ async function submit() {
 
       <div class="actions">
         <button class="btn btn-danger" type="submit" :disabled="!confirmed || !password || busy">
-          {{ busy ? 'Deleting…' : 'Delete my account for good' }}
+          {{ t(busy ? 'settings.delete.deleting' : 'settings.delete.submit') }}
         </button>
-        <button class="btn btn-ghost" type="button" :disabled="busy" @click="stop">Keep it</button>
+        <button class="btn btn-ghost" type="button" :disabled="busy" @click="stop">
+          {{ t('settings.delete.keep') }}
+        </button>
       </div>
     </form>
   </SettingsSection>

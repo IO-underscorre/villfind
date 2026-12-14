@@ -1,18 +1,22 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { errorMessage } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 
+const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
 
 const isNew = computed(() => route.query.welcome === '1');
-const title = computed(
-  () => `${isNew.value ? 'Welcome' : 'Welcome back'}, ${auth.villain?.name ?? auth.user.name}`,
+const title = computed(() =>
+  t(isNew.value ? 'account.welcome' : 'account.welcomeBack', {
+    name: auth.villain?.name ?? auth.user.name,
+  }),
 );
 
 const resent = ref('');
@@ -26,8 +30,8 @@ async function resend() {
     const status = await auth.resendVerification();
     resent.value =
       status === 'already-verified'
-        ? 'Your address is already confirmed.'
-        : `A new link is on its way to ${auth.user.email}.`;
+        ? t('auth.addressAlreadyConfirmed')
+        : t('account.newLinkSentTo', { email: auth.user.email });
   } catch (error) {
     resent.value = errorMessage(error);
   } finally {
@@ -57,19 +61,22 @@ async function logout() {
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
     <FormAlert v-if="auth.user.pending_email" variant="info">
-      Your new address <strong>{{ auth.user.pending_email }}</strong> is waiting for confirmation:
-      open the link we sent there.
-      <RouterLink :to="{ name: 'AccountSettings' }">Manage it</RouterLink>
+      <i18n-t keypath="account.pendingEmail">
+        <template #email>
+          <strong>{{ auth.user.pending_email }}</strong>
+        </template>
+      </i18n-t>
+      <RouterLink :to="{ name: 'AccountSettings' }">{{ t('account.manageIt') }}</RouterLink>
     </FormAlert>
 
     <FormAlert v-if="!auth.isVerified" variant="info">
-      <strong>Confirm your email address.</strong>
-      We sent a link to {{ auth.user.email }}: open it to unlock your account.
+      <strong>{{ t('account.confirmEmail') }}</strong>
+      {{ t('account.linkSentTo', { email: auth.user.email }) }}
       <template v-if="resent"><br />{{ resent }}</template>
       <template v-else>
-        Nothing arrived?
+        {{ t('account.nothingArrived') }}
         <button class="link" type="button" :disabled="resending" @click="resend">
-          {{ resending ? 'Sending…' : 'Send it again' }}
+          {{ t(resending ? 'common.sending' : 'account.sendAgain') }}
         </button>
       </template>
     </FormAlert>
@@ -88,60 +95,60 @@ async function logout() {
       <div class="villain-info">
         <h2>{{ auth.villain.name }}</h2>
         <RouterLink :to="{ name: 'VillainDetail', params: { slug: auth.villain.slug } }">
-          See your public profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          {{ t('account.publicProfile') }}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </RouterLink>
       </div>
     </article>
     <FormAlert v-else-if="auth.user.villain_hidden" variant="info">
-      An administrator hid your villain from Villfind: it is off the showcase and you cannot run it
-      any more.
+      {{ t('account.villainHidden') }}
     </FormAlert>
     <article v-else class="villain become">
       <div class="villain-image placeholder" aria-hidden="true">
         <i class="fa-solid fa-mask"></i>
       </div>
       <div class="villain-info">
-        <h2>A villain yourself?</h2>
-        <p>Create your villain profile and clients will find you by universe and skills.</p>
+        <h2>{{ t('account.villainYourself') }}</h2>
+        <p>{{ t('account.becomeVillain') }}</p>
       </div>
     </article>
 
     <div class="actions">
       <template v-if="auth.isVerified">
         <RouterLink v-if="auth.villain" class="btn btn-primary" :to="{ name: 'Dashboard' }">
-          Open the dashboard
+          {{ t('account.openDashboard') }}
         </RouterLink>
         <RouterLink
           v-else-if="!auth.user.villain_hidden"
           class="btn btn-primary"
           :to="{ name: 'DashboardVillain' }"
         >
-          Create your villain
+          {{ t('account.createVillain') }}
         </RouterLink>
         <RouterLink class="btn btn-secondary" :to="{ name: 'AccountConversations' }">
-          Conversations
+          {{ t('account.conversations') }}
         </RouterLink>
         <RouterLink v-if="auth.isAdmin" class="btn btn-secondary" :to="{ name: 'Admin' }">
-          Admin area
+          {{ t('account.adminArea') }}
         </RouterLink>
       </template>
       <span
         v-else-if="!auth.user.villain_hidden"
         class="btn btn-disabled"
-        title="Confirm your email address first"
-        >{{ auth.villain ? 'Open the dashboard' : 'Create your villain' }}</span
+        :title="t('account.confirmFirst')"
+        >{{ t(auth.villain ? 'account.openDashboard' : 'account.createVillain') }}</span
       >
 
       <RouterLink class="btn btn-secondary" :to="{ name: 'AccountSettings' }">
-        Account settings
+        {{ t('account.settings') }}
       </RouterLink>
       <button class="btn btn-secondary" type="button" :disabled="loggingOut" @click="logout">
-        {{ loggingOut ? 'Signing out…' : 'Sign out' }}
+        {{ t(loggingOut ? 'account.signingOut' : 'account.signOut') }}
       </button>
     </div>
 
     <p v-if="auth.villain" class="note">
-      The dashboard is where you edit your villain, read messages and buy sponsorships.
+      {{ t('account.dashboardNote') }}
     </p>
   </AccountCard>
 </template>

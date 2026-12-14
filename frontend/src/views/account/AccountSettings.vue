@@ -12,8 +12,8 @@ const auth = useAuthStore();
 <template>
   <!-- The user becomes null a moment before the router leaves the page
        (sign out, account deleted, session ended): render nothing meanwhile -->
-  <AccountCard v-if="auth.user" title="Account settings" wide>
-    <template #subtitle>Who you are on Villfind, and how you sign in.</template>
+  <AccountCard v-if="auth.user" :title="$t('account.settings')" wide>
+    <template #subtitle>{{ $t('settings.subtitle') }}</template>
 
     <NameSettings />
     <EmailSettings />
@@ -22,7 +22,8 @@ const auth = useAuthStore();
 
     <template #footer>
       <RouterLink :to="{ name: 'AccountHome' }">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to my account
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        {{ $t('settings.backToAccount') }}
       </RouterLink>
     </template>
   </AccountCard>

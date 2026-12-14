@@ -55,27 +55,37 @@ async function cancel() {
 </script>
 
 <template>
-  <SettingsSection id="email" title="Email address">
+  <SettingsSection id="email" :title="$t('settings.email.title')">
     <template #description>
-      You sign in with <strong>{{ auth.user.email }}</strong>. A new address starts working once you
-      open the link we send to it.
+      <i18n-t keypath="settings.email.description">
+        <template #email>
+          <strong>{{ auth.user.email }}</strong>
+        </template>
+      </i18n-t>
     </template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
     <FormAlert v-if="auth.user.pending_email" :variant="sent ? 'success' : 'info'">
-      <template v-if="sent">We sent a link to</template>
-      <template v-else>Waiting for confirmation:</template>
-      <strong>{{ auth.user.pending_email }}</strong>. Open it within 60 minutes to make the change;
-      until then, nothing changes. No email? Ask again below, or
-      <button class="link" type="button" :disabled="cancelling" @click="cancel">
-        {{ cancelling ? 'cancelling…' : 'cancel the change' }}</button>.
+      <i18n-t :keypath="sent ? 'settings.email.sentTo' : 'settings.email.waitingFor'">
+        <template #email>
+          <strong>{{ auth.user.pending_email }}</strong>
+        </template>
+      </i18n-t>
+      {{ ' ' }}
+      <i18n-t keypath="settings.email.pendingHelp">
+        <template #cancel>
+          <button class="link" type="button" :disabled="cancelling" @click="cancel">
+            {{ $t(cancelling ? 'settings.email.cancelling' : 'settings.email.cancel') }}
+          </button>
+        </template>
+      </i18n-t>
     </FormAlert>
 
     <form novalidate @submit.prevent="submit">
       <FormField
         id="new_email"
         v-model="form.email"
-        label="New email address"
+        :label="$t('settings.email.newAddress')"
         type="email"
         autocomplete="email"
         required
@@ -84,7 +94,7 @@ async function cancel() {
       <FormField
         id="email_current_password"
         v-model="form.current_password"
-        label="Current password"
+        :label="$t('form.currentPassword')"
         type="password"
         autocomplete="current-password"
         required
@@ -92,7 +102,7 @@ async function cancel() {
       />
 
       <button class="btn btn-secondary" type="submit" :disabled="busy">
-        {{ busy ? 'Sending…' : 'Send confirmation link' }}
+        {{ $t(busy ? 'common.sending' : 'settings.email.submit') }}
       </button>
     </form>
   </SettingsSection>
