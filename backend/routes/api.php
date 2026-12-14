@@ -125,6 +125,14 @@ Route::middleware('spa')->name('api.')->group(function () {
 
                 Route::apiResource('messages', Dashboard\MessageController::class)->only(['index', 'show', 'destroy']);
                 Route::apiResource('reviews', Dashboard\ReviewController::class)->only(['index', 'show']);
+
+                Route::controller(Dashboard\ConversationController::class)->prefix('conversations')->name('conversations.')->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('{conversation}', 'show')->whereNumber('conversation')->name('show');
+                    Route::post('{conversation}/messages', 'reply')->whereNumber('conversation')
+                        ->middleware('throttle:messages')
+                        ->name('reply');
+                });
                 Route::get('statistics', Dashboard\StatisticsController::class)->name('statistics');
 
                 Route::controller(Dashboard\SponsorshipController::class)->prefix('sponsorships')->name('sponsorships.')->group(function () {

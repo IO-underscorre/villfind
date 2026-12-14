@@ -1,7 +1,10 @@
 <?php
 
+use App\Models\Conversation;
 use App\Models\Skill;
 use App\Models\Universe;
+use App\Models\User;
+use App\Models\Villain;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\CreatesVillains;
 use Tests\Feature\Api\Dashboard\DashboardRequests;
@@ -41,4 +44,16 @@ function registrationForm(array $overrides = []): array
         'password' => 'Villain#2026',
         'password_confirmation' => 'Villain#2026',
     ], $overrides);
+}
+
+/**
+ * A conversation between the client and the villain, with the client's first
+ * message, written as the API does.
+ */
+function conversationBetween(User $client, Villain $villain, string $body = 'Can you ruin my rival?'): Conversation
+{
+    $conversation = $client->conversations()->forceCreate(['villain_id' => $villain->id]);
+    $conversation->addMessage(fromVillain: false, body: $body);
+
+    return $conversation;
 }

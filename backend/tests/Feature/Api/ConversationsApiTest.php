@@ -2,24 +2,11 @@
 
 use App\Models\Conversation;
 use App\Models\User;
-use App\Models\Villain;
 
 beforeEach(function () {
     // Requests come from the SPA, as Sanctum's stateful check expects
     $this->withHeader('Referer', config('app.frontend_url').'/');
 });
-
-/**
- * A conversation between the client and the villain, with the client's first
- * message, written as the API does.
- */
-function conversationBetween(User $client, Villain $villain, string $body = 'Can you ruin my rival?'): Conversation
-{
-    $conversation = $client->conversations()->forceCreate(['villain_id' => $villain->id]);
-    $conversation->addMessage(fromVillain: false, body: $body);
-
-    return $conversation;
-}
 
 test('a client writes to a villain and the conversation starts', function () {
     $client = User::factory()->create(['name' => 'Jane Client']);
