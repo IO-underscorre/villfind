@@ -66,8 +66,11 @@ const summary = computed(() => answer.value?.summary);
             <tbody>
               <tr v-for="order in orders" :key="order.id">
                 <td>
+                  <template v-if="!order.villain">{{
+                    $t('admin.sponsorships.noVillain')
+                  }}</template>
                   <RouterLink
-                    v-if="!order.villain.hidden"
+                    v-else-if="!order.villain.hidden"
                     :to="{ name: 'VillainDetail', params: { slug: order.villain.slug } }"
                     >{{ order.villain.name }}</RouterLink
                   >

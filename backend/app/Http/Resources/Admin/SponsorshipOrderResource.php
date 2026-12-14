@@ -26,7 +26,8 @@ class SponsorshipOrderResource extends JsonResource
 
         return [
             'id' => $this->resource->id,
-            'villain' => [
+            // Null for an order whose villain was deleted for good
+            'villain' => $this->resource->villain_id === null ? null : [
                 'id' => $this->resource->villain_id,
                 'name' => $this->resource->villain_name,
                 'slug' => $this->resource->villain_slug,

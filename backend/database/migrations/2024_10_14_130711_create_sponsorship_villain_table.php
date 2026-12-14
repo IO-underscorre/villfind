@@ -11,8 +11,7 @@ return new class extends Migration
      * and when it ends.
      *
      * onCascade() is not a method of Laravel's foreign keys, so it does
-     * nothing: both keys have no ON DELETE rule, and a villain or plan with
-     * orders cannot be deleted for good. Villains are only soft deleted.
+     * nothing: 2026_12_18_000000 gives both keys their ON DELETE SET NULL.
      */
     public function up(): void
     {

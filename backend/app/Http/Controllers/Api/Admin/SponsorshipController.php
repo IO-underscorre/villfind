@@ -24,9 +24,10 @@ class SponsorshipController extends Controller
      */
     public function index(Request $request): AnonymousResourceCollection
     {
+        // Both keys empty themselves when their villain or plan is deleted for
+        // good: such an order is still listed
         $orders = DB::table('sponsorship_villain')
-            ->join('villains', 'villains.id', '=', 'sponsorship_villain.villain_id')
-            // sponsorship_id is nullable: an order without a plan is still listed
+            ->leftJoin('villains', 'villains.id', '=', 'sponsorship_villain.villain_id')
             ->leftJoin('sponsorships', 'sponsorships.id', '=', 'sponsorship_villain.sponsorship_id')
             ->select([
                 'sponsorship_villain.*',

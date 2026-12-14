@@ -54,4 +54,30 @@ describe('AdminSponsorships', () => {
     expect(row.text()).toContain('Running');
     expect(row.text()).toContain('pi_123');
   });
+
+  it('keeps an order whose villain and plan were deleted for good', async () => {
+    adminApi.sponsorships.mockResolvedValue({
+      data: {
+        data: [
+          {
+            id: 8,
+            villain: null,
+            plan: null,
+            price: '2.99',
+            transaction_id: 'pi_456',
+            purchased_at: '2026-12-01T10:00:00Z',
+            expires_at: '2026-12-02T10:00:00Z',
+            active: false,
+          },
+        ],
+        meta: { current_page: 1, last_page: 1, total: 1 },
+        summary: { orders: 1, revenue: '2.99', active: 0 },
+      },
+    });
+
+    const row = (await openPage()).find('tbody tr');
+
+    expect(row.text()).toContain('Removed villain');
+    expect(row.text()).toContain('No plan');
+  });
 });

@@ -37,6 +37,25 @@ test('administrators follow every sponsorship order with a summary', function ()
         ->assertJsonPath('summary', ['orders' => 2, 'revenue' => '10.98', 'active' => 1]);
 });
 
+test('an order outlives its villain and its plan', function () {
+    $gold = Sponsorship::create(['name' => 'Gold', 'price' => 5.99, 'hours' => 72, 'description' => 'Three days']);
+    $joker = $this->createVillain(name: 'Joker');
+    $joker->addSponsorship($gold, 'txn-kept', '5.99');
+
+    // Deleted for good, as no page of the site does
+    $joker->forceDelete();
+    $gold->delete();
+
+    $this->actingAs(User::factory()->admin()->create())
+        ->getJson('/api/admin/sponsorships')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.villain', null)
+        ->assertJsonPath('data.0.plan', null)
+        ->assertJsonPath('data.0.transaction_id', 'txn-kept')
+        ->assertJsonPath('summary.revenue', '5.99');
+});
+
 test('only verified administrators follow sponsorships', function () {
     $this->getJson('/api/admin/sponsorships')->assertUnauthorized();
     $this->actingAs(User::factory()->create())->getJson('/api/admin/sponsorships')->assertForbidden();
