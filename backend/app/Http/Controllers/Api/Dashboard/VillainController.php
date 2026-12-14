@@ -32,6 +32,14 @@ class VillainController extends Controller
             ], Response::HTTP_CONFLICT);
         }
 
+        // A hidden villain is not replaced by a new one (see EnsureUserHasVillain)
+        if ($request->user()->villainHiddenByAdmin()) {
+            return response()->json([
+                'message' => 'An administrator hid your villain from Villfind.',
+                'reason' => 'villain-hidden',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
         $villain = new Villain;
         $villain->user_id = $request->user()->id;
         $save->handle($villain, $request->validated());

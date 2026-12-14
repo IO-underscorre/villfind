@@ -68,6 +68,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Whether an administrator hid the account's villain: the owner then
+     * cannot run it, nor create another one.
+     */
+    public function villainHiddenByAdmin(): bool
+    {
+        return $this->hasOne(Villain::class)->onlyTrashed()->whereNotNull('hidden_by_admin_at')->exists();
+    }
+
+    /**
      * The reviews the account wrote, one per villain at most.
      */
     public function reviews()

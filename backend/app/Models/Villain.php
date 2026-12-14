@@ -32,8 +32,13 @@ class Villain extends Model
     protected $hidden = [
         'user_id',
         'deleted_at',
+        'hidden_by_admin_at',
         'image',
         'cv',
+    ];
+
+    protected $casts = [
+        'hidden_by_admin_at' => 'datetime',
     ];
 
     protected $appends = [

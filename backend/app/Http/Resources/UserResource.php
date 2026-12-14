@@ -32,6 +32,8 @@ class UserResource extends JsonResource
             'is_admin' => $this->is_admin,
             // The address the user asked to move to, until confirmed
             'pending_email' => $this->pending_email,
+            // The SPA explains why the dashboard is closed
+            'villain_hidden' => ! $villain && $this->villainHiddenByAdmin(),
             'villain' => $villain ? [
                 'id' => $villain->id,
                 'name' => $villain->name,

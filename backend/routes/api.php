@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ConversationController;
 use App\Http\Controllers\Api\Dashboard;
@@ -108,6 +109,15 @@ Route::middleware('spa')->name('api.')->group(function () {
             Route::middleware('throttle:messages')->group(function () {
                 Route::post('villains/{villain}/conversation', 'start')->name('conversations.start');
                 Route::post('conversations/{conversation}/messages', 'reply')->whereNumber('conversation')->name('conversations.reply');
+            });
+        });
+
+        // The admin area, for verified administrators (see the "admin" gate)
+        Route::middleware(['verified', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+            Route::controller(Admin\VillainController::class)->prefix('villains')->name('villains.')->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('{villain}/hide', 'hide')->whereNumber('villain')->name('hide');
+                Route::post('{villain}/restore', 'restore')->whereNumber('villain')->name('restore');
             });
         });
 
