@@ -1,12 +1,14 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { errorMessage } from '@/api/session';
 import { useAuthStore } from '@/stores/auth';
 import AccountCard from '@/components/account/AccountCard.vue';
 import AppLoader from '@/components/common/AppLoader.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 
+const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
 
@@ -36,9 +38,7 @@ async function resend() {
   try {
     const status = await auth.resendVerification();
     resent.value =
-      status === 'already-verified'
-        ? 'Your address is already confirmed.'
-        : 'A new link is on its way. It expires in 60 minutes.';
+      status === 'already-verified' ? t('auth.addressAlreadyConfirmed') : t('auth.newLinkSent');
   } catch (error) {
     resent.value = errorMessage(error);
   } finally {
@@ -48,31 +48,28 @@ async function resend() {
 </script>
 
 <template>
-  <AccountCard title="Email confirmation">
+  <AccountCard :title="t('titles.emailConfirmation')">
     <div v-if="state === 'pending'" class="pending">
       <AppLoader />
-      <p>Checking your link…</p>
+      <p>{{ t('auth.checkingLink') }}</p>
     </div>
 
     <template v-else-if="state === 'verified' || state === 'already-verified'">
       <FormAlert variant="success">
-        {{
-          state === 'verified'
-            ? 'Your email address is confirmed. Welcome to the dark side!'
-            : 'This address was already confirmed: nothing else to do.'
-        }}
+        {{ t(state === 'verified' ? 'auth.verified' : 'auth.alreadyVerified') }}
       </FormAlert>
       <RouterLink v-if="auth.isAuthenticated" class="btn btn-primary" :to="{ name: 'AccountHome' }">
-        Go to my account
+        {{ t('auth.goToAccount') }}
       </RouterLink>
-      <RouterLink v-else class="btn btn-primary" :to="{ name: 'AccountLogin' }">Sign in</RouterLink>
+      <RouterLink v-else class="btn btn-primary" :to="{ name: 'AccountLogin' }">{{
+        t('common.signIn')
+      }}</RouterLink>
     </template>
 
     <template v-else>
       <FormAlert variant="error">
         <template v-if="state === 'invalid'">
-          This link has expired or is not valid. Links last 60 minutes and work only for the address
-          they were sent to.
+          {{ t('auth.verifyLinkInvalid') }}
         </template>
         <template v-else>{{ failure }}</template>
       </FormAlert>
@@ -86,15 +83,16 @@ async function resend() {
           :disabled="resending"
           @click="resend"
         >
-          {{ resending ? 'Sending…' : 'Send me a new link' }}
+          {{ t(resending ? 'common.sending' : 'auth.sendNewLink') }}
         </button>
       </template>
-      <p v-else class="hint">
-        <RouterLink :to="{ name: 'AccountLogin', query: { redirect: '/account' } }"
-          >Sign in</RouterLink
-        >
-        to receive a new link.
-      </p>
+      <i18n-t v-else keypath="auth.signInForNewLink" tag="p" class="hint">
+        <template #signIn>
+          <RouterLink :to="{ name: 'AccountLogin', query: { redirect: '/account' } }">{{
+            t('common.signIn')
+          }}</RouterLink>
+        </template>
+      </i18n-t>
     </template>
   </AccountCard>
 </template>

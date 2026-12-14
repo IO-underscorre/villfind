@@ -38,13 +38,13 @@ const toggle = (id) => {
   <fieldset class="chip-picker" :aria-describedby="errors.length ? `${id}-errors` : undefined">
     <legend>{{ legend }}</legend>
 
-    <div v-if="chosen.length" class="chosen-list" :aria-label="`Chosen: ${legend}`">
+    <div v-if="chosen.length" class="chosen-list" :aria-label="$t('form.chosen', { legend })">
       <button
         v-for="option in chosen"
         :key="option.id"
         type="button"
         class="chip chosen"
-        :aria-label="`Remove ${option.name}`"
+        :aria-label="$t('form.remove', { name: option.name })"
         @click="toggle(option.id)"
       >
         {{ option.name }} <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -56,7 +56,7 @@ const toggle = (id) => {
       type="search"
       class="search"
       :placeholder="placeholder"
-      :aria-label="`Search: ${legend}`"
+      :aria-label="$t('form.searchIn', { legend })"
       :disabled="loading"
     />
 
@@ -75,8 +75,8 @@ const toggle = (id) => {
         />
         {{ option.name }}
       </label>
-      <p v-if="loading" class="empty">Loading…</p>
-      <p v-else-if="!filtered.length" class="empty">Nothing matches “{{ query }}”.</p>
+      <p v-if="loading" class="empty">{{ $t('common.loading') }}</p>
+      <p v-else-if="!filtered.length" class="empty">{{ $t('form.nothingMatches', { query }) }}</p>
     </div>
 
     <div v-if="errors.length" :id="`${id}-errors`" class="errors" role="alert">

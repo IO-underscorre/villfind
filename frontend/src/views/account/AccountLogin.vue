@@ -1,6 +1,7 @@
 <script setup>
 import { computed, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { errorMessage, validationErrors } from '@/api/session';
 import { safeRedirect } from '@/router/redirect';
 import { useAuthStore } from '@/stores/auth';
@@ -8,6 +9,7 @@ import AccountCard from '@/components/account/AccountCard.vue';
 import FormAlert from '@/components/account/FormAlert.vue';
 import FormField from '@/components/account/FormField.vue';
 
+const { t } = useI18n();
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
@@ -19,11 +21,11 @@ const busy = ref(false);
 
 // Messages from the page that sent the user here
 const notices = {
-  'password-reset': 'Your password has been changed. Sign in with the new one.',
-  'session-ended': 'Your session has ended. Sign in again to continue.',
-  'account-deleted': 'Your account has been deleted, and your villain has left the showcase.',
+  'password-reset': 'auth.notices.passwordReset',
+  'session-ended': 'auth.notices.sessionEnded',
+  'account-deleted': 'auth.notices.accountDeleted',
 };
-const notice = computed(() => notices[route.query.status] ?? '');
+const notice = computed(() => (notices[route.query.status] ? t(notices[route.query.status]) : ''));
 
 async function submit() {
   busy.value = true;
@@ -43,8 +45,8 @@ async function submit() {
 </script>
 
 <template>
-  <AccountCard title="Sign in">
-    <template #subtitle>Welcome back. Your next scheme is waiting.</template>
+  <AccountCard :title="t('common.signIn')">
+    <template #subtitle>{{ t('auth.signInSubtitle') }}</template>
 
     <FormAlert v-if="notice" variant="success">{{ notice }}</FormAlert>
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
@@ -53,7 +55,7 @@ async function submit() {
       <FormField
         id="email"
         v-model="form.email"
-        label="Email"
+        :label="t('form.email')"
         type="email"
         autocomplete="email"
         required
@@ -62,7 +64,7 @@ async function submit() {
       <FormField
         id="password"
         v-model="form.password"
-        label="Password"
+        :label="t('form.password')"
         type="password"
         autocomplete="current-password"
         required
@@ -72,21 +74,25 @@ async function submit() {
       <div class="form-row">
         <label class="checkbox">
           <input v-model="form.remember" type="checkbox" />
-          Remember me
+          {{ t('auth.rememberMe') }}
         </label>
-        <RouterLink :to="{ name: 'AccountForgotPassword' }">Forgot your password?</RouterLink>
+        <RouterLink :to="{ name: 'AccountForgotPassword' }">{{
+          t('auth.forgotPassword')
+        }}</RouterLink>
       </div>
 
       <button class="btn btn-primary submit" type="submit" :disabled="busy">
-        {{ busy ? 'Signing in…' : 'Sign in' }}
+        {{ t(busy ? 'auth.signingIn' : 'common.signIn') }}
       </button>
     </form>
 
     <template #footer>
-      <span>New to Villfind?</span>
-      <RouterLink :to="{ name: 'AccountRegister' }">Create an account</RouterLink>
-      <span>or</span>
-      <RouterLink :to="{ name: 'AccountRegisterVillain' }">become a villain</RouterLink>
+      <span>{{ t('auth.newHere') }}</span>
+      <RouterLink :to="{ name: 'AccountRegister' }">{{ t('auth.createAccount') }}</RouterLink>
+      <span>{{ t('common.or') }}</span>
+      <RouterLink :to="{ name: 'AccountRegisterVillain' }">{{
+        t('auth.becomeVillain')
+      }}</RouterLink>
     </template>
   </AccountCard>
 </template>

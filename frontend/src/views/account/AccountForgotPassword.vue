@@ -32,14 +32,11 @@ async function submit() {
 </script>
 
 <template>
-  <AccountCard title="Forgot your password?">
-    <template #subtitle>
-      It happens to the best villains. Enter your email and we will send you a link to choose a new
-      one.
-    </template>
+  <AccountCard :title="$t('auth.forgotPassword')">
+    <template #subtitle>{{ $t('auth.forgotSubtitle') }}</template>
 
     <FormAlert v-if="sent" variant="success">
-      {{ sent }} Check your inbox, and the spam folder too.
+      {{ $t('auth.checkInbox', { message: sent }) }}
     </FormAlert>
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
@@ -47,7 +44,7 @@ async function submit() {
       <FormField
         id="email"
         v-model="email"
-        label="Email"
+        :label="$t('form.email')"
         type="email"
         autocomplete="email"
         required
@@ -55,14 +52,14 @@ async function submit() {
       />
 
       <button class="btn btn-primary submit" type="submit" :disabled="busy">
-        {{ busy ? 'Sending…' : 'Send me the link' }}
+        {{ $t(busy ? 'common.sending' : 'auth.sendLink') }}
       </button>
     </form>
 
     <template #footer>
-      <RouterLink :to="{ name: 'AccountLogin' }">Back to sign in</RouterLink>
+      <RouterLink :to="{ name: 'AccountLogin' }">{{ $t('common.backToSignIn') }}</RouterLink>
       <button v-if="sent" type="button" class="link-button" @click="sent = ''">
-        Use another address
+        {{ $t('auth.anotherAddress') }}
       </button>
     </template>
   </AccountCard>

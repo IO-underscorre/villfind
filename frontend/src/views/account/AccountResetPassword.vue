@@ -40,21 +40,25 @@ async function submit() {
 </script>
 
 <template>
-  <AccountCard title="Choose a new password">
-    <template #subtitle>Pick something your nemesis will never guess.</template>
+  <AccountCard :title="$t('titles.choosePassword')">
+    <template #subtitle>{{ $t('auth.resetSubtitle') }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
     <!-- A wrong or expired token is reported on the email field -->
     <FormAlert v-if="errors.email" variant="error">
-      {{ errors.email[0] }}
-      <RouterLink :to="{ name: 'AccountForgotPassword' }">Ask for a new link</RouterLink>.
+      <i18n-t keypath="auth.askNewLink">
+        <template #message>{{ errors.email[0] }}</template>
+        <template #link>
+          <RouterLink :to="{ name: 'AccountForgotPassword' }">{{ $t('auth.newLink') }}</RouterLink>
+        </template>
+      </i18n-t>
     </FormAlert>
 
     <form novalidate @submit.prevent="submit">
       <FormField
         id="email"
         v-model="form.email"
-        label="Email"
+        :label="$t('form.email')"
         type="email"
         autocomplete="email"
         required
@@ -62,29 +66,29 @@ async function submit() {
       <FormField
         id="password"
         v-model="form.password"
-        label="New password"
+        :label="$t('auth.newPassword')"
         type="password"
         autocomplete="new-password"
         required
-        hint="8 to 32 characters, with upper and lower case letters, a number and a symbol."
+        :hint="$t('form.passwordHint')"
         :errors="errors.password"
       />
       <FormField
         id="password_confirmation"
         v-model="form.password_confirmation"
-        label="Confirm the new password"
+        :label="$t('auth.confirmNewPassword')"
         type="password"
         autocomplete="new-password"
         required
       />
 
       <button class="btn btn-primary submit" type="submit" :disabled="busy">
-        {{ busy ? 'Saving…' : 'Save the new password' }}
+        {{ $t(busy ? 'common.saving' : 'auth.saveNewPassword') }}
       </button>
     </form>
 
     <template #footer>
-      <RouterLink :to="{ name: 'AccountLogin' }">Back to sign in</RouterLink>
+      <RouterLink :to="{ name: 'AccountLogin' }">{{ $t('common.backToSignIn') }}</RouterLink>
     </template>
   </AccountCard>
 </template>

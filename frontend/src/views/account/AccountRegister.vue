@@ -43,10 +43,8 @@ async function submit() {
 </script>
 
 <template>
-  <AccountCard title="Create an account">
-    <template #subtitle>
-      Hire villains, keep your conversations with them and review their work.
-    </template>
+  <AccountCard :title="$t('auth.createAccount')">
+    <template #subtitle>{{ $t('auth.registerSubtitle') }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
@@ -54,51 +52,53 @@ async function submit() {
       <FormField
         id="name"
         v-model="form.name"
-        label="Your name"
+        :label="$t('auth.yourName')"
         autocomplete="name"
         required
-        hint="Shown on your reviews and to the villains you contact."
+        :hint="$t('auth.nameHint')"
         :errors="errors.name"
       />
       <FormField
         id="email"
         v-model="form.email"
-        label="Email"
+        :label="$t('form.email')"
         type="email"
         autocomplete="email"
         required
-        hint="For your login and our emails. It is never shown to others."
+        :hint="$t('auth.emailHint')"
         :errors="errors.email"
       />
       <FormField
         id="password"
         v-model="form.password"
-        label="Password"
+        :label="$t('form.password')"
         type="password"
         autocomplete="new-password"
         required
-        hint="8 to 32 characters, with upper and lower case letters, a number and a symbol."
+        :hint="$t('form.passwordHint')"
         :errors="errors.password"
       />
       <FormField
         id="password_confirmation"
         v-model="form.password_confirmation"
-        label="Confirm password"
+        :label="$t('form.confirmPassword')"
         type="password"
         autocomplete="new-password"
         required
       />
 
       <button class="btn btn-primary submit" type="submit" :disabled="busy">
-        {{ busy ? 'Creating your account…' : 'Create my account' }}
+        {{ $t(busy ? 'auth.creatingAccount' : 'auth.createMyAccount') }}
       </button>
     </form>
 
     <template #footer>
-      <span>Already registered?</span>
-      <RouterLink :to="{ name: 'AccountLogin' }">Sign in</RouterLink>
-      <span>· A villain yourself?</span>
-      <RouterLink :to="{ name: 'AccountRegisterVillain' }">Create your villain</RouterLink>
+      <span>{{ $t('auth.alreadyRegistered') }}</span>
+      <RouterLink :to="{ name: 'AccountLogin' }">{{ $t('common.signIn') }}</RouterLink>
+      <span>{{ $t('auth.villainYourself') }}</span>
+      <RouterLink :to="{ name: 'AccountRegisterVillain' }">{{
+        $t('auth.createYourVillain')
+      }}</RouterLink>
     </template>
   </AccountCard>
 </template>

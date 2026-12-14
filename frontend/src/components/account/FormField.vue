@@ -44,7 +44,7 @@ const describedBy = computed(() =>
         v-if="isPassword"
         type="button"
         class="reveal"
-        :aria-label="revealed ? 'Hide password' : 'Show password'"
+        :aria-label="$t(revealed ? 'form.hidePassword' : 'form.showPassword')"
         :aria-pressed="revealed"
         @click="revealed = !revealed"
       >

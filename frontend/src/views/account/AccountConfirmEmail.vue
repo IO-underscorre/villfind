@@ -34,34 +34,37 @@ onMounted(async () => {
 </script>
 
 <template>
-  <AccountCard title="New email address">
+  <AccountCard :title="$t('titles.newEmail')">
     <div v-if="state === 'pending'" class="pending">
       <AppLoader />
-      <p>Checking your link…</p>
+      <p>{{ $t('auth.checkingLink') }}</p>
     </div>
 
     <template v-else-if="state === 'changed'">
       <FormAlert variant="success">
-        Done: your account now uses this address. Sign in with it from now on.
+        {{ $t('auth.emailChanged') }}
       </FormAlert>
       <RouterLink
         v-if="auth.isAuthenticated"
         class="btn btn-primary"
         :to="{ name: 'AccountSettings' }"
       >
-        Back to my settings
+        {{ $t('auth.backToSettings') }}
       </RouterLink>
-      <RouterLink v-else class="btn btn-primary" :to="{ name: 'AccountLogin' }">Sign in</RouterLink>
+      <RouterLink v-else class="btn btn-primary" :to="{ name: 'AccountLogin' }">{{
+        $t('common.signIn')
+      }}</RouterLink>
     </template>
 
     <template v-else>
       <FormAlert variant="error">
         <template v-if="state === 'invalid'">
-          This link has expired or is no longer valid. Links last 60 minutes, work once, and stop
-          working when you ask for another address or cancel the change.
-          <template v-if="auth.isAuthenticated">
-            Your account uses <strong>{{ auth.user.email }}</strong>.
-          </template>
+          {{ $t('auth.changeLinkInvalid') }}
+          <i18n-t v-if="auth.isAuthenticated" keypath="auth.accountUses">
+            <template #email>
+              <strong>{{ auth.user.email }}</strong>
+            </template>
+          </i18n-t>
         </template>
         <template v-else>{{ failure }}</template>
       </FormAlert>
@@ -71,14 +74,15 @@ onMounted(async () => {
         class="btn btn-secondary"
         :to="{ name: 'AccountSettings' }"
       >
-        Try again from my settings
+        {{ $t('auth.tryAgainFromSettings') }}
       </RouterLink>
-      <p v-else class="hint">
-        <RouterLink :to="{ name: 'AccountLogin', query: { redirect: '/account/settings' } }"
-          >Sign in</RouterLink
-        >
-        with your current address to try again.
-      </p>
+      <i18n-t v-else keypath="auth.signInToRetry" tag="p" class="hint">
+        <template #signIn>
+          <RouterLink :to="{ name: 'AccountLogin', query: { redirect: '/account/settings' } }">{{
+            $t('common.signIn')
+          }}</RouterLink>
+        </template>
+      </i18n-t>
     </template>
   </AccountCard>
 </template>

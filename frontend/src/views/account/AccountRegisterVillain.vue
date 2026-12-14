@@ -70,10 +70,8 @@ async function submit() {
 </script>
 
 <template>
-  <AccountCard title="Become a villain" wide>
-    <template #subtitle>
-      Create your account and your villain profile. Clients will find you by universe and skills.
-    </template>
+  <AccountCard :title="$t('titles.becomeVillain')" wide>
+    <template #subtitle>{{ $t('auth.villainSubtitle') }}</template>
 
     <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
 
@@ -82,20 +80,20 @@ async function submit() {
         <FormField
           id="name"
           v-model="form.name"
-          label="Villain name"
+          :label="$t('auth.villainName')"
           autocomplete="nickname"
           required
-          hint="How clients will see you, at least 3 characters."
+          :hint="$t('auth.villainNameHint')"
           :errors="errors.name"
         />
         <FormField
           id="email"
           v-model="form.email"
-          label="Email"
+          :label="$t('form.email')"
           type="email"
           autocomplete="email"
           required
-          hint="For your login and our emails. It is never shown to clients."
+          :hint="$t('auth.villainEmailHint')"
           :errors="errors.email"
         />
       </div>
@@ -103,13 +101,13 @@ async function submit() {
       <SelectField
         id="universe"
         v-model="form.universe_id"
-        label="Universe"
+        :label="$t('auth.universe')"
         required
         :disabled="loadingOptions"
         :errors="errors.universe_id"
       >
         <option value="" disabled>
-          {{ loadingOptions ? 'Loading universes…' : 'Choose your universe' }}
+          {{ $t(loadingOptions ? 'auth.loadingUniverses' : 'auth.chooseUniverse') }}
         </option>
         <option v-for="universe in universes" :key="universe.id" :value="universe.id">
           {{ universe.name }}
@@ -119,10 +117,10 @@ async function submit() {
       <ChipPicker
         id="skills"
         v-model="form.skills"
-        legend="Skills"
+        :legend="$t('auth.skills')"
         :options="skills"
         :loading="loadingOptions"
-        placeholder="Search a skill: teleportation, mind control…"
+        :placeholder="$t('auth.skillsPlaceholder')"
         :errors="skillErrors"
       />
 
@@ -130,17 +128,17 @@ async function submit() {
         <FormField
           id="password"
           v-model="form.password"
-          label="Password"
+          :label="$t('form.password')"
           type="password"
           autocomplete="new-password"
           required
-          hint="8 to 32 characters, with upper and lower case letters, a number and a symbol."
+          :hint="$t('form.passwordHint')"
           :errors="errors.password"
         />
         <FormField
           id="password_confirmation"
           v-model="form.password_confirmation"
-          label="Confirm password"
+          :label="$t('form.confirmPassword')"
           type="password"
           autocomplete="new-password"
           required
@@ -148,15 +146,15 @@ async function submit() {
       </div>
 
       <button class="btn btn-primary submit" type="submit" :disabled="busy || loadingOptions">
-        {{ busy ? 'Creating your villain…' : 'Create my villain' }}
+        {{ $t(busy ? 'auth.creatingVillain' : 'auth.createMyVillain') }}
       </button>
     </form>
 
     <template #footer>
-      <span>Already one of us?</span>
-      <RouterLink :to="{ name: 'AccountLogin' }">Sign in</RouterLink>
-      <span>· Only hiring?</span>
-      <RouterLink :to="{ name: 'AccountRegister' }">Create an account</RouterLink>
+      <span>{{ $t('auth.alreadyOneOfUs') }}</span>
+      <RouterLink :to="{ name: 'AccountLogin' }">{{ $t('common.signIn') }}</RouterLink>
+      <span>{{ $t('auth.onlyHiring') }}</span>
+      <RouterLink :to="{ name: 'AccountRegister' }">{{ $t('auth.createAccount') }}</RouterLink>
     </template>
   </AccountCard>
 </template>
