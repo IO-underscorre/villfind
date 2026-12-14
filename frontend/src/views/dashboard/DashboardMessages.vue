@@ -10,7 +10,8 @@ import DashboardPagination from '@/components/dashboard/DashboardPagination.vue'
 import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
 
 /**
- * The messages clients sent through the villain's contact form, newest first.
+ * The one-off messages visitors sent through the villain's contact form,
+ * newest first. Clients with an account write in conversations instead.
  */
 const route = useRoute();
 
@@ -41,7 +42,7 @@ watch(
 <template>
   <DashboardPage title="Messages">
     <template #description>
-      What clients sent you from your public profile.
+      What visitors without an account sent you from your public profile.
       <template v-if="meta?.total">{{ meta.total }} in all.</template>
     </template>
 

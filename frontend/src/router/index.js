@@ -128,6 +128,18 @@ const router = createRouter({
           meta: { title: 'Message', requiresVillain: true, section: 'DashboardMessages' },
         },
         {
+          path: 'conversations',
+          name: 'DashboardConversations',
+          component: () => import('@/views/dashboard/DashboardConversations.vue'),
+          meta: { title: 'Conversations', requiresVillain: true },
+        },
+        {
+          path: 'conversations/:id(\\d+)',
+          name: 'DashboardConversation',
+          component: () => import('@/views/dashboard/DashboardConversation.vue'),
+          meta: { title: 'Conversation', requiresVillain: true, section: 'DashboardConversations' },
+        },
+        {
           path: 'reviews',
           name: 'DashboardReviews',
           component: () => import('@/views/dashboard/DashboardReviews.vue'),

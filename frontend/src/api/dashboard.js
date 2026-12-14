@@ -35,6 +35,12 @@ export const dashboardApi = {
   message: (id) => sessionApi.get(`/api/dashboard/messages/${id}`),
   deleteMessage: (id) => sessionApi.delete(`/api/dashboard/messages/${id}`),
 
+  conversations: (page = 1) => sessionApi.get('/api/dashboard/conversations', { params: { page } }),
+  // The conversation with its messages; the client's count as read
+  conversation: (id) => sessionApi.get(`/api/dashboard/conversations/${id}`),
+  replyToConversation: (id, body) =>
+    sessionApi.post(`/api/dashboard/conversations/${id}/messages`, { body }),
+
   reviews: (page = 1) => sessionApi.get('/api/dashboard/reviews', { params: { page } }),
 
   statistics: () => sessionApi.get('/api/dashboard/statistics'),

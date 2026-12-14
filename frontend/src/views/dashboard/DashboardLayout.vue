@@ -15,6 +15,7 @@ const route = useRoute();
 const sections = [
   { name: 'Dashboard', label: 'Overview', icon: 'fa-solid fa-gauge' },
   { name: 'DashboardVillain', label: 'My villain', icon: 'fa-solid fa-mask' },
+  { name: 'DashboardConversations', label: 'Conversations', icon: 'fa-solid fa-comments' },
   { name: 'DashboardMessages', label: 'Messages', icon: 'fa-solid fa-envelope' },
   { name: 'DashboardReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
   { name: 'DashboardStatistics', label: 'Statistics', icon: 'fa-solid fa-chart-column' },
