@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { counterpartName } from '@/api/conversations';
 import { dashboardApi } from '@/api/dashboard';
 import { errorMessage } from '@/api/session';
@@ -14,13 +15,14 @@ import DashboardPanel from '@/components/dashboard/DashboardPanel.vue';
  * One conversation with a client: its messages and a box to reply. Opening
  * it marks the client's messages as read.
  */
+const { t } = useI18n();
 const route = useRoute();
 
 const conversation = ref(null);
 const failure = ref('');
 
 const title = computed(() =>
-  conversation.value ? counterpartName(conversation.value, 'villain') : 'Conversation',
+  conversation.value ? counterpartName(conversation.value, 'villain') : t('conversations.title'),
 );
 
 watch(
@@ -33,7 +35,7 @@ watch(
       conversation.value = (await dashboardApi.conversation(id)).data.data;
     } catch (error) {
       failure.value =
-        error.response?.status === 404 ? 'This conversation does not exist.' : errorMessage(error);
+        error.response?.status === 404 ? t('conversations.doesNotExist') : errorMessage(error);
     }
   },
   { immediate: true },
@@ -46,7 +48,8 @@ const send = (body) => dashboardApi.replyToConversation(conversation.value.id, b
   <DashboardPage :title="title">
     <template #actions>
       <RouterLink :to="{ name: 'DashboardConversations' }" class="btn btn-ghost">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All conversations
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        {{ $t('conversations.all') }}
       </RouterLink>
     </template>
 

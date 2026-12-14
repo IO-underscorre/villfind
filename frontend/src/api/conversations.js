@@ -1,4 +1,5 @@
 import { sessionApi } from '@/api/session';
+import { i18n } from '@/i18n';
 
 /**
  * The signed-in account's conversations with villains, as their client
@@ -22,8 +23,8 @@ export const conversationsApi = {
  */
 export const counterpartName = (conversation, side) =>
   side === 'client'
-    ? (conversation.villain?.name ?? 'A villain no longer on Villfind')
-    : (conversation.client?.name ?? 'Former client');
+    ? (conversation.villain?.name ?? i18n.global.t('conversations.villainGone'))
+    : (conversation.client?.name ?? i18n.global.t('common.formerClient'));
 
 /**
  * Whether a message was written by the side that is looking.

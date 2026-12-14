@@ -41,17 +41,15 @@ watch(
 </script>
 
 <template>
-  <DashboardPage title="Conversations">
-    <template #description>
-      Clients with an account write to you here, and read your replies.
-    </template>
+  <DashboardPage :title="$t('titles.conversations')">
+    <template #description>{{ $t('conversations.dashboardDescription') }}</template>
 
     <AppLoader v-if="loading && !meta" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
     <DashboardPanel v-else-if="!conversations.length">
       <p class="empty">
         <i class="fa-regular fa-comments" aria-hidden="true"></i>
-        No conversations yet. Clients start them from your public profile.
+        {{ $t('conversations.dashboardEmpty') }}
       </p>
     </DashboardPanel>
     <template v-else>

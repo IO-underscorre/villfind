@@ -71,7 +71,9 @@ scrollToLatest();
         :class="{ mine: isMine(message, side) }"
       >
         <span class="sender">
-          {{ isMine(message, side) ? 'You' : counterpartName(conversation, side) }}
+          {{
+            isMine(message, side) ? $t('conversations.you') : counterpartName(conversation, side)
+          }}
         </span>
         <p class="body">{{ message.body }}</p>
         <time :datetime="message.sent_at">{{ formatDate(message.sent_at, true) }}</time>
@@ -80,9 +82,7 @@ scrollToLatest();
 
     <FormAlert v-if="!conversation.open" variant="info">
       {{
-        side === 'client'
-          ? 'This villain is no longer on Villfind: you can read the conversation, not reply.'
-          : 'This client deleted their account: you can read the conversation, not reply.'
+        $t(side === 'client' ? 'conversations.closedForClient' : 'conversations.closedForVillain')
       }}
     </FormAlert>
 
@@ -90,20 +90,20 @@ scrollToLatest();
       <FormAlert v-if="failure" variant="error">{{ failure }}</FormAlert>
       <textarea
         v-model="body"
-        aria-label="Your reply"
+        :aria-label="$t('conversations.yourReply')"
         rows="4"
         maxlength="2000"
-        placeholder="Write your reply"
+        :placeholder="$t('conversations.replyPlaceholder')"
         :aria-invalid="Boolean(errors.body)"
         @keydown.ctrl.enter="reply"
       ></textarea>
       <small v-if="errors.body" class="error-message">{{ errors.body[0] }}</small>
       <div class="actions">
         <span class="hint">{{
-          side === 'client' ? 'The villain gets an email.' : 'The client gets an email.'
+          $t(side === 'client' ? 'conversations.villainGetsEmail' : 'conversations.clientGetsEmail')
         }}</span>
         <button type="submit" class="btn btn-primary" :disabled="sending || !body.trim()">
-          {{ sending ? 'Sending…' : 'Send' }}
+          {{ $t(sending ? 'common.sending' : 'conversations.send') }}
         </button>
       </div>
     </form>

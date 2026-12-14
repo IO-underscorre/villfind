@@ -330,5 +330,29 @@
       "submit": "Delete my account for good",
       "keep": "Keep it"
     }
+  },
+  "conversations": {
+    "title": "Conversation",
+    "villainGone": "A villain no longer on Villfind",
+    "unread": "{n} new",
+    "you": "You",
+    "youPrefix": "You: ",
+    "closedForClient": "This villain is no longer on Villfind: you can read the conversation, not reply.",
+    "closedForVillain": "This client deleted their account: you can read the conversation, not reply.",
+    "yourReply": "Your reply",
+    "replyPlaceholder": "Write your reply",
+    "villainGetsEmail": "The villain gets an email.",
+    "clientGetsEmail": "The client gets an email.",
+    "send": "Send",
+    "accountSubtitle": "Your conversations with the villains you wrote to.",
+    "accountEmpty": "No conversations yet. Write to a villain from its page: {link}.",
+    "findOne": "find one",
+    "notFoundTitle": "Conversation not found",
+    "notFoundMessage": "This conversation does not exist or is not yours.",
+    "villainProfile": "See the villain's profile",
+    "all": "All conversations",
+    "dashboardDescription": "Clients with an account write to you here, and read your replies.",
+    "dashboardEmpty": "No conversations yet. Clients start them from your public profile.",
+    "doesNotExist": "This conversation does not exist."
   }
 }

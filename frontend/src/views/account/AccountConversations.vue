@@ -39,15 +39,23 @@ watch(
 </script>
 
 <template>
-  <AccountCard title="Conversations" wide>
-    <template #subtitle>Your conversations with the villains you wrote to.</template>
+  <AccountCard :title="$t('titles.conversations')" wide>
+    <template #subtitle>{{ $t('conversations.accountSubtitle') }}</template>
 
     <AppLoader v-if="loading && !meta" />
     <FormAlert v-else-if="failure" variant="error">{{ failure }}</FormAlert>
-    <p v-else-if="!conversations.length" class="empty">
-      No conversations yet. Write to a villain from its page:
-      <RouterLink :to="{ name: 'AdvancedResearch' }">find one</RouterLink>.
-    </p>
+    <i18n-t
+      v-else-if="!conversations.length"
+      keypath="conversations.accountEmpty"
+      tag="p"
+      class="empty"
+    >
+      <template #link>
+        <RouterLink :to="{ name: 'AdvancedResearch' }">{{
+          $t('conversations.findOne')
+        }}</RouterLink>
+      </template>
+    </i18n-t>
     <template v-else>
       <ConversationList
         :conversations="conversations"
@@ -60,7 +68,8 @@ watch(
 
     <template #footer>
       <RouterLink :to="{ name: 'AccountHome' }">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to my account
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        {{ $t('settings.backToAccount') }}
       </RouterLink>
     </template>
   </AccountCard>

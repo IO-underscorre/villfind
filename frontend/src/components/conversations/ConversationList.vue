@@ -26,14 +26,17 @@ defineProps({
       >
         <div class="item-head">
           <strong>{{ counterpartName(conversation, side) }}</strong>
-          <span v-if="conversation.unread" class="badge"> {{ conversation.unread }} new </span>
+          <span v-if="conversation.unread" class="badge">
+            {{ $t('conversations.unread', conversation.unread) }}
+          </span>
           <time :datetime="conversation.last_message_at">
             {{ formatDate(conversation.last_message_at, true) }}
           </time>
         </div>
         <p v-if="conversation.last_message" class="excerpt">
-          <template v-if="isMine(conversation.last_message, side)">You: </template
-          >{{ conversation.last_message.body }}
+          <template v-if="isMine(conversation.last_message, side)">{{
+            $t('conversations.youPrefix')
+          }}</template>{{ conversation.last_message.body }}
         </p>
       </RouterLink>
     </li>

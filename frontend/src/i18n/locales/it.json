@@ -330,5 +330,29 @@
       "submit": "Elimina il mio account per sempre",
       "keep": "Tienilo"
     }
+  },
+  "conversations": {
+    "title": "Conversazione",
+    "villainGone": "Un villain non più su Villfind",
+    "unread": "{n} nuovi | {n} nuovo | {n} nuovi",
+    "you": "Tu",
+    "youPrefix": "Tu: ",
+    "closedForClient": "Questo villain non è più su Villfind: puoi leggere la conversazione, non rispondere.",
+    "closedForVillain": "Questo cliente ha eliminato il suo account: puoi leggere la conversazione, non rispondere.",
+    "yourReply": "La tua risposta",
+    "replyPlaceholder": "Scrivi la tua risposta",
+    "villainGetsEmail": "Il villain riceve una email.",
+    "clientGetsEmail": "Il cliente riceve una email.",
+    "send": "Invia",
+    "accountSubtitle": "Le tue conversazioni con i villain a cui hai scritto.",
+    "accountEmpty": "Ancora nessuna conversazione. Scrivi a un villain dalla sua pagina: {link}.",
+    "findOne": "trovane uno",
+    "notFoundTitle": "Conversazione non trovata",
+    "notFoundMessage": "Questa conversazione non esiste o non è tua.",
+    "villainProfile": "Vedi il profilo del villain",
+    "all": "Tutte le conversazioni",
+    "dashboardDescription": "I clienti con un account ti scrivono qui, e leggono le tue risposte.",
+    "dashboardEmpty": "Ancora nessuna conversazione. I clienti le iniziano dal tuo profilo pubblico.",
+    "doesNotExist": "Questa conversazione non esiste."
   }
 }

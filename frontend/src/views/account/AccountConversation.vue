@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { conversationsApi, counterpartName } from '@/api/conversations';
 import { errorMessage } from '@/api/session';
 import AccountCard from '@/components/account/AccountCard.vue';
@@ -13,6 +14,7 @@ import NotFound from '@/views/NotFound.vue';
  * One of the account's conversations with a villain: its messages and a box
  * to reply. Opening it marks the villain's replies as read.
  */
+const { t } = useI18n();
 const route = useRoute();
 
 const conversation = ref(null);
@@ -21,7 +23,7 @@ const state = ref('loading');
 const failure = ref('');
 
 const title = computed(() =>
-  conversation.value ? counterpartName(conversation.value, 'client') : 'Conversation',
+  conversation.value ? counterpartName(conversation.value, 'client') : t('conversations.title'),
 );
 
 watch(
@@ -46,13 +48,13 @@ const send = (body) => conversationsApi.reply(conversation.value.id, body);
 <template>
   <NotFound
     v-if="state === 'missing'"
-    title="Conversation not found"
-    message="This conversation does not exist or is not yours."
+    :title="$t('conversations.notFoundTitle')"
+    :message="$t('conversations.notFoundMessage')"
   />
   <AccountCard v-else :title="title" wide>
     <template v-if="conversation?.villain" #subtitle>
       <RouterLink :to="{ name: 'VillainDetail', params: { slug: conversation.villain.slug } }">
-        See the villain's profile
+        {{ $t('conversations.villainProfile') }}
       </RouterLink>
     </template>
 
@@ -62,7 +64,8 @@ const send = (body) => conversationsApi.reply(conversation.value.id, body);
 
     <template #footer>
       <RouterLink :to="{ name: 'AccountConversations' }">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All conversations
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        {{ $t('conversations.all') }}
       </RouterLink>
     </template>
   </AccountCard>
