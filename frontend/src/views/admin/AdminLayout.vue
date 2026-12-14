@@ -11,6 +11,7 @@ const auth = useAuthStore();
 const sections = [
   { name: 'AdminVillains', label: 'Villains', icon: 'fa-solid fa-mask' },
   { name: 'AdminReviews', label: 'Reviews', icon: 'fa-solid fa-star' },
+  { name: 'AdminSponsorships', label: 'Sponsorships', icon: 'fa-solid fa-crown' },
 ];
 
 const back = {
