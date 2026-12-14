@@ -7,10 +7,8 @@ return [
     | Third Party Services
     |--------------------------------------------------------------------------
     |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
+    | The keys of the outside services. Villfind uses Stripe; the mail services
+    | are Laravel's, ready for MAIL_MAILER (see config/mail.php).
     |
     */
 
@@ -34,9 +32,11 @@ return [
     'stripe' => [
         // The publishable key is public: the API hands it to the checkout page
         'key' => env('STRIPE_KEY'),
+        // The secret key, for the backend only: it can charge and refund
         'secret' => env('STRIPE_SECRET'),
         // Signs the events Stripe sends to /api/stripe/webhook
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        // The currency of the plans' prices and of every charge, lower case
         'currency' => env('STRIPE_CURRENCY', 'eur'),
     ],
 

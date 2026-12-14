@@ -7,9 +7,9 @@ return [
     | Default Mailer
     |--------------------------------------------------------------------------
     |
-    | This option controls the default mailer that is used to send any email
-    | messages sent by your application. Alternative mailers may be setup
-    | and used as needed; however, this mailer will be used by default.
+    | How emails leave: "log" in .env.example writes them to the log, "smtp"
+    | on a server (see docs/DEPLOYMENT.md), "array" in the tests. Every email is
+    | queued (see config/queue.php).
     |
     */
 
@@ -20,16 +20,8 @@ return [
     | Mailer Configurations
     |--------------------------------------------------------------------------
     |
-    | Here you may configure all of the mailers used by your application plus
-    | their respective settings. Several examples have been configured for
-    | you and you are free to add your own as your application requires.
-    |
-    | Laravel supports a variety of mail "transport" drivers to be used while
-    | sending an e-mail. You will specify which one you are using for your
-    | mailers below. You are free to add additional mailers as required.
-    |
-    | Supported: "smtp", "sendmail", "mailgun", "ses",
-    |            "postmark", "log", "array", "failover"
+    | Laravel's mailers. "smtp" takes MAIL_HOST, MAIL_PORT, MAIL_USERNAME,
+    | MAIL_PASSWORD and MAIL_ENCRYPTION; "failover" tries SMTP, then the log.
     |
     */
 
@@ -52,16 +44,10 @@ return [
 
         'mailgun' => [
             'transport' => 'mailgun',
-            // 'client' => [
-            //     'timeout' => 5,
-            // ],
         ],
 
         'postmark' => [
             'transport' => 'postmark',
-            // 'client' => [
-            //     'timeout' => 5,
-            // ],
         ],
 
         'sendmail' => [
@@ -92,9 +78,7 @@ return [
     | Global "From" Address
     |--------------------------------------------------------------------------
     |
-    | You may wish for all e-mails sent by your application to be sent from
-    | the same address. Here, you may specify a name and address that is
-    | used globally for all e-mails that are sent by your application.
+    | The sender of every email: MAIL_FROM_ADDRESS, with APP_NAME as its name.
     |
     */
 
@@ -108,9 +92,9 @@ return [
     | Markdown Mail Settings
     |--------------------------------------------------------------------------
     |
-    | If you are using Markdown based email rendering, you may configure your
-    | theme and component paths here, allowing you to customize the design
-    | of the emails. Or, you may simply stick with the Laravel defaults!
+    | The emails use Laravel's Markdown components, restyled by the "villfind"
+    | theme (resources/views/vendor/mail/html/themes/villfind.css) and the
+    | layout in resources/views/vendor/mail.
     |
     */
 

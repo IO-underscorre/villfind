@@ -12,9 +12,10 @@ return [
     | Stateful Domains
     |--------------------------------------------------------------------------
     |
-    | Requests from the following domains / hosts will receive stateful API
-    | authentication cookies. Typically, these should include your local
-    | and production domains which access your API via a frontend SPA.
+    | The hosts whose requests get the session cookie and CSRF protection of the
+    | SPA's routes. A request whose Origin or Referer is on another host is
+    | treated as stateless, so "auth:sanctum" answers 401 to it.
+    | SANCTUM_STATEFUL_DOMAINS replaces the whole list.
     |
     */
 
@@ -38,10 +39,8 @@ return [
     | Sanctum Guards
     |--------------------------------------------------------------------------
     |
-    | This array contains the authentication guards that will be checked when
-    | Sanctum is trying to authenticate a request. If none of these guards
-    | are able to authenticate the request, Sanctum will use the bearer
-    | token that's present on an incoming request for authentication.
+    | "auth:sanctum" looks for the account in the session of the "web" guard
+    | (config/auth.php).
     |
     */
 
@@ -52,9 +51,8 @@ return [
     | Expiration Minutes
     |--------------------------------------------------------------------------
     |
-    | This value controls the number of minutes until an issued token will be
-    | considered expired. If this value is null, personal access tokens do
-    | not expire. This won't tweak the lifetime of first-party sessions.
+    | For API tokens, which nothing issues. Sessions last as config/session.php
+    | says.
     |
     */
 
@@ -65,9 +63,10 @@ return [
     | Sanctum Middleware
     |--------------------------------------------------------------------------
     |
-    | When authenticating your first-party SPA with Sanctum you may need to
-    | customize some of the middleware Sanctum uses while processing the
-    | request. You may change the middleware listed below as required.
+    | What Sanctum runs on the SPA's requests: the application's own cookie
+    | encryption and CSRF check (see App\Http\Middleware), and Sanctum's check
+    | that the session's password hash is still current, so changing the
+    | password signs out other sessions.
     |
     */
 

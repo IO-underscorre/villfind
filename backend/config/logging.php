@@ -11,9 +11,10 @@ return [
     | Default Log Channel
     |--------------------------------------------------------------------------
     |
-    | This option defines the default log channel that gets used when writing
-    | messages to the logs. The name specified in this option should match
-    | one of the channels defined in the "channels" configuration array.
+    | Where Log:: writes: "stack", which writes to storage/logs/laravel.log
+    | ("single"). Besides errors, the application logs login lockouts, changes
+    | of the administrator role, a missing Stripe webhook secret, and paid
+    | sponsorships it cannot record (as critical, to refund by hand).
     |
     */
 
@@ -24,9 +25,8 @@ return [
     | Deprecations Log Channel
     |--------------------------------------------------------------------------
     |
-    | This option controls the log channel that should be used to log warnings
-    | regarding deprecated PHP and library features. This allows you to get
-    | your application ready for upcoming major versions of dependencies.
+    | Where PHP and Laravel deprecation warnings go: nowhere by default; set
+    | LOG_DEPRECATIONS_CHANNEL before an upgrade to see them.
     |
     */
 
@@ -40,13 +40,9 @@ return [
     | Log Channels
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the log channels for your application. Out of
-    | the box, Laravel uses the Monolog PHP logging library. This gives
-    | you a variety of powerful log handlers / formatters to utilize.
-    |
-    | Available Drivers: "single", "daily", "slack", "syslog",
-    |                    "errorlog", "monolog",
-    |                    "custom", "stack"
+    | Laravel's channels, set with LOG_CHANNEL and LOG_LEVEL. "daily" keeps one
+    | file a day for 14 days; "stderr" suits a container; "emergency" is used
+    | when the chosen channel itself fails.
     |
     */
 

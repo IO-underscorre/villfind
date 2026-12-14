@@ -29,6 +29,8 @@ $frontendOrigin = (function (string $url): string {
 
 return [
 
+    // The API, the CSRF cookie route, and the media when Laravel serves them
+    // (a web server that serves public/storage itself sends its own headers)
     'paths' => ['api/*', 'sanctum/csrf-cookie', 'storage/*'],
 
     'allowed_methods' => ['*'],
@@ -41,6 +43,7 @@ return [
 
     'exposed_headers' => [],
 
+    // Browsers ask again before every request that needs a preflight
     'max_age' => 0,
 
     'supports_credentials' => $withCredentials,

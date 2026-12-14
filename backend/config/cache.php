@@ -9,9 +9,10 @@ return [
     | Default Cache Store
     |--------------------------------------------------------------------------
     |
-    | This option controls the default cache connection that gets used while
-    | using this caching library. This connection is used when another is
-    | not explicitly specified when executing a given caching function.
+    | The cache holds the rate limiters' counters (the API, logins, messages,
+    | payments) and nothing else. "file" in .env.example: with more than one
+    | server, a shared store ("redis", "database") keeps the limits counting
+    | across them.
     |
     */
 
@@ -22,12 +23,8 @@ return [
     | Cache Stores
     |--------------------------------------------------------------------------
     |
-    | Here you may define all of the cache "stores" for your application as
-    | well as their drivers. You may even define multiple stores for the
-    | same cache driver to group types of items stored in your caches.
-    |
-    | Supported drivers: "apc", "array", "database", "file",
-    |         "memcached", "redis", "dynamodb", "octane", "null"
+    | Laravel's stores. "array" lives for one request (the tests); "database"
+    | needs a cache table, which no migration creates.
     |
     */
 
@@ -62,7 +59,6 @@ return [
                 env('MEMCACHED_PASSWORD'),
             ],
             'options' => [
-                // Memcached::OPT_CONNECT_TIMEOUT => 2000,
             ],
             'servers' => [
                 [
@@ -99,9 +95,7 @@ return [
     | Cache Key Prefix
     |--------------------------------------------------------------------------
     |
-    | When utilizing the APC, database, memcached, Redis, or DynamoDB cache
-    | stores there might be other applications using the same cache. For
-    | that reason, you may prefix every cache key to avoid collisions.
+    | Keeps the keys of two applications apart when they share a store.
     |
     */
 
@@ -112,9 +106,8 @@ return [
     | Serializable Classes
     |--------------------------------------------------------------------------
     |
-    | This value determines the classes that can be unserialized from cache
-    | storage. By default, no PHP classes will be unserialized from your
-    | cache to prevent gadget chain attacks if your APP_KEY is leaked.
+    | No class may be unserialized from the cache: only plain values are cached,
+    | and a forged entry cannot build objects.
     |
     */
 

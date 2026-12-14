@@ -7,9 +7,8 @@ return [
     | Default Filesystem Disk
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the default filesystem disk that should be used
-    | by the framework. The "local" disk, as well as a variety of cloud
-    | based disks are available to your application. Just store away!
+    | The disk of Storage:: calls that name none. The application names its disk
+    | every time (see "Media Disk").
     |
     */
 
@@ -34,11 +33,10 @@ return [
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
-    | Here you may configure as many filesystem "disks" as you wish, and you
-    | may even configure multiple disks of the same driver. Defaults have
-    | been set up for each driver as an example of the required values.
-    |
-    | Supported Drivers: "local", "ftp", "sftp", "s3"
+    | - local: storage/app, private;
+    | - public: storage/app/public, served under APP_URL/storage through the
+    |   link below;
+    | - s3: an S3-compatible bucket, set with the AWS_* settings.
     |
     */
 
@@ -77,9 +75,8 @@ return [
     | Symbolic Links
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
+    | "php artisan storage:link" links public/storage to storage/app/public,
+    | so the web server serves the public disk's files.
     |
     */
 

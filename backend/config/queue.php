@@ -7,9 +7,10 @@ return [
     | Default Queue Connection Name
     |--------------------------------------------------------------------------
     |
-    | Laravel's queue API supports an assortment of back-ends via a single
-    | API, giving you convenient access to each back-end using the same
-    | syntax for every one. Here you may define a default connection.
+    | Every email is a queued job. "database" in .env.example: the jobs wait in
+    | the jobs table until "php artisan queue:work" sends them, so a slow mail
+    | server never slows down an answer. "sync" sends them at once, during the
+    | request (the tests).
     |
     */
 
@@ -20,11 +21,8 @@ return [
     | Queue Connections
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the connection information for each server that
-    | is used by your application. A default configuration has been added
-    | for each back-end shipped with Laravel. You are free to add more.
-    |
-    | Drivers: "sync", "database", "beanstalkd", "sqs", "redis", "null"
+    | Laravel's connections. A job taking longer than retry_after seconds is
+    | run again, so it is kept above the mail server's timeout.
     |
     */
 
@@ -80,9 +78,8 @@ return [
     | Failed Queue Jobs
     |--------------------------------------------------------------------------
     |
-    | These options configure the behavior of failed queue job logging so you
-    | can control which database and table are used to store the jobs that
-    | have failed. You may change them to any database / table you wish.
+    | Jobs that used up their tries go to the failed_jobs table, to look at or
+    | retry with "php artisan queue:failed" and "queue:retry".
     |
     */
 

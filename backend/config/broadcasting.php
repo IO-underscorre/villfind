@@ -7,11 +7,10 @@ return [
     | Default Broadcaster
     |--------------------------------------------------------------------------
     |
-    | This option controls the default broadcaster that will be used by the
-    | framework when an event needs to be broadcast. You may set this to
-    | any of the connections defined in the "connections" array below.
-    |
-    | Supported: "pusher", "ably", "redis", "log", "null"
+    | Villfind broadcasts no events: BROADCAST_DRIVER is "log" in .env.example,
+    | and App\Providers\BroadcastServiceProvider is not registered. The
+    | connections below are Laravel's, kept for when the site needs real-time
+    | updates.
     |
     */
 
@@ -22,9 +21,8 @@ return [
     | Broadcast Connections
     |--------------------------------------------------------------------------
     |
-    | Here you may define all of the broadcast connections that will be used
-    | to broadcast events to other systems or over websockets. Samples of
-    | each available type of connection are provided inside this array.
+    | Laravel's drivers. "pusher" and "ably" are hosted services; "log" writes
+    | the events to the log; "null" drops them.
     |
     */
 
