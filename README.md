@@ -63,7 +63,8 @@ run with `npm run test:web` (Vitest, in `frontend/tests/`), or keep running on e
 `npm run test:watch -w frontend`.
 
 Test data: the seeders create one verified user per villain (`test1@test` / `test1`, …,
-`test49@test` / `test49`). They sign in on <http://localhost:5174/account/login>. Villain
+`test49@test` / `test49`). They sign in on <http://localhost:5174/account/login>.
+`php backend/artisan villfind:admin test1@test` makes one of them an administrator. Villain
 images live in `backend/database/data/images/` and
 the seeder copies them to the public storage.
 
@@ -169,7 +170,7 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      both record a payment once, by its id. Payments that arrive later (bank debits) are
      recorded when the money does, and a payment whose plan or villain is gone is logged
      for a refund by hand. The order keeps the amount paid.
-7. **User roles**: capabilities rather than exclusive roles, checked by the backend (policies
+7. **User roles** ✅ capabilities rather than exclusive roles, checked by the backend (policies
    and middleware) and by the route guards:
    - visitors, not registered: browse the showcase and contact the villains through the
      anonymous form;
@@ -197,8 +198,16 @@ kept working until the dashboard replaced it; now Blade renders only the emails.
      on both sides, and an email to the other side for each message (10 a minute per account).
      Visitors keep the one-off contact form. A conversation stays readable when either side is
      gone, without a reply box.
-   - Admin area (`/admin`): hide and restore villains, remove reviews, list sponsorships,
-     grant and revoke the administrator role.
+   - ✅ Admin area (213 backend tests, 77 front-end tests): `/admin`, for verified
+     administrators (`is_admin`, the `admin` gate and the `requiresAdmin` route guard).
+     - Villains: every villain with its owner, hidden or restored by an administrator. The owner
+       of a hidden villain keeps the account but can neither run it nor create another one; a
+       villain its owner deleted is never brought back.
+     - Reviews removed for good; sponsorship orders listed with what they earned (refunds stay
+       in Stripe); accounts listed to grant or revoke the role, never one's own, each change
+       logged.
+     - The first administrator is made on the server with `php artisan villfind:admin <email>`
+       ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#administrators)).
 8. **Themes** ✅ light, dark and automatic (follows the system's `prefers-color-scheme`), chosen
    from the navbar and remembered on the device. The colours are CSS custom properties with
    semantic names (`frontend/src/assets/style/generals/_theme.scss`), so the theme changes

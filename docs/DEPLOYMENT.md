@@ -123,7 +123,7 @@ Backend:
 
 ### Emails
 
-Verification, password reset and contact emails are queued (`QUEUE_CONNECTION=database`).
+Verification, password reset, contact and conversation emails are queued (`QUEUE_CONNECTION=database`).
 Keep a worker running with a process manager (systemd, Supervisor):
 
 ```bash
@@ -159,6 +159,18 @@ whose customer did not come back to the dashboard, and the ones that arrive late
 debits). A paid sponsorship that cannot be recorded (its plan or villain gone) is logged as
 critical: refund it from the Stripe dashboard.
 
+### Administrators
+
+Administrators moderate villains and reviews and follow sponsorships from `/admin`. Make the
+first one on the server, from an account that already exists and has confirmed its address:
+
+```bash
+php artisan villfind:admin owner@example.com
+```
+
+The others are made from the admin area. `--revoke` takes the role away, for when no
+administrator is left to do it from there.
+
 ## Checklist
 
 - [ ] HTTPS on every host, `SESSION_SECURE_COOKIE=true`
@@ -167,4 +179,5 @@ critical: refund it from the Stripe dashboard.
 - [ ] `TRUSTED_PROXIES` set if a proxy is in front of Laravel
 - [ ] Queue worker running, mail provider and DNS records in place
 - [ ] Stripe live keys set and the webhook endpoint added, with its secret
+- [ ] First administrator made with `php artisan villfind:admin`
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, caches rebuilt
