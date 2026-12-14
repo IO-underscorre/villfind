@@ -14,9 +14,11 @@ class View extends Model
     use HasFactory;
 
     /**
+     * Set by PageController::villainBySlug(), never from a request.
+     *
      * @var array<int, string>
      */
-    protected $fillable = ['page_name', 'view_count', 'villain_id'];
+    protected $fillable = ['villain_id', 'visitor_ip'];
 
     /**
      * The villain whose page was visited.
