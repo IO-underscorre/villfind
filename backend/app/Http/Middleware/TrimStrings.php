@@ -4,10 +4,13 @@ namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\TrimStrings as Middleware;
 
+/**
+ * Trims the spaces around every input string.
+ */
 class TrimStrings extends Middleware
 {
     /**
-     * The names of the attributes that should not be trimmed.
+     * Passwords are kept exactly as typed: a space is part of a password.
      *
      * @var array<int, string>
      */

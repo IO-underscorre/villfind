@@ -14,6 +14,10 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SetLocale
 {
+    /**
+     * Sets the application's language for the request, and names it in the
+     * answer's Content-Language header.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         App::setLocale($request->getPreferredLanguage(config('app.supported_locales')));

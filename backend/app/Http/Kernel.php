@@ -29,17 +29,19 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
+/**
+ * The middleware every request goes through, and the groups and aliases the
+ * routes use.
+ */
 class Kernel extends HttpKernel
 {
     /**
-     * The application's global HTTP middleware stack.
-     *
-     * These middleware are run during every request to your application.
+     * Run on every request. TrustHosts is not among them, so requests are not
+     * filtered by their Host header.
      *
      * @var array<int, class-string|string>
      */
     protected $middleware = [
-        // \App\Http\Middleware\TrustHosts::class,
         TrustProxies::class,
         HandleCors::class,
         PreventRequestsDuringMaintenance::class,
@@ -49,7 +51,12 @@ class Kernel extends HttpKernel
     ];
 
     /**
-     * The application's route middleware groups.
+     * - web: routes/web.php, whose only route leads to the front end;
+     * - api: every route of routes/api.php: JSON answers in the requested
+     *   language, within the "api" rate limit;
+     * - spa: the session API, inside the api group. Only these routes get the
+     *   session cookie and CSRF protection: the public API stays stateless, so
+     *   the showcase can call it from any origin without cookies.
      *
      * @var array<string, array<int, class-string|string>>
      */
@@ -70,9 +77,6 @@ class Kernel extends HttpKernel
             SubstituteBindings::class,
         ],
 
-        // The SPA's session API, inside the api group. Only these routes get the
-        // session cookie and CSRF protection: the public API stays stateless,
-        // so the showcase can keep calling it from any origin without cookies.
         'spa' => [
             EnsureFrontendRequestsAreStateful::class,
             RequireFrontendSession::class,
@@ -80,9 +84,8 @@ class Kernel extends HttpKernel
     ];
 
     /**
-     * The application's middleware aliases.
-     *
-     * Aliases may be used to conveniently assign middleware to routes and groups.
+     * The names the routes use: "villain" needs an account with a villain,
+     * "verified" a verified address, "can:admin" an administrator.
      *
      * @var array<string, class-string|string>
      */

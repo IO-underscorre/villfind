@@ -7,10 +7,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Keeps signed-in accounts out of the guest routes ("guest"): login,
+ * registration and the password reset.
+ */
 class RedirectIfAuthenticated
 {
     /**
-     * Handle an incoming request.
+     * Answers 409 to a signed-in account, a status the front end can act on,
+     * instead of Laravel's redirect to a page.
      *
      * @param  Closure(Request): (Response)  $next
      */
@@ -20,7 +25,6 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                // The front end gets a status it can act on, not a redirect
                 return response()->json(['message' => __('Already authenticated.')], Response::HTTP_CONFLICT);
             }
         }

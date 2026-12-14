@@ -18,6 +18,10 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureUserHasVillain
 {
+    /**
+     * Answers 403 with reason "villain-hidden" or 404 with reason
+     * "no-villain", or lets the request through.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()?->villainHiddenByAdmin()) {

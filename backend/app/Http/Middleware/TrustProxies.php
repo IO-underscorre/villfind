@@ -5,17 +5,24 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
 use Illuminate\Http\Request;
 
+/**
+ * Believes the X-Forwarded-* headers of the reverse proxies listed in
+ * TRUSTED_PROXIES only, so the client's IP (for the rate limits and the
+ * profile views) and the HTTPS scheme come through them and cannot be forged
+ * by anyone else.
+ */
 class TrustProxies extends Middleware
 {
     /**
-     * The trusted proxies for this application.
+     * Unused: proxies() reads the setting instead.
      *
      * @var array<int, string>|string|null
      */
     protected $proxies;
 
     /**
-     * The proxies of config/app.php (TRUSTED_PROXIES).
+     * The proxies of app.trusted_proxies (TRUSTED_PROXIES): a comma separated
+     * list of addresses, "*" for any, or none.
      *
      * @return array<int, string>|string|null
      */
@@ -31,7 +38,7 @@ class TrustProxies extends Middleware
     }
 
     /**
-     * The headers that should be used to detect proxies.
+     * The forwarded headers believed from a trusted proxy.
      *
      * @var int
      */

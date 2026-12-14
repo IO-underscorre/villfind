@@ -6,6 +6,9 @@ use App\Support\FrontendUrl;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 
+/**
+ * Lets only signed-in accounts through ("auth:sanctum" in the routes).
+ */
 class Authenticate extends Middleware
 {
     /**
