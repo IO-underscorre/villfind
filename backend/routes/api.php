@@ -119,6 +119,8 @@ Route::middleware('spa')->name('api.')->group(function () {
                 Route::post('{villain}/hide', 'hide')->whereNumber('villain')->name('hide');
                 Route::post('{villain}/restore', 'restore')->whereNumber('villain')->name('restore');
             });
+
+            Route::apiResource('reviews', Admin\ReviewController::class)->only(['index', 'destroy'])->whereNumber('review');
         });
 
         // The dashboard: a verified account managing its villain. Pages about
