@@ -63,10 +63,10 @@ const serviceFilter = useTemplateRef('serviceFilter');
 const universeFilter = useTemplateRef('universeFilter');
 const skillFilter = useTemplateRef('skillFilter');
 
-// Each answer holds its criteria under one key next to "success"
+// Each answer holds its criteria under its only key ("skills", "max_rating"…)
 async function loadFilter(filter) {
   const { data } = await filter.load();
-  filter.criteria = data[Object.keys(data).find((key) => key !== 'success')];
+  filter.criteria = Object.values(data)[0];
 }
 
 // The URL's fields as the API names them

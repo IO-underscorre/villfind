@@ -22,9 +22,6 @@ use Illuminate\Support\Facades\Mail;
  * The public API of the showcase, open to anyone without an account: the
  * villains, the lists the search filters by, the profile pages and the contact
  * form. Hidden villains are left out everywhere by Villain's soft deletes.
- *
- * Most answers carry a "success" flag next to the data, which the front end
- * does not need: it reads the HTTP status.
  */
 class PageController extends Controller
 {
@@ -36,9 +33,7 @@ class PageController extends Controller
     {
         $villains = Villain::orderBy('name')->with('skills', 'universe', 'services', 'ratings')->paginate(12);
 
-        $success = true;
-
-        return response()->json(compact('success', 'villains'));
+        return response()->json(compact('villains'));
     }
 
     /**
@@ -48,13 +43,7 @@ class PageController extends Controller
     {
         $skills = Skill::orderBy('name')->get();
 
-        if ($skills) {
-            $success = true;
-        } else {
-            $success = false;
-        }
-
-        return response()->json(compact('success', 'skills'));
+        return response()->json(compact('skills'));
     }
 
     /**
@@ -64,13 +53,7 @@ class PageController extends Controller
     {
         $services = Service::orderBy('name')->get();
 
-        if ($services) {
-            $success = true;
-        } else {
-            $success = false;
-        }
-
-        return response()->json(compact('success', 'services'));
+        return response()->json(compact('services'));
     }
 
     /**
@@ -80,13 +63,7 @@ class PageController extends Controller
     {
         $universes = Universe::orderBy('name')->get();
 
-        if ($universes) {
-            $success = true;
-        } else {
-            $success = false;
-        }
-
-        return response()->json(compact('success', 'universes'));
+        return response()->json(compact('universes'));
     }
 
     /**
@@ -119,7 +96,7 @@ class PageController extends Controller
 
     /**
      * The villains with a sponsorship still running, for the home page, with
-     * their ratings and services. "success" is false when there are none.
+     * their ratings and services.
      */
     public function villainsSponsored()
     {
@@ -128,14 +105,7 @@ class PageController extends Controller
             $query->where('expiration_date', '>', Carbon::now());
         })->with(['ratings', 'services'])->get();
 
-        if ($villains->isNotEmpty()) {
-            $success = true;
-        } else {
-            $success = false;
-            $villains = [];
-        }
-
-        return response()->json(compact('success', 'villains'));
+        return response()->json(compact('villains'));
     }
 
     /**
@@ -197,14 +167,7 @@ class PageController extends Controller
 
         $villains = $query->get();
 
-        $maxReviews = Villain::withCount('ratings')
-            ->orderBy('ratings_count', 'desc')
-            ->first()
-            ->ratings_count ?? 0;
-
-        $success = $villains->isNotEmpty();
-
-        return response()->json(compact('success', 'villains'));
+        return response()->json(compact('villains'));
     }
 
     /**
@@ -233,9 +196,7 @@ class PageController extends Controller
             $villain->reviews()->with('rating', 'user')->latest()->latest('id')->get()
         );
 
-        $success = true;
-
-        return response()->json(compact('success', 'villain', 'reviews'));
+        return response()->json(compact('villain', 'reviews'));
     }
 
     /**

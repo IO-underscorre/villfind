@@ -20,6 +20,12 @@ test('a message is mailed to the owner of the villain', function () {
     Mail::assertNotQueued(UserContacted::class, fn (UserContacted $mail) => $mail->hasTo($otherUser->email));
 });
 
+test('the lists answer their data alone, an empty list when nothing matches', function () {
+    $this->getJson('/api/list-by-filters?universe_id=999')->assertOk()->assertExactJson(['villains' => []]);
+    $this->getJson('/api/active-sponsorship')->assertOk()->assertExactJson(['villains' => []]);
+    $this->getJson('/api/skills')->assertOk()->assertExactJson(['skills' => []]);
+});
+
 test('a villain profile shows the public email and never the login email', function () {
     [$user, $villain] = $this->createMismatchedVillains();
     $villain->update(['contact_email' => 'lair@example.com']);
