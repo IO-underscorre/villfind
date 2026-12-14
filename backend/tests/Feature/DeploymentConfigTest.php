@@ -10,11 +10,11 @@ use Illuminate\Testing\TestResponse;
 
 /*
  * The settings of the two deployments: CORS with and without credentials,
- * and the visitor's IP behind a trusted proxy.
+ * Sanctum's stateful domains, and the visitor's IP behind a trusted proxy.
  */
 
 beforeEach(function () {
-    // The variables corsWith() sets, removed after the test
+    // The variables withEnv() sets, removed after the test
     $this->env = [];
 });
 
@@ -25,16 +25,26 @@ afterEach(function () {
 });
 
 /**
+ * Sets environment variables until the end of the test.
+ *
+ * @param  array<string, string>  $env
+ */
+function withEnv(array $env): void
+{
+    test()->env = [...test()->env, ...array_keys($env)];
+    foreach ($env as $name => $value) {
+        $_SERVER[$name] = $_ENV[$name] = $value;
+    }
+}
+
+/**
  * Load config/cors.php again with the given environment.
  *
  * @param  array<string, string>  $env
  */
 function corsWith(array $env): void
 {
-    test()->env = [...test()->env, ...array_keys($env)];
-    foreach ($env as $name => $value) {
-        $_SERVER[$name] = $_ENV[$name] = $value;
-    }
+    withEnv($env);
 
     config(['cors' => require config_path('cors.php')]);
 }
@@ -70,6 +80,17 @@ test('with credentials only the spa origin is allowed', function () {
     // which does not match, so the browser refuses the response
     preflightFrom('https://evil.example')
         ->assertHeader('Access-Control-Allow-Origin', 'https://villfind.example');
+});
+
+test('the stateful domains follow the site unless replaced', function () {
+    $stateful = fn (array $env) => [withEnv($env), (require config_path('sanctum.php'))['stateful']][1];
+
+    // Empty, as in .env.example: the site's host still counts
+    expect($stateful(['SANCTUM_STATEFUL_DOMAINS' => '', 'FRONTEND_URL' => 'https://villfind.example']))
+        ->toContain('villfind.example', 'localhost');
+
+    expect($stateful(['SANCTUM_STATEFUL_DOMAINS' => 'villfind.example,app.villfind.example']))
+        ->toBe(['villfind.example', 'app.villfind.example']);
 });
 
 test('the visitor ip is read from a trusted proxy only', function () {

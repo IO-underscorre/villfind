@@ -15,13 +15,14 @@ return [
     | The hosts whose requests get the session cookie and CSRF protection of the
     | SPA's routes. A request whose Origin or Referer is on another host is
     | treated as stateless, so "auth:sanctum" answers 401 to it.
-    | SANCTUM_STATEFUL_DOMAINS replaces the whole list.
+    | SANCTUM_STATEFUL_DOMAINS replaces the whole list; left empty, as in
+    | .env.example, it changes nothing.
     |
     */
 
     // The SPA runs on FRONTEND_URL, so its host (with the port, if any) is
     // stateful too: in development localhost:5174, behind the Vite proxy.
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
+    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS') ?: sprintf(
         '%s%s%s',
         'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
         Sanctum::currentApplicationUrlWithPort(),
@@ -32,7 +33,7 @@ return [
                 ? ','.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '')
                 : '';
         })(env('FRONTEND_URL', 'http://localhost:5174'))
-    ))),
+    )),
 
     /*
     |--------------------------------------------------------------------------
