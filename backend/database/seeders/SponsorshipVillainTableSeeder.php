@@ -8,10 +8,15 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Sponsorship purchases for about a third of the villains, without a Stripe
+ * transaction.
+ */
 class SponsorshipVillainTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One to three plans for each chosen villain. Each runs out within its
+     * plan's hours (24, 72 or 144), or most often expired long ago.
      */
     public function run(): void
     {

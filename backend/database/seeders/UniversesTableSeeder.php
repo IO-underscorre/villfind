@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Models\Universe;
 use Illuminate\Database\Seeder;
 
+/**
+ * The universes of universes.csv.
+ */
 class UniversesTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One universe per row, with its description when the row has one.
      */
     public function run(): void
     {

@@ -6,10 +6,13 @@ use App\Models\View;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
+/**
+ * The page views of views.csv.
+ */
 class ViewsTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One view per row: villain, visitor IP and date.
      */
     public function run(): void
     {

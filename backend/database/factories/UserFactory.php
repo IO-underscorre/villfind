@@ -7,12 +7,14 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
+ * Accounts for the tests: verified clients, with the password "password".
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
     /**
-     * Define the model's default state.
+     * A verified client with a made-up name and address.
      *
      * @return array<string, mixed>
      */
@@ -40,7 +42,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * An account that has not verified its address.
      *
      * @return $this
      */

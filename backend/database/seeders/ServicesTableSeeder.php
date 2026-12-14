@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Models\Service;
 use Illuminate\Database\Seeder;
 
+/**
+ * The services of services.csv.
+ */
 class ServicesTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One service per row, with its description when the row has one.
      */
     public function run(): void
     {

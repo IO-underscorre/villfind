@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Models\Skill;
 use Illuminate\Database\Seeder;
 
+/**
+ * The skills of skills.csv.
+ */
 class SkillsTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One skill per row.
      */
     public function run(): void
     {

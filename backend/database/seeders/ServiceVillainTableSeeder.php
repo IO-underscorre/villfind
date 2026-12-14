@@ -6,10 +6,13 @@ use App\Models\Service;
 use App\Models\Villain;
 use Illuminate\Database\Seeder;
 
+/**
+ * The services of each villain, from the "services" column of villains.csv.
+ */
 class ServiceVillainTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Attaches the services of each row to the villain of that name.
      */
     public function run(): void
     {

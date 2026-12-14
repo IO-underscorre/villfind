@@ -8,10 +8,15 @@ use App\Models\Villain;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\File;
 
+/**
+ * The villains of villains.csv, each owned by the account of its row (see
+ * UsersTableSeeder), with its image copied to the media disk.
+ */
 class VillainsTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One villain per row: name, slug, a demo contact address, the image, the
+     * phone and the universe.
      */
     public function run(): void
     {

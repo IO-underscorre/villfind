@@ -6,10 +6,13 @@ use App\Models\Skill;
 use App\Models\Villain;
 use Illuminate\Database\Seeder;
 
+/**
+ * The skills of each villain, from the "skills" column of villains.csv.
+ */
 class SkillVillainTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Attaches the skills of row n to villain n.
      */
     public function run(): void
     {

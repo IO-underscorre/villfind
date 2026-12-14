@@ -7,10 +7,14 @@ use App\Models\Villain;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
+/**
+ * Anonymous reviews, written as before reviews needed an account: those of
+ * reviews.csv, and 500 made-up ones for Frieza.
+ */
 class RatingVillainTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Each review is dated in the last year, and never shown as edited.
      */
     public function run(): void
     {

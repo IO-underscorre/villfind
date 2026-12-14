@@ -2,13 +2,17 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * The demo data of "npm run db:fresh": the villains of database/data/*.csv,
+ * with their accounts, reviews, messages, sponsorships and page views.
+ */
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Runs the seeders in the order their keys need: the lists, the accounts
+     * and villains, then what belongs to the villains.
      */
     public function run(): void
     {

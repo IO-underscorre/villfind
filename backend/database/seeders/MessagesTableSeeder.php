@@ -8,10 +8,14 @@ use Carbon\Carbon;
 use Faker\Generator as Faker;
 use Illuminate\Database\Seeder;
 
+/**
+ * Contact form messages with made-up senders, from the last year.
+ */
 class MessagesTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * A few messages for each villain (none or more, at random), and 300 more
+     * for Frieza (villain 1), whose dashboard shows full statistics.
      */
     public function run(Faker $faker): void
     {

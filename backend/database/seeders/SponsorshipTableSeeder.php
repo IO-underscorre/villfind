@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Models\Sponsorship;
 use Illuminate\Database\Seeder;
 
+/**
+ * The sponsorship plans of sponsorship.csv.
+ */
 class SponsorshipTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One plan per row: name, price, hours and description.
      */
     public function run(): void
     {

@@ -6,10 +6,15 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * One verified account for each villain of villains.csv: the account of row
+ * n is "test{n}@test", with the password "test{n}".
+ */
 class UsersTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Creates the accounts in the order of the rows, so that account n owns
+     * villain n (see VillainsTableSeeder).
      */
     public function run(): void
     {

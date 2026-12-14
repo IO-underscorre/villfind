@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Models\Rating;
 use Illuminate\Database\Seeder;
 
+/**
+ * The star values of ratings.csv, 1 to 5.
+ */
 class RatingsTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * One value per row.
      */
     public function run(): void
     {
