@@ -76,6 +76,7 @@ test('the current user endpoint returns the user and their villain', function ()
             'data' => [
                 'id' => $user->id,
                 'name' => $user->name,
+                'locale' => 'en',
                 'email' => $user->email,
                 'email_verified_at' => $user->email_verified_at->toIso8601String(),
                 'is_admin' => false,
@@ -98,7 +99,7 @@ test('the current user endpoint never exposes sensitive fields', function () {
     $response = $this->actingAs($user)->getJson('/api/user')->assertOk();
 
     $response->assertExactJsonStructure([
-        'data' => ['id', 'name', 'email', 'email_verified_at', 'is_admin', 'pending_email', 'villain_hidden', 'villain' => ['id', 'name', 'slug', 'image_url']],
+        'data' => ['id', 'name', 'locale', 'email', 'email_verified_at', 'is_admin', 'pending_email', 'villain_hidden', 'villain' => ['id', 'name', 'slug', 'image_url']],
     ]);
     $response->assertJsonMissingPaths([
         'data.password',

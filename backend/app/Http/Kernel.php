@@ -10,6 +10,7 @@ use App\Http\Middleware\PreventRequestForgery;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RequireFrontendSession;
+use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustProxies;
 use App\Http\Middleware\ValidateSignature;
@@ -64,6 +65,7 @@ class Kernel extends HttpKernel
 
         'api' => [
             ExpectJson::class,
+            SetLocale::class,
             ThrottleRequests::class.':api',
             SubstituteBindings::class,
         ],

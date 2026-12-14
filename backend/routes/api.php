@@ -82,6 +82,7 @@ Route::middleware('spa')->name('api.')->group(function () {
             ->name('verification.send');
 
         Route::put('/user/name', [AccountController::class, 'updateName'])->name('user.name.update');
+        Route::put('/user/locale', [AccountController::class, 'updateLocale'])->name('user.locale.update');
         Route::delete('/user/pending-email', [AccountController::class, 'cancelEmailChange'])->name('user.email.cancel');
 
         // These ask for the current password: the rate limit stops guessing it

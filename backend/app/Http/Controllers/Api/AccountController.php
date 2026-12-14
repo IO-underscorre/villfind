@@ -14,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 /**
  * The logged-in user's own account settings in the SPA. Every action works on
@@ -32,6 +33,21 @@ class AccountController extends Controller
         ]);
 
         $request->user()->update(['name' => $validated['name']]);
+
+        return new UserResource($request->user()->load('villain'));
+    }
+
+    /**
+     * Change the language of the account's emails, which the site sets when
+     * the user picks a language.
+     */
+    public function updateLocale(Request $request): UserResource
+    {
+        $validated = $request->validate([
+            'locale' => ['required', Rule::in(config('app.supported_locales'))],
+        ]);
+
+        $request->user()->forceFill(['locale' => $validated['locale']])->save();
 
         return new UserResource($request->user()->load('villain'));
     }

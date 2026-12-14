@@ -133,6 +133,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages of the site, the API's messages and the emails, the
+    | default first. Each one other than English has its files in lang/.
+    |
+    */
+
+    'supported_locales' => ['en', 'it'],
+
+    /*
+    |--------------------------------------------------------------------------
     | Faker Locale
     |--------------------------------------------------------------------------
     |

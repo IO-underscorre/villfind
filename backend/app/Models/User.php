@@ -5,10 +5,12 @@ namespace App\Models;
 use App\Notifications\ResetPasswordLink;
 use App\Notifications\VerifyEmailAddress;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\App;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -18,7 +20,7 @@ use Laravel\Sanctum\HasApiTokens;
  * must verify its email address before using the dashboard or the admin area
  * (the "verified" middleware).
  */
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
@@ -93,6 +95,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * The language of the account's emails: Laravel writes notifications and
+     * mailables sent to the account in it.
+     */
+    public function preferredLocale(): string
+    {
+        return $this->locale;
+    }
+
+    /**
      * Send the verification link, leading to the front end.
      */
     public function sendEmailVerificationNotification(): void
@@ -114,6 +125,11 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected static function booted(): void
     {
+        // A new account speaks the language its registration was made in
+        static::creating(function (User $user) {
+            $user->locale ??= App::getLocale();
+        });
+
         static::deleted(function (User $user) {
             if (! $user->isForceDeleting()) {
                 $user->villain?->delete();
