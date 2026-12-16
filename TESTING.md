@@ -16,6 +16,8 @@ Each check is a script of `package.json`, and `npm run check` runs them all at o
   not formatted by Prettier.
 - **`pint`** (`npm run format:php:check`): PHP not formatted by Pint (`backend/pint.json`).
   `npm run format` fixes both.
+- **`docs`** (`npm run test:docs`): a document that names a file, a heading or a name that doesn't
+  exist, or is missing from the maps (see "The documents test").
 - **`vitest`** (`npm run test:web`): the front-end tests (see "The front-end tests").
 - **`build`** (`npm run build`): anything Vite cannot compile in the front end.
 - **`pest`** (`npm run test:api`): the backend tests (see "The backend tests"). They need MySQL.
@@ -23,8 +25,8 @@ Each check is a script of `package.json`, and `npm run check` runs them all at o
 CI (`.github/workflows/ci.yml`) runs the same checks on every push to `main`, on every pull request
 and when started by hand, in two jobs: "Backend tests" sets up PHP 8.5 and a MySQL 9.7 service and
 runs Pint and Pest; "Lint, test and build" sets up the Node of `.nvmrc` and runs ESLint, Prettier,
-Vitest and the build. A newer push to a pull request cancels the run still going for it; runs on
-`main` always finish.
+the documents test, Vitest and the build. A newer push to a pull request cancels the run still going
+for it; runs on `main` always finish.
 
 ## The backend tests
 
@@ -80,6 +82,23 @@ npx vitest run tests/stores/auth.test.js  # one file
 npx vitest run -t "CSRF cookie"           # the tests whose name contains this
 ```
 
+## The documents test
+
+`tests/docs.test.mjs` checks that the Markdown files still match the repository, with Node's own
+test runner (`node --test`), which needs no dependency and no build, and takes well under a second:
+
+- every link leads to a file that exists, and to one of its headings when it names one
+  (`SETUP.md#6-first-run`);
+- every path in backticks is a file or folder of the repository, unless Git ignores it, as it does
+  the files made on each machine or at run time (`backend/.env`, `frontend/dist/`);
+- every name placed in a file ("`supported_locales` in `backend/config/app.php`") is in it;
+- every section cited by name, in a document or in a code comment, is a heading of that document;
+- every guide and workspace README is in the map of `README.md` and in the table of
+  `CONTRIBUTING.md`.
+
+How to name things so it can check them is in "Where things are written" in
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Writing a test
 
 **A backend test** goes in the folder of its area in `backend/tests/Feature/Api/`, in the file of
@@ -90,7 +109,8 @@ what belongs to an account gets a test where another account tries and is refuse
 conventions" in [`CONTRIBUTING.md`](CONTRIBUTING.md)), as `ReviewsApiTest.php` does.
 
 **A front-end test** goes in the folder of `frontend/tests/` that matches its file in
-`frontend/src/`, named after it (`stores/auth.js` → `tests/stores/auth.test.js`).
+`frontend/src/`, named after it (`frontend/src/stores/auth.js` →
+`frontend/tests/stores/auth.test.js`).
 
 - Answer its requests with `mockFetch` and `jsonResponse`, never with the real API.
 - Give each test the answers it needs, rather than resetting or clearing a `vi.mock` between tests:
@@ -109,5 +129,7 @@ conventions" in [`CONTRIBUTING.md`](CONTRIBUTING.md)), as `ReviewsApiTest.php` d
   (`backend/tests/Feature/Api/LocaleApiTest.php`) lists the sentences passed to `__()` that have no
   Italian line: add them to `backend/lang/it.json`.
 - **A front-end test** prints the difference between what was expected and what came.
+- **The documents test** lists every wrong entry: the document, and the path, link, name or section
+  it gets wrong. Fix the document, or the code comment, not the test.
 - **`prettier` or `pint`** lists the files to format: `npm run format` fixes them.
 - **In CI** the output of every step is in the run's log, on GitHub's Actions tab.

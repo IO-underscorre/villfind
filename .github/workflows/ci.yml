@@ -62,5 +62,7 @@ jobs:
       - run: npm run lint
       # Prettier only: Pint runs in the backend job, where PHP is set up.
       - run: npm run format:js:check
+      # The documents against the repository (tests/docs.test.mjs, see TESTING.md)
+      - run: npm run test:docs
       - run: npm run test:web
       - run: npm run build

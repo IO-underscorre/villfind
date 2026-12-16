@@ -109,6 +109,7 @@ villfind/
 ├── backend/        Laravel 13 (PHP 8.5): the JSON API, the emails, the queue
 ├── frontend/       Vue 3 + Vite: every page of the site
 ├── scripts/        npm run dev and npm run check
+├── tests/          the test of the documents
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces and the scripts for the whole project
 ```

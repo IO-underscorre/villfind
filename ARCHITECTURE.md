@@ -48,6 +48,7 @@ frontend/               Vue 3 + Vite: every page of the site
   src/assets/style/       the Sass, with the colours of both themes
   tests/                  the Vitest tests
 scripts/                npm run dev and npm run check
+tests/                  the test of the documents
 .github/                CI, Dependabot, the pull request template
 ```
 

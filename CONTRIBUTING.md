@@ -42,6 +42,14 @@ When something new comes up:
 - **A record that changes over time** other than the known issues (a register, a status) goes in a
   root file named after its topic in capitals, linked from this table. Use GitHub's names where one
   fits, such as SECURITY.md or CHANGELOG.md.
+- **Name things so they can be checked.** A path in backticks is a file or folder of the repository,
+  written from its root (`backend/routes/api.php`), or the bare name of a file no other file shares
+  (`ReviewsApiTest.php`); an address on the site starts with `/`, as `/api/villains`. A link may
+  lead to a heading (`SETUP.md#6-first-run`). A section is cited by its heading's exact name, as
+  "Commits" in `CONTRIBUTING.md` or `CONTRIBUTING.md` ("Commits"), and as (see "Commits") within its
+  own document. Every guide and workspace README is linked from the map in `README.md` and named in
+  the table above. `tests/docs.test.mjs` fails on a path, link, section or name that a document gets
+  wrong, and on a document missing from either.
 - **No `docs/` folder and no one-off reports in the repository.** An audit or a report belongs in
   the commit, pull request or issue it is about; what stays true from it moves to the homes above.
 - A change that makes one of these texts wrong updates it in the same commit.
@@ -64,7 +72,7 @@ When something new comes up:
 - Before committing, these must pass (CI runs the same ones on every push and pull request; what
   each catches and how to run it is in [`TESTING.md`](TESTING.md)). `npm run check` runs them all at
   once, `npm run check -- eslint vitest` only the ones named:
-  - `eslint`, `prettier` and `pint`, always;
+  - `eslint`, `prettier`, `pint` and `docs`, always;
   - `pest` (`php artisan test`) when the change touches the backend. It needs MySQL running
     (`npm run dev -- db`), and creates its `villfind_testing` database at the first run (see "The
     databases" in [`SETUP.md`](SETUP.md));

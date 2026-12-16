@@ -26,7 +26,12 @@ export default defineConfig([
     pluginVue.configs['flat/essential'],
 
     {
-        files: ['eslint.config.mjs', 'scripts/**/*.mjs', '**/vite.config.{js,mjs}'],
+        files: [
+            'eslint.config.mjs',
+            'scripts/**/*.mjs',
+            'tests/**/*.mjs',
+            '**/vite.config.{js,mjs}',
+        ],
         languageOptions: {
             globals: globals.node,
         },

@@ -13,6 +13,7 @@
     "build": "npm run build --workspaces",
     "test:web": "npm run test -w frontend",
     "test:api": "cd backend && php artisan test",
+    "test:docs": "node --test tests/",
     "db:fresh": "php backend/artisan migrate:fresh --seed",
     "check": "node scripts/check.mjs",
     "lint": "eslint .",

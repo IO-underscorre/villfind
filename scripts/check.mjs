@@ -1,9 +1,9 @@
 /**
  * `npm run check`: the checks CI runs, all at once, with the board of `npm run dev`
- * (lib/board.mjs): ESLint, Prettier, Pint, Vitest, the production build and the backend tests,
- * one row each, with a spinner while it runs, then a green or a red dot, its time and its
- * result. The output of a check that fails is written above the rows in full. The exit code is
- * 1 when a check failed.
+ * (lib/board.mjs): ESLint, Prettier, Pint, the documents, Vitest, the production build and the
+ * backend tests, one row each, with a spinner while it runs, then a green or a red dot, its time
+ * and its result. The output of a check that fails is written above the rows in full. The exit
+ * code is 1 when a check failed.
  *
  * `npm run check -- pint pest` runs only the checks named. Each check is a script of
  * package.json, which stays the one place where its command is written.
@@ -45,6 +45,17 @@ const all = [
         result: (out) => {
             const issues = out.match(/(\d+) style issues?/);
             return issues ? plural(+issues[1], 'style issue') : out.match(/(\d+) files/)?.[0];
+        },
+    },
+    {
+        name: 'docs',
+        script: 'test:docs',
+        // Node's test runner, piped: "# pass 4" and "# fail 1" (TAP), or "ℹ pass 4" on a terminal
+        result: (out) => {
+            const count = (what) => Number(out.match(new RegExp(`^[#ℹ] ${what} (\\d+)`, 'm'))?.[1]);
+            const [passed, failed] = [count('pass'), count('fail')];
+            if (Number.isNaN(passed)) return null;
+            return failed ? `${failed} failed, ${passed} passed` : `${passed} passed`;
         },
     },
     {

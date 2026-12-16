@@ -14,6 +14,7 @@ is in [`SETUP.md`](SETUP.md); what each check catches, in [`TESTING.md`](TESTING
 - `npm run format` formats PHP with Pint and the rest with Prettier; `format:js` and `format:php` do
   one of them. To check without changing anything: `npm run check -- prettier pint`.
 - `npm run test:api`: the backend tests (Pest), on the `villfind_testing` database.
+- `npm run test:docs`: the test of the documents, against the files they name.
 - `npm run test:web`: the front-end tests (Vitest); `npm run test:watch -w frontend` runs them again
   on every change.
 - `npm run build`: the production build of the front end, in `frontend/dist/`.
@@ -151,6 +152,7 @@ start.
  ● eslint    npm run lint              1.9 s
  ● prettier  npm run format:js:check   2.4 s
  ● pint      npm run format:php:check  0.8 s
+ ● docs      npm run test:docs         0.3 s · 5 passed
  ● vitest    npm run test:web          2.7 s · 91 passed
  ● build     npm run build             2.2 s
  ● pest      npm run test:api          19.0 s · 231 passed
