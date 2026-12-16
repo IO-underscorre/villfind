@@ -247,6 +247,9 @@ The site speaks English and Italian, the API and the emails included.
 - What villains write about themselves, and the names of skills, services, universes and plans, stay
   as they are stored.
 
+The words each language uses, and how to add a language, are in
+[`frontend/src/i18n/README.md`](frontend/src/i18n/README.md).
+
 ## Themes
 
 Light, dark, or automatic (following the system's `prefers-color-scheme`), chosen from the navbar

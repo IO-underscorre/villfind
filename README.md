@@ -139,17 +139,18 @@ account owns a villain. `npm run check` runs every check CI runs.
 
 ## Documentation
 
-| File                                       | What it holds                                                                          |
-| ------------------------------------------ | -------------------------------------------------------------------------------------- |
-| [`SETUP.md`](SETUP.md)                     | installing the tools on Windows, configuring the project and running it the first time |
-| [`DEV-TOOLS.md`](DEV-TOOLS.md)             | the scripts of every day, and what `npm run dev` and `npm run check` show              |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md)       | how the backend and the front end are built, part by part, and why                     |
-| [`TESTING.md`](TESTING.md)                 | the checks and the tests: what each catches, how to run, write and fix them            |
-| [`DEPLOYMENT.md`](DEPLOYMENT.md)           | putting it online: layouts, environment, queue, mail, payments                         |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | the rules every change follows, and where each kind of text goes                       |
-| [`AGENTS.md`](AGENTS.md)                   | what AI agents do on top of those rules                                                |
-| [`backend/README.md`](backend/README.md)   | the backend's folder: what it is, its commands                                         |
-| [`frontend/README.md`](frontend/README.md) | the front end's folder: what it is, its commands                                       |
+| File                                                         | What it holds                                                                          |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| [`SETUP.md`](SETUP.md)                                       | installing the tools on Windows, configuring the project and running it the first time |
+| [`DEV-TOOLS.md`](DEV-TOOLS.md)                               | the scripts of every day, and what `npm run dev` and `npm run check` show              |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md)                         | how the backend and the front end are built, part by part, and why                     |
+| [`TESTING.md`](TESTING.md)                                   | the checks and the tests: what each catches, how to run, write and fix them            |
+| [`DEPLOYMENT.md`](DEPLOYMENT.md)                             | putting it online: layouts, environment, queue, mail, payments                         |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)                         | the rules every change follows, and where each kind of text goes                       |
+| [`AGENTS.md`](AGENTS.md)                                     | what AI agents do on top of those rules                                                |
+| [`backend/README.md`](backend/README.md)                     | the backend's folder: what it is, its commands                                         |
+| [`frontend/README.md`](frontend/README.md)                   | the front end's folder: what it is, its commands                                       |
+| [`frontend/src/i18n/README.md`](frontend/src/i18n/README.md) | the glossary of the translations, and how to add a language                            |
 
 ## Known issues
 

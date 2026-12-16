@@ -18,6 +18,7 @@ Each kind of text has one home. Everywhere else, link to it instead of repeating
 | Putting it online: layouts, environment, queue, mail, payments, what goes wrong                                                                   | [`DEPLOYMENT.md`](DEPLOYMENT.md)                                   |
 | Rules for changing the repository: commits, checks, conventions, dependency updates                                                               | this file                                                          |
 | What AI agents must do on top of these rules                                                                                                      | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md`    |
+| Reference for one folder: the glossary of the translations and how to add a language                                                              | a `README.md` in that folder (`frontend/src/i18n/`)                |
 | What a workspace is, and the commands to run from it                                                                                              | a `README.md` in it (`backend/`, `frontend/`)                      |
 | What a class, method or component is or does, and why                                                                                             | its comment, in the code                                           |
 | The checklist of a pull request                                                                                                                   | `.github/pull_request_template.md`, repeating rules from this file |
@@ -84,12 +85,8 @@ When something new comes up:
 - The project's language is English: code, comments, test names, interface texts, flash and
   validation messages, commit messages and the Markdown files. Italian text found in touched code is
   translated in the same change.
-- The site speaks English and Italian, and Italian lives only in the translation files. A text the
-  user reads is never written in a component: it gets a key in both
-  `frontend/src/i18n/locales/en.json` and `it.json`, and dates, numbers and prices go through
-  `frontend/src/i18n/format.js`. In the backend, messages and emails go through `__()` with the
-  English sentence as the key, and the Italian one goes in `backend/lang/it.json` (a test fails when
-  one is missing). What villains write stays as written.
+- A text the user reads is never written in a component or a controller: it goes through the
+  translation files, in every language (see "Translations").
 - Formatting is the tools' job, not yours: Pint formats PHP (`backend/pint.json`, Laravel preset),
   Prettier formats JavaScript, Vue, styles, JSON, YAML, HTML and Markdown, whose prose it wraps at
   100 columns (`.prettierrc.json`; `.prettierignore` lists what it skips). Run `npm run format`, or
@@ -120,6 +117,40 @@ When something new comes up:
 - Comments say what a thing is or does and why, not what the code already says. Use `/** … */` above
   classes and methods (PHP and JavaScript), `//` next to statements. A comment that explains a
   security choice, a browser quirk or a library's behaviour is never removed while the choice stays.
+
+## Translations
+
+The site speaks English and Italian, the API and its emails included (see "Languages" in
+[`ARCHITECTURE.md`](ARCHITECTURE.md)). English is the source: every text is written in English
+first, and Italian lives only in the translation files. The readers are clients looking for a
+villain to hire and owners running one, on a tongue-in-cheek marketplace of fictional villains: a
+translation keeps the tone of the English, plain and playful, and reads as if it had been written in
+Italian in the first place. A literal or merely correct translation is not done.
+
+- **Where texts go.** A text the user reads gets a key in `frontend/src/i18n/locales/en.json` and in
+  every other language file, page titles and names read only by screen readers included; dates,
+  numbers and prices go through `frontend/src/i18n/format.js`. In the backend, messages and emails
+  go through `__()` with the English sentence as the key, and the translation goes in
+  `backend/lang/it.json`.
+- **Know the context first.** Find where the text is shown (a button, a title, an error, an email)
+  and write what an Italian speaker would write there.
+- **Use the site's words.** The glossary in
+  [`frontend/src/i18n/README.md`](frontend/src/i18n/README.md) has the terms of the site: use them,
+  always the same, in the front end and in the API alike, and add one there when you settle a new
+  term.
+- **Never translate names**: Villfind, the villains' names, the names of the sponsorship plans, and
+  whatever villains and their owners write about themselves, skills, services and universes
+  included, which stay as they are stored.
+- **Placeholders and plurals.** Keep every placeholder: `{name}` in the front end, `:name` in the
+  API. Plural forms are separated by `|` (`{n} recensione | {n} recensioni`), as many as the
+  language needs: Italian agrees with a number where English may not. A character vue-i18n reads as
+  syntax (`@`, `$`, braces) is written as a literal, `{'@'}`, when it is meant as text.
+- **Address and typography.** Address the user with tu, as the files already do. Use … for ellipses.
+- **Every language in the same change.** A new or changed English text is translated in the same
+  commit. `frontend/tests/i18n/locales.test.js` fails on a missing or extra key, an empty text, a
+  lost placeholder or a character vue-i18n reads as syntax; `LocaleApiTest.php` fails on a sentence
+  of the API or the emails without its Italian line. When you are not sure how to say something, ask
+  the owner rather than guess, and say so in the pull request.
 
 ## Dependency updates
 
