@@ -6,3 +6,6 @@
 
 # style(frontend): format index.html with prettier
 aed3d0548962fa18c6a6fb9bfa3129eb351b269d
+
+# style: format the markdown files with prettier
+7ebdf0f1f75f7319c57d29751d6c3e27b4bcd965
