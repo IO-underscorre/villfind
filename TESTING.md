@@ -12,7 +12,7 @@ Each check is a script of `package.json`, and `npm run check` runs them all at o
 
 - **`eslint`** (`npm run lint`): JavaScript and Vue correctness, with ESLint's recommended and Vue
   essential rules (`eslint.config.mjs`); no style rules.
-- **`prettier`** (`npm run format:js:check`): JavaScript, Vue, styles, JSON, YAML and HTML not
+- **`prettier`** (`npm run format:js:check`): JavaScript, Vue, styles, JSON, YAML, HTML and Markdown not
   formatted by Prettier.
 - **`pint`** (`npm run format:php:check`): PHP not formatted by Pint (`backend/pint.json`).
   `npm run format` fixes both.

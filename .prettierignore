@@ -1,9 +1,6 @@
 # `prettier .` formats every file Prettier knows that is not listed here or in .gitignore:
-# JavaScript, Vue, styles, JSON, YAML and HTML. PHP is Pint's (backend/pint.json), and Prettier
-# does not read Blade views.
-
-# Markdown is left as it is written (CONTRIBUTING.md, "Code conventions")
-*.md
+# JavaScript, Vue, styles, JSON, YAML, HTML and Markdown. PHP is Pint's (backend/pint.json), and
+# Prettier does not read Blade views.
 
 # Dependencies, build output and lock files
 node_modules

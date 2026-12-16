@@ -85,13 +85,16 @@ When something new comes up:
   English sentence as the key, and the Italian one goes in `backend/lang/it.json` (a test fails
   when one is missing). What villains write stays as written.
 - Formatting is the tools' job, not yours: Pint formats PHP (`backend/pint.json`, Laravel
-  preset), Prettier formats JavaScript, Vue, styles, JSON, YAML and HTML (`.prettierrc.json`;
-  `.prettierignore` lists what it skips). Run `npm run format`, or let VS Code format on save
-  with the recommended extensions, and don't hand-format against them. Indentation comes from
-  [`.editorconfig`](.editorconfig): four spaces in the backend, two in the frontend, in JSON and
-  in YAML; line endings are LF (also enforced by
-  `.gitattributes`). Blade views and Markdown have no formatter: follow the style of the file
-  you are changing.
+  preset), Prettier formats JavaScript, Vue, styles, JSON, YAML, HTML and Markdown, whose prose it
+  wraps at 100 columns (`.prettierrc.json`; `.prettierignore` lists what it skips). Run
+  `npm run format`, or let VS Code format on save with the recommended extensions, and don't
+  hand-format against them. Indentation comes from [`.editorconfig`](.editorconfig): four spaces
+  in the backend, two in the frontend, in JSON, YAML and Markdown; line endings are LF (also
+  enforced by `.gitattributes`). Blade views have no formatter: follow the style of the file you
+  are changing.
+- Prettier pads every row of a Markdown table to its longest cell, so a long cell makes the whole
+  table hard to read as text, and changing it rewrites every row. Keep tables for short cells and
+  for grids that compare, like the then and now of `README.md`; write sentences as a list.
 - ESLint (`eslint.config.mjs`) checks correctness only (JavaScript recommended, Vue essential).
   Don't turn a rule off to get past an error: fix the code, or explain the exception in a
   comment next to an inline `eslint-disable-next-line`.

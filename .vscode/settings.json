@@ -1,9 +1,9 @@
 {
   "editor.formatOnSave": true,
 
-  // Prettier formats JavaScript, Vue, styles, JSON, YAML and HTML (.prettierrc.json, and the files
-  // of .prettierignore it skips) and Pint formats PHP (backend/pint.json), whatever the user
-  // defaults say. Blade views are left alone.
+  // Prettier formats JavaScript, Vue, styles, JSON, YAML, HTML and Markdown (.prettierrc.json, and
+  // the files of .prettierignore it skips) and Pint formats PHP (backend/pint.json), whatever the
+  // user defaults say. Blade views are left alone.
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -26,6 +26,9 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[php]": {
