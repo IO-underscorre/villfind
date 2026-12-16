@@ -65,9 +65,9 @@ php artisan test tests/Feature/Api/ReviewsApiTest.php
 
 They run in Vitest, in a simulated browser (jsdom), with the configuration in the `test` block of
 `frontend/vite.config.js`. `frontend/tests/` has the same folders as `frontend/src/`: the HTTP
-clients (`api/`), the stores, the route guards (`router/`), the formatting helpers (`i18n/`), some
-components (villain card, review form, conversation thread, sponsorship checkout, statistics chart),
-the villain page and the admin pages (`views/`).
+clients (`api/`), the stores, the route guards (`router/`), the formatting helpers and the language
+files against the English one (`i18n/`), some components (villain card, review form, conversation
+thread, sponsorship checkout, statistics chart), the villain page and the admin pages (`views/`).
 
 - `frontend/tests/setup.js` installs vue-i18n in English for every mounted component, so the tests
   read the English texts.
@@ -129,6 +129,9 @@ conventions" in [`CONTRIBUTING.md`](CONTRIBUTING.md)), as `ReviewsApiTest.php` d
   (`backend/tests/Feature/Api/LocaleApiTest.php`) lists the sentences passed to `__()` that have no
   Italian line: add them to `backend/lang/it.json`.
 - **A front-end test** prints the difference between what was expected and what came.
+- **The language files** (`frontend/tests/i18n/locales.test.js`) list the keys that are missing or
+  extra, empty, without a placeholder of the English text, or with a character vue-i18n reads as
+  syntax: fix the translation, not the test.
 - **The documents test** lists every wrong entry: the document, and the path, link, name or section
   it gets wrong. Fix the document, or the code comment, not the test.
 - **`prettier` or `pint`** lists the files to format: `npm run format` fixes them.
