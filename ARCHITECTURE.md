@@ -64,7 +64,8 @@ The front end signs in with a session cookie through Sanctum, never with a token
 - Browsers send the session cookie only to the same site, and `localhost:5174` and `127.0.0.1:8000`
   are two sites. So the front end calls the session API on its own origin: in development the Vite
   server forwards `/api` and `/sanctum` to Laravel (`frontend/vite.config.js`), in production a
-  reverse proxy does, or the API runs on a subdomain of the site (see [`DEPLOYMENT.md`](DEPLOYMENT.md)).
+  reverse proxy does, or the API runs on a subdomain of the site (see
+  [`DEPLOYMENT.md`](DEPLOYMENT.md)).
 
 The public API is the exception: it answers any origin, with no session and no cookies, so the
 showcase calls it on `VITE_BACKEND_URL` directly.
@@ -141,8 +142,8 @@ every action that asks for the password.
 - A **view** is recorded the first time in a day that an IP opens a villain's page, for the
   statistics.
 - A **sponsorship** is a plan (Premium Flash, Plus, Elite: hours on the home page and a price). The
-  orders are in `sponsorship_villain`, with the Stripe payment id and the amount paid; they stay when
-  the villain or the plan is gone.
+  orders are in `sponsorship_villain`, with the Stripe payment id and the amount paid; they stay
+  when the villain or the plan is gone.
 
 ## The pages
 
@@ -162,8 +163,8 @@ the way; the API checks the same rules on every request.
 
 ### Talking to the API
 
-All requests go through a small client on `fetch` (`frontend/src/api/http.js`), which sends JSON
-(or `FormData` for files), asks for the page's language and turns any answer outside 2xx into an
+All requests go through a small client on `fetch` (`frontend/src/api/http.js`), which sends JSON (or
+`FormData` for files), asks for the page's language and turns any answer outside 2xx into an
 `HttpError`. There is one module per area:
 
 - `frontend/src/api/showcase.js`: the public API (villains, search, filters, the contact form), on
@@ -175,8 +176,8 @@ All requests go through a small client on `fetch` (`frontend/src/api/http.js`), 
 - `frontend/src/api/dashboard.js`: the dashboard of the account's villain.
 - `frontend/src/api/admin.js`: the admin area.
 
-A request answered 401 while a protected page is open (the session expired, or ended in another
-tab) sends the user to the sign-in page.
+A request answered 401 while a protected page is open (the session expired, or ended in another tab)
+sends the user to the sign-in page.
 
 The backend's address comes from the environment, never from the code (`frontend/src/config.js`,
 `frontend/.env.example`): `VITE_BACKEND_URL` is the Laravel backend, for the public API and the
@@ -253,8 +254,8 @@ and kept on the device. The colours are CSS custom properties in
 
 - the **semantic colours** (`--clr-bg`, `--clr-surface`, `--clr-text`, `--clr-heading`,
   `--clr-accent`, …) change with the theme;
-- the **brand palette** (`--clr-brand-primary`, `--clr-brand-secondary`, `--clr-brand-tertiary`,
-  the golds, the gradients) is the same in both, for fills.
+- the **brand palette** (`--clr-brand-primary`, `--clr-brand-secondary`, `--clr-brand-tertiary`, the
+  golds, the gradients) is the same in both, for fills.
 
 `<html data-theme="light|dark">` forces a theme; without it the system decides. The `theme` store
 (`frontend/src/stores/theme.js`) sets the attribute, and an inline script in `frontend/index.html`

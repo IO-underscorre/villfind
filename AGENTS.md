@@ -9,18 +9,18 @@ of them.
 
 - Before changing an area, read its guide, which is not loaded by itself:
   [`ARCHITECTURE.md`](ARCHITECTURE.md) for the code, [`TESTING.md`](TESTING.md) for the checks and
-  the tests, [`DEPLOYMENT.md`](DEPLOYMENT.md) for the production settings,
-  [`SETUP.md`](SETUP.md) and [`DEV-TOOLS.md`](DEV-TOOLS.md) for the environment and `scripts/`.
+  the tests, [`DEPLOYMENT.md`](DEPLOYMENT.md) for the production settings, [`SETUP.md`](SETUP.md)
+  and [`DEV-TOOLS.md`](DEV-TOOLS.md) for the environment and `scripts/`.
 
 - **Never add AI attribution.** No `Co-Authored-By: Claude …` trailers (or any other AI/bot
   co-author), no "Generated with Claude Code" or 🤖 lines, no mention of the agent anywhere in
   commit messages, PR titles or PR descriptions. The person you work for is the only author.
 - Commit only when asked to. Never push or open a pull request unless asked.
-- Whatever language you speak with the person you work for, everything you write into the
-  repository is in English (see "Code conventions" in `CONTRIBUTING.md`).
-- Write helper scripts in Node or PHP, which the project already needs. Don't install PHP,
-  Composer, MySQL, Node or other system tools: if one is missing or at the wrong version, point
-  to the step of [`SETUP.md`](SETUP.md) that installs it, and ask.
+- Whatever language you speak with the person you work for, everything you write into the repository
+  is in English (see "Code conventions" in `CONTRIBUTING.md`).
+- Write helper scripts in Node or PHP, which the project already needs. Don't install PHP, Composer,
+  MySQL, Node or other system tools: if one is missing or at the wrong version, point to the step of
+  [`SETUP.md`](SETUP.md) that installs it, and ask.
 - Never print or commit `backend/.env`, `frontend/.env.local` or the keys and passwords in them
   (Stripe, mail, `APP_KEY`).
 - Check a change with `npm run check`, or `npm run check -- <names>` for the checks it touches.

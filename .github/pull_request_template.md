@@ -11,12 +11,11 @@ See "Commits" in `CONTRIBUTING.md`. Tick what applies; explain any box left empt
 - [ ] New behaviour is covered by a test, authorization and payments above all.
 - [ ] New settings are in the matching `.env.example`, with a placeholder value.
 - [ ] Everything written into the repository is in English.
-- [ ] New texts the user reads have their Italian in the translation files (`en.json` and
-      `it.json` in the front end, `backend/lang/it.json` in the API).
+- [ ] New texts the user reads have their Italian in the translation files (`en.json` and `it.json`
+      in the front end, `backend/lang/it.json` in the API).
 
 ## Documents
 
-- [ ] `ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`, `SETUP.md` and `DEV-TOOLS.md` still
-      describe the project as this change leaves it; `README.md` still says what the site does and
-      its known issues; any new text is in its home (see "Where things are written" in
-      `CONTRIBUTING.md`).
+- [ ] `ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`, `SETUP.md` and `DEV-TOOLS.md` still describe
+      the project as this change leaves it; `README.md` still says what the site does and its known
+      issues; any new text is in its home (see "Where things are written" in `CONTRIBUTING.md`).

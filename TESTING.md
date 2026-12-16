@@ -7,13 +7,13 @@ to add one and what to do when one fails. Which checks must pass before a commit
 
 ## The checks
 
-Each check is a script of `package.json`, and `npm run check` runs them all at once (`npm run check
--- pint pest` only those named):
+Each check is a script of `package.json`, and `npm run check` runs them all at once
+(`npm run check -- pint pest` only those named):
 
 - **`eslint`** (`npm run lint`): JavaScript and Vue correctness, with ESLint's recommended and Vue
   essential rules (`eslint.config.mjs`); no style rules.
-- **`prettier`** (`npm run format:js:check`): JavaScript, Vue, styles, JSON, YAML, HTML and Markdown not
-  formatted by Prettier.
+- **`prettier`** (`npm run format:js:check`): JavaScript, Vue, styles, JSON, YAML, HTML and Markdown
+  not formatted by Prettier.
 - **`pint`** (`npm run format:php:check`): PHP not formatted by Pint (`backend/pint.json`).
   `npm run format` fixes both.
 - **`vitest`** (`npm run test:web`): the front-end tests (see "The front-end tests").
@@ -48,9 +48,9 @@ the helpers of `backend/tests/CreatesVillains.php`; the dashboard tests also get
   the development one. They create it at their first run; `RefreshDatabase` migrates it once and
   rolls back what each test wrote. MySQL must be running: `npm run dev -- db` starts it alone.
 - **Nothing leaves the machine.** Mail goes to an array, the queue runs at once, the session and the
-  cache stay in memory (`backend/phpunit.xml`). Stripe is never called: its Checkout Sessions service
-  is bound in the container (`AppServiceProvider`), the tests replace it with a mock, and they sign
-  the webhook's events with a test secret.
+  cache stay in memory (`backend/phpunit.xml`). Stripe is never called: its Checkout Sessions
+  service is bound in the container (`AppServiceProvider`), the tests replace it with a mock, and
+  they sign the webhook's events with a test secret.
 
 ```powershell
 npm run test:api                         # every backend test, from the root
@@ -83,11 +83,11 @@ npx vitest run -t "CSRF cookie"           # the tests whose name contains this
 ## Writing a test
 
 **A backend test** goes in the folder of its area in `backend/tests/Feature/Api/`, in the file of
-the endpoint it calls (`ReviewsApiTest.php`), or a new one named after it. Write it in Pest's syntax,
-named as a sentence of what must hold (`test('nobody reviews their own villain', …)`), and build its
-data with the helpers of `CreatesVillains` and the factories. An endpoint that acts on what belongs
-to an account gets a test where another account tries and is refused (see "Code conventions" in
-[`CONTRIBUTING.md`](CONTRIBUTING.md)), as `ReviewsApiTest.php` does.
+the endpoint it calls (`ReviewsApiTest.php`), or a new one named after it. Write it in Pest's
+syntax, named as a sentence of what must hold (`test('nobody reviews their own villain', …)`), and
+build its data with the helpers of `CreatesVillains` and the factories. An endpoint that acts on
+what belongs to an account gets a test where another account tries and is refused (see "Code
+conventions" in [`CONTRIBUTING.md`](CONTRIBUTING.md)), as `ReviewsApiTest.php` does.
 
 **A front-end test** goes in the folder of `frontend/tests/` that matches its file in
 `frontend/src/`, named after it (`stores/auth.js` → `tests/stores/auth.test.js`).
@@ -101,8 +101,8 @@ to an account gets a test where another account tries and is refused (see "Code 
 ## When a test fails
 
 - **`pest` fails at once with `MySQL is not running`**, in `npm run check`: start it with
-  `npm run dev -- db`, or with the whole stack. Run directly, `php artisan test` fails instead with a
-  connection error.
+  `npm run dev -- db`, or with the whole stack. Run directly, `php artisan test` fails instead with
+  a connection error.
 - **A backend test** prints the assertion that failed; for an unexpected status, Laravel adds the
   exception or the validation errors of the answer. Run it alone with `--filter` while fixing it.
 - **"every message the api and its emails translate has its italian line"**
