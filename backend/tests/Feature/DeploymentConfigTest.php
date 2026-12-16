@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Testing\TestResponse;
 
 /*
- * The settings that switch between the two deployments (docs/DEPLOYMENT.md).
+ * The settings that switch between the two deployments (DEPLOYMENT.md).
  */
 
 /*

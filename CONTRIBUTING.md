@@ -1,8 +1,8 @@
 # Contributing
 
-The rules for anyone who changes this repository, people and AI agents alike. What the project
-is and where it comes from are in [`README.md`](README.md), which also maps the rest of the
-documentation; AI agents also follow [`AGENTS.md`](AGENTS.md).
+The rules for anyone who changes this repository, people and AI agents alike. What the project is
+and where it comes from are in [`README.md`](README.md), how it works in the guides listed below; AI
+agents also follow [`AGENTS.md`](AGENTS.md).
 
 ## Where things are written
 
@@ -10,28 +10,40 @@ Each kind of text has one home. Everywhere else, link to it instead of repeating
 
 | What | Where |
 |---|---|
-| What Villfind is and where it comes from; what changed in the rework; what it does; a quick start; the known issues | [`README.md`](README.md) |
-| How the backend is organized: its API, accounts, data, payments, files, emails and tests | [`backend/README.md`](backend/README.md) |
-| How the front end is organized: its pages, API clients, languages, themes and tests | [`frontend/README.md`](frontend/README.md) |
-| How to install the development tools on Windows (Scoop, PHP, Composer, MySQL, Node), configure the project and run it the first time, with its sample data | [`docs/SETUP.md`](docs/SETUP.md) |
-| The npm scripts; what `npm run dev` and `npm run check` show, and how to add a service or a check to them | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
-| How to deploy: same domain or subdomains, environment, queue worker, mail | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
-| Rules for changing the code: commits, checks, conventions | this file |
+| What Villfind is and where it comes from, what changed in the rework, what it does, a quick start, the known issues, the map of the documentation | [`README.md`](README.md) |
+| Installing the tools on Windows, configuring the project, the first run and the sample data | [`SETUP.md`](SETUP.md) |
+| The scripts of every day; what `npm run dev` and `npm run check` show, and how to add a service or a check to them | [`DEV-TOOLS.md`](DEV-TOOLS.md) |
+| How the backend and the front end are built, part by part, and why | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| The checks and the tests: what each catches, how to run, write and fix them | [`TESTING.md`](TESTING.md) |
+| Putting it online: layouts, environment, queue, mail, payments, what goes wrong | [`DEPLOYMENT.md`](DEPLOYMENT.md) |
+| Rules for changing the repository: commits, checks, conventions, dependency updates | this file |
 | What AI agents must do on top of these rules | [`AGENTS.md`](AGENTS.md), loaded for Claude Code by `CLAUDE.md` |
+| What a workspace is, and the commands to run from it | a `README.md` in it (`backend/`, `frontend/`) |
 | What a class, method or component is or does, and why | its comment, in the code |
 | The checklist of a pull request | `.github/pull_request_template.md`, repeating rules from this file |
+
+The guides (`SETUP.md`, `DEV-TOOLS.md`, `ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`)
+describe how things are and how they work, and why; this file says what every change must do. A
+guide or a workspace README never restates a rule: it links to it here. A guide describes the
+whole; the details of one declaration stay in its comment.
 
 When something new comes up:
 
 - **A new rule** goes in this file, in the section of its topic or in a new one, never in a file of
   its own.
 - **Something only agents must do** goes in `AGENTS.md`.
+- **How something works** goes in the guide of its topic, in the same commit: a new area, folder or
+  flow (an API area, a page area, a store, a way of storing files…) in `ARCHITECTURE.md`, a new
+  check or kind of test in `TESTING.md`, a new setting or service for production in
+  `DEPLOYMENT.md`. A new guide at the root needs the owner's agreement, a row in this table and
+  one in the map of `README.md`.
 - **A known issue** goes in the "Known issues" of `README.md`, and leaves it in the commit that
   fixes it. **A new feature** updates "What it does" there, in the commit that completes it.
-- **A new area, folder or flow of a workspace** (an API area, a page area, a store, a way of
-  storing files…) is described in the README of its workspace, in the same commit.
-- **A guide to the environment** goes in `docs/`. An audit or a report belongs in the commit,
-  pull request or issue it is about; what stays true from it moves to the homes above.
+- **A record that changes over time** other than the known issues (a register, a status) goes in a
+  root file named after its topic in capitals, linked from this table. Use GitHub's names where one
+  fits, such as SECURITY.md or CHANGELOG.md.
+- **No `docs/` folder and no one-off reports in the repository.** An audit or a report belongs in
+  the commit, pull request or issue it is about; what stays true from it moves to the homes above.
 - A change that makes one of these texts wrong updates it in the same commit.
 - Everything is in English (see "Code conventions").
 
@@ -41,20 +53,22 @@ When something new comes up:
   - types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `chore`
   - scope: the workspace it changes (`backend`, `frontend`), or a narrower area (`api`, `dashboard`,
     `payments`, `auth`, `deps`); omit it when the change is global
-  - summary in English, lower case, no trailing period, on one line, in the imperative mood, as
-    in "if applied, this commit will …":
+  - summary in English, lower case, no trailing period, on one line of at most 72 characters, in
+    the imperative mood, as in "if applied, this commit will …":
     `fix(backend): void the charge when a sponsorship cannot be recorded`
-  - a body after a blank line, in plain paragraphs or short lists: what changes for the people
-    who use the site or the dashboard, and why
+  - a body after a blank line, in every commit, in plain paragraphs or short lists wrapped at 72
+    columns: what changes for the people who use the site, the dashboard or the admin area, and
+    why
 - One logical change per commit; unrelated changes go in separate commits. A change and the
   documentation it makes true go in the same commit. Upgrades (Laravel, PHP, a major package) go
   in small commits of their own.
-- Before committing, these must pass (CI runs the same ones on every push and pull request);
-  `npm run check` runs them all at once, `npm run check -- eslint vitest` only the ones named:
+- Before committing, these must pass (CI runs the same ones on every push and pull request; what
+  each catches and how to run it is in [`TESTING.md`](TESTING.md)). `npm run check` runs them all
+  at once, `npm run check -- eslint vitest` only the ones named:
   - `eslint`, `prettier` and `pint`, always;
   - `pest` (`php artisan test`) when the change touches the backend. It needs MySQL running
-    (`npm run dev -- db`), and creates its `villfind_testing` database at the first run (see
-    [`docs/SETUP.md`](docs/SETUP.md#the-databases));
+    (`npm run dev -- db`), and creates its `villfind_testing` database at the first run (see "The
+    databases" in [`SETUP.md`](SETUP.md));
   - `vitest` and `build` when the change touches the frontend.
 - A commit that only reformats code is listed in `.git-blame-ignore-revs`, so `git blame` skips
   it.
@@ -101,5 +115,14 @@ When something new comes up:
   above classes and methods (PHP and JavaScript), `//` next to statements. A comment that explains
   a security choice, a browser quirk or a library's behaviour is never removed while the choice
   stays.
-- Dependency updates come from Dependabot (`.github/dependabot.yml`): merge one only when the
-  checks pass.
+
+## Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens pull requests that update the Composer and npm packages
+every week, and the actions of the workflows every month. It proposes a package's version only a
+week after its release, so a broken or compromised one is likely to be withdrawn first. The minor and patch
+updates of Composer come together in one pull request, and so do those of npm, while each major
+update comes on its own; the actions all come in one. Nothing is merged by itself.
+
+- Merge an update only when CI passes on it.
+- Before merging a major update, read its release notes and try the site with `npm run dev`.

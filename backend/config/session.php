@@ -130,7 +130,7 @@ return [
     |
     | Empty for the same-domain deployment. With the SPA and the API on
     | subdomains, the parent domain with a leading dot (".example.com"), so both
-    | share the cookie (docs/DEPLOYMENT.md).
+    | share the cookie (DEPLOYMENT.md).
     |
     */
 

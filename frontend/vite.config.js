@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
   // to its own site: localhost:5174 and 127.0.0.1:8000 are two sites. The dev
   // server (and `vite preview`) forwards the API to Laravel, so for the browser
   // it is served by the SPA's own origin, as behind the production reverse
-  // proxy (docs/DEPLOYMENT.md). The Host header is kept, as a proxy would.
+  // proxy (DEPLOYMENT.md). The Host header is kept, as a proxy would.
   const proxy = Object.fromEntries(
     ['/api', '/sanctum'].map((path) => [path, { target: backendUrl, xfwd: true }]),
   );

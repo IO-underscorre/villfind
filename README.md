@@ -108,7 +108,6 @@ and automatic themes.
 villfind/
 ├── backend/        Laravel 13 (PHP 8.5): the JSON API, the emails, the queue
 ├── frontend/       Vue 3 + Vite: every page of the site
-├── docs/           setup, development tools, deployment
 ├── scripts/        npm run dev and npm run check
 ├── .github/        CI, Dependabot, pull request template
 └── package.json    npm workspaces and the scripts for the whole project
@@ -116,15 +115,15 @@ villfind/
 
 - **Backend**: Laravel 13, Sanctum (session cookie for the SPA), MySQL, a database queue for
   the emails, Stripe, Intervention Image. Tests in Pest.
-  More in [`backend/README.md`](backend/README.md).
 - **Front end**: Vue 3 with `<script setup>`, Vue Router, Pinia, vue-i18n, Sass, Stripe.js,
   and its own fetch client. Tests in Vitest.
-  More in [`frontend/README.md`](frontend/README.md).
+
+How the two fit together, part by part, is in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Getting started
 
 Needed: Node 26, PHP 8.5, Composer and MySQL 9.7. The step-by-step guide for Windows, with
-configuration and sample data, is [`docs/SETUP.md`](docs/SETUP.md).
+configuration and sample data, is [`SETUP.md`](SETUP.md).
 
 ```powershell
 npm install
@@ -139,14 +138,17 @@ account owns a villain. `npm run check` runs every check CI runs.
 
 ## Documentation
 
-| To… | Read |
+| File | What it holds |
 | --- | --- |
-| install the tools, configure and run the project | [`docs/SETUP.md`](docs/SETUP.md) |
-| know the scripts, and what `npm run dev` and `npm run check` show | [`docs/DEV-TOOLS.md`](docs/DEV-TOOLS.md) |
-| understand the backend: API, accounts, payments, files, tests | [`backend/README.md`](backend/README.md) |
-| understand the front end: pages, API clients, languages, themes, tests | [`frontend/README.md`](frontend/README.md) |
-| put it online | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
-| change the code: commits, checks, conventions | [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`AGENTS.md`](AGENTS.md) for AI agents |
+| [`SETUP.md`](SETUP.md) | installing the tools on Windows, configuring the project and running it the first time |
+| [`DEV-TOOLS.md`](DEV-TOOLS.md) | the scripts of every day, and what `npm run dev` and `npm run check` show |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | how the backend and the front end are built, part by part, and why |
+| [`TESTING.md`](TESTING.md) | the checks and the tests: what each catches, how to run, write and fix them |
+| [`DEPLOYMENT.md`](DEPLOYMENT.md) | putting it online: layouts, environment, queue, mail, payments |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | the rules every change follows, and where each kind of text goes |
+| [`AGENTS.md`](AGENTS.md) | what AI agents do on top of those rules |
+| [`backend/README.md`](backend/README.md) | the backend's folder: what it is, its commands |
+| [`frontend/README.md`](frontend/README.md) | the front end's folder: what it is, its commands |
 
 ## Known issues
 

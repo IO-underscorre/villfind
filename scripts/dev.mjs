@@ -40,7 +40,7 @@ const env = fs.existsSync(envFile) ? parseEnv(fs.readFileSync(envFile, 'utf8')) 
 const dbHost = env.DB_HOST || '127.0.0.1';
 const dbPort = Number(env.DB_PORT) || 3306;
 const usesMysql = ['mysql', 'mariadb'].includes(env.DB_CONNECTION || 'mysql');
-// A webhook secret means the Stripe CLI forwards the events here (docs/SETUP.md)
+// A webhook secret means the Stripe CLI forwards the events here (SETUP.md)
 const usesStripeCli = Boolean(env.STRIPE_WEBHOOK_SECRET);
 const usesMailpit =
     env.MAIL_MAILER === 'smtp' &&
@@ -49,7 +49,7 @@ const usesMailpit =
 
 // What a fresh clone lacks, said in the row of the service that needs it
 const backendMissing = !fs.existsSync(envFile)
-    ? 'backend/.env missing: see docs/SETUP.md'
+    ? 'backend/.env missing: see SETUP.md'
     : !fs.existsSync(path.join(backend, 'vendor', 'autoload.php'))
       ? 'run composer install in backend/'
       : null;
@@ -120,7 +120,7 @@ const all = [
     },
     {
         name: 'stripe',
-        unused: usesStripeCli ? null : 'set STRIPE_WEBHOOK_SECRET in backend/.env (docs/SETUP.md)',
+        unused: usesStripeCli ? null : 'set STRIPE_WEBHOOK_SECRET in backend/.env (SETUP.md)',
         label: 'webhooks → api',
         command: 'stripe',
         args: ['listen', '--forward-to', 'http://127.0.0.1:8000/api/stripe/webhook'],
@@ -132,9 +132,7 @@ const all = [
     },
     {
         name: 'mail',
-        unused: usesMailpit
-            ? null
-            : 'send the emails to 127.0.0.1:1025 in backend/.env (docs/SETUP.md)',
+        unused: usesMailpit ? null : 'send the emails to 127.0.0.1:1025 in backend/.env (SETUP.md)',
         label: 'http://127.0.0.1:8025',
         command: 'mailpit',
         // Mailpit listens on every network interface by default: the inbox stays on this computer

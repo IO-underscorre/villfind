@@ -1,8 +1,9 @@
 # Deployment
 
 How to put Villfind online. The SPA (`frontend/`) logs in with a Laravel session cookie
-(Sanctum), so the browser must treat the SPA and the API as the **same site**. Two layouts
-do that; pick one and set the variables of its section.
+(Sanctum), so the browser must treat the SPA and the API as the **same site** (see "Sign-in and
+the session" in [`ARCHITECTURE.md`](ARCHITECTURE.md)). Two layouts do that; pick one and set the
+variables of its section.
 
 | | Same domain | Subdomains |
 | --- | --- | --- |
@@ -181,3 +182,28 @@ administrator is left to do it from there.
 - [ ] Stripe live keys set and the webhook endpoint added, with its secret
 - [ ] First administrator made with `php artisan villfind:admin`
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, caches rebuilt
+
+## When something goes wrong
+
+- **A change to `backend/.env` does nothing.** The configuration is cached: run
+  `php artisan config:cache` again after every change, and `php artisan queue:restart` so the
+  worker reads it too.
+- **Sign-in answers 403, "This endpoint only accepts requests from the Villfind front end."**
+  Sanctum did not start a session, because the request did not come from a stateful domain:
+  `FRONTEND_URL` (and `APP_URL`) must be the public URLs, with the port if there is one, or
+  `SANCTUM_STATEFUL_DOMAINS` must list the site's host.
+- **Sign-in answers 419, "CSRF token mismatch."** The browser did not send back the
+  `XSRF-TOKEN` cookie: on subdomains, `SESSION_DOMAIN` needs the leading dot and
+  `VITE_API_ORIGIN` the API's address; with `SESSION_SECURE_COOKIE=true`, every host needs HTTPS.
+- **Signed in, then signed out at the next page.** The session cookie is not shared: the same
+  causes as the 419, or two domains that are different sites (see the top of this guide).
+- **The webhook answers 503.** `STRIPE_WEBHOOK_SECRET` is not set: Stripe retries for three days,
+  so setting it is enough.
+- **The webhook answers 400.** The signature does not match: the secret is another endpoint's
+  (test mode instead of live, or the Stripe CLI's).
+- **Emails never arrive.** No worker is running, so they wait in the `jobs` table; or they failed
+  three times, and `php artisan queue:failed` says why.
+- **Every visitor hits the rate limits together.** Laravel sees the proxy's IP for all of them:
+  set `TRUSTED_PROXIES`.
+- **Uploading an image fails with a server error.** PHP lacks `gd` with WebP support, or `exif`:
+  `php -m` lists the extensions.

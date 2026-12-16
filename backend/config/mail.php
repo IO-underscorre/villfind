@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | How emails leave: "log" in .env.example writes them to the log, "smtp"
-    | on a server (see docs/DEPLOYMENT.md), "array" in the tests. Every email is
+    | on a server (see DEPLOYMENT.md), "array" in the tests. Every email is
     | queued (see config/queue.php).
     |
     */

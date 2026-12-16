@@ -1,20 +1,22 @@
 # Development tools: the scripts, `npm run dev` and `npm run check`
 
 The commands of every day, run from the root of the repository. How to install the tools they
-start is in [SETUP.md](SETUP.md).
+start is in [`SETUP.md`](SETUP.md); what each check catches, in [`TESTING.md`](TESTING.md).
 
 ## The scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | starts the whole stack and keeps it running, on [the board](#the-board); `npm run dev -- db` [only the services named](#only-some-services) |
-| `npm run db:fresh` | drops every table and seeds the database again: it wipes the data |
-| `npm run check` | runs every check CI runs, on the board; `npm run check -- eslint pest` only those named |
-| `npm run lint` | ESLint on the JavaScript and Vue files |
-| `npm run format` | formats PHP with Pint and the rest with Prettier; `format:js` and `format:php` do one of them. To check without changing anything: `npm run check -- prettier pint` |
-| `npm run test:api` | the backend tests (Pest), on the `villfind_testing` database |
-| `npm run test:web` | the front-end tests (Vitest); `npm run test:watch -w frontend` runs them again on every change |
-| `npm run build` | the production build of the front end, in `frontend/dist/` |
+- `npm run dev` starts the whole stack and keeps it running, on [the board](#the-board);
+  `npm run dev -- db` starts [only the services named](#only-some-services).
+- `npm run db:fresh` drops every table and seeds the database again: it wipes the data.
+- `npm run check` runs every check CI runs, on the board; `npm run check -- eslint pest` only those
+  named.
+- `npm run lint`: ESLint on the JavaScript and Vue files.
+- `npm run format` formats PHP with Pint and the rest with Prettier; `format:js` and `format:php`
+  do one of them. To check without changing anything: `npm run check -- prettier pint`.
+- `npm run test:api`: the backend tests (Pest), on the `villfind_testing` database.
+- `npm run test:web`: the front-end tests (Vitest); `npm run test:watch -w frontend` runs them
+  again on every change.
+- `npm run build`: the production build of the front end, in `frontend/dist/`.
 
 `npm run dev` and `npm run check` run several processes at once and show them on the same
 board, at the bottom of the terminal: the rest of this guide is about them.
@@ -157,18 +159,9 @@ tables at the next start.
  All checks passed
 ```
 
-It runs at once the checks that [CONTRIBUTING.md](../CONTRIBUTING.md#commits) asks for before
+It runs at once the checks that "Commits" in [`CONTRIBUTING.md`](CONTRIBUTING.md) asks for before
 a commit, which CI runs on every push. Each one is a script of `package.json`, shown after its name
-on the board.
-
-| Check | Tool | What it checks |
-| --- | --- | --- |
-| `eslint` | ESLint | JavaScript and Vue correctness |
-| `prettier` | Prettier | formatting of JavaScript, Vue, styles, JSON, YAML and HTML |
-| `pint` | Pint | formatting of PHP |
-| `vitest` | Vitest | the front-end tests |
-| `build` | Vite | the production build of the front end |
-| `pest` | Pest | the backend tests, on the `villfind_testing` database |
+on the board; what each catches is in "The checks" in [`TESTING.md`](TESTING.md).
 
 A check that fails turns red with a short result (`3 problems`, `2 files to format`,
 `1 failed, 230 passed`), and its whole output is written above the board, in its colours.
@@ -190,10 +183,10 @@ not exist, 130 when stopped with Ctrl+C.
 
 | File | What |
 | --- | --- |
-| [`scripts/dev.mjs`](../scripts/dev.mjs) | the services of `npm run dev` and how each is started, checked and stopped |
-| [`scripts/check.mjs`](../scripts/check.mjs) | the checks of `npm run check` and how their result is read |
-| [`scripts/lib/board.mjs`](../scripts/lib/board.mjs) | the board: rows, symbols, the lines above |
-| [`scripts/lib/processes.mjs`](../scripts/lib/processes.mjs) | starting a process, reading its output, killing it with its children |
+| [`scripts/dev.mjs`](scripts/dev.mjs) | the services of `npm run dev` and how each is started, checked and stopped |
+| [`scripts/check.mjs`](scripts/check.mjs) | the checks of `npm run check` and how their result is read |
+| [`scripts/lib/board.mjs`](scripts/lib/board.mjs) | the board: rows, symbols, the lines above |
+| [`scripts/lib/processes.mjs`](scripts/lib/processes.mjs) | starting a process, reading its output, killing it with its children |
 
 They use Node only, with no packages. The fields of a service and of a check are described in
 the comment above their list.

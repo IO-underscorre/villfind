@@ -84,7 +84,7 @@ return [
     // Reverse proxies in front of Laravel, whose X-Forwarded-* headers are trusted:
     // "*" when a proxy is the only way in, or a comma-separated list of IPs. Without
     // it, behind a proxy every visitor has the proxy's IP and shares its rate limits.
-    // Empty when browsers reach Laravel directly (docs/DEPLOYMENT.md).
+    // Empty when browsers reach Laravel directly (DEPLOYMENT.md).
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
     // The root of asset() URLs, such as the logo of the emails: APP_URL unless

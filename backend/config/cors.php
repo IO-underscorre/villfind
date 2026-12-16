@@ -5,7 +5,7 @@
 | Cross-Origin Resource Sharing (CORS)
 |--------------------------------------------------------------------------
 |
-| Two deployments are supported (docs/DEPLOYMENT.md):
+| Two deployments are supported (DEPLOYMENT.md):
 |
 | - Same domain (default, and the Vite proxy in development): the SPA calls
 |   the session API from its own origin, so CORS never carries cookies. Any
